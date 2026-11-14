@@ -1,0 +1,44 @@
+{
+  "graine_repartition": 20261114,
+  "parts": {
+    "train": 0.55,
+    "ref": 0.44,
+    "eval": 0.01
+  },
+  "fragments": [
+    "train-00000-of-00080.parquet",
+    "train-00001-of-00080.parquet"
+  ],
+  "provenance": {
+    "corpus": "Skylion007/openwebtext",
+    "revision_corpus": "79d93d786212f7344586290adb811d4ae6a1762c",
+    "tokenizer": "openai-community/gpt2",
+    "revision_tokenizer": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "fragments": [
+      {
+        "fichier": "plain_text/train-00000-of-00080.parquet",
+        "octets": 302848326
+      },
+      {
+        "fichier": "plain_text/train-00001-of-00080.parquet",
+        "octets": 305678548
+      }
+    ]
+  },
+  "documents": {
+    "train": 110117,
+    "ref": 88189,
+    "eval": 2040
+  },
+  "tokens": {
+    "train": 124178906,
+    "ref": 100914350,
+    "eval": 2167066
+  },
+  "tokens_distincts": {
+    "train": 49979,
+    "ref": 49973,
+    "eval": 43812
+  },
+  "separateur": "un token <|endoftext|> (50256) apr\u00e8s chaque document"
+}
