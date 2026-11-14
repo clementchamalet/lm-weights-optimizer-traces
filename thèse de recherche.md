@@ -71,6 +71,10 @@ Trois recettes donnent trois comportements :
 
 OLMo 2 relève de la deuxième recette : son article indique que le weight decay est désactivé sur les embeddings ([2 OLMo 2 Furious](https://arxiv.org/html/2501.00656v3), section 3.4.2).
 
+Une quatrième recette est possible : un weight decay appliqué seulement aux lignes présentes dans le batch. Les lignes jamais vues restent alors à leur valeur initiale et chaque ligne décroît en proportion de ses expositions. [Fishing for Magikarp](https://arxiv.org/abs/2405.05417) (p. 6–7) attribue ce comportement à Pythia, alors que la configuration et le code gpt-neox actuel indiquent un weight decay de 0,1 sur toute la matrice. Contradiction non tranchée (registre `litterature.md`, C3).
+
+Le mécanisme de la première recette est déjà vérifié expérimentalement à taux d'apprentissage constant : dans [Liu et al., 2026](https://arxiv.org/abs/2611.04449) (annexe), des lignes jamais vues décroissent selon `(1 − ηλ)^pas` à cinq chiffres significatifs. Cet article ne s'en sert pas pour estimer `ρ` ni une durée.
+
 ### 4.4 Identifiabilité
 
 Les poids ne peuvent identifier que certaines combinaisons : `ρ` (un produit de `λ`, `η` et du nombre de pas) et `f · D` (qui suppose de connaître les fréquences des tokens rares dans les données d'entraînement). Passer de ces quantités à `D` demande des hypothèses sur la recette. Chiffrer ce que coûtent ces hypothèses fait partie du résultat.
@@ -113,7 +117,7 @@ Un checkpoint pris au milieu d'un entraînement n'est pas un modèle fini : son 
 | Étape | Ce qui varie | But | Nombre de runs |
 |---|---|---|---|
 | 0 | Budget seul, recette fixe (non liés, weight decay partout, cosinus) | Critère d'arrêt | 5, plus 2 graines répétées |
-| 1 | Régime de `ρ` : `λ` fixe (`ρ` croît avec le budget) contre `λ ∝ 1/pas` (`ρ` constant) | Tester P1 | + 5 |
+| 1 | Régime de `ρ` : `λ` fixe (`ρ` croît avec le budget) contre `λ ∝ 1/pas` (`ρ` constant). Le second bras est la règle de réglage recommandée par Wang & Aitchison (tenir l'échelle de temps constante en époques), pas un contrôle artificiel | Tester P1 | + 5 |
 | 2 | Recette d'embeddings : weight decay coupé, puis embeddings liés | Tester P2 | + 10 |
 | 3 | Forme de la courbe : cosinus contre palier puis chute | Robustesse | + 5 |
 | 4 | Graines supplémentaires sur les cellules décisives | Barres d'erreur | selon résultats |
@@ -148,11 +152,11 @@ Deux précautions :
 
 | Suite | Ce qu'elle apporte | Limite |
 |---|---|---|
-| [open-sci-ref](https://laion.ai/blog/open-sci-ref-001/) (LAION) | Modèles finis de 0,13 à 1,7 milliard de paramètres, à 50, 300 et 1 000 milliards de tokens, weight decay fixe à 0,05, taux refroidi à zéro | Taux d'apprentissage et taille de batch varient avec le budget |
+| [open-sci-ref](https://laion.ai/blog/open-sci-ref-001/) (LAION ; [arXiv 2509.09009](https://arxiv.org/abs/2509.09009)) | Modèles finis de 0,13 à 1,7 milliard de paramètres, weight decay fixe à 0,05, palier puis refroidissement linéaire sur 20 %. Quatre tailles à 300 milliards de tokens ; 1 000 milliards pour 1,7 milliard de paramètres seulement ; 50 milliards pour des runs de réglage à 1,3 milliard. La paire 300 / 1 000 milliards partage taux d'apprentissage et taille de batch | **Embeddings liés** : sert à P1, pas à P2. Au mieux deux budgets par taille. `ρ` ≈ 11 et ≈ 41 pour la paire principale : régime d'oubli profond. Les runs à 50 milliards changent taux et batch |
 | [OLMo 2](https://arxiv.org/html/2501.00656v3) | Cas réel sans weight decay sur les embeddings | Un seul budget par taille |
-| Pythia | 154 checkpoints par taille, tokens connus | Trajectoires, pas modèles finis ; même budget pour toutes les tailles |
-| [SmolLM3](https://huggingface.co/HuggingFaceTB/SmolLM3-3B-checkpoints/commit/8007a2cbc2fffe72bf540664977b3cc7d760f9cf) | Un checkpoint tous les 94,4 milliards de tokens | Trajectoire unique |
-| [OLMo 2 1B, début d'entraînement](https://huggingface.co/allenai/OLMo-2-0425-1B-early-training) | Un checkpoint tous les 1 000 pas sur 37 000 pas | Régime de début uniquement |
+| Pythia | 154 checkpoints par taille, tokens connus ; embeddings non liés, weight decay 0,1 | Trajectoires, pas modèles finis ; même budget pour toutes les tailles ; cosinus arrêté à 10 % du pic ; application du weight decay aux lignes jamais vues à vérifier sur les poids |
+| [SmolLM3](https://huggingface.co/HuggingFaceTB/SmolLM3-3B-checkpoints/commit/8007a2cbc2fffe72bf540664977b3cc7d760f9cf) | Un checkpoint tous les 94,4 milliards de tokens | Trajectoire unique ; **embeddings liés** |
+| [OLMo 2 1B, début d'entraînement](https://huggingface.co/allenai/OLMo-2-0425-1B-early-training) | Un checkpoint tous les 1 000 pas sur 37 000 pas | Régime de début uniquement ; checkpoints régénérés après coup, pas identiques à l'entraînement d'origine |
 
 Les trajectoires servent de contrôle de cohérence dans le régime où `ρ` est petit, pas de preuve.
 
@@ -187,26 +191,31 @@ Après l'étape 1 :
 
 ## 10. Positionnement dans la littérature
 
-Aucun travail trouvé n'estime la durée d'entraînement d'un modèle de langage à partir de ses seuls poids.
+Aucun travail trouvé n'estime la durée d'entraînement d'un modèle de langage à partir de ses seuls poids (recherche refaite le 14 novembre 2026, détail dans `litterature.md`, section D).
 
 | Travail | Ce qu'il fait | Ce qu'il laisse ouvert |
 |---|---|---|
 | [Wang & Aitchison, ICML 2025](https://proceedings.mlr.press/v267/wang25b.html) | AdamW comme moyenne glissante ; échelle de temps optimale à peu près constante en époques | Ne pose pas la question de ce qui reste lisible dans un modèle fini |
-| [Spectral Signatures of LLMs](https://arxiv.org/html/2607.03377) (2026) | Signature spectrale pour la lignée ; note qu'elle se fige après 16 000 pas | Cherche ce qui ne bouge pas ; n'estime ni tokens ni calcul |
-| [Low-Bit Quantization Favors Undertrained LLMs](https://arxiv.org/html/2411.17691v1) (ACL 2025) | Relie dégradation par quantification et tokens vus, sur Pythia | Jamais utilisé comme estimateur sur des modèles finis |
+| [Spectral Signatures of LLMs](https://arxiv.org/html/2607.03377) (2026) | Signature spectrale pour la lignée ; note qu'elle se fige après 16 000 pas (annexe ; modèle non nommé dans le texte) | Cherche ce qui ne bouge pas ; n'estime ni tokens ni calcul |
+| [Low-Bit Quantization Favors Undertrained LLMs](https://arxiv.org/html/2411.17691v1) (ACL 2025) | Relie dégradation par quantification et tokens vus, sur des checkpoints de Pythia ; propose cette dégradation comme mesure du niveau d'entraînement (section 4.2) | Dit si un modèle est « pleinement entraîné » et combien de tokens il faudrait ; n'estime pas les tokens vus par un modèle donné ; trajectoires ; demande des données |
 | [Dataset Size Recovery from LoRA Weights](https://arxiv.org/pdf/2406.19395) (2024) | Retrouve la taille du jeu de fine-tuning par le spectre | LoRA sur images, pas le pré-entraînement |
-| [Fishing for Magikarp](https://arxiv.org/abs/2405.05417) (EMNLP 2024) | Détecte les tokens sous-entraînés par la norme d'embedding | Ne remonte pas au total de tokens |
-| [Model Zoos](https://arxiv.org/pdf/2209.14764) (2022) | Prédit des propriétés d'entraînement depuis les poids | Petits CNN ; pas de modèles de langage |
+| [Fishing for Magikarp](https://arxiv.org/abs/2405.05417) (EMNLP 2024) | Détecte les tokens sous-entraînés par la norme d'embedding ; montre que ces indicateurs suivent le nombre exact d'occurrences de chaque token sur OLMo v1.7 (Fig. 2) | Un seul modèle ; ne remonte pas au total de tokens ; ne compare pas des budgets |
+| [Near-Zero Token Embeddings](https://arxiv.org/abs/2611.04449) (nov. 2026) | Recense les lignes d'entrée quasi nulles dans 291 dépôts (non liés seulement) ; vérifie la décroissance en `(1 − ηλ)^pas` des lignes jamais vues | S'intéresse aux explosions de gradient ; n'estime ni `ρ` ni durée |
+| [Model Zoos](https://arxiv.org/pdf/2209.14764) (2022) | Prédit des propriétés d'entraînement depuis les poids, dont l'époque : R² de 98 à 99,9 % à recette fixe, 14 à 19 % quand les hyperparamètres varient (Tableau 3) | L'époque est un indice de checkpoint dans un entraînement de longueur fixe ; CNN et ResNet-18 de vision ; pas de modèles de langage |
 | [Who Built This Model?](https://arxiv.org/html/2608.07786v1), [empreintes spectrales](https://arxiv.org/html/2610.30626v1) (2026) | Lignée par les poids | Pas de quantité d'entraînement |
 | [Approximating Training Data from Weights](https://arxiv.org/html/2506.15553v1) (2025) | Reconstruit des données d'entraînement | Suppose le nombre de pas connu |
-| Martin & Mahoney, *Heavy-Tailed Self-Regularization* / WeightWatcher ; [AlphaPruning](https://arxiv.org/abs/2410.10912) | Mesure sans données de la qualité d'entraînement d'une couche | Pas d'estimation de durée ni de budget |
+| Martin & Mahoney, *Heavy-Tailed Self-Regularization* ([JMLR 22(165), 2021](https://jmlr.org/papers/v22/20-410.html)) ; Martin, Peng & Mahoney ([Nature Communications 2021](https://arxiv.org/abs/2002.06716)) ; Martin & Hinrichs, [SETOL](https://arxiv.org/abs/2507.17912) (2025) ; [AlphaPruning](https://arxiv.org/abs/2410.10912) | Mesure sans données de la qualité d'entraînement d'une couche | Pas d'estimation de durée ni de budget |
 
 ## 11. Points à vérifier avant de démarrer
 
-- Refaire une recherche arXiv sur l'estimation de durée ou de tokens à partir des poids : le champ voisin (lignée par spectre) a produit plusieurs articles entre juillet et octobre 2026.
-- Lire Wang & Aitchison en entier pour la formule exacte de l'échelle de temps et leurs recommandations de réglage.
-- Lire Model Zoos en entier : vérifier ce que l'article dit de la prédiction de l'époque.
-- Ajouter les références primaires de Martin & Mahoney (HTSR, SETOL).
-- Confirmer sur les fiches Hugging Face quels modèles publics ont des embeddings liés, et lesquels appliquent le weight decay aux embeddings.
-- Confirmer le modèle utilisé dans la figure d'évolution de Spectral Signatures (Pythia, d'après le nom du fichier de la figure).
-- Vérifier la grille exacte d'open-sci-ref (quelles tailles à quels budgets) et la disponibilité des poids.
+Traités le 14 novembre 2026. Le registre `litterature.md` donne pour chaque point la source, l'endroit, une citation et le statut. Ce qui a changé dans ce document à la suite de ces vérifications :
+
+- section 4.3 : quatrième recette possible (weight decay limité aux lignes du batch), contradiction ouverte sur Pythia, mécanisme du plancher déjà vérifié par Liu et al. (2026) ;
+- section 6.1 : le bras à `ρ` constant est la règle de Wang & Aitchison ;
+- section 6.5 : open-sci-ref et SmolLM3 ont des embeddings liés ; grille d'open-sci-ref incomplète ; `ρ` ≈ 11 et ≈ 41 ;
+- section 10 : lignes Model Zoos, quantification, Magikarp et Martin & Mahoney précisées ; ligne Liu et al. ajoutée.
+
+Reste ouvert :
+- le modèle de la figure d'évolution de Spectral Signatures n'est nommé nulle part dans le texte (seul le chemin du fichier dit Pythia) ;
+- le texte d'open-sci-ref ne dit pas si le refroidissement finit à zéro ;
+- l'application du weight decay aux lignes jamais vues de Pythia est à mesurer sur les poids.
