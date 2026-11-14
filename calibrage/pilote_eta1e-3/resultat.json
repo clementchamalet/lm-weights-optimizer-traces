@@ -1,0 +1,23 @@
+{
+  "nom": "pilote_eta1e-3",
+  "facteur": 2,
+  "graine": 902,
+  "pas": 2000,
+  "lot": 16,
+  "ctx": 256,
+  "tokens_D": 8192000,
+  "eta_pic": 0.001,
+  "lam": 0.5,
+  "chauffe": 100,
+  "rho": 0.5005,
+  "log_produit": -0.5005933802064697,
+  "somme_taux": 1.001,
+  "perte_eval": 5.804782559163868,
+  "perte_eval_erreur_type": 0.009446539049960446,
+  "n_eval_fenetres": 4096,
+  "perte_train_finale": 5.818891525268555,
+  "tokens_jamais_vus": 1032,
+  "duree_s": 826.4931482499815,
+  "tokens_par_s": 9911.757910329638,
+  "commit": "de598d6b4007cfd0c6898daa2994a442244884fd+modifs"
+}

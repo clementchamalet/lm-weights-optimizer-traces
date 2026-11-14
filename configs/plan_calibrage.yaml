@@ -1,0 +1,6 @@
+# Pilotes du calibrage (préenregistrement, section 8). Graines réservées >= 900.
+config: configs/etape0.yaml
+racine: calibrage
+runs:
+  - {nom: pilote_eta1e-3, role: pilote, facteur: 2, graine: 902, eta: 1.0e-3, lam: 0.5}
+  - {nom: pilote_eta2e-3, role: pilote, facteur: 2, graine: 902, eta: 2.0e-3, lam: 0.25}

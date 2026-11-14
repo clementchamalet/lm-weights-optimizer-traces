@@ -151,6 +151,10 @@ def erreurs_etalonnage(runs: list[dict], cle, budgets: list[int]) -> list[float]
 budgets_D: dict[int, int] = {}
 
 
+def maj(s: str) -> str:
+    return s[0].upper() + s[1:]
+
+
 def fmt(x, f=".3g"):
     if x is None or (isinstance(x, float) and not math.isfinite(x)):
         return "—" if x is None or math.isnan(x) else "∞"
@@ -202,6 +206,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", default="configs/plan_etape0.yaml")
     ap.add_argument("--sorties", default="etape-0")
+    ap.add_argument("--frequences", default="frequences")
     a = ap.parse_args()
     plan = yaml.safe_load((RACINE / a.plan).read_text())
     cfg = yaml.safe_load((RACINE / plan["config"]).read_text())
@@ -209,8 +214,8 @@ def main() -> None:
     sigma, d = cfg["modele"]["sigma_init"], cfg["modele"]["d"]
     FIG.mkdir(parents=True, exist_ok=True)
 
-    c_ref = np.load(RACINE / "frequences" / "comptes_ref.npy")
-    c_eval = np.load(RACINE / "frequences" / "comptes_eval.npy")
+    c_ref = np.load(RACINE / a.frequences / "comptes_ref.npy")
+    c_eval = np.load(RACINE / a.frequences / "comptes_eval.npy")
     f_ref = c_ref / c_ref.sum()
 
     tous, manquants = {}, []
@@ -375,8 +380,8 @@ def main() -> None:
     fig.tight_layout(); fig.savefig(FIG / f"{a.sorties}-perte.png"); plt.close(fig)
 
     for s in stats.STATS:
-        figure_stat(tabs, s, stats.TYPES_COUCHE, budgets, rho_par_D, FIG / f"{a.sorties}-{s}-couches.png", f"{NOMS_STATS[s].capitalize()}, moyenne sur les couches")
-        figure_stat(tabs, s, stats.UNIQUES, budgets, rho_par_D, FIG / f"{a.sorties}-{s}-uniques.png", f"{NOMS_STATS[s].capitalize()}, matrices uniques")
+        figure_stat(tabs, s, stats.TYPES_COUCHE, budgets, rho_par_D, FIG / f"{a.sorties}-{s}-couches.png", f"{maj(NOMS_STATS[s])}, moyenne sur les couches")
+        figure_stat(tabs, s, stats.UNIQUES, budgets, rho_par_D, FIG / f"{a.sorties}-{s}-uniques.png", f"{maj(NOMS_STATS[s])}, matrices uniques")
 
     # carte des d′
     lignes = [k for k in tabs]
@@ -400,16 +405,16 @@ def main() -> None:
     for i, b in enumerate(budgets):
         r = graine0[b]
         cx, med, _ = stats.courbe_mediane(r["normes"], r["expo"]["entree"])
-        axes[0].plot(10 ** cx, med, color=RAMPE[i], marker="o", markersize=3, label=f"{b}×  (ρ = {fmt(rho_b[b], '.2f')})")
+        axes[0].plot(10 ** cx, med, color=RAMPE[i], marker="o", markersize=3)
         axes[0].axhline(r["emb"]["plancher_exact"], color=RAMPE[i], linewidth=0.8, linestyle=(0, (2, 2)))
         cx, med, _ = stats.courbe_mediane(r["normes"], f_ref * r["res"]["tokens_D"])
-        axes[1].plot(10 ** cx, med, color=RAMPE[i], marker="o", markersize=3)
+        axes[1].plot(10 ** cx, med, color=RAMPE[i], marker="o", markersize=3, label=f"{b}×  (ρ = {fmt(rho_b[b], '.2f')})")
         axes[1].axhline(r["emb"]["plancher_ref"], color=RAMPE[i], linewidth=0.8, linestyle=(0, (2, 2)))
     for ax, t, xl in ((axes[0], "Comptes exacts journalisés", "expositions du token en entrée"),
                       (axes[1], "Fréquences du texte de référence", "expositions attendues f_réf · D")):
         ax.set_xscale("log"); ax.set_yscale("log"); ax.set_title(t); ax.set_xlabel(xl)
     axes[0].set_ylabel("norme de la ligne d'embedding (médiane par classe)")
-    axes[0].legend(fontsize=7.5, title="budget (pointillé : plancher)", title_fontsize=7.5)
+    axes[1].legend(fontsize=7.5, title="budget (pointillé : plancher)", title_fontsize=7.5, loc="lower right")
     fig.tight_layout(); fig.savefig(FIG / f"{a.sorties}-lignes.png"); plt.close(fig)
 
     # plancher contre exp(−ρ)

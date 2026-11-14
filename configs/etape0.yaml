@@ -1,6 +1,5 @@
 # Recette de l'étape 0 : embeddings d'entrée non liés, weight decay partout, cosinus jusqu'à zéro.
-# eta_pic, lam et pas_unite sont PROVISOIRES tant que le calibrage n'est pas fait
-# (voir preenregistrement.md, section 2).
+# Valeurs fixées par preenregistrement.md, section 2.
 modele:
   vocab: 50257
   ctx: 256

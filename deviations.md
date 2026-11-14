@@ -12,7 +12,7 @@
 
 **E4. Texte de référence de même distribution que le corpus d'entraînement.** La thèse (6.2) demande des fréquences estimées sur un corpus de référence générique. Ici la référence est un ensemble de documents d'OpenWebText disjoint de l'entraînement : c'est le cas favorable. La sensibilité à une référence d'une autre distribution n'est pas mesurée à l'étape 0.
 
-**E5. Mesure de débit interrompue.** Le premier banc de débit a été arrêté (échauffement de la machine, MacBook Air sans ventilateur). Les entraînements n'ont été lancés qu'après son accord explicite.
+**E5. Mesure de débit interrompue.** Le premier banc de débit (`scripts/debit.py`) a été arrêté (échauffement de la machine, MacBook Air sans ventilateur) ; il n'a pas produit de fichier de résultats. Le débit retenu est celui des deux pilotes (`calibrage/resume.md`). Les entraînements ont été lancés après décision explicite pour une pleine charge.
 
 ## Par rapport à la thèse
 

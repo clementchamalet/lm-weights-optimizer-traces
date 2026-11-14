@@ -10,7 +10,37 @@ Amendement du 14 novembre 2026, avant tout entraînement : l'estimateur « poids
 
 ## 2. Configuration exacte
 
-À remplir après calibrage (section 8).
+Remplie le 14 novembre 2026 après le calibrage, avant le premier entraînement de l'étape 0. Fichiers de référence : `configs/etape0.yaml` (recette) et `configs/plan_etape0.yaml` (runs, graines, ordre). Résultats du calibrage : `calibrage/resume.md`.
+
+**Modèle.** Transformer décodeur pré-LN, 6 couches, d = 256, 4 têtes, contexte 256, MLP ×4 en GELU, positions apprises, aucun biais, LayerNorm avec gain seul. Vocabulaire GPT-2 (50 257 tokens). Embeddings d'entrée **non liés** à la matrice de sortie. Initialisation N(0 ; 0,02²), projections résiduelles divisées par √12. 30 519 040 paramètres, dont 25 731 584 dans les deux matrices de vocabulaire. Float32, MPS.
+
+**Optimiseur.** AdamW découplé de PyTorch 2.15.0, β = (0,9 ; 0,95), ε = 10⁻⁸, écrêtage de la norme du gradient à 1. **Weight decay λ = 0,25 sur tous les tenseurs** : embeddings d'entrée, positions, matrice de sortie, gains de LayerNorm, matrices des couches.
+
+**Courbe.** η_pic = 2·10⁻³. Échauffement linéaire sur 5 % des pas, puis cosinus jusqu'à zéro. Chaque budget a sa propre courbe complète. Forme fermée : Σηₜ = η_pic·(pas + 2)/2, donc ρ = λ·η_pic·(pas + 2)/2.
+
+**Budgets.** Lot de 16 fenêtres de 256 tokens : 4 096 tokens par pas. Unité = 1 000 pas = 4 096 000 tokens.
+
+| Budget | Pas | D (tokens) | ρ prévu |
+|---|---|---|---|
+| 1× | 1 000 | 4 096 000 | 0,2505 |
+| 2× | 2 000 | 8 192 000 | 0,5005 |
+| 4× | 4 000 | 16 384 000 | 1,0005 |
+| 8× | 8 000 | 32 768 000 | 2,0005 |
+| 16× | 16 000 | 65 536 000 | 4,0005 |
+
+**Choix de η.** Pilotes au budget 2×, même graine (902), même ρ : η_pic = 2·10⁻³ avec λ = 0,25 donne une perte d'évaluation plus basse que η_pic = 10⁻³ avec λ = 0,5 (`calibrage/resume.md`). Règle de la section 8 appliquée telle quelle.
+
+**Données.** OpenWebText (`Skylion007/openwebtext`, licence CC0), 2 fragments parquet sur 80, tokenizer GPT-2 ; révisions dans `frequences/meta.json`. Chaque document est affecté au hasard (graine 20261114) à l'un de trois ensembles disjoints : entraînement 55 %, référence 44 %, évaluation 1 %. Tailles en tokens dans `frequences/meta.json` : 124,2 M, 100,9 M et 2,2 M.
+- Pourquoi ce corpus : texte web varié, celui que la thèse nomme, avec un vocabulaire GPT-2 dont les fréquences mesurées s'étalent sur 6,6 décades et dont 278 tokens n'apparaissent jamais dans l'ensemble d'entraînement.
+- **Passage unique.** L'ensemble d'entraînement est découpé en 483 186 fenêtres disjointes de 257 tokens (256 entrées, 256 cibles décalées d'un rang). Chaque run tire sans remise les fenêtres dont il a besoin ; le budget 16× en consomme 256 000, soit 53 %. Aucune fenêtre n'est vue deux fois dans un run.
+- **Évaluation.** Les 4 096 premières fenêtres de l'ensemble d'évaluation, les mêmes pour tous les modèles ; perte moyenne par fenêtre enregistrée.
+- **Fréquences de référence.** Comptes unigrammes de l'ensemble de référence (`frequences/comptes_ref.npy`).
+
+**Graines.** Trois échelles complètes (graines 0, 1, 2), soit trois modèles par budget. Graine d'un run = 1000 × numéro d'échelle + facteur de budget : initialisation et ordre des données sont indépendants d'un run à l'autre. Un doublon du budget 1× de l'échelle 0, même graine, mesure le non-déterminisme de MPS. Un contrôle au budget 16× avec λ = 0,01 (25 fois plus faible, ρ ≈ 0,16) reprend la graine du run 16× de l'échelle 0.
+
+**Coût.** 110 unités, soit 110 000 pas. Au débit mesuré sur les pilotes : environ 13 h (`calibrage/resume.md`). Limite : 24 h d'entraînement cumulé, appliquée par `scripts/lancer.py`.
+
+**Plage de ρ.** De 0,25 à 4, avec deux budgets sous 1, un à 1 et deux au-dessus. À titre de repère, ρ calculé sur des recettes publiques vaut environ 4,7 (Pythia-160M) et 11 à 41 (open-sci-ref), voir `scripts/rho_publics.py`. La fenêtre d'oubli 1/(η·λ) vaut ici 2 000 pas au pic, plus courte que dans ces recettes : ρ = 4 est atteint en 16 000 pas par un produit η·λ élevé, pas par un entraînement long.
 
 ## 3. Ce qui est journalisé pendant l'entraînement
 

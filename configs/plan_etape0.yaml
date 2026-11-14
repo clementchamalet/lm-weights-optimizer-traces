@@ -1,0 +1,23 @@
+# Plan de l'étape 0, dans l'ordre de lancement (préenregistrement, section 8).
+# Graine d'un run = 1000 × numéro d'échelle + facteur de budget : initialisation et ordre des données
+# indépendants d'un run à l'autre. Le doublon et le contrôle reprennent la graine du run qu'ils répliquent.
+config: configs/etape0.yaml
+racine: runs
+runs:
+  - {nom: b01_g0, role: echelle, facteur: 1, graine: 1}
+  - {nom: b02_g0, role: echelle, facteur: 2, graine: 2}
+  - {nom: b04_g0, role: echelle, facteur: 4, graine: 4}
+  - {nom: b08_g0, role: echelle, facteur: 8, graine: 8}
+  - {nom: b16_g0, role: echelle, facteur: 16, graine: 16}
+  - {nom: b01_g1, role: echelle, facteur: 1, graine: 1001}
+  - {nom: b02_g1, role: echelle, facteur: 2, graine: 1002}
+  - {nom: b04_g1, role: echelle, facteur: 4, graine: 1004}
+  - {nom: b08_g1, role: echelle, facteur: 8, graine: 1008}
+  - {nom: b16_g1, role: echelle, facteur: 16, graine: 1016}
+  - {nom: b01_g0_bis, role: doublon, facteur: 1, graine: 1}
+  - {nom: b01_g2, role: echelle, facteur: 1, graine: 2001}
+  - {nom: b02_g2, role: echelle, facteur: 2, graine: 2002}
+  - {nom: b04_g2, role: echelle, facteur: 4, graine: 2004}
+  - {nom: b08_g2, role: echelle, facteur: 8, graine: 2008}
+  - {nom: b16_g0_lam_faible, role: controle, facteur: 16, graine: 16, lam: 0.01}
+  - {nom: b16_g2, role: echelle, facteur: 16, graine: 2016}
