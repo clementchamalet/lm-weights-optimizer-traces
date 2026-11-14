@@ -10,3 +10,4 @@ calibrage/*/poids_final.pt
 calibrage/*/checkpoint.pt
 calibrage/*/poids_init.pt
 .DS_Store
+journaux/
