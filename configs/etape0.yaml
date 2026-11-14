@@ -1,0 +1,36 @@
+# Recette de l'étape 0 : embeddings d'entrée non liés, weight decay partout, cosinus jusqu'à zéro.
+# eta_pic, lam et pas_unite sont PROVISOIRES tant que le calibrage n'est pas fait
+# (voir preenregistrement.md, section 2).
+modele:
+  vocab: 50257
+  ctx: 256
+  d: 256
+  couches: 6
+  tetes: 4
+  lie: false
+  sigma_init: 0.02
+optim:
+  eta_pic: 2.0e-3
+  lam: 0.25
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-8
+  clip: 1.0
+  frac_chauffe: 0.05
+  wd_emb: true
+  wd_pos: true
+  wd_sortie: true
+  wd_gains: true
+donnees:
+  train: data/prep/train.bin
+  eval: data/prep/eval.bin
+  n_eval: 4096
+budget:
+  pas_unite: 1000
+  lot: 16
+divers:
+  appareil: mps
+  journal_pas: 100
+  ckpt_minutes: 10
+  pause_s: 0.0
+  lot_eval: 16

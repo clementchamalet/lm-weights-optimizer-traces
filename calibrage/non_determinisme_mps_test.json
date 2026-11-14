@@ -1,0 +1,16 @@
+{
+  "torch": "2.15.0",
+  "pas": 300,
+  "meme_graine": {
+    "ecart_max_abs_poids": 7.748603820800781e-06,
+    "ecart_relatif_norme": 5.4251828260021284e-05,
+    "ecart_perte_eval": 2.9802322387695312e-08,
+    "bit_a_bit": false
+  },
+  "graines_differentes": {
+    "ecart_max_abs_poids": 0.5424315929412842,
+    "ecart_relatif_norme": 1.5927141904830933,
+    "ecart_perte_eval": 0.0019342340528964996,
+    "bit_a_bit": false
+  }
+}

@@ -2,6 +2,8 @@
 
 Version 1, écrite le 14 novembre 2026 **avant tout entraînement**, pilotes compris. Elle fixe les statistiques, l'analyse, les seuils et les critères de chaîne cassée. La section 2 (configuration exacte) est remplie après le calibrage et commitée avant le premier entraînement de l'étape 0 ; rien d'autre ne sera modifié à ce moment-là. Tout écart ultérieur va dans `deviations.md`.
 
+Amendement du 14 novembre 2026, avant tout entraînement : l'estimateur « poids seuls » du plancher était le quantile à 0,5 % seul. Un test sur matrice synthétique a montré qu'il tombe dans la queue basse de l'amas des lignes jamais vues et biaise ρ̂ de +0,11. Il est remplacé par la version en deux temps de la section 4.
+
 ## 1. But de l'étape 0
 
 Établir que la chaîne de mesure fonctionne, donner le plancher de bruit entre graines, et décider du critère d'arrêt de la section 7 de la thèse. L'étape 0 ne teste pas P1 : à η et λ fixes, ρ est proportionnel à D par construction, donc toute statistique qui dépend de ρ sépare les budgets. Le test de P1 est l'étape 1.
@@ -39,7 +41,7 @@ Sur la matrice d'embeddings d'entrée, en plus :
 - **plancher** P : trois estimateurs de la norme des lignes jamais vues —
   - *exact* : médiane des normes des lignes dont le compte d'entrée journalisé est nul ;
   - *référence* : médiane des normes des lignes absentes du texte de référence ;
-  - *poids seuls* : quantile à 0,5 % des normes de lignes ;
+  - *poids seuls* : quantile à 0,5 % des normes de lignes, puis médiane des lignes dont la norme est comprise entre e^(−0,05) et e^(0,30) fois ce quantile ;
 - **ρ estimé** : ρ̂ = ln(σ_init·√d / P), avec σ_init supposé connu ;
 - **fraction au plancher** : part des lignes telles que |ln(‖e‖/P_poids)| < 0,15 ;
 - **front de maturation** : médiane des normes par classe de 0,25 décade d'expositions (classes d'au moins 30 tokens) ; le front est l'abscisse où cette médiane, en logarithme, franchit le milieu entre le plancher et son maximum. Abscisse = compte exact (version exacte) ou fréquence de référence (version référence) ;
