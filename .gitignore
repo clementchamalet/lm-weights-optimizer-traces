@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+runs/*/poids_final.pt
+runs/*/checkpoint.pt
+runs/*/poids_init.pt
+calibrage/*/poids_final.pt
+calibrage/*/checkpoint.pt
+calibrage/*/poids_init.pt
+.DS_Store
