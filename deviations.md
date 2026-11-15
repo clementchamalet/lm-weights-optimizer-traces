@@ -34,3 +34,21 @@
 **E10. Critère 8 (tests au commit des runs).** Constaté à la main : `uv run pytest` passait au commit `7d38e3f`, celui qu'enregistrent les 17 runs, et `src/` et `tests/` n'ont pas changé depuis. Ce n'est pas enregistré par un script.
 
 **E11. Débit.** La section 8 prévoyait une mesure du débit soutenu ; elle vient des deux pilotes (27 min au total), pas d'un banc dédié. L'estimation de 13 h s'est vérifiée (`rapports/etape-0.md`, section 2).
+
+## Étape 1
+
+**E12. P1 réécrite avant tout entraînement de l'étape 1 (15 novembre 2026).** La thèse disait P1 « réfutée si ces statistiques séparent encore les budgets à ρ constant ». À η fixe, tenir ρ constant impose λ ∝ 1/D : une statistique qui sépare les budgets à ρ constant peut lire λ sans rien savoir de D. Le critère ne distinguait donc pas D de λ. P1 est réécrite comme une comparaison de modèles sur une grille budget × ρ (fonction de log D seul, de log ρ seul, de log λ seul, des deux), et le plan de l'étape 1 passe d'un bras à ρ constant (5 runs) à une grille de 5 budgets × 3 niveaux de ρ (12 cellules à entraîner par échelle). Les critères de la section 7 de la thèse sont réécrits dans le même sens. Fait avant le commit du préenregistrement de l'étape 1 et avant tout entraînement ; l'ancienne formulation reste citée dans la thèse.
+
+**E13. Corrections de littérature qui touchent des documents déjà commités (15 novembre 2026).** Détail dans `litterature.md`, section E.
+- Le rapport de l'étape 0 (section 6.1) dit que Liu et al. (2026) avaient vérifié le plancher « à taux constant ». C'est incomplet : ils comparent aussi le plancher d'OLMoE-1B-7B à Σηₜλ de sa recette publiée. Le rapport de l'étape 0 n'est pas régénéré ; la thèse et le registre sont corrigés.
+- Le registre présentait le bras à ρ constant comme « le régime bien réglé » (C1). Bergsma et al. (arXiv 2505.13738) trouvent que le τ optimal décroît avec D/N, donc que le ρ optimal croît. La grille de l'étape 1 n'en dépend pas ; l'interprétation, si.
+- Deux formulations de la section 3 de la thèse étaient plus fortes que leurs sources ; elles sont réécrites.
+
+**E14. Trois défauts de l'étape 0 corrigés avant les entraînements.**
+- Le test de non-déterminisme MPS écrivait dans un fichier suivi par git (`calibrage/non_determinisme_mps_test.json`). Il écrit maintenant dans son dossier temporaire. Le fichier de l'étape 0 reste dans le dépôt comme trace de cette étape ; il n'est plus réécrit.
+- Le passage de la suite de tests est enregistré par `scripts/enregistrer_tests.py` (commit, état de l'arbre, résultat, vérification qu'aucun fichier suivi n'est modifié, mesure du non-déterminisme) dans `verifications/tests/`. Le lanceur refuse de démarrer sans enregistrement réussi pour le code d'entraînement courant.
+- Chaque run écrit `lancement.json` : commit, liste des fichiers suivis modifiés et des fichiers non suivis, à chaque lancement ou reprise.
+
+Ces changements touchent `tests/` et `scripts/lancer.py`. Le code d'entraînement (`src/odometre`), la recette (`configs/etape0.yaml`) et les dépendances (`uv.lock`) sont identiques au commit `7d38e3f` ; l'analyse le vérifie par leurs empreintes git.
+
+**E15. Entraînements lancés depuis un worktree git.** Le travail se fait dans un worktree du dépôt (branche `etape-1`). Le corpus préparé (`data/`, hors git) est lu par un lien symbolique vers le dossier principal ; l'environnement Python est recréé hors ligne à partir de `uv.lock`. Les versions enregistrées par chaque run (`config.json`) permettent de vérifier qu'elles sont celles de l'étape 0.

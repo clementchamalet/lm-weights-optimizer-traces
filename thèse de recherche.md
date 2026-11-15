@@ -2,7 +2,7 @@
 
 **Les poids d'un LLM fini se souviennent-ils de la durée de son entraînement ?**
 
-Document de cadrage du projet. État de la littérature vérifié au 14 novembre 2026.
+Document de cadrage du projet. État de la littérature vérifié au 15 novembre 2026. P1 et les critères de l'étape 1 ont été réécrits le 15 novembre 2026, avant tout entraînement de l'étape 1 (`deviations.md`, E12).
 
 ---
 
@@ -25,8 +25,8 @@ Le projet produit une carte de ce qui est identifiable et de ce qui ne l'est pas
 ## 3. Pourquoi la question compte
 
 1. **Science de l'entraînement.** On sait décrire comment les poids évoluent pendant l'entraînement ; on sait mal ce qu'un modèle fini conserve de sa trajectoire. La question relie la dynamique d'AdamW, les spectres de matrices de poids et la statistique des tokens rares.
-2. **Budgets non divulgués.** Beaucoup de laboratoires ne publient ni le calcul ni le nombre de tokens de leurs modèles ouverts. Epoch AI le signale et doit imputer certains budgets à partir de scores de benchmarks ([tokens par paramètre](https://epoch.ai/data-insights/training-tokens-per-parameter), [tendances de calcul en Chine](https://epoch.ai/data-insights/china-compute-trends)).
-3. **Gouvernance du calcul, en arrière-plan.** Des règles s'expriment en calcul d'entraînement, comme le seuil de 10^25 FLOP de l'AI Act européen ([rapport du JRC](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC143255/JRC143255_01.pdf)), et la littérature note qu'un développeur n'a aucun moyen de prouver le calcul dépensé ([Open Problems in Technical AI Governance](https://arxiv.org/pdf/2407.14981)). Le projet ne promet pas d'outil d'audit : la plupart des modèles concernés sont fermés. Ce point reste une section d'implications.
+2. **Budgets non divulgués.** Le nombre de tokens d'entraînement n'est pas toujours publié. Epoch AI le signale pour les modèles fermés, dont il ne peut pas estimer le rapport tokens par paramètre ; pour des modèles à poids ouverts sans taille de jeu publiée, il déduit les tokens du calcul estimé par `C = 6·N·D` ([tokens par paramètre](https://epoch.ai/data-insights/training-tokens-per-parameter)). Pour 11 modèles, dont GPT-4o et Claude 3.5 Sonnet, il impute le calcul d'entraînement à partir de scores de benchmarks ([tendances de calcul en Chine](https://epoch.ai/data-insights/china-compute-trends)).
+3. **Gouvernance du calcul, en arrière-plan.** Des règles s'expriment en calcul d'entraînement, comme le seuil de 10^25 FLOP de l'article 51(2) de l'AI Act européen ([rapport du JRC](https://publications.jrc.ec.europa.eu/repository/bitstream/JRC143255/JRC143255_01.pdf)). Vérifier le calcul dépensé pour un entraînement figure parmi les problèmes ouverts de la gouvernance technique : les approches envisagées ne sont pas praticables aujourd'hui à grande échelle ([Open Problems in Technical AI Governance](https://arxiv.org/pdf/2407.14981), section 5.2.2). Le projet ne promet pas d'outil d'audit : la plupart des modèles concernés sont fermés. Ce point reste une section d'implications.
 
 ## 4. Cadre théorique
 
@@ -73,7 +73,7 @@ OLMo 2 relève de la deuxième recette : son article indique que le weight decay
 
 Une quatrième recette est possible : un weight decay appliqué seulement aux lignes présentes dans le batch. Les lignes jamais vues restent alors à leur valeur initiale et chaque ligne décroît en proportion de ses expositions. [Fishing for Magikarp](https://arxiv.org/abs/2405.05417) (p. 6–7) attribue ce comportement à Pythia, alors que la configuration et le code gpt-neox actuel indiquent un weight decay de 0,1 sur toute la matrice. Contradiction non tranchée (registre `litterature.md`, C3).
 
-Le mécanisme de la première recette est déjà vérifié expérimentalement à taux d'apprentissage constant : dans [Liu et al., 2026](https://arxiv.org/abs/2611.04449) (annexe), des lignes jamais vues décroissent selon `(1 − ηλ)^pas` à cinq chiffres significatifs. Cet article ne s'en sert pas pour estimer `ρ` ni une durée.
+Le mécanisme de la première recette est déjà vérifié expérimentalement par [Liu et al., 2026](https://arxiv.org/abs/2611.04449) : à taux d'apprentissage constant, des lignes jamais vues décroissent selon `(1 − ηλ)^pas` à cinq chiffres significatifs (annexe A) ; et sur un modèle public fini, OLMoE-1B-7B, l'amas des lignes quasi nulles correspond à une décroissance cumulée de 26,3 en logarithme, « cohérente en ordre de grandeur » avec `Σ ηₜ·λ ≈ 26–27` calculé sur la courbe publiée (section 2.2 et annexe A). L'article va de la recette vers le plancher ; il ne s'en sert pas pour estimer `ρ` ni une durée, et ne compare pas des budgets.
 
 ### 4.4 Identifiabilité
 
@@ -81,8 +81,10 @@ Les poids ne peuvent identifier que certaines combinaisons : `ρ` (un produit de
 
 ## 5. Hypothèses
 
-**P1 — Oubli.** À recette fixe, les statistiques de norme et d'échelle spectrale distinguent des modèles finis de budgets différents tant que `ρ` reste faible. Quand `ρ` est grand, ou quand `ρ` est maintenu constant d'un budget à l'autre, elles ne dépendent plus que de `η` et `λ`.
-*Réfutée si* ces statistiques séparent encore les budgets à `ρ` constant.
+**P1 — Oubli.** Les statistiques de norme et d'échelle spectrale d'un modèle fini lisent la recette, pas la durée. Sur une grille qui croise le budget `D` et la profondeur d'oubli `ρ` à `η` fixe (donc `log ρ = log λ + log D + constante`), chaque statistique est comparée à quatre modèles : fonction de `log D` seul, de `log ρ` seul, de `log λ` seul, fonction des deux variables. P1 prédit que les normes sont décrites par `ρ`, par `λ` ou par les deux, et qu'aucune n'est une fonction de `D` seul.
+*Réfutée si* une statistique de norme ou d'échelle spectrale est classée « horloge de durée » par la règle préenregistrée (`preenregistrement-etape-1.md`, section 5) et permet d'estimer `D` à recette non vue.
+
+Version antérieure, retirée le 15 novembre 2026 : « réfutée si ces statistiques séparent encore les budgets à `ρ` constant ». À `η` fixe, tenir `ρ` constant impose `λ ∝ 1/D` : une statistique qui sépare les budgets à `ρ` constant peut lire `λ` sans rien savoir de `D`. Ce critère ne distinguait donc pas les deux.
 
 **P2 — Deux horloges résiduelles.** Dans les embeddings d'entrée non liés :
 - avec weight decay, la norme plancher des tokens jamais vus permet d'estimer `ρ` ;
@@ -117,7 +119,7 @@ Un checkpoint pris au milieu d'un entraînement n'est pas un modèle fini : son 
 | Étape | Ce qui varie | But | Nombre de runs |
 |---|---|---|---|
 | 0 | Budget seul, recette fixe (non liés, weight decay partout, cosinus) | Critère d'arrêt | 5, plus 2 graines répétées |
-| 1 | Régime de `ρ` : `λ` fixe (`ρ` croît avec le budget) contre `λ ∝ 1/pas` (`ρ` constant). Le second bras est la règle de réglage recommandée par Wang & Aitchison (tenir l'échelle de temps constante en époques), pas un contrôle artificiel | Tester P1 | + 5 |
+| 1 | Grille complète : 5 budgets × 3 niveaux de `ρ` (0,25 ; 1 ; 4), `η` fixe, `λ` fixé par la cellule. Chaque niveau est un bras à `ρ` constant, la règle de réglage recommandée par Wang & Aitchison (tenir l'échelle de temps constante en époques) ; la diagonale `λ` = 0,25 est l'étape 0 | Tester P1 ; estimer `D` à recette non vue | + 12 cellules × 3 échelles |
 | 2 | Recette d'embeddings : weight decay coupé, puis embeddings liés | Tester P2 | + 10 |
 | 3 | Forme de la courbe : cosinus contre palier puis chute | Robustesse | + 5 |
 | 4 | Graines supplémentaires sur les cellules décisives | Barres d'erreur | selon résultats |
@@ -152,7 +154,7 @@ Deux précautions :
 
 | Suite | Ce qu'elle apporte | Limite |
 |---|---|---|
-| [open-sci-ref](https://laion.ai/blog/open-sci-ref-001/) (LAION ; [arXiv 2509.09009](https://arxiv.org/abs/2509.09009)) | Modèles finis de 0,13 à 1,7 milliard de paramètres, weight decay fixe à 0,05, palier puis refroidissement linéaire sur 20 %. Quatre tailles à 300 milliards de tokens ; 1 000 milliards pour 1,7 milliard de paramètres seulement ; 50 milliards pour des runs de réglage à 1,3 milliard. La paire 300 / 1 000 milliards partage taux d'apprentissage et taille de batch | **Embeddings liés** : sert à P1, pas à P2. Au mieux deux budgets par taille. `ρ` ≈ 11 et ≈ 41 pour la paire principale : régime d'oubli profond. Les runs à 50 milliards changent taux et batch |
+| [open-sci-ref](https://laion.ai/blog/open-sci-ref-001/) (LAION ; [arXiv 2509.09009](https://arxiv.org/abs/2509.09009)) | Modèles finis de 0,13 à 1,7 milliard de paramètres, weight decay fixe à 0,05, palier puis refroidissement linéaire sur 20 %, jusqu'à zéro d'après les commandes d'entraînement publiées. Quatre tailles à 300 milliards de tokens ; 1 000 milliards pour 1,7 milliard de paramètres seulement ; 50 milliards pour des runs de réglage à 1,3 milliard. La paire 300 / 1 000 milliards partage taux d'apprentissage et taille de batch | **Embeddings liés** : sert à P1, pas à P2. Au mieux deux budgets par taille. `ρ` ≈ 11 et ≈ 41 pour la paire principale : régime d'oubli profond. Les runs à 50 milliards changent taux et batch |
 | [OLMo 2](https://arxiv.org/html/2501.00656v3) | Cas réel sans weight decay sur les embeddings | Un seul budget par taille |
 | Pythia | 154 checkpoints par taille, tokens connus ; embeddings non liés, weight decay 0,1 | Trajectoires, pas modèles finis ; même budget pour toutes les tailles ; cosinus arrêté à 10 % du pic ; application du weight decay aux lignes jamais vues à vérifier sur les poids |
 | [SmolLM3](https://huggingface.co/HuggingFaceTB/SmolLM3-3B-checkpoints/commit/8007a2cbc2fffe72bf540664977b3cc7d760f9cf) | Un checkpoint tous les 94,4 milliards de tokens | Trajectoire unique ; **embeddings liés** |
@@ -169,9 +171,10 @@ Renormaliser les lignes d'embeddings, puis ajuster brièvement le modèle. Mesur
 Après l'étape 0 :
 - **Si aucune statistique des poids ne sépare les budgets à recette fixe**, le projet bascule vers la version « pourquoi c'est impossible » : mesurer `ρ`, montrer l'effacement, s'arrêter là.
 
-Après l'étape 1 :
-- **À `ρ` constant, les normes doivent échouer.** Si une statistique survit, c'est le résultat positif du papier.
-- **Si rien ne survit**, le papier devient la carte de l'identifiable : ce que les poids donnent (`ρ`, `f · D` selon la recette) et ce qu'ils ne donnent pas.
+Après l'étape 1 (définitions exactes dans `preenregistrement-etape-1.md`, section 6) :
+- **Un estimateur « survit »** s'il estime `D` à recette non vue : étalonné sur deux niveaux de `ρ`, testé sur le troisième, dans les trois rotations. S'il survit et qu'il bat l'inversion de la perte ou la complète, c'est le résultat positif du papier.
+- **Si rien ne survit**, le papier devient la carte de l'identifiable : ce que chaque statistique lit (`D`, `ρ`, `λ` ou un mélange), ce que les poids donnent (`ρ`, `f · D` selon la recette) et ce qu'ils ne donnent pas.
+- Un bras unique à `ρ` constant ne suffit pas à trancher : voir P1.
 
 ## 8. Données et calcul
 
@@ -191,16 +194,16 @@ Après l'étape 1 :
 
 ## 10. Positionnement dans la littérature
 
-Aucun travail trouvé n'estime la durée d'entraînement d'un modèle de langage à partir de ses seuls poids (recherche refaite le 14 novembre 2026, détail dans `litterature.md`, section D).
+Aucun travail trouvé n'estime la durée d'entraînement d'un modèle de langage à partir de ses seuls poids (recherche refaite le 15 novembre 2026, détail dans `litterature.md`, sections D et E).
 
 | Travail | Ce qu'il fait | Ce qu'il laisse ouvert |
 |---|---|---|
 | [Wang & Aitchison, ICML 2025](https://proceedings.mlr.press/v267/wang25b.html) | AdamW comme moyenne glissante ; échelle de temps optimale à peu près constante en époques | Ne pose pas la question de ce qui reste lisible dans un modèle fini |
-| [Spectral Signatures of LLMs](https://arxiv.org/html/2607.03377) (2026) | Signature spectrale pour la lignée ; note qu'elle se fige après 16 000 pas (annexe ; modèle non nommé dans le texte) | Cherche ce qui ne bouge pas ; n'estime ni tokens ni calcul |
+| [Spectral Signatures of LLMs](https://arxiv.org/html/2607.03377) (2026) | Signature spectrale pour la lignée ; note qu'elle se fige après 16 000 pas le long d'un entraînement (annexe 7.1, Fig. 8 ; le modèle n'est nommé ni dans le texte ni dans la figure) | Cherche ce qui ne bouge pas ; n'estime ni tokens ni calcul |
 | [Low-Bit Quantization Favors Undertrained LLMs](https://arxiv.org/html/2411.17691v1) (ACL 2025) | Relie dégradation par quantification et tokens vus, sur des checkpoints de Pythia ; propose cette dégradation comme mesure du niveau d'entraînement (section 4.2) | Dit si un modèle est « pleinement entraîné » et combien de tokens il faudrait ; n'estime pas les tokens vus par un modèle donné ; trajectoires ; demande des données |
 | [Dataset Size Recovery from LoRA Weights](https://arxiv.org/pdf/2406.19395) (2024) | Retrouve la taille du jeu de fine-tuning par le spectre | LoRA sur images, pas le pré-entraînement |
 | [Fishing for Magikarp](https://arxiv.org/abs/2405.05417) (EMNLP 2024) | Détecte les tokens sous-entraînés par la norme d'embedding ; montre que ces indicateurs suivent le nombre exact d'occurrences de chaque token sur OLMo v1.7 (Fig. 2) | Un seul modèle ; ne remonte pas au total de tokens ; ne compare pas des budgets |
-| [Near-Zero Token Embeddings](https://arxiv.org/abs/2611.04449) (nov. 2026) | Recense les lignes d'entrée quasi nulles dans 291 dépôts (non liés seulement) ; vérifie la décroissance en `(1 − ηλ)^pas` des lignes jamais vues | S'intéresse aux explosions de gradient ; n'estime ni `ρ` ni durée |
+| [Near-Zero Token Embeddings](https://arxiv.org/abs/2611.04449) (nov. 2026) | Recense les lignes d'entrée quasi nulles dans 291 dépôts (67 des 190 non liés, aucun des 101 liés) ; vérifie la décroissance en `(1 − ηλ)^pas` des lignes jamais vues ; retrouve sur OLMoE-1B-7B un plancher cohérent en ordre de grandeur avec `Σ ηₜ·λ` de la recette publiée | S'intéresse aux explosions de gradient ; va de la recette au plancher, n'estime ni `ρ` ni durée, ne compare pas des budgets |
 | [Model Zoos](https://arxiv.org/pdf/2209.14764) (2022) | Prédit des propriétés d'entraînement depuis les poids, dont l'époque : R² de 98 à 99,9 % à recette fixe, 14 à 19 % quand les hyperparamètres varient (Tableau 3) | L'époque est un indice de checkpoint dans un entraînement de longueur fixe ; CNN et ResNet-18 de vision ; pas de modèles de langage |
 | [Who Built This Model?](https://arxiv.org/html/2608.07786v1), [empreintes spectrales](https://arxiv.org/html/2610.30626v1) (2026) | Lignée par les poids | Pas de quantité d'entraînement |
 | [Approximating Training Data from Weights](https://arxiv.org/html/2506.15553v1) (2025) | Reconstruit des données d'entraînement | Suppose le nombre de pas connu |
@@ -215,7 +218,11 @@ Traités le 14 novembre 2026. Le registre `litterature.md` donne pour chaque poi
 - section 6.5 : open-sci-ref et SmolLM3 ont des embeddings liés ; grille d'open-sci-ref incomplète ; `ρ` ≈ 11 et ≈ 41 ;
 - section 10 : lignes Model Zoos, quantification, Magikarp et Martin & Mahoney précisées ; ligne Liu et al. ajoutée.
 
+Repris le 15 novembre 2026 (`litterature.md`, section E) :
+- Spectral Signatures : le modèle de la figure d'évolution reste invérifiable. Ce document ne l'attribue à aucun modèle ;
+- open-sci-ref : le texte de l'article ne dit pas où finit le refroidissement ; les commandes d'entraînement publiées donnent un taux final nul (section 6.5) ;
+- section 3 : les trois sources de motivation ont été lues ; deux formulations trop fortes ont été corrigées ;
+- Liu et al. : le chiffre de 35,3 % est confirmé (67 dépôts non liés sur 190) ; la comparaison sur OLMoE-1B-7B, omise jusque-là, est ajoutée (sections 4.3 et 10).
+
 Reste ouvert :
-- le modèle de la figure d'évolution de Spectral Signatures n'est nommé nulle part dans le texte (seul le chemin du fichier dit Pythia) ;
-- le texte d'open-sci-ref ne dit pas si le refroidissement finit à zéro ;
 - l'application du weight decay aux lignes jamais vues de Pythia est à mesurer sur les poids.
