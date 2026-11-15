@@ -5,6 +5,7 @@ Usage : caffeinate -i -s uv run python scripts/lancer.py --plan configs/plan_eta
 - s'arrête proprement avant le run suivant si un fichier ARRET existe à la racine du dépôt
   (racine de ce dossier de travail, ou racine du dépôt principal si ce dossier est un worktree) ;
 - interrompt le run en cours si un fichier ARRET_IMMEDIAT existe (le run reprendra à son dernier checkpoint) ;
+- attend le secteur avant de démarrer un run si la machine est sur batterie sous 40 % ;
 - ne démarre pas un run dont la durée estimée ferait dépasser la limite de temps d'entraînement cumulé du plan ;
 - refuse de démarrer si la suite de tests n'a pas été enregistrée comme réussie pour le code d'entraînement courant
   (scripts/enregistrer_tests.py) ou si ce code diffère de son dernier commit ;
@@ -53,6 +54,20 @@ def enregistrement_tests_valide() -> tuple[str | None, str]:
     return None, ""
 
 
+def batterie() -> tuple[bool, int | None]:
+    """(sur batterie, pourcentage de charge) d'après pmset ; (False, None) si l'information manque."""
+    try:
+        txt = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
+        import re
+        pct = re.search(r"(\d+)%", txt)
+        return "Battery Power" in txt, int(pct.group(1)) if pct else None
+    except Exception:
+        return False, None
+
+
+SEUIL_BATTERIE = 40   # sur batterie sous ce pourcentage, on attend le secteur avant de démarrer un run
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", required=True)
@@ -95,6 +110,20 @@ def main() -> None:
         if u is not None and (cumul_s() + u * run["facteur"]) / 3600 > limite_h:
             log(f"limite de {limite_h} h : {nom} non lancé (cumul {cumul_s() / 3600:.2f} h, estimé {u * run['facteur'] / 3600:.2f} h)")
             continue
+
+        # --- machine : ne pas démarrer un run sur une batterie faible, attendre le secteur
+        prevenu = False
+        while True:
+            sur_batterie, pct = batterie()
+            if not (sur_batterie and pct is not None and pct < SEUIL_BATTERIE) or fichier_present("ARRET") or fichier_present("ARRET_IMMEDIAT"):
+                break
+            if not prevenu:
+                log(f"sur batterie à {pct} % : attente du secteur avant {nom}")
+                prevenu = True
+            time.sleep(60)
+        if fichier_present("ARRET") or fichier_present("ARRET_IMMEDIAT"):
+            log(f"fichier d'arrêt présent : arrêt avant {nom}")
+            break
 
         # --- garde-fous : code d'entraînement commité et testé
         if git("status", "--porcelain", "--", *CHEMINS_ENTRAINEMENT):
