@@ -1,0 +1,83 @@
+# Plan de l'étape 1 : grille 5 budgets × 3 niveaux de ρ. Produit par scripts/generer_plan_etape1.py ; ne pas modifier à la main.
+# Graine = 1000 × numéro d'échelle + facteur de budget, comme à l'étape 0 : une cellule partage
+# l'initialisation et l'ordre des données du modèle de l'étape 0 de même budget et de même échelle.
+config: configs/etape0.yaml
+racine: runs
+limite_h: 27
+niveaux:   # ρ cible = ρ journalisé de la cellule de l'étape 0 du niveau
+  r025: {rho: 0.2505, budget_existant: 1, repli: false}
+  r1: {rho: 1.0005000000000002, budget_existant: 4, repli: false}
+  r4: {rho: 4.000500000000001, budget_existant: 16, repli: false}
+  r2: {rho: 2.0005, budget_existant: 8, repli: true}
+existants:   # cellules de la grille déjà entraînées à l'étape 0 (λ = 0,25), réutilisées telles quelles
+  - {nom: b01_g0, niveau: r025, facteur: 1, echelle: 0}
+  - {nom: b01_g1, niveau: r025, facteur: 1, echelle: 1}
+  - {nom: b01_g2, niveau: r025, facteur: 1, echelle: 2}
+  - {nom: b04_g0, niveau: r1, facteur: 4, echelle: 0}
+  - {nom: b04_g1, niveau: r1, facteur: 4, echelle: 1}
+  - {nom: b04_g2, niveau: r1, facteur: 4, echelle: 2}
+  - {nom: b16_g0, niveau: r4, facteur: 16, echelle: 0}
+  - {nom: b16_g1, niveau: r4, facteur: 16, echelle: 1}
+  - {nom: b16_g2, niveau: r4, facteur: 16, echelle: 2}
+  - {nom: b08_g0, niveau: r2, facteur: 8, echelle: 0}
+  - {nom: b08_g1, niveau: r2, facteur: 8, echelle: 1}
+  - {nom: b08_g2, niveau: r2, facteur: 8, echelle: 2}
+hors_grille:   # modèles de l'étape 0 hors de la grille (ρ = 0,5 et 2) ; b08 entre dans la grille si le repli est déclenché
+  - {nom: b02_g0, facteur: 2, echelle: 0}
+  - {nom: b02_g1, facteur: 2, echelle: 1}
+  - {nom: b02_g2, facteur: 2, echelle: 2}
+  - {nom: b08_g0, facteur: 8, echelle: 0}
+  - {nom: b08_g1, facteur: 8, echelle: 1}
+  - {nom: b08_g2, facteur: 8, echelle: 2}
+exploratoire:   # extrapolation hors de la plage de ρ et de λ de la grille
+  - {nom: b16_g0_lam_faible, facteur: 16, echelle: 0}
+runs:
+  - {nom: r4_b01_g0, groupe: e0a, niveau: r4, facteur: 1, graine: 1, lam: 3.9925149700598808}
+  - {nom: r1_b01_g0, groupe: e0a, niveau: r1, facteur: 1, graine: 1, lam: 0.9985029940119762}
+  - {nom: r4_b02_g0, groupe: e0b, niveau: r4, facteur: 2, graine: 2, lam: 1.9982517482517488}
+  - {nom: r4_b04_g0, groupe: e0b, niveau: r4, facteur: 4, graine: 4, lam: 0.9996251874062968}
+  - {nom: r4_b08_g0, groupe: e0b, niveau: r4, facteur: 8, graine: 8, lam: 0.4999375156210948}
+  - {nom: r1_b02_g0, groupe: e0c, niveau: r1, facteur: 2, graine: 2, lam: 0.4997502497502499}
+  - {nom: r025_b02_g0, groupe: e0c, niveau: r025, facteur: 2, graine: 2, lam: 0.12512487512487513}
+  - {nom: r025_b04_g0, groupe: e0c, niveau: r025, facteur: 4, graine: 4, lam: 0.06259370314842577}
+  - {nom: r1_b08_g0, groupe: e0c, niveau: r1, facteur: 8, graine: 8, lam: 0.12503124218945263}
+  - {nom: r025_b08_g0, groupe: e0c, niveau: r025, facteur: 8, graine: 8, lam: 0.03130467383154211}
+  - {nom: r1_b16_g0, groupe: e0c, niveau: r1, facteur: 16, graine: 16, lam: 0.06252343457067866}
+  - {nom: r025_b16_g0, groupe: e0c, niveau: r025, facteur: 16, graine: 16, lam: 0.01565429321334833}
+  - {nom: r4_b01_g1, groupe: e1a, niveau: r4, facteur: 1, graine: 1001, lam: 3.9925149700598808}
+  - {nom: r1_b01_g1, groupe: e1a, niveau: r1, facteur: 1, graine: 1001, lam: 0.9985029940119762}
+  - {nom: r4_b02_g1, groupe: e1b, niveau: r4, facteur: 2, graine: 1002, lam: 1.9982517482517488}
+  - {nom: r4_b04_g1, groupe: e1b, niveau: r4, facteur: 4, graine: 1004, lam: 0.9996251874062968}
+  - {nom: r4_b08_g1, groupe: e1b, niveau: r4, facteur: 8, graine: 1008, lam: 0.4999375156210948}
+  - {nom: r1_b02_g1, groupe: e1c, niveau: r1, facteur: 2, graine: 1002, lam: 0.4997502497502499}
+  - {nom: r025_b02_g1, groupe: e1c, niveau: r025, facteur: 2, graine: 1002, lam: 0.12512487512487513}
+  - {nom: r025_b04_g1, groupe: e1c, niveau: r025, facteur: 4, graine: 1004, lam: 0.06259370314842577}
+  - {nom: r1_b08_g1, groupe: e1c, niveau: r1, facteur: 8, graine: 1008, lam: 0.12503124218945263}
+  - {nom: r025_b08_g1, groupe: e1c, niveau: r025, facteur: 8, graine: 1008, lam: 0.03130467383154211}
+  - {nom: r1_b16_g1, groupe: e1c, niveau: r1, facteur: 16, graine: 1016, lam: 0.06252343457067866}
+  - {nom: r025_b16_g1, groupe: e1c, niveau: r025, facteur: 16, graine: 1016, lam: 0.01565429321334833}
+  - {nom: r4_b01_g2, groupe: e2a, niveau: r4, facteur: 1, graine: 2001, lam: 3.9925149700598808}
+  - {nom: r1_b01_g2, groupe: e2a, niveau: r1, facteur: 1, graine: 2001, lam: 0.9985029940119762}
+  - {nom: r4_b02_g2, groupe: e2b, niveau: r4, facteur: 2, graine: 2002, lam: 1.9982517482517488}
+  - {nom: r4_b04_g2, groupe: e2b, niveau: r4, facteur: 4, graine: 2004, lam: 0.9996251874062968}
+  - {nom: r4_b08_g2, groupe: e2b, niveau: r4, facteur: 8, graine: 2008, lam: 0.4999375156210948}
+  - {nom: r1_b02_g2, groupe: e2c, niveau: r1, facteur: 2, graine: 2002, lam: 0.4997502497502499}
+  - {nom: r025_b02_g2, groupe: e2c, niveau: r025, facteur: 2, graine: 2002, lam: 0.12512487512487513}
+  - {nom: r025_b04_g2, groupe: e2c, niveau: r025, facteur: 4, graine: 2004, lam: 0.06259370314842577}
+  - {nom: r1_b08_g2, groupe: e2c, niveau: r1, facteur: 8, graine: 2008, lam: 0.12503124218945263}
+  - {nom: r025_b08_g2, groupe: e2c, niveau: r025, facteur: 8, graine: 2008, lam: 0.03130467383154211}
+  - {nom: r1_b16_g2, groupe: e2c, niveau: r1, facteur: 16, graine: 2016, lam: 0.06252343457067866}
+  - {nom: r025_b16_g2, groupe: e2c, niveau: r025, facteur: 16, graine: 2016, lam: 0.01565429321334833}
+  # Repli (préenregistrement, section 3) : lancé seulement si le niveau r4 échoue aux critères de santé.
+  - {nom: r2_b01_g0, groupe: repli0, niveau: r2, facteur: 1, graine: 1, lam: 1.9965069860279443}
+  - {nom: r2_b02_g0, groupe: repli0, niveau: r2, facteur: 2, graine: 2, lam: 0.9992507492507494}
+  - {nom: r2_b04_g0, groupe: repli0, niveau: r2, facteur: 4, graine: 4, lam: 0.49987506246876556}
+  - {nom: r2_b16_g0, groupe: repli0, niveau: r2, facteur: 16, graine: 16, lam: 0.1250156230471191}
+  - {nom: r2_b01_g1, groupe: repli1, niveau: r2, facteur: 1, graine: 1001, lam: 1.9965069860279443}
+  - {nom: r2_b02_g1, groupe: repli1, niveau: r2, facteur: 2, graine: 1002, lam: 0.9992507492507494}
+  - {nom: r2_b04_g1, groupe: repli1, niveau: r2, facteur: 4, graine: 1004, lam: 0.49987506246876556}
+  - {nom: r2_b16_g1, groupe: repli1, niveau: r2, facteur: 16, graine: 1016, lam: 0.1250156230471191}
+  - {nom: r2_b01_g2, groupe: repli2, niveau: r2, facteur: 1, graine: 2001, lam: 1.9965069860279443}
+  - {nom: r2_b02_g2, groupe: repli2, niveau: r2, facteur: 2, graine: 2002, lam: 0.9992507492507494}
+  - {nom: r2_b04_g2, groupe: repli2, niveau: r2, facteur: 4, graine: 2004, lam: 0.49987506246876556}
+  - {nom: r2_b16_g2, groupe: repli2, niveau: r2, facteur: 16, graine: 2016, lam: 0.1250156230471191}
