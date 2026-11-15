@@ -11,3 +11,5 @@ calibrage/*/checkpoint.pt
 calibrage/*/poids_init.pt
 .DS_Store
 journaux/
+/data
+verifications/tmp/

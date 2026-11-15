@@ -1,5 +1,6 @@
 """Le code apprend (surapprentissage minimal) ; deux lancements à graine égale mesurent le non-déterminisme."""
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +11,6 @@ from odometre import optim
 from odometre.entrainer import entrainer
 from odometre.modele import ConfigModele, Decodeur
 
-RACINE = Path(__file__).resolve().parent.parent
 SANS_WD = {"emb": True, "pos": True, "sortie": True, "gains": True, "matrices": True}
 
 
@@ -63,9 +63,13 @@ def test_meme_graine_cpu_identique(cfg_mini, tmp_path):
 
 @pytest.mark.skipif(not torch.backends.mps.is_available(), reason="MPS indisponible")
 def test_meme_graine_mps_mesure(cfg_mini, tmp_path):
-    """Deux lancements MPS à graine égale. Le test MESURE l'écart et l'écrit ; il n'exige pas qu'il soit nul.
+    """Deux lancements MPS à graine égale. Le test MESURE l'écart ; il n'exige pas qu'il soit nul.
     Il exige que tout ce qui ne dépend pas du GPU soit identique, et que l'écart reste petit devant
-    l'écart entre deux graines."""
+    l'écart entre deux graines.
+
+    La mesure est écrite dans le dossier temporaire du test, jamais dans le dépôt. Si la variable
+    d'environnement ODOMETRE_SORTIE_TESTS désigne un dossier, une copie y est déposée
+    (scripts/enregistrer_tests.py s'en sert pour archiver la mesure avec le résultat de la suite)."""
     cfg_mini["divers"]["appareil"] = "mps"
     for nom, g in (("a", 7), ("b", 7), ("c", 8)):
         entrainer(cfg_mini, nom, 3, g, tmp_path)
@@ -75,6 +79,9 @@ def test_meme_graine_mps_mesure(cfg_mini, tmp_path):
     assert all(np.array_equal(ea[k], eb[k]) for k in ea.files)
     meme, autre = ecarts(tmp_path / "a", tmp_path / "b"), ecarts(tmp_path / "a", tmp_path / "c")
     sortie = {"torch": torch.__version__, "pas": 300, "meme_graine": meme, "graines_differentes": autre}
-    (RACINE / "calibrage").mkdir(exist_ok=True)
-    (RACINE / "calibrage" / "non_determinisme_mps_test.json").write_text(json.dumps(sortie, indent=2))
+    (tmp_path / "non_determinisme_mps_test.json").write_text(json.dumps(sortie, indent=2))
+    dossier = os.environ.get("ODOMETRE_SORTIE_TESTS")
+    if dossier:
+        Path(dossier).mkdir(parents=True, exist_ok=True)
+        (Path(dossier) / "non_determinisme_mps_test.json").write_text(json.dumps(sortie, indent=2))
     assert meme["ecart_relatif_norme"] < 0.5 * autre["ecart_relatif_norme"]
