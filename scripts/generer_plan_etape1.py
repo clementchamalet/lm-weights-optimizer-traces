@@ -47,7 +47,7 @@ def main() -> None:
     L = ["# Plan de l'étape 1 : grille 5 budgets × 3 niveaux de ρ. Produit par scripts/generer_plan_etape1.py ; ne pas modifier à la main.",
          "# Graine = 1000 × numéro d'échelle + facteur de budget, comme à l'étape 0 : une cellule partage",
          "# l'initialisation et l'ordre des données du modèle de l'étape 0 de même budget et de même échelle.",
-         "config: configs/etape0.yaml", "racine: runs", "limite_h: 27",
+         "config: configs/etape0.yaml", "racine: runs", "limite_h: 40",
          "niveaux:   # ρ cible = ρ journalisé de la cellule de l'étape 0 du niveau"]
     for n in list(NIVEAUX) + list(REPLI):
         L.append(f"  {n}: {{rho: {cibles[n]!r}, budget_existant: {({**NIVEAUX, **REPLI})[n]}, repli: {'true' if n in REPLI else 'false'}}}")

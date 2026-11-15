@@ -3,7 +3,7 @@
 # l'initialisation et l'ordre des données du modèle de l'étape 0 de même budget et de même échelle.
 config: configs/etape0.yaml
 racine: runs
-limite_h: 27
+limite_h: 40
 niveaux:   # ρ cible = ρ journalisé de la cellule de l'étape 0 du niveau
   r025: {rho: 0.2505, budget_existant: 1, repli: false}
   r1: {rho: 1.0005000000000002, budget_existant: 4, repli: false}
