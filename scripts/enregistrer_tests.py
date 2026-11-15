@@ -47,7 +47,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, ODOMETRE_SORTIE_TESTS=tmp)
         t0 = time.time()
-        p = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"], cwd=RACINE,
+        p = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider"], cwd=RACINE,
                            capture_output=True, text=True, env=env)
         duree = time.time() - t0
         f_nd = Path(tmp) / "non_determinisme_mps_test.json"
@@ -65,7 +65,7 @@ def main() -> None:
         "empreintes": empreintes("HEAD"),
         "empreinte_tests": git("rev-parse", "HEAD:tests"),
         "code_entrainement_modifie_hors_commit": bool(git("status", "--porcelain", "--", *CHEMINS_ENTRAINEMENT, "tests")),
-        "commande": "python -m pytest -q -p no:cacheprovider",
+        "commande": "python -m pytest -p no:cacheprovider  (options de pyproject.toml : -q)",
         "code_retour": p.returncode,
         "resume": derniere,
         "comptes": comptes,
