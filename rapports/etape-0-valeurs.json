@@ -1,0 +1,4321 @@
+{
+ "date_analyse": "2026-11-15",
+ "runs_analyses": [
+  "b01_g0",
+  "b01_g0_bis",
+  "b01_g1",
+  "b01_g2",
+  "b02_g0",
+  "b02_g1",
+  "b02_g2",
+  "b04_g0",
+  "b04_g1",
+  "b04_g2",
+  "b08_g0",
+  "b08_g1",
+  "b08_g2",
+  "b16_g0",
+  "b16_g0_lam_faible",
+  "b16_g1",
+  "b16_g2"
+ ],
+ "runs_manquants": [],
+ "n_runs_echelle": 15,
+ "graines_par_budget": {
+  "1": 3,
+  "2": 3,
+  "4": 3,
+  "8": 3,
+  "16": 3
+ },
+ "parametres": 30519040,
+ "eta_pic": 0.002,
+ "lam": 0.25,
+ "duree_totale_h": 13.372586116655294,
+ "debit_moyen": 9359.113821647166,
+ "D_1": 4096000,
+ "rho_1": 0.2505,
+ "pas_1": 1000,
+ "D_2": 8192000,
+ "rho_2": 0.5005,
+ "pas_2": 2000,
+ "D_4": 16384000,
+ "rho_4": 1.0005000000000002,
+ "pas_4": 4000,
+ "D_8": 32768000,
+ "rho_8": 2.0005,
+ "pas_8": 8000,
+ "D_16": 65536000,
+ "rho_16": 4.000500000000001,
+ "pas_16": 16000,
+ "perte": {
+  "moyennes": [
+   6.04516383066463,
+   5.734267934050877,
+   5.406271040536619,
+   5.121721029592057,
+   4.912269464616354
+  ],
+  "ecarts_types": [
+   0.005667484183846835,
+   0.00878404874568547,
+   0.022220371895159272,
+   0.01807401712086585,
+   0.009249219861805148
+  ],
+  "s_groupe": 0.014249512128050416,
+  "dprime": [
+   21.818002877568652,
+   23.01811392325427,
+   19.969105495508177,
+   14.698858676248575
+  ],
+  "erreur_mediane": 0.0411092458696416,
+  "erreur_max": 0.12646505787392925,
+  "gains_par_doublement": [
+   0.3108958966137534,
+   0.32799689351425787,
+   0.284550010944562,
+   0.20945156497570316
+  ]
+ },
+ "perte_1": 6.04516383066463,
+ "perte_sd_1": 0.005667484183846835,
+ "perte_2": 5.734267934050877,
+ "perte_sd_2": 0.00878404874568547,
+ "perte_4": 5.406271040536619,
+ "perte_sd_4": 0.022220371895159272,
+ "perte_8": 5.121721029592057,
+ "perte_sd_8": 0.01807401712086585,
+ "perte_16": 4.912269464616354,
+ "perte_sd_16": 0.009249219861805148,
+ "n_stats": 68,
+ "n_separent": 16,
+ "n_separent_invariantes": 10,
+ "n_separent_bas_rho": 39,
+ "n_aucune_paire": 10,
+ "n_saturent": 14,
+ "saturent": [
+  "attn_proj.alpha_hill",
+  "emb.alpha_hill",
+  "emb.fraction_plancher",
+  "emb.kurtosis",
+  "k.alpha_ks",
+  "k.spectrale",
+  "mlp_fc.alpha_hill",
+  "mlp_proj.rang_effectif",
+  "pos.alpha_ks",
+  "q.alpha_ks",
+  "q.frobenius",
+  "q.rang_stable",
+  "q.spectrale",
+  "v.alpha_hill"
+ ],
+ "separent": [
+  "emb.rho_poids",
+  "emb.plancher_poids",
+  "k.rang_effectif",
+  "k.alpha_hill",
+  "emb.log2_D_comptage",
+  "q.rang_effectif",
+  "k.frobenius",
+  "emb.fraction_plancher",
+  "v.alpha_hill",
+  "q.alpha_hill",
+  "emb.log10_front_ref",
+  "q.alpha_ks",
+  "k.alpha_ks",
+  "attn_proj.alpha_hill",
+  "sortie.rang_effectif",
+  "mlp_proj.rang_stable"
+ ],
+ "n_separent_et_precises": 16,
+ "meilleure": {
+  "cle": "emb.rho_poids",
+  "erreur_mediane": 0.004168161818547844,
+  "erreur_max": 0.01863501556922742,
+  "dprime_min": 58.29091305249045,
+  "nom": "ρ̂ lu sur le plancher (poids seuls)"
+ },
+ "meilleure_invariante": {
+  "cle": "k.rang_effectif",
+  "erreur_mediane": 0.01815091456808915,
+  "erreur_max": 0.21713595509919514,
+  "dprime_min": 14.380989568554362,
+  "nom": "rang effectif, K"
+ },
+ "dprime_par_paire_mediane": [
+  6.904136708734222,
+  3.733585817726526,
+  4.001393389047025,
+  4.933913818899592
+ ],
+ "part_separee_par_paire": [
+  0.7058823529411765,
+  0.6617647058823529,
+  0.6323529411764706,
+  0.7058823529411765
+ ],
+ "emb": {
+  "1": {
+   "chaine_ecart_median": 5.400717180877498e-07,
+   "chaine_ecart_max": 8.402250822510856e-07,
+   "jamais_vus": 2099.0,
+   "jamais_vus_absents_ref": 274.0,
+   "absents_ref": 284.0,
+   "absents_ref_mais_vus": 10.0,
+   "plancher_exact": 0.2486212822731031,
+   "plancher_ref": 0.2483856547433827,
+   "plancher_poids": 0.28100401945599124,
+   "rho_exact": 0.2523905764225522,
+   "rho_ref": 0.25333905718992983,
+   "rho_poids": 0.1299524639663985,
+   "n_plancher": 15215.333333333334,
+   "fraction_plancher": 0.30275052894787463,
+   "plancher_faux_positifs": 13673.333333333334,
+   "plancher_manques": 557.0,
+   "front_exact": 29.087095474284812,
+   "front_ref": 7.011317184941291e-06,
+   "front_ref_fois_D": 28.71835518951953,
+   "D_comptage": 503157.8822618057,
+   "log2_erreur_D_comptage": -3.0251362621954456,
+   "attendus_jamais_vus_ref": 1697.856059846369,
+   "rho_exact_sd": 0.001045746188510345,
+   "rho_ref_sd": 0.0014060760189312585,
+   "rho_poids_sd": 0.0011509319006845916,
+   "front_exact_sd": 0.33078403422125296,
+   "front_ref_fois_D_sd": 0.6183585023040231,
+   "log2_erreur_D_comptage_sd": 0.003955007607505141,
+   "n_plancher_sd": 30.859898466024372,
+   "jamais_vus_sd": 34.77067730142742,
+   "rho": 0.2505
+  },
+  "2": {
+   "chaine_ecart_median": 7.28805993333026e-07,
+   "chaine_ecart_max": 1.1281237566329594e-06,
+   "jamais_vus": 1072.6666666666667,
+   "jamais_vus_absents_ref": 272.0,
+   "absents_ref": 284.0,
+   "absents_ref_mais_vus": 12.0,
+   "plancher_exact": 0.19362584805213465,
+   "plancher_ref": 0.19404874493420063,
+   "plancher_poids": 0.22013373397276026,
+   "rho_exact": 0.5023941942511149,
+   "rho_ref": 0.5002149823838662,
+   "rho_poids": 0.37408838400119954,
+   "n_plancher": 4908.333333333333,
+   "fraction_plancher": 0.09766467026152244,
+   "plancher_faux_positifs": 4164.666666666667,
+   "plancher_manques": 329.0,
+   "front_exact": 24.899053667820993,
+   "front_ref": 3.071702974030921e-06,
+   "front_ref_fois_D": 25.163390763261305,
+   "D_comptage": 1616282.8624172618,
+   "log2_erreur_D_comptage": -2.3416953695466893,
+   "attendus_jamais_vus_ref": 923.2498284937111,
+   "rho_exact_sd": 0.0016218908343361485,
+   "rho_ref_sd": 0.003181780721250915,
+   "rho_poids_sd": 0.0028096612152719463,
+   "front_exact_sd": 0.38011240616290515,
+   "front_ref_fois_D_sd": 0.4521079880118419,
+   "log2_erreur_D_comptage_sd": 0.026302636401997145,
+   "n_plancher_sd": 104.33280085061138,
+   "jamais_vus_sd": 24.090108620206205,
+   "rho": 0.5005
+  },
+  "4": {
+   "chaine_ecart_median": 7.049023985257937e-07,
+   "chaine_ecart_max": 1.2953589475136103e-06,
+   "jamais_vus": 645.6666666666666,
+   "jamais_vus_absents_ref": 261.6666666666667,
+   "absents_ref": 284.0,
+   "absents_ref_mais_vus": 22.333333333333332,
+   "plancher_exact": 0.11766620153253586,
+   "plancher_ref": 0.11820889548935283,
+   "plancher_poids": 0.12481783136937664,
+   "rho_exact": 1.0004699712796352,
+   "rho_ref": 0.9958686999295878,
+   "rho_poids": 0.9414789322574338,
+   "n_plancher": 1158.6666666666667,
+   "fraction_plancher": 0.023054831499426286,
+   "plancher_faux_positifs": 531.0,
+   "plancher_manques": 18.0,
+   "front_exact": 20.36893528775518,
+   "front_ref": 1.2287046396864427e-06,
+   "front_ref_fois_D": 20.131096816622676,
+   "D_comptage": 6161593.6948984815,
+   "log2_erreur_D_comptage": -1.4120873947581727,
+   "attendus_jamais_vus_ref": 601.5860950462809,
+   "rho_exact_sd": 0.0015401870332003508,
+   "rho_ref_sd": 0.001787108915800637,
+   "rho_poids_sd": 0.0063045966803512744,
+   "front_exact_sd": 1.951849880626303,
+   "front_ref_fois_D_sd": 1.7845529299306016,
+   "log2_erreur_D_comptage_sd": 0.07106775619316313,
+   "n_plancher_sd": 47.87831798772105,
+   "jamais_vus_sd": 23.072349974229613,
+   "rho": 1.0005000000000002
+  },
+  "8": {
+   "chaine_ecart_median": -7.948248008649017e-07,
+   "chaine_ecart_max": 1.6649431578604397e-06,
+   "jamais_vus": 435.3333333333333,
+   "jamais_vus_absents_ref": 245.33333333333334,
+   "absents_ref": 284.0,
+   "absents_ref_mais_vus": 38.666666666666664,
+   "plancher_exact": 0.043300179501273295,
+   "plancher_ref": 0.04362346123606361,
+   "plancher_poids": 0.04411134067868561,
+   "rho_exact": 2.000166705686674,
+   "rho_ref": 1.9927295832336085,
+   "rho_poids": 1.9816083562593911,
+   "n_plancher": 521.3333333333334,
+   "fraction_plancher": 0.01037334765969583,
+   "plancher_faux_positifs": 89.0,
+   "plancher_manques": 3.0,
+   "front_exact": 14.268126578312925,
+   "front_ref": 4.0782955903654953e-07,
+   "front_ref_fois_D": 13.363758990509657,
+   "D_comptage": 22129292.108112246,
+   "log2_erreur_D_comptage": -0.5673887060385069,
+   "attendus_jamais_vus_ref": 445.2965984793156,
+   "rho_exact_sd": 0.0027326992044911505,
+   "rho_ref_sd": 0.0033298895443888785,
+   "rho_poids_sd": 0.0035774968132480547,
+   "front_exact_sd": 1.104119728440446,
+   "front_ref_fois_D_sd": 1.1178089341771427,
+   "log2_erreur_D_comptage_sd": 0.06798429255090109,
+   "n_plancher_sd": 11.015141094572204,
+   "jamais_vus_sd": 11.930353445448853,
+   "rho": 2.0005
+  },
+  "16": {
+   "chaine_ecart_median": 3.515124776439412e-08,
+   "chaine_ecart_max": 1.6791051298629493e-06,
+   "jamais_vus": 332.3333333333333,
+   "jamais_vus_absents_ref": 231.0,
+   "absents_ref": 284.0,
+   "absents_ref_mais_vus": 53.0,
+   "plancher_exact": 0.005845162565449453,
+   "plancher_ref": 0.005920092190806199,
+   "plancher_poids": 0.005963955961313131,
+   "rho_exact": 4.002706627117495,
+   "rho_ref": 3.989969775083514,
+   "rho_poids": 3.9825956347531712,
+   "n_plancher": 348.6666666666667,
+   "fraction_plancher": 0.006937673690563836,
+   "plancher_faux_positifs": 17.0,
+   "plancher_manques": 0.6666666666666666,
+   "front_exact": 4.473620015369189,
+   "front_ref": 6.071320736008094e-08,
+   "front_ref_fois_D": 3.9789007575502637,
+   "D_comptage": 77161546.67005655,
+   "log2_erreur_D_comptage": 0.2308195158548538,
+   "attendus_jamais_vus_ref": 361.82233815950696,
+   "rho_exact_sd": 0.00034029726141069266,
+   "rho_ref_sd": 0.001549943881831747,
+   "rho_poids_sd": 0.005093251529626752,
+   "front_exact_sd": 0.22021969450496928,
+   "front_ref_fois_D_sd": 0.28275423782701115,
+   "log2_erreur_D_comptage_sd": 0.14256081368944767,
+   "n_plancher_sd": 7.571877794400365,
+   "jamais_vus_sd": 5.686240703077327,
+   "rho": 4.000500000000001
+  }
+ },
+ "chaine_ecart_median_max": 7.994050459037005e-06,
+ "chaine_ecart_max": 1.519093800061988e-05,
+ "rho_exact_erreur_max": 0.0034606013275724212,
+ "rho_ref_erreur_max": 0.012150854143218925,
+ "rho_poids_erreur_max": 0.12928446869872812,
+ "D_comptage_erreur_mediane": 1.4358283175544193,
+ "D_comptage_erreur_max": 3.027912839652028,
+ "D_comptage_biais_moyen": -1.4230976433367921,
+ "doublon": {
+  "nom": "b01_g0_bis",
+  "original": "b01_g0",
+  "ecart_perte": 0.0005537088727578521,
+  "ecart_sur_s_mediane": 0.04873741471334603,
+  "ecart_sur_s_max": 0.9492757383781502,
+  "stat_max": "q.alpha_hill",
+  "stat_max_nom": "α de Hill, Q",
+  "n_stats": 63,
+  "n_sup_demi_s": 4,
+  "expositions_identiques": true
+ },
+ "controle": {
+  "nom": "b16_g0_lam_faible",
+  "lam": 0.01,
+  "rho": 0.16002000000000002,
+  "perte": 4.851429761736654,
+  "perte_recette": 4.912269464616354,
+  "ecart": 0.060839702879699864,
+  "frobenius_emb": 312.70069416329005,
+  "plancher_poids": 0.29770780420528736,
+  "rho_exact": 0.16127044869674792,
+  "rho_poids": 0.07220851311636296,
+  "jumeau": "b16_g0",
+  "perte_jumeau": 4.90822843729984,
+  "ecart_apparie": 0.05679867556318641,
+  "ecart_apparie_erreur_type": 0.001003345511385924,
+  "ecart_en_doublements": 0.27117809107692836,
+  "frobenius_emb_jumeau": 81.51399310482543
+ },
+ "entropie_unigramme_eval": 7.488023246119882,
+ "chaine_cassee": false,
+ "criteres": [
+  {
+   "critere": "1. lignes jamais vues contre Π(1 − ηλ)",
+   "casse": false,
+   "detail": "écart médian relatif max 8.0e-06"
+  },
+  {
+   "critere": "2. comptes d'entrée = pas × lot × contexte",
+   "casse": false,
+   "detail": "vérifié sur tous les runs"
+  },
+  {
+   "critere": "3. ρ journalisé contre formule",
+   "casse": false,
+   "detail": "écart relatif max 2.2e-16"
+  },
+  {
+   "critere": "4. perte non finie",
+   "casse": false,
+   "detail": "aucun fichier ECHEC"
+  },
+  {
+   "critere": "5. perte à 1× sous l'entropie unigramme",
+   "casse": false,
+   "detail": "6.045 contre 7.488 nats"
+  },
+  {
+   "critere": "6. perte strictement décroissante avec le budget",
+   "casse": false,
+   "detail": "moyennes : 6.045, 5.734, 5.406, 5.122, 4.912"
+  },
+  {
+   "critere": "7. bruit de graine de la perte sous le plus petit écart entre budgets",
+   "casse": false,
+   "detail": "écart-type max 0.0222, plus petit écart 0.2095 nats"
+  }
+ ],
+ "decision": "CONTINUER vers l'étape 1",
+ "commits_des_runs": [
+  "7d38e3f9263c36cdda8585fcf2721f99d8309984"
+ ],
+ "commit_court": "7d38e3f",
+ "n_runs": 17,
+ "graines_min": 3,
+ "ddl": 10,
+ "parametres_vocabulaire": 25731584,
+ "parametres_corps_M": 4.787456,
+ "parametres_M": 30.51904,
+ "tokens_par_parametre_min": 0.1342112989137273,
+ "tokens_par_parametre_max": 2.1473807826196367,
+ "fenetre_oubli_pas": 2000.0,
+ "rho_poids_erreur_relative_max_rho_ge_2": 0.011427009130538734,
+ "rho_poids_erreur_relative_max_rho_lt_1": 0.48552098613038785,
+ "front_desaccord_max": 0.11058589154181842,
+ "sigma_init": 0.02,
+ "n_primaires": 63,
+ "n_plus_precises_que_perte": 11,
+ "n_paires_toutes_sans_monotonie": 11,
+ "liste_paires_toutes_sans_monotonie": "rang effectif, V ; norme spectrale, proj. attention ; norme de Frobenius, MLP 1 ; norme spectrale, MLP 1 ; rang effectif, MLP 1 ; α par KS, MLP 1 ; norme spectrale, MLP 2 ; α de Hill, MLP 2 ; norme de Frobenius, embeddings d'entrée ; norme spectrale, embeddings d'entrée ; norme spectrale, matrice de sortie",
+ "n_normes": 18,
+ "n_normes_monotones": 3,
+ "n_normes_separent": 1,
+ "liste_normes_separent": "norme de Frobenius, K",
+ "liste_normes_maximum": "norme spectrale, K (maximum à 8×) ; norme de Frobenius, V (maximum à 8×) ; norme spectrale, V (maximum à 4×) ; norme de Frobenius, proj. attention (maximum à 8×) ; norme spectrale, proj. attention (maximum à 4×) ; norme de Frobenius, MLP 1 (maximum à 8×) ; norme spectrale, MLP 1 (maximum à 8×) ; norme de Frobenius, MLP 2 (maximum à 4×) ; norme spectrale, MLP 2 (maximum à 2×) ; norme de Frobenius, embeddings d'entrée (maximum à 4×) ; norme spectrale, embeddings d'entrée (maximum à 2×) ; norme de Frobenius, positions (maximum à 4×) ; norme spectrale, positions (maximum à 4×) ; norme de Frobenius, matrice de sortie (maximum à 4×) ; norme spectrale, matrice de sortie (maximum à 4×)",
+ "n_normes_maximum_interieur": 15,
+ "liste_saturent": "α de Hill, proj. attention ; α de Hill, embeddings d'entrée ; fraction des lignes au plancher ; kurtosis en excès, embeddings d'entrée ; α par KS, K ; norme spectrale, K ; α de Hill, MLP 1 ; rang effectif, MLP 2 ; α par KS, positions ; α par KS, Q ; norme de Frobenius, Q ; rang stable, Q ; norme spectrale, Q ; α de Hill, V",
+ "n_separent_dont_embeddings": 5,
+ "bruit_perte_doublements_max": 0.06803249300000881,
+ "tableau_budgets": "| Budget | Pas | D (tokens) | ρ | Modèles | Perte d'évaluation (nats/token) | Écart-type entre graines |\n|---|---|---|---|---|---|---|\n| 1× | 1000 | 4096000 | 0,2505 | 3 | 6,045 | 0,006 |\n| 2× | 2000 | 8192000 | 0,5005 | 3 | 5,734 | 0,009 |\n| 4× | 4000 | 16384000 | 1,0005 | 3 | 5,406 | 0,022 |\n| 8× | 8000 | 32768000 | 2,0005 | 3 | 5,122 | 0,018 |\n| 16× | 16000 | 65536000 | 4,0005 | 3 | 4,912 | 0,009 |",
+ "tableau_separent": "| Statistique | Invariante à l'échelle | d′ minimal sur les 4 paires | Bruit maximal (doublements) | Sature à grand ρ | Erreur médiane (doublements) | Erreur maximale |\n|---|---|---|---|---|---|---|\n| ρ̂ lu sur le plancher (poids seuls) | — | 58,3 | 0,017 | non | 0,004 | 0,019 |\n| plancher des lignes d'embedding (poids seuls) | — | 80,1 | 0,012 | non | 0,005 | 0,016 |\n| rang effectif, K | oui | 14,4 | 0,07 | non | 0,018 | 0,217 |\n| α de Hill, K | oui | 18,8 | 0,053 | non | 0,021 | 0,056 |\n| log₂ de D̂ par comptage du plancher | — | 21,5 | 0,047 | non | 0,027 | 0,143 |\n| rang effectif, Q | oui | 6,72 | 0,15 | non | 0,027 | 0,448 |\n| norme de Frobenius, K | non | 8,27 | 0,12 | non | 0,028 | 0,509 |\n| fraction des lignes au plancher | — | 3,23 | 0,31 | oui | 0,029 | 0,121 |\n| α de Hill, V | oui | 7,48 | 0,13 | oui | 0,033 | 0,123 |\n| α de Hill, Q | oui | 11,7 | 0,086 | non | 0,036 | 0,081 |\n| front de maturation (log₁₀ de la fréquence de référence) | — | 12,7 | 0,078 | non | 0,040 | 0,136 |\n| α par KS, Q | oui | 4,93 | 0,2 | oui | 0,049 | 0,153 |\n| α par KS, K | oui | 6,54 | 0,15 | oui | 0,050 | 0,077 |\n| α de Hill, proj. attention | oui | 5,22 | 0,19 | oui | 0,058 | 0,284 |\n| rang effectif, matrice de sortie | oui | 3,71 | 0,27 | non | 0,063 | 0,357 |\n| rang stable, MLP 2 | oui | 4,15 | 0,24 | non | 0,126 | 0,557 |\n| *perte d'évaluation (repère, demande des données)* | — | 14,7 | 0,068 | non | 0,041 | 0,126 |",
+ "tableau_plancher": "| Budget | ρ journalisé | ρ̂ exact | ρ̂ référence | ρ̂ poids seuls | Lignes jamais vues | Lignes comptées au plancher | dont vues en réalité | log₂(D̂/D) par comptage |\n|---|---|---|---|---|---|---|---|---|\n| 1× | 0,2505 | 0,2524 | 0,2533 | 0,1300 | 2099 | 15215 | 13673 | -3,03 |\n| 2× | 0,5005 | 0,5024 | 0,5002 | 0,3741 | 1073 | 4908 | 4165 | -2,34 |\n| 4× | 1,0005 | 1,0005 | 0,9959 | 0,9415 | 646 | 1159 | 531 | -1,41 |\n| 8× | 2,0005 | 2,0002 | 1,9927 | 1,9816 | 435 | 521 | 89 | -0,57 |\n| 16× | 4,0005 | 4,0027 | 3,9900 | 3,9826 | 332 | 349 | 17 | +0,23 |",
+ "tableau_front": "| Budget | Front, comptes exacts (expositions) | Front, fréquences de référence × D (expositions attendues) |\n|---|---|---|\n| 1× | 29,1 ± 0,33 | 28,7 ± 0,62 |\n| 2× | 24,9 ± 0,38 | 25,2 ± 0,45 |\n| 4× | 20,4 ± 2 | 20,1 ± 1,8 |\n| 8× | 14,3 ± 1,1 | 13,4 ± 1,1 |\n| 16× | 4,47 ± 0,22 | 3,98 ± 0,28 |",
+ "tableau_criteres": "| Critère | Cassé | Mesure |\n|---|---|---|\n| 1. lignes jamais vues contre Π(1 − ηλ) | non | écart médian relatif max 8,0e-06 |\n| 2. comptes d'entrée = pas × lot × contexte | non | vérifié sur tous les runs |\n| 3. ρ journalisé contre formule | non | écart relatif max 2,2e-16 |\n| 4. perte non finie | non | aucun fichier ECHEC |\n| 5. perte à 1× sous l'entropie unigramme | non | 6,045 contre 7,488 nats |\n| 6. perte strictement décroissante avec le budget | non | moyennes : 6,045, 5,734, 5,406, 5,122, 4,912 |\n| 7. bruit de graine de la perte sous le plus petit écart entre budgets | non | écart-type max 0,0222, plus petit écart 0,2095 nats |",
+ "tabs": {
+  "q.frobenius": {
+   "moyennes": [
+    6.719206413329927,
+    9.034516784738036,
+    13.695267718079071,
+    18.999485358906202,
+    19.944545986723018
+   ],
+   "ecarts_types": [
+    0.029436720888151448,
+    0.06041404735485968,
+    0.3928131446231492,
+    0.404806636871972,
+    0.7469473624293008
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.41967066129022057,
+   "ddl": 10,
+   "dprime": [
+    5.516969816975056,
+    11.105734480013894,
+    12.63900036404745,
+    2.2519101642972954
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "separe": false,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.4081788081146352,
+   "bruit_doublements": [
+    0.18125892168616178,
+    0.09004357179614013,
+    0.07912018127988764,
+    0.4440674480955808
+   ],
+   "erreurs": [
+    0.022183933636277686,
+    0.015192562868797665,
+    0.014131922794621943,
+    0.5265472215162994,
+    0.9272938561271644,
+    0.01102658585998384,
+    0.00660427115662543,
+    0.12801788635669453,
+    0.007653108828417743,
+    0.5123163214787461,
+    0.010913981585648713,
+    0.04342452207461989,
+    0.09986428840230133,
+    0.11089745237649495,
+    1.2950429179184049
+   ],
+   "erreur_mediane": 0.04342452207461989,
+   "erreur_max": 1.2950429179184049
+  },
+  "q.spectrale": {
+   "moyennes": [
+    2.600066131500403,
+    4.1966355321018565,
+    6.423713274571889,
+    9.161704480958447,
+    9.486119869518921
+   ],
+   "ecarts_types": [
+    0.1404475367113563,
+    0.09801770282344414,
+    0.2286677799780681,
+    0.15039835603490495,
+    0.6981105567742575
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.3439767286351903,
+   "ddl": 10,
+   "dprime": [
+    4.641504112607336,
+    6.474501200434386,
+    7.959815238810459,
+    0.9431317922223111
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "separe": false,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.20319529388341157,
+   "bruit_doublements": [
+    0.21544740147569452,
+    0.1544520526049031,
+    0.12563105675169456,
+    1.0602972015646825
+   ],
+   "erreurs": [
+    0.1383339674341464,
+    0.09329443901194878,
+    0.10666662414220696,
+    0.6065224976150247,
+    1.1747849651356113,
+    0.12613100535951816,
+    0.006488803872258586,
+    0.15842181190285487,
+    0.018396283390128332,
+    7.473545913586708,
+    0.0005695063272135314,
+    0.06124907862142592,
+    0.025231138331683667,
+    0.06989857682679101,
+    3.302631967500993
+   ],
+   "erreur_mediane": 0.10666662414220696,
+   "erreur_max": 7.473545913586708
+  },
+  "q.rang_stable": {
+   "moyennes": [
+    7.549541334884522,
+    4.9894035890333255,
+    4.811294670705669,
+    4.889150582041737,
+    4.958088988028399
+   ],
+   "ecarts_types": [
+    0.597231364275627,
+    0.27825883109432126,
+    0.2693038723956656,
+    0.0960859305813445,
+    0.2482083243562574
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.33984635751445963,
+   "ddl": 10,
+   "dprime": [
+    7.533221084302101,
+    0.5240865890995416,
+    0.22909149859802697,
+    0.20285168418710559
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.026927615945032145,
+   "bruit_doublements": [
+    0.1327453407791022,
+    1.9080816429936667,
+    4.365068132688065,
+    4.929710118046758
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "q.rang_effectif": {
+   "moyennes": [
+    172.8318974948825,
+    140.06673048816012,
+    96.49832887061297,
+    67.23756941798705,
+    58.88908988275954
+   ],
+   "ecarts_types": [
+    0.33188181840111686,
+    0.7270257920320999,
+    1.313421690211147,
+    0.4936869484986439,
+    2.2628703463528903
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 1.2432294709749598,
+   "ddl": 10,
+   "dprime": [
+    26.354882804561758,
+    35.04453733982041,
+    23.53608898096598,
+    6.715155753732653
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.25479740522960437,
+   "bruit_doublements": [
+    0.03794363296606693,
+    0.028535117764665704,
+    0.04248794269977124,
+    0.14891687351319363
+   ],
+   "erreurs": [
+    0.010512340886776883,
+    0.027426220358030662,
+    0.0065476376742736875,
+    0.09878883402982908,
+    0.36977572029434214,
+    0.017325007831225037,
+    0.008795642703613993,
+    0.046528466057587536,
+    0.016326791420510745,
+    0.03264492328677093,
+    0.006966146131905049,
+    0.027725462375155274,
+    0.06248003268971658,
+    0.0126755873897757,
+    0.44757302742416627
+   ],
+   "erreur_mediane": 0.027426220358030662,
+   "erreur_max": 0.44757302742416627
+  },
+  "q.alpha_hill": {
+   "moyennes": [
+    1.857497293706022,
+    1.6830760374579754,
+    1.487655071929223,
+    1.336068259512922,
+    1.2693396371228673
+   ],
+   "ecarts_types": [
+    0.005065375305638811,
+    0.008408723060997114,
+    0.007623874568759921,
+    0.0024894518861900217,
+    0.0015322999926821615
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.005710226403653942,
+   "ddl": 10,
+   "dprime": [
+    30.545418678396935,
+    34.22298026636976,
+    26.546550294275782,
+    11.68581027669156
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.3825716189955608,
+   "bruit_doublements": [
+    0.032738133679838674,
+    0.029220131976135346,
+    0.037669677939872644,
+    0.08557386919027715
+   ],
+   "erreurs": [
+    0.03551528559946249,
+    0.041585594270596715,
+    0.04817299757098681,
+    0.020646470301660003,
+    0.03788932355347541,
+    0.047973080814546876,
+    0.03179167376904246,
+    0.015769538252701665,
+    0.06055991506808667,
+    0.02851181343919862,
+    0.013715344930989914,
+    0.08100037009845451,
+    0.08128963038606685,
+    0.006404501584952982,
+    0.010164913747750859
+   ],
+   "erreur_mediane": 0.03551528559946249,
+   "erreur_max": 0.08128963038606685
+  },
+  "q.alpha_ks": {
+   "moyennes": [
+    2.13866075294464,
+    1.7354122158925562,
+    1.4727618261326034,
+    1.3195273284313707,
+    1.2570840470059867
+   ],
+   "ecarts_types": [
+    0.02282533478367165,
+    0.012595929561104046,
+    0.008822260650927524,
+    0.003248050462294211,
+    0.005804259418550809
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.012662739764295366,
+   "ddl": 10,
+   "dprime": [
+    31.84528345035631,
+    20.741987488405776,
+    12.101211945719845,
+    4.931261526944809
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.15485060871360007,
+   "bruit_doublements": [
+    0.03140182443528576,
+    0.048211387677240355,
+    0.08263635117585859,
+    0.20278786564774953
+   ],
+   "erreurs": [
+    0.04864209340665582,
+    0.008515376948434294,
+    0.04839678478504794,
+    0.030234535941463747,
+    0.12682250152613506,
+    0.09492937126748302,
+    0.0658085841377698,
+    0.002306325875011339,
+    0.07865399500755288,
+    0.15293125655965056,
+    0.05101851942859881,
+    0.04858717019467562,
+    0.08574750002695453,
+    0.0023703504288370425,
+    0.01303604729774932
+   ],
+   "erreur_mediane": 0.04864209340665582,
+   "erreur_max": 0.15293125655965056
+  },
+  "q.kurtosis": {
+   "moyennes": [
+    0.09033936800048574,
+    0.1766177914493476,
+    0.6321571496882522,
+    1.1187440757895457,
+    1.8872781894589563
+   ],
+   "ecarts_types": [
+    0.02406753292743338,
+    0.029791832309757765,
+    0.08010653044839686,
+    0.022504642987481165,
+    1.1632181207343417
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.5218173456286774,
+   "ddl": 10,
+   "dprime": [
+    0.1653421914231597,
+    0.8729862317820766,
+    0.9324851505560076,
+    1.4728029263639992
+   ],
+   "monotone": true,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 8.907604971768276,
+   "bruit_doublements": [
+    6.0480630587549395,
+    1.1454934380335449,
+    1.0724031362898763,
+    0.6789774667740256
+   ],
+   "erreurs": [
+    0.3946804786524396,
+    0.09776699190242866,
+    0.1466785211673134,
+    0.0490982936251676,
+    20.585738515969357,
+    0.4211052098650647,
+    0.03248419068182429,
+    0.26038980621926555,
+    0.026874998070908873,
+    0.8561881661280601,
+    0.08768989693066587,
+    0.4291200130286441,
+    0.14317819483504834,
+    0.050843531365600825,
+    0.9639316537759086
+   ],
+   "erreur_mediane": 0.1466785211673134,
+   "erreur_max": 20.585738515969357
+  },
+  "k.frobenius": {
+   "moyennes": [
+    6.693205208072009,
+    8.772168420767281,
+    12.508241081968718,
+    17.167473738254074,
+    18.560898843266894
+   ],
+   "ecarts_types": [
+    0.03918817595246367,
+    0.06541651534789651,
+    0.1090596648733976,
+    0.014498294995496756,
+    0.3524103994790189
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.16858964045028316,
+   "ddl": 10,
+   "dprime": [
+    12.331500364687919,
+    22.160748734161984,
+    27.636530001731376,
+    8.265188188853985
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.67025000562964,
+   "bruit_doublements": [
+    0.08109313306785987,
+    0.04512482912901071,
+    0.036183992705934934,
+    0.1209893806590574
+   ],
+   "erreurs": [
+    0.028829623726256415,
+    0.0258479097875437,
+    0.0032859404172675966,
+    0.012252089691973111,
+    0.1671454036608182,
+    0.02772712672502564,
+    0.0003790479846514927,
+    0.04500778341921219,
+    0.005241301054152103,
+    0.23800138895304457,
+    0.000569321828692182,
+    0.04679437417659571,
+    0.03298361592213084,
+    0.005244632795704973,
+    0.5094797917575065
+   ],
+   "erreur_mediane": 0.02772712672502564,
+   "erreur_max": 0.5094797917575065
+  },
+  "k.spectrale": {
+   "moyennes": [
+    2.7287796059590064,
+    4.7719899793376515,
+    6.4409317551173295,
+    7.187179017726188,
+    6.95669715778948
+   ],
+   "ecarts_types": [
+    0.19294869507254514,
+    0.07818393075166805,
+    0.26811635897111774,
+    0.18106520842726548,
+    0.08539843159589952
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.17624177128465177,
+   "ddl": 10,
+   "dprime": [
+    11.59322423104006,
+    9.469615310913639,
+    4.234224708304701,
+    1.307759552441468
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "separe": false,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.11280378317362584,
+   "bruit_doublements": [
+    0.0862572809833669,
+    0.10560091061434246,
+    0.23617074408891725,
+    0.7646665613209179
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "k.rang_stable": {
+   "moyennes": [
+    6.668577979039896,
+    3.6015827755665075,
+    4.014714726408059,
+    6.07359949768536,
+    8.226081746480533
+   ],
+   "ecarts_types": [
+    0.6827668494746117,
+    0.20766983928800117,
+    0.3308812271487501,
+    0.4549838059120997,
+    0.35473293497806535
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.4362626360740204,
+   "ddl": 10,
+   "dprime": [
+    7.030157867915633,
+    0.9469799076982045,
+    4.719369941477115,
+    4.933913818899592
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.7018211982716749,
+   "bruit_doublements": [
+    0.142244316384959,
+    1.0559886137718275,
+    0.2118926916941396,
+    0.20267885429401955
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "k.rang_effectif": {
+   "moyennes": [
+    172.91850038091624,
+    141.28292708616036,
+    99.41410472728471,
+    68.91337551003129,
+    59.78074120470601
+   ],
+   "ecarts_types": [
+    0.5406370802005663,
+    0.7272153239599082,
+    0.10889706657949799,
+    0.1262250408633424,
+    1.0805159910071631
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.6350490876716022,
+   "ddl": 10,
+   "dprime": [
+    49.815949520921656,
+    65.9300567022103,
+    48.02893163595255,
+    14.380989568554362
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.28868243417732403,
+   "bruit_doublements": [
+    0.020073892189488848,
+    0.015167588957442458,
+    0.020820783763831206,
+    0.06953624402778315
+   ],
+   "erreurs": [
+    0.01815091456808915,
+    0.02914166087060366,
+    0.005082299151364822,
+    0.006593095012281225,
+    0.12328772212499217,
+    0.029058769308939247,
+    0.01225993313302709,
+    0.0004946673681978098,
+    0.01894924738604331,
+    0.07213211728236857,
+    0.011343970253580693,
+    0.026401862562284606,
+    0.004063556445860428,
+    0.0029951046456169195,
+    0.21713595509919514
+   ],
+   "erreur_mediane": 0.01815091456808915,
+   "erreur_max": 0.21713595509919514
+  },
+  "k.alpha_hill": {
+   "moyennes": [
+    1.8717262999052853,
+    1.7014637107401533,
+    1.4986590322067193,
+    1.3296039539850497,
+    1.2604232699362568
+   ],
+   "ecarts_types": [
+    0.0024927221738761884,
+    0.0026994976264605995,
+    0.006679224631933775,
+    0.003026554894895702,
+    0.0003726773006772788
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.0036718364848530105,
+   "ddl": 10,
+   "dprime": [
+    46.3698723697245,
+    55.23249179805257,
+    46.041014876085114,
+    18.840894558942313
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.4063175850197894,
+   "bruit_doublements": [
+    0.0215657268156061,
+    0.018105284904695512,
+    0.021719764490235546,
+    0.0530760361123818
+   ],
+   "erreurs": [
+    0.020390701001989697,
+    0.02157755602708633,
+    0.05584740569065616,
+    0.029037901773314445,
+    0.008021096809915917,
+    0.02333528951959707,
+    0.00500051254380196,
+    0.029730334036148776,
+    0.056105863292085445,
+    0.008139941107998538,
+    0.0026226408155203274,
+    0.02073468001330525,
+    0.037758251572444834,
+    0.014408048818232544,
+    7.531246642145106e-05
+   ],
+   "erreur_mediane": 0.02073468001330525,
+   "erreur_max": 0.056105863292085445
+  },
+  "k.alpha_ks": {
+   "moyennes": [
+    2.101233843404422,
+    1.7450475197058208,
+    1.479977763946925,
+    1.3091924138261135,
+    1.2421209470781989
+   ],
+   "ecarts_types": [
+    0.016799897677685985,
+    0.012065835765118292,
+    0.008852514424810776,
+    0.0031868977679565436,
+    0.0031563494980191217
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.010259696154078459,
+   "ddl": 10,
+   "dprime": [
+    34.71704408682796,
+    25.836023969727872,
+    16.64623859771134,
+    6.537373596707563
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.18830444148290595,
+   "bruit_doublements": [
+    0.02880429559322452,
+    0.03870564608438599,
+    0.06007363129695186,
+    0.15296662875495337
+   ],
+   "erreurs": [
+    0.006123978450879974,
+    0.043072439529137085,
+    0.05598251722903669,
+    0.031668035424889496,
+    0.06384231489783332,
+    0.07546938480149024,
+    0.034578135564075296,
+    0.056073402248234316,
+    0.030514655745001562,
+    0.07686238789803568,
+    0.06599642570708042,
+    0.05743267161484411,
+    0.03107400661925297,
+    0.04982741108340605,
+    0.009680498259346138
+   ],
+   "erreur_mediane": 0.04982741108340605,
+   "erreur_max": 0.07686238789803568
+  },
+  "k.kurtosis": {
+   "moyennes": [
+    0.29451627763912275,
+    0.8812934321613376,
+    2.560930417300374,
+    4.367309151366366,
+    4.8461067948897325
+   ],
+   "ecarts_types": [
+    0.04617884692284808,
+    0.06034601139531787,
+    0.21142033008957486,
+    0.832533162793572,
+    0.6308083744888017
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.47780819487445064,
+   "ddl": 10,
+   "dprime": [
+    1.2280600475602916,
+    3.5152954745373917,
+    3.780552015313672,
+    1.0020708071973852
+   ],
+   "monotone": true,
+   "separe_paires": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.8159786723687781,
+   "bruit_doublements": [
+    0.8142924297444869,
+    0.284471108401378,
+    0.26451163638255887,
+    0.9979334721832912
+   ],
+   "erreurs": [
+    0.13553631686703937,
+    0.06095665546007467,
+    0.12478655775888114,
+    1.5026350187555053,
+    8.146593874832934,
+    0.02819449913092953,
+    0.0888487246850147,
+    0.18868486725040512,
+    0.3668274546420207,
+    0.4638164511644689,
+    0.09791223382320524,
+    0.08411892322263981,
+    0.08392429245065713,
+    0.3373148292685606,
+    1.0254349931483198
+   ],
+   "erreur_mediane": 0.13553631686703937,
+   "erreur_max": 8.146593874832934
+  },
+  "v.frobenius": {
+   "moyennes": [
+    6.401768569294202,
+    8.255301130131231,
+    9.539320682221602,
+    9.885764813911619,
+    8.737672560038142
+   ],
+   "ecarts_types": [
+    0.10392444399630449,
+    0.15624315577918682,
+    0.16182461012612143,
+    0.2695838183143533,
+    0.15769758152399607
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.17829379156084776,
+   "ddl": 10,
+   "dprime": [
+    10.395945616560965,
+    7.201706469135034,
+    1.9431082185034092,
+    6.439328278470416
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.6194076533271228,
+   "bruit_doublements": [
+    0.0961913458268749,
+    0.13885597868863236,
+    0.5146393754487871,
+    0.15529570115930444
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "v.spectrale": {
+   "moyennes": [
+    2.276828140508548,
+    3.008731319553965,
+    3.0737560896901424,
+    2.6727110506483953,
+    2.167007491702483
+   ],
+   "ecarts_types": [
+    0.09534229365952465,
+    0.15983130208259627,
+    0.05442472060570486,
+    0.12086265959427626,
+    0.049378610971476826
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.10454116701506691,
+   "ddl": 10,
+   "dprime": [
+    7.001100140195796,
+    0.6220015711782289,
+    3.8362403108045156,
+    4.837362862737395
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.6909432468997809,
+   "bruit_doublements": [
+    0.1428346945444539,
+    1.607712980701554,
+    0.2606718867907119,
+    0.2067242066339663
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "v.rang_stable": {
+   "moyennes": [
+    10.046836327251604,
+    9.213411970913745,
+    11.412880702940818,
+    16.052083351865864,
+    20.070200213912116
+   ],
+   "ecarts_types": [
+    0.2480119053225923,
+    0.4510198096774775,
+    0.10986871404103588,
+    0.7852304600136457,
+    0.25977185131216735
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.4384217600201144,
+   "ddl": 10,
+   "dprime": [
+    1.9009648524279972,
+    5.016787332650103,
+    10.58159761210804,
+    9.164957646860193
+   ],
+   "monotone": false,
+   "separe_paires": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 4.821213624835988,
+   "bruit_doublements": [
+    0.5260486529894308,
+    0.1993307536661621,
+    0.09450368806840148,
+    0.10911125163165246
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "v.rang_effectif": {
+   "moyennes": [
+    173.219543976085,
+    141.90540207439048,
+    114.87826071612847,
+    101.29242708180594,
+    109.28883756343305
+   ],
+   "ecarts_types": [
+    1.204317400347213,
+    1.128858499698749,
+    1.007402671021784,
+    3.0116426298146264,
+    0.7667879124340384
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 1.6369188793018863,
+   "ddl": 10,
+   "dprime": [
+    19.129928976718368,
+    16.510983958953762,
+    8.299637695006986,
+    4.885037727121469
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.25536099653410577,
+   "bruit_doublements": [
+    0.052274109392514034,
+    0.060565742325593426,
+    0.12048718712162511,
+    0.20470670972468713
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "v.alpha_hill": {
+   "moyennes": [
+    1.8639867532535463,
+    1.6913203218175863,
+    1.5154770011773981,
+    1.37062129597939,
+    1.3435668084245267
+   ],
+   "ecarts_types": [
+    0.005407774195865949,
+    0.0034119369786962087,
+    0.003710291625271391,
+    0.002557792278683874,
+    0.002049812722307307
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.0036165075191973537,
+   "ddl": 10,
+   "dprime": [
+    47.74397136447309,
+    48.62241256426719,
+    40.05403125227219,
+    7.480832657267015
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.15668643482040961,
+   "bruit_doublements": [
+    0.020945052776738908,
+    0.020566647092598284,
+    0.024966276021050237,
+    0.13367495916762448
+   ],
+   "erreurs": [
+    0.05479871271927195,
+    0.03323477523909446,
+    0.018703716818833982,
+    0.07686484848451514,
+    0.12334121584459368,
+    0.020853409731770967,
+    0.016875999325481672,
+    0.017615609811151955,
+    0.08249724380008061,
+    0.0423902873808899,
+    0.032461236885193756,
+    0.017155284851483543,
+    0.043711218991919765,
+    0.030268495540092033,
+    0.08941806498651772
+   ],
+   "erreur_mediane": 0.03323477523909446,
+   "erreur_max": 0.12334121584459368
+  },
+  "v.alpha_ks": {
+   "moyennes": [
+    2.126420878525846,
+    1.7353871797805438,
+    1.5059212624999774,
+    1.3490827255003799,
+    1.6558156129600847
+   ],
+   "ecarts_types": [
+    0.022694363452390006,
+    0.005715867767027641,
+    0.003322414781444657,
+    0.0038675228836678867,
+    0.17249316042565668
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.0778814378959535,
+   "ddl": 10,
+   "dprime": [
+    5.020884427785058,
+    2.9463492647262592,
+    2.0138115221900184,
+    3.938459480800647
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.7844154824607428,
+   "bruit_doublements": [
+    0.1991680976495103,
+    0.3394030748397741,
+    0.49657080068372084,
+    0.2539063826541414
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "v.kurtosis": {
+   "moyennes": [
+    0.3370687039251296,
+    0.5689629057945252,
+    0.9101407177187144,
+    1.2161385304071555,
+    1.6553083377265165
+   ],
+   "ecarts_types": [
+    0.006442856940296816,
+    0.1458991852802584,
+    0.09781373896939659,
+    0.10907806489414822,
+    0.06976165491591242
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.09763229275176159,
+   "ddl": 10,
+   "dprime": [
+    2.3751793114088424,
+    3.494518077043041,
+    3.1341864875227965,
+    4.498202335942142
+   ],
+   "monotone": true,
+   "separe_paires": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 1.8938369471035952,
+   "bruit_doublements": [
+    0.42102084469860424,
+    0.28616249163780855,
+    0.319062060914691,
+    0.2223110312334475
+   ],
+   "erreurs": [
+    0.035789741686159005,
+    0.5724920647560161,
+    0.46265415833353885,
+    0.3736050331871077,
+    0.30244668656217044,
+    0.04625075185195726,
+    0.22322766252437987,
+    0.28238936871939657,
+    0.22111246179543897,
+    0.11976696658584274,
+    0.009297762734274073,
+    0.6314265290093957,
+    0.16881096709899168,
+    0.332359953603909,
+    0.14285774751439462
+   ],
+   "erreur_mediane": 0.22322766252437987,
+   "erreur_max": 0.6314265290093957
+  },
+  "attn_proj.frobenius": {
+   "moyennes": [
+    5.63506822891718,
+    8.135358482562749,
+    9.745160033793425,
+    9.89039486989389,
+    8.644203067776353
+   ],
+   "ecarts_types": [
+    0.07495441525211571,
+    0.1296409822730044,
+    0.13479902767361204,
+    0.19794649052871854,
+    0.0842830018151736
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.13181969808785018,
+   "ddl": 10,
+   "dprime": [
+    18.96750098744173,
+    12.212147156928223,
+    1.1017688418894347,
+    9.453760099549186
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.4984188536912936,
+   "bruit_doublements": [
+    0.052721758162137124,
+    0.08188568211223018,
+    0.9076314032307266,
+    0.10577801736768064
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "attn_proj.spectrale": {
+   "moyennes": [
+    2.3312222238909395,
+    3.0618336229337983,
+    3.445732736400323,
+    3.0540287375475255,
+    2.3524522287243035
+   ],
+   "ecarts_types": [
+    0.1136785477832115,
+    0.05121434420857723,
+    0.04045775298188012,
+    0.14831760257787932,
+    0.11697159830081799
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.10282316577372537,
+   "ddl": 10,
+   "dprime": [
+    7.105513563457639,
+    3.733585817726526,
+    3.809491722077385,
+    6.823136630194062
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.9602594617909408,
+   "bruit_doublements": [
+    0.1407357808931388,
+    0.26783902897106165,
+    0.2625022110442287,
+    0.14656016055354268
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "attn_proj.rang_stable": {
+   "moyennes": [
+    6.807164409757625,
+    8.316247181314722,
+    9.816015061102343,
+    13.23824765353915,
+    16.798593600575007
+   ],
+   "ecarts_types": [
+    0.25347492040031044,
+    0.13273097822265356,
+    0.34141022842540325,
+    1.3199175858589034,
+    0.9114970536049043
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.7445048427129792,
+   "ddl": 10,
+   "dprime": [
+    2.026961659588394,
+    2.014450133490683,
+    4.596655919612523,
+    4.7821662704864885
+   ],
+   "monotone": true,
+   "separe_paires": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 2.359278108623713,
+   "bruit_doublements": [
+    0.4933492428283352,
+    0.49641338019481196,
+    0.21754945714629328,
+    0.2091102532698576
+   ],
+   "erreurs": [
+    0.18558462136951448,
+    0.03450535927691334,
+    0.1627935476702227,
+    0.5425121004706064,
+    0.3862996349375507,
+    0.31326892363474457,
+    0.13993484427994574,
+    0.21033261119711355,
+    0.34602428959619047,
+    0.244995017674146,
+    0.0834400585501136,
+    0.10701032934362331,
+    0.15782790428525573,
+    0.22688390168768535,
+    0.23379925345571806
+   ],
+   "erreur_mediane": 0.21033261119711355,
+   "erreur_max": 0.5425121004706064
+  },
+  "attn_proj.rang_effectif": {
+   "moyennes": [
+    118.10601843390968,
+    103.22818446683391,
+    97.86177811429963,
+    98.4366530987715,
+    107.90281282756543
+   ],
+   "ecarts_types": [
+    1.3914227808759125,
+    0.18859308908793887,
+    0.26078492400733383,
+    2.7991484227860712,
+    1.7217146441365778
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 1.6024460486145418,
+   "ddl": 10,
+   "dprime": [
+    9.284452340806727,
+    3.348884261765957,
+    0.3587484177510418,
+    5.907318837335128
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.6362592666205491,
+   "bruit_doublements": [
+    0.10770694525565412,
+    0.2986069155679549,
+    2.7874687399846962,
+    0.16928153491222653
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "attn_proj.alpha_hill": {
+   "moyennes": [
+    1.5613918985959276,
+    1.4591507792299876,
+    1.3982470345630753,
+    1.3564157606922949,
+    1.3375944660398826
+   ],
+   "ecarts_types": [
+    0.004166032698905274,
+    0.002551780203428113,
+    0.005181187895585314,
+    0.0036434514429865184,
+    0.0009464195121662068
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.0036022927969482105,
+   "ddl": 10,
+   "dprime": [
+    28.382234629166362,
+    16.9069390246425,
+    11.612402497159325,
+    5.224809784578656
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.18408732972736044,
+   "bruit_doublements": [
+    0.0352333074920173,
+    0.0591473121505,
+    0.08611482423595154,
+    0.1913945275006108
+   ],
+   "erreurs": [
+    0.04282574790752136,
+    0.058141939967345735,
+    0.06642996400460532,
+    0.024348199210425747,
+    0.03280826789440283,
+    0.07155720443890701,
+    0.006579275682625507,
+    0.0772283388483821,
+    0.2840692429760807,
+    0.08888535089453242,
+    0.02621314476002823,
+    0.03873992398728987,
+    0.2000287675336807,
+    0.11226847800890738,
+    0.05223109348054322
+   ],
+   "erreur_mediane": 0.058141939967345735,
+   "erreur_max": 0.2840692429760807
+  },
+  "attn_proj.alpha_ks": {
+   "moyennes": [
+    1.5797835769340705,
+    1.4547916068209839,
+    1.3823452610059157,
+    1.5834460724729655,
+    1.6592450878698053
+   ],
+   "ecarts_types": [
+    0.0010407080402529505,
+    0.0024321804843609233,
+    0.007334087227040978,
+    0.4413379263308494,
+    0.6416498963071393
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.3482971553313533,
+   "ddl": 10,
+   "dprime": [
+    0.3588658942510604,
+    0.20800154324012823,
+    0.5773828708871657,
+    0.21762743173922333
+   ],
+   "monotone": false,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.6064310797586479,
+   "bruit_doublements": [
+    2.7865562485032527,
+    4.80765663765074,
+    1.731953007998784,
+    4.595008965589739
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "attn_proj.kurtosis": {
+   "moyennes": [
+    0.3603795711432742,
+    0.5616648567747461,
+    2.0866468224824644,
+    4.384229222678399,
+    5.393915735846375
+   ],
+   "ecarts_types": [
+    0.01584035778203905,
+    0.09040197977729164,
+    0.09695528623975871,
+    0.6211675827491515,
+    1.8355440123870972
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.8686650389742525,
+   "ddl": 10,
+   "dprime": [
+    0.23171795410248813,
+    1.7555466115091563,
+    2.6449578342752154,
+    1.162342753381955
+   ],
+   "monotone": true,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 5.016196340434865,
+   "bruit_doublements": [
+    4.3155913570586035,
+    0.5696231552293275,
+    0.37807786084197637,
+    0.8603314272751285
+   ],
+   "erreurs": [
+    0.12468480070470633,
+    0.09927340790022754,
+    0.019545220222028092,
+    0.5926907909021466,
+    NaN,
+    0.03010959746447739,
+    0.3501095545635877,
+    0.10300519678112607,
+    0.3947756393548545,
+    1.1733856826078863,
+    0.10374924545193309,
+    0.33845195926855,
+    0.050268797779043695,
+    0.26928454511459776,
+    0.7456485899590071
+   ],
+   "erreur_mediane": 0.19698467290965205,
+   "erreur_max": 1.1733856826078863
+  },
+  "mlp_fc.frobenius": {
+   "moyennes": [
+    16.74159605002053,
+    21.161865218935063,
+    26.246649387391283,
+    28.520989748645487,
+    26.401185221570035
+   ],
+   "ecarts_types": [
+    0.07665785623498769,
+    0.15535629757357336,
+    0.2319021952338495,
+    0.30198139188964973,
+    0.18093459216613986
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.20382380722699137,
+   "ddl": 10,
+   "dprime": [
+    21.686716723880227,
+    24.94695903110806,
+    11.158364629708597,
+    10.40018119529433
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.4795645799090564,
+   "bruit_doublements": [
+    0.04611117545971607,
+    0.04008504598708933,
+    0.08961886738649401,
+    0.09615217093068153
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "mlp_fc.spectrale": {
+   "moyennes": [
+    7.711415761899186,
+    9.441346214982845,
+    10.727040105170962,
+    11.524327566804272,
+    10.769569277168875
+   ],
+   "ecarts_types": [
+    0.07878951631701739,
+    0.06436468483210017,
+    0.2303730664150069,
+    0.30620647223717024,
+    0.2032804784640761
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.19925245636075603,
+   "ddl": 10,
+   "dprime": [
+    8.682103521732941,
+    6.452587404294316,
+    4.001393389047025,
+    3.7879497368347197
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.43629400724752565,
+   "bruit_doublements": [
+    0.11517946054165464,
+    0.15497659114768156,
+    0.24991294351045068,
+    0.2639950552341854
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "mlp_fc.rang_stable": {
+   "moyennes": [
+    6.3640379795818065,
+    7.423036832992611,
+    8.03611446677381,
+    8.084985371224834,
+    10.213964890935712
+   ],
+   "ecarts_types": [
+    0.10604279114807076,
+    0.15602759587802292,
+    0.3037515470555502,
+    0.17845670454298732,
+    0.12090147841743566
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.18671831696352334,
+   "ddl": 10,
+   "dprime": [
+    5.671638812049096,
+    3.2834359464635083,
+    0.26173599487066196,
+    11.402092490619376
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 2.0103699950702496,
+   "bruit_doublements": [
+    0.17631588208253898,
+    0.3045590096182843,
+    3.820643776925503,
+    0.08770320016459353
+   ],
+   "erreurs": [
+    0.15816397897025425,
+    0.33347904772163517,
+    1.1221987592414244,
+    NaN,
+    0.017253982981131344,
+    0.14300391950976987,
+    0.2089699659461921,
+    NaN,
+    1.2491389179846095,
+    0.09546766951753582,
+    8.113853745683741e-05,
+    0.012751231776547911,
+    0.026305338538314516,
+    0.04436465086309482,
+    0.07333210291912451
+   ],
+   "erreur_mediane": 0.09546766951753582,
+   "erreur_max": 1.2491389179846095
+  },
+  "mlp_fc.rang_effectif": {
+   "moyennes": [
+    194.36551897508767,
+    168.39986787629638,
+    152.2950952809737,
+    157.17127861972597,
+    163.98465644507638
+   ],
+   "ecarts_types": [
+    0.442159536347517,
+    0.12339879779192153,
+    0.056960063983163035,
+    2.5453699530430174,
+    0.35158902666177794
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 1.1676043687218456,
+   "ddl": 10,
+   "dprime": [
+    22.238398377367663,
+    13.79300474265292,
+    4.176229097267027,
+    5.835348006456066
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.26239965250351766,
+   "bruit_doublements": [
+    0.04496726711298213,
+    0.07250051882514338,
+    0.23945046517069948,
+    0.17136938514954514
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "mlp_fc.alpha_hill": {
+   "moyennes": [
+    2.0857061455108954,
+    1.7373318570814602,
+    1.5239861863149375,
+    1.5140391045429749,
+    1.599714783823326
+   ],
+   "ecarts_types": [
+    0.009577184189927968,
+    0.0030928774802611316,
+    0.0018260840047196365,
+    0.01074511311342047,
+    0.001665187074253039
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.006676125144430196,
+   "ddl": 10,
+   "dprime": [
+    52.18210876710113,
+    31.9565116217922,
+    1.4899483692664757,
+    12.833144590141385
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.24592997280769546,
+   "bruit_doublements": [
+    0.019163656349405003,
+    0.0312925269139222,
+    0.6711641964428038,
+    0.077923223959326
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "mlp_fc.alpha_ks": {
+   "moyennes": [
+    1.9451957937400133,
+    1.705433418323168,
+    1.4945440187574348,
+    2.7080030038144085,
+    2.8958961666586034
+   ],
+   "ecarts_types": [
+    0.035452950805965146,
+    0.0012730999291455708,
+    0.0012293198648758966,
+    0.018202178187652265,
+    0.03525376862000078
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.023808365018612887,
+   "ddl": 10,
+   "dprime": [
+    10.070509891351378,
+    8.85778588327524,
+    50.96775793332791,
+    7.8918969319104395
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.7836640862334145,
+   "bruit_doublements": [
+    0.09929983792169321,
+    0.11289502965838702,
+    0.019620247006119494,
+    0.12671224784456528
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "mlp_fc.kurtosis": {
+   "moyennes": [
+    0.15452529968766146,
+    0.19447448303838563,
+    0.3585862827322983,
+    0.6616016172133912,
+    1.843972114376405
+   ],
+   "ecarts_types": [
+    0.022508049661106696,
+    0.010987375553164624,
+    0.0084553797151,
+    0.09670208305406812,
+    0.4546081964759241
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.2081916104636822,
+   "ddl": 10,
+   "dprime": [
+    0.19188661474758642,
+    0.7882728767427495,
+    1.4554637134811543,
+    5.679241802922079
+   ],
+   "monotone": true,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 29.59686276394385,
+   "bruit_doublements": [
+    5.211410922619229,
+    1.268596230447679,
+    0.687066253000713,
+    0.1760798421165094
+   ],
+   "erreurs": [
+    1.4334005814693143,
+    0.24965100473809443,
+    0.04057888974429957,
+    0.4289359500164913,
+    0.2338783407766023,
+    0.48452849874176707,
+    0.11125897257993245,
+    0.0014056921953269352,
+    0.012015315951757088,
+    0.35794054029652855,
+    0.3467744086943192,
+    0.1895592474586536,
+    0.07654456230872597,
+    0.11186928794253959,
+    0.84629609862397
+   ],
+   "erreur_mediane": 0.2338783407766023,
+   "erreur_max": 1.4334005814693143
+  },
+  "mlp_proj.frobenius": {
+   "moyennes": [
+    13.141832794025381,
+    17.24272003077758,
+    20.197202935625636,
+    19.842621826863773,
+    17.117260820719082
+   ],
+   "ecarts_types": [
+    0.0691267032060976,
+    0.15520993565650665,
+    0.06955154987547188,
+    0.21101204063382478,
+    0.07288767045361665
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.12926309381205991,
+   "ddl": 10,
+   "dprime": [
+    31.725120572424334,
+    22.856353021719265,
+    2.7430962566732378,
+    21.083829310995664
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.6645783823851519,
+   "bruit_doublements": [
+    0.03152076278850162,
+    0.043751511846607784,
+    0.3645515528546477,
+    0.047429714272941806
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "mlp_proj.spectrale": {
+   "moyennes": [
+    4.678337451653695,
+    5.159161140902431,
+    4.93779824327019,
+    4.4847875966487845,
+    3.8573974374544995
+   ],
+   "ecarts_types": [
+    0.11234048713870477,
+    0.024797736270921238,
+    0.09766319203906033,
+    0.02443142024480874,
+    0.029670183325229624
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.06964284015993778,
+   "ddl": 10,
+   "dprime": [
+    6.904136708734222,
+    3.1785449462410216,
+    6.5047698454147875,
+    9.008681405776336
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 1.3048237289942008,
+   "bruit_doublements": [
+    0.14484070089964024,
+    0.3146093627471305,
+    0.15373334088136878,
+    0.11100403654621456
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "mlp_proj.rang_stable": {
+   "moyennes": [
+    9.079143788228727,
+    13.259798576872358,
+    19.13401094373611,
+    22.319303580514468,
+    25.77922437048716
+   ],
+   "ecarts_types": [
+    0.20983402447618243,
+    0.35306093397391913,
+    0.8358134804404586,
+    1.2690602014393197,
+    0.685807141892295
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.7678687056730579,
+   "ddl": 10,
+   "dprime": [
+    5.444491692077975,
+    7.650021837671905,
+    4.148225618839826,
+    4.505875502427172
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.8276026041115025,
+   "bruit_doublements": [
+    0.18367187545809893,
+    0.1307185810994136,
+    0.24106692641266692,
+    0.221932452297302
+   ],
+   "erreurs": [
+    0.07441324644812397,
+    0.0074890868812858,
+    0.3935543799655683,
+    0.5572596251556696,
+    0.38205895356954045,
+    0.002081498510762003,
+    0.1260893781942336,
+    0.13392696183633035,
+    0.22612792009459426,
+    0.11714053210315001,
+    0.0761090029934195,
+    0.08376082773747129,
+    0.1018621754389386,
+    0.34160549646961513,
+    0.2023613891451106
+   ],
+   "erreur_mediane": 0.1260893781942336,
+   "erreur_max": 0.5572596251556696
+  },
+  "mlp_proj.rang_effectif": {
+   "moyennes": [
+    153.39577133430382,
+    160.93276131982677,
+    180.47273862862517,
+    200.79187170193916,
+    200.5499179893158
+   ],
+   "ecarts_types": [
+    0.9717257227525326,
+    0.540915120087391,
+    0.25355264547047757,
+    0.49116166906832565,
+    0.5019552625203058
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.5990538977683024,
+   "ddl": 10,
+   "dprime": [
+    12.581488933802165,
+    32.618062217092735,
+    33.91870606135823,
+    0.4038930612499773
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "separe": false,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.03210216718983511,
+   "bruit_doublements": [
+    0.07948184871135096,
+    0.030657860462231058,
+    0.029482256728514965,
+    2.4759028959427467
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "mlp_proj.alpha_hill": {
+   "moyennes": [
+    1.571271635729272,
+    1.5381071425368151,
+    1.6215257761240174,
+    1.8745765686145923,
+    2.060377885669657
+   ],
+   "ecarts_types": [
+    0.004038056156682483,
+    0.0037113609142136027,
+    0.01117161957275948,
+    0.013991598836234109,
+    0.014558578846300416
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.010607565576102653,
+   "ddl": 10,
+   "dprime": [
+    3.1264942888660303,
+    7.864069563249521,
+    23.85568966555933,
+    17.51592443356173
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 5.602416897398108,
+   "bruit_doublements": [
+    0.31984705795278995,
+    0.1271606249101882,
+    0.041918721027114504,
+    0.05709090626606784
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "mlp_proj.alpha_ks": {
+   "moyennes": [
+    1.5508356624795703,
+    1.458927741882053,
+    3.344837443458026,
+    3.531125554718017,
+    3.842727766729148
+   ],
+   "ecarts_types": [
+    0.003814341224298814,
+    0.002101301590267524,
+    0.4133824621638837,
+    0.28869438195501107,
+    0.13877565901819275
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.23388337025121855,
+   "ddl": 10,
+   "dprime": [
+    0.3929647520419996,
+    8.06346214162333,
+    0.796500029309034,
+    1.332297425321147
+   ],
+   "monotone": false,
+   "separe_paires": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 3.390373865335262,
+   "bruit_doublements": [
+    2.544757500013948,
+    0.12401620822872504,
+    1.2554927347177913,
+    0.7505831513252024
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "mlp_proj.kurtosis": {
+   "moyennes": [
+    0.8241202074550191,
+    0.9214780260989821,
+    1.0259817864719025,
+    1.1842445221376494,
+    2.15436516454128
+   ],
+   "ecarts_types": [
+    0.03134766176927656,
+    0.06932558139337859,
+    0.19128061223832574,
+    0.1439149204460706,
+    0.41320637661723486
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.2162535543089836,
+   "ddl": 10,
+   "dprime": [
+    0.4502021664109062,
+    0.4832464405352857,
+    0.7318387721832341,
+    4.486033283954815
+   ],
+   "monotone": true,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 9.964486221197669,
+   "bruit_doublements": [
+    2.2212243178929643,
+    2.06933753902525,
+    1.3664211818359702,
+    0.2229140839361798
+   ],
+   "erreurs": [
+    0.5112261453373179,
+    0.8069136458506314,
+    2.097292510683314,
+    0.779543023980338,
+    0.2417594804678238,
+    0.44222825309107705,
+    0.0686339567374823,
+    1.003100773162405,
+    0.419412477431365,
+    0.9619884872627971,
+    0.08419319709549455,
+    0.7261741062682638,
+    0.4096930700819783,
+    0.23192872173315493,
+    0.4029449632200013
+   ],
+   "erreur_mediane": 0.44222825309107705,
+   "erreur_max": 2.097292510683314
+  },
+  "emb.frobenius": {
+   "moyennes": [
+    90.75527589125437,
+    100.05139509652618,
+    103.73160096298271,
+    96.41273659042945,
+    81.63583890725359
+   ],
+   "ecarts_types": [
+    0.06748151426297037,
+    0.08539633527175391,
+    0.5271270266210728,
+    0.19720016178675653,
+    0.14752033989550034
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.26471091610700503,
+   "ddl": 10,
+   "dprime": [
+    35.11800473507486,
+    13.902735559907434,
+    27.648517409817483,
+    55.82277414355872
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 1.5895770435899657,
+   "bruit_doublements": [
+    0.028475421868180015,
+    0.07192829034911588,
+    0.03616830462109763,
+    0.0179138356225062
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "emb.spectrale": {
+   "moyennes": [
+    32.030197800055156,
+    36.03317330926262,
+    34.08533736404109,
+    25.442559067490336,
+    16.916226164937417
+   ],
+   "ecarts_types": [
+    0.5344743290037844,
+    0.27213268196073653,
+    0.90569802190274,
+    0.5810491977723209,
+    0.173525266487891
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.5563698590281965,
+   "ddl": 10,
+   "dprime": [
+    7.194810150570357,
+    3.500973163110943,
+    15.534231691930568,
+    15.324936756002108
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 2.129998767901784,
+   "bruit_doublements": [
+    0.1389890739397379,
+    0.2856348659100849,
+    0.06437395938412978,
+    0.06525312410234539
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "emb.rang_stable": {
+   "moyennes": [
+    8.032520197509832,
+    7.710623309054171,
+    9.271836856575284,
+    14.375827809757448,
+    23.294139738233195
+   ],
+   "ecarts_types": [
+    0.2549180391620843,
+    0.11467120773659123,
+    0.41036476823968665,
+    0.6899819153007162,
+    0.4820454919542178
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.437029709594634,
+   "ddl": 10,
+   "dprime": [
+    0.7365560770553482,
+    3.572328181004476,
+    11.678819176655885,
+    20.40664909657494
+   ],
+   "monotone": false,
+   "separe_paires": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 27.705492809397448,
+   "bruit_doublements": [
+    1.357669878983098,
+    0.2799294883704715,
+    0.08562509487250577,
+    0.04900363578887826
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "emb.rang_effectif": {
+   "moyennes": [
+    232.053263307207,
+    217.10171795928727,
+    206.15042530074513,
+    206.17659471532787,
+    215.1975460372142
+   ],
+   "ecarts_types": [
+    0.2165280952882442,
+    0.21513390504530114,
+    3.1200917520295226,
+    4.526469102057426,
+    0.38990804373636095
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 2.4685659954185035,
+   "ddl": 10,
+   "dprime": [
+    6.056773598789265,
+    4.436297299268897,
+    0.010601059332141758,
+    3.6543286015559793
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.603345748681521,
+   "bruit_doublements": [
+    0.16510440479398103,
+    0.22541320667683842,
+    94.33019556527353,
+    0.2736480784936005
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "emb.alpha_hill": {
+   "moyennes": [
+    3.081551786072298,
+    2.424800993683401,
+    1.9985681225498013,
+    1.7791826589746542,
+    1.795417408543618
+   ],
+   "ecarts_types": [
+    0.01755473901270937,
+    0.011319344387474874,
+    0.025188805313945472,
+    0.009964214181843723,
+    0.008238245967547162
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.015734844093246745,
+   "ddl": 10,
+   "dprime": [
+    41.738627246441446,
+    27.08847120490601,
+    13.942652515337308,
+    1.0317706024130024
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "separe": false,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.02471980202705323,
+   "bruit_doublements": [
+    0.02395862216779681,
+    0.03691607372138777,
+    0.07172236408387658,
+    0.9692076878923468
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "emb.alpha_ks": {
+   "moyennes": [
+    1.9704385869147545,
+    1.8320454502923909,
+    1.8004495179490974,
+    2.320681959467355,
+    1.8402586222017845
+   ],
+   "ecarts_types": [
+    0.03259384445334776,
+    0.018130212183691652,
+    0.0753274213160829,
+    0.8517095789515624,
+    0.007704733299150476
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.38276202880778654,
+   "ddl": 10,
+   "dprime": [
+    0.36156443483546585,
+    0.08254719633947855,
+    1.3591537361703796,
+    1.2551488943717217
+   ],
+   "monotone": false,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 3.4714390394699417,
+   "bruit_doublements": [
+    2.765758751839245,
+    12.114281821122807,
+    0.7357519413643747,
+    0.7967182256098474
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "emb.kurtosis": {
+   "moyennes": [
+    0.870561704635457,
+    1.297776958484322,
+    1.468596490698385,
+    1.4299587240334597,
+    1.3292366099997321
+   ],
+   "ecarts_types": [
+    0.013664605682861354,
+    0.028445662937285204,
+    0.1819741340807603,
+    0.21120021174506579,
+    0.0036001805866926117
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.12548223253056162,
+   "ddl": 10,
+   "dprime": [
+    3.404587607610625,
+    1.3613045350660256,
+    0.3079142432018413,
+    0.8026802839134722
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.23576432050658894,
+   "bruit_doublements": [
+    0.2937213299386384,
+    0.7345894869523066,
+    3.2476574958063518,
+    1.2458260406303918
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "pos.frobenius": {
+   "moyennes": [
+    5.633200225613801,
+    6.7314007667196,
+    7.202139955254862,
+    6.570649557068619,
+    6.194724024830833
+   ],
+   "ecarts_types": [
+    0.058638364565614484,
+    0.36161453835121454,
+    1.9045707496995894,
+    2.0779975901401015,
+    0.0016131529460652672
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 1.2711939159426184,
+   "ddl": 10,
+   "dprime": [
+    0.8639126787288458,
+    0.3703126506754861,
+    0.4967695252993548,
+    0.29572634632933154
+   ],
+   "monotone": false,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.342310459853953,
+   "bruit_doublements": [
+    1.1575243940989406,
+    2.7004208421610856,
+    2.0130059294547045,
+    3.38150459846538
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "pos.spectrale": {
+   "moyennes": [
+    1.9098311205273235,
+    3.3297029255132222,
+    3.3368687090942495,
+    2.772544201199923,
+    2.1286982453155847
+   ],
+   "ecarts_types": [
+    0.06450981892981057,
+    0.2861136946995983,
+    0.06925568454138349,
+    0.08909693972973774,
+    0.07156739934416176
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.14413817689453323,
+   "ddl": 10,
+   "dprime": [
+    9.850768447174321,
+    0.04971468167153598,
+    3.915163352643528,
+    4.4668662373567
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.45345358195258506,
+   "bruit_doublements": [
+    0.10151492295881227,
+    20.114782321387114,
+    0.2554171844004408,
+    0.22387059447559304
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "pos.rang_stable": {
+   "moyennes": [
+    8.712864915350595,
+    4.107225718030872,
+    4.913234661124929,
+    5.861269736464528,
+    8.488083143468247
+   ],
+   "ecarts_types": [
+    0.4213927556924418,
+    0.31528571206619205,
+    2.7694884426915576,
+    2.9624454223275567,
+    0.5780070181378878
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 1.8470093753022159,
+   "ddl": 10,
+   "dprime": [
+    2.493565684562986,
+    0.43638595118780843,
+    0.5132811386972396,
+    1.4221981989527845
+   ],
+   "monotone": false,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.5703471970909939,
+   "bruit_doublements": [
+    0.4010321469335012,
+    2.291549481091401,
+    1.9482500419518687,
+    0.7031368769390481
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "pos.rang_effectif": {
+   "moyennes": [
+    188.37288964996932,
+    163.40444769349534,
+    131.3298746114904,
+    102.34209381079852,
+    78.74349056927805
+   ],
+   "ecarts_types": [
+    0.9789059294981203,
+    2.486531373404658,
+    16.06710624294525,
+    17.93447723719378,
+    0.6799973516161157
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 10.838827134717569,
+   "ddl": 10,
+   "dprime": [
+    2.303611049990659,
+    2.959229138295573,
+    2.6744388890419577,
+    2.1772284905192727
+   ],
+   "monotone": true,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.9451371968927226,
+   "bruit_doublements": [
+    0.43410106059530107,
+    0.3379258425983092,
+    0.37391020751953763,
+    0.4592995197125582
+   ],
+   "erreurs": [
+    0.062571276275726,
+    0.11304548647914103,
+    0.5552973864594506,
+    0.7894074789421275,
+    0.040046325123544335,
+    0.0527545926705244,
+    0.12540205306671837,
+    0.6873515109153381,
+    0.5575598809353366,
+    0.004850759324508402,
+    0.012109875530420311,
+    0.049806646165254875,
+    0.1194495198807104,
+    0.5214257265153464,
+    0.046145800988487196
+   ],
+   "erreur_mediane": 0.11304548647914103,
+   "erreur_max": 0.7894074789421275
+  },
+  "pos.alpha_hill": {
+   "moyennes": [
+    1.8787774019079209,
+    1.7114184840820899,
+    1.6061655107783688,
+    1.5580636406256045,
+    1.5004647025532016
+   ],
+   "ecarts_types": [
+    0.01289941026070332,
+    0.015465296921268927,
+    0.0845739148122881,
+    0.10642014249830865,
+    0.007611626124071659
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.061549168706370165,
+   "ddl": 10,
+   "dprime": [
+    2.719109312820172,
+    1.7100632797470698,
+    0.7815194122643907,
+    0.935819918985219
+   ],
+   "monotone": true,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.34416414028409065,
+   "bruit_doublements": [
+    0.3677674874213985,
+    0.584773681677971,
+    1.2795587471110654,
+    1.0685816573389209
+   ],
+   "erreurs": [
+    0.12668052386934647,
+    0.11305714443108883,
+    0.7741362352625814,
+    NaN,
+    0.19251375538546966,
+    0.08411285456266882,
+    0.22486353117706415,
+    1.7721500792960718,
+    0.9351388744532443,
+    0.03131010424093006,
+    0.051309640102306986,
+    0.034979450659015754,
+    0.2527256631963901,
+    1.136612419830847,
+    0.19791287891790432
+   ],
+   "erreur_mediane": 0.195213317151687,
+   "erreur_max": 1.7721500792960718
+  },
+  "pos.alpha_ks": {
+   "moyennes": [
+    2.9502399408184075,
+    2.098732795221063,
+    1.728842622821693,
+    1.585398316669874,
+    1.439596650538024
+   ],
+   "ecarts_types": [
+    0.05493430704681371,
+    0.08613765003579017,
+    0.19186703114101714,
+    0.18385063055370357,
+    0.006776681439544929
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.12735572876757242,
+   "ddl": 10,
+   "dprime": [
+    6.686052946635543,
+    2.9043858174172055,
+    1.1263278655772824,
+    1.1448379082965467
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.17122776583344815,
+   "bruit_doublements": [
+    0.14956507344190345,
+    0.34430687341989363,
+    0.887840948059529,
+    0.8734861003056255
+   ],
+   "erreurs": [
+    0.100464184959975,
+    0.018760774287240878,
+    0.6231052061663718,
+    1.1856685717013988,
+    0.08228947312209556,
+    0.016549298570794235,
+    0.32858955451110816,
+    1.31746260322236,
+    0.7585256900658734,
+    0.0463549594142556,
+    0.09011453682806092,
+    0.13504970981604814,
+    0.04331860309261515,
+    0.8402134151124834,
+    0.03265081851614937
+   ],
+   "erreur_mediane": 0.100464184959975,
+   "erreur_max": 1.31746260322236
+  },
+  "pos.kurtosis": {
+   "moyennes": [
+    1.703319465512722,
+    3.3599024877684704,
+    3.2022592137235577,
+    5.513076103712186,
+    4.589067301868649
+   ],
+   "ecarts_types": [
+    0.36572011647798963,
+    1.1810647233184222,
+    2.223470742355254,
+    3.2733739393070747,
+    1.5066171022357344
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 1.9726813866236805,
+   "ddl": 10,
+   "dprime": [
+    0.8397620789087759,
+    0.07991319587332105,
+    1.1714090808874513,
+    0.46840245369020966
+   ],
+   "monotone": false,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.5577799539351344,
+   "bruit_doublements": [
+    1.1908134757638074,
+    12.513577877491059,
+    0.8536727402201859,
+    2.1349162288150105
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "sortie.frobenius": {
+   "moyennes": [
+    502.0706906528898,
+    618.5217800224376,
+    655.4069891846965,
+    573.6851171628279,
+    486.1369497203245
+   ],
+   "ecarts_types": [
+    0.827715991844418,
+    2.5476883893462348,
+    0.35379064825013096,
+    14.768168276520038,
+    24.000880968124527
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 12.660506144738834,
+   "ddl": 10,
+   "dprime": [
+    9.197980557668297,
+    2.913407152966535,
+    6.454866107847415,
+    6.9150606177687965
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.7518020476792329,
+   "bruit_doublements": [
+    0.1087195166080566,
+    0.3432407306962792,
+    0.15492188115013936,
+    0.14461189211131725
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "sortie.spectrale": {
+   "moyennes": [
+    483.71517526333395,
+    596.409542281888,
+    637.1019844446124,
+    561.3119478813311,
+    478.3538880258407
+   ],
+   "ecarts_types": [
+    0.8693966747906787,
+    2.818504143064416,
+    0.37507287523755317,
+    14.609486941180018,
+    24.540306486501052
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 12.841372566671076,
+   "ddl": 10,
+   "dprime": [
+    8.775881739545875,
+    3.1688545715384775,
+    5.902019910238357,
+    6.460217505938771
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.7361331542137518,
+   "bruit_doublements": [
+    0.11394866404065138,
+    0.3155714399081749,
+    0.1694335185595154,
+    0.15479354976526974
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "sortie.rang_stable": {
+   "moyennes": [
+    1.07733434667666,
+    1.0755301793437828,
+    1.058289549731615,
+    1.0445830521252752,
+    1.0329433970141773
+   ],
+   "ecarts_types": [
+    0.0005923755334396838,
+    0.0013151602861125496,
+    0.0014468583799623336,
+    0.0006748173388769834,
+    0.003957608106628756
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.0020145468417962133,
+   "ddl": 10,
+   "dprime": [
+    0.8955698102649301,
+    8.558068372734269,
+    6.803762177164705,
+    5.777803161290518
+   ],
+   "monotone": true,
+   "separe_paires": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 6.451538556867288,
+   "bruit_doublements": [
+    1.116607536942516,
+    0.11684879770135606,
+    0.14697750655604552,
+    0.17307616270136866
+   ],
+   "erreurs": [
+    0.27460864789049566,
+    0.05313883098531136,
+    0.15422397076533656,
+    0.004214732875684746,
+    0.6503451235542457,
+    0.7011325097919183,
+    0.8853675397037186,
+    0.0070237621604398726,
+    0.06997795199132995,
+    0.4148339744833862,
+    0.24436412416929087,
+    0.07540084245025724,
+    0.1174303993416217,
+    0.08675832794131821,
+    0.052155757304600314
+   ],
+   "erreur_mediane": 0.1174303993416217,
+   "erreur_max": 0.8853675397037186
+  },
+  "sortie.rang_effectif": {
+   "moyennes": [
+    117.47465035919755,
+    110.88517699619406,
+    102.4998812047745,
+    86.00690222425514,
+    68.16490305958779
+   ],
+   "ecarts_types": [
+    0.2888877360788171,
+    0.5897507032375592,
+    0.13639897180135396,
+    1.2548987725347347,
+    3.7061145013414136
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 1.775382906411837,
+   "ddl": 10,
+   "dprime": [
+    3.7115786905492074,
+    4.723091430663139,
+    9.289815127178803,
+    10.04966258277612
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 2.7076517624065404,
+   "bruit_doublements": [
+    0.2694271315185368,
+    0.21172573401984646,
+    0.10764476863208439,
+    0.0995058283562551
+   ],
+   "erreurs": [
+    0.003103515641715404,
+    0.09882104393083324,
+    0.014182398016128417,
+    0.009996171873783766,
+    0.356655336895237,
+    0.06280962555582192,
+    0.006321513869686157,
+    0.016409090666957837,
+    0.10497782354025986,
+    0.2759149894652069,
+    0.06880202180482442,
+    0.13202015919964083,
+    0.011484289667418324,
+    0.10595171036182194,
+    0.014824301714728705
+   ],
+   "erreur_mediane": 0.06280962555582192,
+   "erreur_max": 0.356655336895237
+  },
+  "sortie.alpha_hill": {
+   "moyennes": [
+    2.258441998642666,
+    2.19382485135883,
+    2.151012798081774,
+    2.2272866810925787,
+    2.7599130353603685
+   ],
+   "ecarts_types": [
+    0.004435868605743649,
+    0.02624842396424943,
+    0.028181695078924464,
+    0.012420633924063833,
+    0.028791447401193677
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.02229835966589107,
+   "ddl": 10,
+   "dprime": [
+    2.897843081375993,
+    1.9199642448383165,
+    3.4206051096878523,
+    23.886346899432585
+   ],
+   "monotone": false,
+   "separe_paires": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 8.242802052653088,
+   "bruit_doublements": [
+    0.3450842478072231,
+    0.520843032722316,
+    0.29234593527554403,
+    0.041864919914721445
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "sortie.alpha_ks": {
+   "moyennes": [
+    2.3079017878987025,
+    2.1911423875397436,
+    2.1550107771256153,
+    2.190311841046093,
+    2.592482184673557
+   ],
+   "ecarts_types": [
+    0.019565502460794422,
+    0.01707782386990796,
+    0.014768812418376418,
+    0.004607129707838713,
+    0.046478995205321665
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.024795569823520106,
+   "ddl": 10,
+   "dprime": [
+    4.70888151351156,
+    1.4571800798001924,
+    1.4236843182765906,
+    16.219443492925123
+   ],
+   "monotone": false,
+   "separe_paires": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 3.4444365283741822,
+   "bruit_doublements": [
+    0.21236465541352487,
+    0.6862569793962043,
+    0.7024029043253969,
+    0.061654396492468885
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "sortie.kurtosis": {
+   "moyennes": [
+    1.0059861976159847,
+    4.369374701940811,
+    11.804988572286982,
+    23.47490312257516,
+    21.479040428063048
+   ],
+   "ecarts_types": [
+    0.08560037223837758,
+    0.5712658721322579,
+    1.1420111824513663,
+    3.1494091724327067,
+    8.890720949247596
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 4.256795949867169,
+   "ddl": 10,
+   "dprime": [
+    0.7901220880530527,
+    1.74676304852672,
+    2.7414784940895114,
+    0.4688650144422338
+   ],
+   "monotone": false,
+   "separe_paires": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "separe": false,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.5934083118693321,
+   "bruit_doublements": [
+    1.265627192455927,
+    0.5724874938495146,
+    0.3647666768701448,
+    2.132810018230107
+   ],
+   "erreurs": [],
+   "erreur_mediane": NaN,
+   "erreur_max": NaN
+  },
+  "emb.plancher_poids": {
+   "moyennes": [
+    0.28100401945599124,
+    0.22013373397276026,
+    0.12481783136937664,
+    0.04411134067868561,
+    0.005963955961313131
+   ],
+   "ecarts_types": [
+    0.00032338334865400704,
+    0.0006185612196663903,
+    0.0007880337462030019,
+    0.0001579160411760151,
+    3.040057043469692e-05
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.0004762464967976244,
+   "ddl": 10,
+   "dprime": [
+    127.81256322625954,
+    200.13985035964902,
+    169.46369418647157,
+    80.10008467019291
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 0.6266996189443141,
+   "bruit_doublements": [
+    0.007823957009842257,
+    0.004996506184065849,
+    0.005900968964477058,
+    0.012484381310175107
+   ],
+   "erreurs": [
+    0.0009557198542538003,
+    0.0004627066965845472,
+    0.011478704252816385,
+    0.0017217913004259344,
+    0.001306789334741154,
+    0.008380157272647182,
+    0.009464788383017009,
+    0.013891178277592786,
+    0.0032526464626343454,
+    0.00027022263531506496,
+    0.007466754374515716,
+    0.015511718371111982,
+    0.004951086784192427,
+    0.005157267417434497,
+    0.0010375192094969066
+   ],
+   "erreur_mediane": 0.004951086784192427,
+   "erreur_max": 0.015511718371111982
+  },
+  "emb.rho_poids": {
+   "moyennes": [
+    0.1299524639663985,
+    0.37408838400119954,
+    0.9414789322574338,
+    1.9816083562593911,
+    3.9825956347531712
+   ],
+   "ecarts_types": [
+    0.0011509319006845916,
+    0.0028096612152719463,
+    0.0063045966803512744,
+    0.0035774968132480547,
+    0.005093251529626752
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.004188232903728216,
+   "ddl": 10,
+   "dprime": [
+    58.29091305249045,
+    135.47253968401887,
+    248.34565028035362,
+    477.7640891729237
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 8.19620184612139,
+   "bruit_doublements": [
+    0.0171553325833052,
+    0.007381569743450863,
+    0.004026645922210094,
+    0.002093083223837814
+   ],
+   "erreurs": [
+    0.0008506172712223758,
+    0.0003461849267480943,
+    0.007144786947034021,
+    0.000741547711367474,
+    0.004168161818547844,
+    0.007439701686816846,
+    0.0072312109314047746,
+    0.01863501556922742,
+    0.005711596884829362,
+    0.0008579689899299581,
+    0.006622407679866882,
+    0.017547900296314367,
+    0.003063962812269949,
+    0.0022312059245592764,
+    0.0033199072439416
+   ],
+   "erreur_mediane": 0.004168161818547844,
+   "erreur_max": 0.01863501556922742
+  },
+  "emb.fraction_plancher": {
+   "moyennes": [
+    0.30275052894787463,
+    0.09766467026152244,
+    0.023054831499426286,
+    0.01037334765969583,
+    0.006937673690563836
+   ],
+   "ecarts_types": [
+    0.0006140417944967674,
+    0.0020759854517900284,
+    0.0009526696378160481,
+    0.00021917625593593265,
+    0.00015066314731082957
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.0010644322407154828,
+   "ddl": 10,
+   "dprime": [
+    192.6715960317953,
+    70.09355401706492,
+    11.913847922537842,
+    3.2277056610222803
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": true,
+   "rapport_variation_fin_debut": 0.016752368940202444,
+   "bruit_doublements": [
+    0.005190178628275735,
+    0.014266647112180113,
+    0.08393593795236089,
+    0.30981759336856
+   ],
+   "erreurs": [
+    0.00199025905729755,
+    0.017170970127658336,
+    0.12120451693851919,
+    0.06238185255198658,
+    0.028680688336521598,
+    0.005133337638017821,
+    0.016444169392627828,
+    0.006121362668558561,
+    0.029518384256860486,
+    0.07722772277227818,
+    0.003156514560433976,
+    0.03062032556093186,
+    0.015256710741610391,
+    0.04562737642585546,
+    0.04562737642585546
+   ],
+   "erreur_mediane": 0.028680688336521598,
+   "erreur_max": 0.12120451693851919
+  },
+  "emb.log10_front_ref": {
+   "moyennes": [
+    -5.154267303924406,
+    -5.512667341784099,
+    -5.911732440065645,
+    -6.39050522402054,
+    -7.217462785659452
+   ],
+   "ecarts_types": [
+    0.009330515242046393,
+    0.007781422238354992,
+    0.039560288385862785,
+    0.03553919681591187,
+    0.03133099730340323
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.028132868201632896,
+   "ddl": 10,
+   "dprime": [
+    12.739548463063972,
+    14.185012897418797,
+    17.018271316079527,
+    29.394712110829634
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 2.307359024227139,
+   "bruit_doublements": [
+    0.0784957177171012,
+    0.07049693977944615,
+    0.058760374742360635,
+    0.03401972423576072
+   ],
+   "erreurs": [
+    0.042141510386102254,
+    0.03513152882743498,
+    0.07207140426894654,
+    0.12312056734597121,
+    0.06455712298465244,
+    0.03550851336567007,
+    0.02529024902096566,
+    0.13619330899791748,
+    0.03338015858569676,
+    0.016203584225035428,
+    0.005613386304936796,
+    0.006406489875015353,
+    0.09426321670100535,
+    0.040034866300974414,
+    0.04618351355713912
+   ],
+   "erreur_mediane": 0.040034866300974414,
+   "erreur_max": 0.13619330899791748
+  },
+  "emb.log2_D_comptage": {
+   "moyennes": [
+    18.940648022466643,
+    20.624088915115397,
+    22.553696889903915,
+    24.39839557862358,
+    26.19660380051694
+   ],
+   "ecarts_types": [
+    0.003955007607504575,
+    0.026302636401997502,
+    0.07106775619316441,
+    0.0679842925509021,
+    0.14256081368944917
+   ],
+   "n": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_groupe": 0.07836267781367179,
+   "ddl": 10,
+   "dprime": [
+    21.482687162013335,
+    24.62406886319883,
+    23.540526436653064,
+    22.947253361722506
+   ],
+   "monotone": true,
+   "separe_paires": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "separe": true,
+   "sature": false,
+   "rapport_variation_fin_debut": 1.0681742553277453,
+   "bruit_doublements": [
+    0.04654911149887457,
+    0.04061067265347525,
+    0.04247993360263092,
+    0.0435782001547978
+   ],
+   "erreurs": [
+    0.001561707277449642,
+    0.026409269153173653,
+    0.06359209122296505,
+    0.037473484915611976,
+    0.05249936055075466,
+    0.004029495017935147,
+    0.008019732341445263,
+    0.018342405215850732,
+    0.062229682416127474,
+    0.142746869544208,
+    0.0024760617921018024,
+    0.015126879550813044,
+    0.04302901143395843,
+    0.02699815614154133,
+    0.08060328263650618
+   ],
+   "erreur_mediane": 0.02699815614154133,
+   "erreur_max": 0.142746869544208
+  }
+ }
+}

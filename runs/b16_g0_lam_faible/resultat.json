@@ -1,0 +1,23 @@
+{
+  "nom": "b16_g0_lam_faible",
+  "facteur": 16,
+  "graine": 16,
+  "pas": 16000,
+  "lot": 16,
+  "ctx": 256,
+  "tokens_D": 65536000,
+  "eta_pic": 0.002,
+  "lam": 0.01,
+  "chauffe": 800,
+  "rho": 0.16002000000000002,
+  "log_produit": -0.16002119354657784,
+  "somme_taux": 16.002000000000002,
+  "perte_eval": 4.851429761736654,
+  "perte_eval_erreur_type": 0.009061033417835214,
+  "n_eval_fenetres": 4096,
+  "perte_train_finale": 4.876814365386963,
+  "tokens_jamais_vus": 334,
+  "duree_s": 6947.4363646249985,
+  "tokens_par_s": 9433.119867595567,
+  "commit": "7d38e3f9263c36cdda8585fcf2721f99d8309984"
+}

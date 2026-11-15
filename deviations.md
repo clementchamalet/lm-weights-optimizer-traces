@@ -22,4 +22,15 @@
 
 ## Par rapport au préenregistrement
 
-Aucun à ce stade.
+**E8. Dernier run interrompu puis repris.** `b16_g2` (budget 16×, échelle 2) a été arrêté au pas 12 153 sur 16 000, dix secondes après un checkpoint, pour libérer la machine, puis repris depuis ce checkpoint environ une heure et demie plus tard. Sur CPU, un run repris est identique bit à bit à un run d'une traite (`tests/test_courbe_donnees.py::test_reprise_identique`) ; sur MPS ce n'est pas garanti, comme pour deux lancements à graine égale. Sa perte d'évaluation est proche de celles des deux autres graines du même budget (valeurs dans `rapports/etape-0-tableaux.md`) ; rien ne le distingue, mais rien ne prouve non plus que l'interruption soit sans effet. Le contrôle périodique lancé pendant les runs (`scripts/controle.sh`) ne fait que lire les fichiers.
+
+**E9. Choix d'analyse que le préenregistrement ne fixait pas.**
+- Courbe d'étalonnage (A5) : hors de l'intervalle couvert par les moyennes, l'estimation prolonge linéairement le dernier segment. Pour une statistique qui plafonne, cela produit de grandes erreurs maximales ; elles sont rapportées telles quelles.
+- Le front de maturation et l'estimateur par comptage entrent dans le tableau de séparation sous forme logarithmique (log₁₀ de la fréquence, log₂ de D̂).
+- Le plancher « poids seuls » et le ρ̂ qui s'en déduit sont deux lignes du tableau pour une même information ; le rapport le dit. Le nombre de statistiques « qui séparent » compte les deux.
+- La règle de saturation est appliquée à toutes les statistiques, y compris les non monotones, pour lesquelles elle n'a pas de sens clair ; le rapport le dit.
+- L'écart de perte du contrôle à λ faible est donné en différence appariée avec le run de même graine, en plus de l'écart à la moyenne des trois graines.
+
+**E10. Critère 8 (tests au commit des runs).** Constaté à la main : `uv run pytest` passait au commit `7d38e3f`, celui qu'enregistrent les 17 runs, et `src/` et `tests/` n'ont pas changé depuis. Ce n'est pas enregistré par un script.
+
+**E11. Débit.** La section 8 prévoyait une mesure du débit soutenu ; elle vient des deux pilotes (27 min au total), pas d'un banc dédié. L'estimation de 13 h s'est vérifiée (`rapports/etape-0.md`, section 2).

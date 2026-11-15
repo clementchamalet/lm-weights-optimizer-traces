@@ -2,15 +2,15 @@
   "torch": "2.15.0",
   "pas": 300,
   "meme_graine": {
-    "ecart_max_abs_poids": 1.8775463104248047e-06,
-    "ecart_relatif_norme": 1.0748157365014777e-05,
-    "ecart_perte_eval": 1.862645149230957e-08,
+    "ecart_max_abs_poids": 2.4139881134033203e-06,
+    "ecart_relatif_norme": 2.4272627342725173e-05,
+    "ecart_perte_eval": 2.60770320892334e-08,
     "bit_a_bit": false
   },
   "graines_differentes": {
     "ecart_max_abs_poids": 0.5424315929412842,
-    "ecart_relatif_norme": 1.592712163925171,
-    "ecart_perte_eval": 0.0019342117011547089,
+    "ecart_relatif_norme": 1.5927057266235352,
+    "ecart_perte_eval": 0.0019341930747032166,
     "bit_a_bit": false
   }
 }

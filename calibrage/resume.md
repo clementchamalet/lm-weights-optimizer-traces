@@ -13,4 +13,4 @@ Règle du préenregistrement (section 8, point 3) : on garde la perte la plus ba
 
 Débit moyen sur les pilotes : 9433 tokens/s. À ce débit, 110 unités de 4 096 000 tokens demandent 13.3 h.
 
-Non-déterminisme MPS sur le mini-modèle des tests (300 pas, `tests/test_apprentissage.py`) : écart relatif de norme entre deux lancements à graine égale 6.0e-05, contre 1.59 entre deux graines.
+Non-déterminisme MPS sur le mini-modèle des tests (300 pas, `tests/test_apprentissage.py`) : écart relatif de norme entre deux lancements à graine égale 2.4e-05, contre 1.59 entre deux graines.

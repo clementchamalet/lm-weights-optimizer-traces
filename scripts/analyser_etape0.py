@@ -152,13 +152,25 @@ budgets_D: dict[int, int] = {}
 
 
 def maj(s: str) -> str:
-    return s[0].upper() + s[1:]
+    return s if s[0] == "α" else s[0].upper() + s[1:]
+
+
+NOMS_EMB = {"emb.plancher_poids": "plancher des lignes d'embedding (poids seuls)", "emb.rho_poids": "ρ̂ lu sur le plancher (poids seuls)",
+            "emb.fraction_plancher": "fraction des lignes au plancher", "emb.log10_front_ref": "front de maturation (log₁₀ de la fréquence de référence)",
+            "emb.log2_D_comptage": "log₂ de D̂ par comptage du plancher"}
+
+
+def nom_lisible(k: str) -> str:
+    if k in NOMS_EMB:
+        return NOMS_EMB[k]
+    t, s = k.rsplit(".", 1)
+    return f"{NOMS_STATS[s]}, {NOMS_TYPES[t]}"
 
 
 def fmt(x, f=".3g"):
     if x is None or (isinstance(x, float) and not math.isfinite(x)):
         return "—" if x is None or math.isnan(x) else "∞"
-    return format(x, f).replace(".", ",")
+    return format(x, f).replace(".", ",").replace("%", " %")
 
 
 # --- figures -----------------------------------------------------------------
@@ -319,7 +331,8 @@ def main() -> None:
         rapports = {k: abs(cles[k](dup) - cles[k](orig)) / tabs[k]["s_groupe"] for k in primaires if tabs[k]["s_groupe"] > 0}
         V["doublon"] = {"nom": dup["nom"], "original": orig["nom"], "ecart_perte": abs(dup["res"]["perte_eval"] - orig["res"]["perte_eval"]),
                         "ecart_sur_s_mediane": float(np.median(list(rapports.values()))), "ecart_sur_s_max": float(np.max(list(rapports.values()))),
-                        "stat_max": max(rapports, key=rapports.get),
+                        "stat_max": max(rapports, key=rapports.get), "stat_max_nom": nom_lisible(max(rapports, key=rapports.get)),
+                        "n_stats": len(rapports), "n_sup_demi_s": sum(1 for x in rapports.values() if x > 0.5),
                         "expositions_identiques": bool(all(np.array_equal(dup["expo"][k], orig["expo"][k]) for k in dup["expo"]))}
     # --- contrôle à λ faible
     controles = [r for r in tous.values() if r["role"] == "controle"]
@@ -329,7 +342,15 @@ def main() -> None:
         V["controle"] = {"nom": c["nom"], "lam": c["res"]["lam"], "rho": c["res"]["rho"], "perte": c["res"]["perte_eval"],
                          "perte_recette": float(np.mean([r["res"]["perte_eval"] for r in memes])),
                          "ecart": float(np.mean([r["res"]["perte_eval"] for r in memes]) - c["res"]["perte_eval"]),
-                         "frobenius_emb": c["stats"]["emb.frobenius"], "plancher_poids": c["emb"]["plancher_poids"]}
+                         "frobenius_emb": c["stats"]["emb.frobenius"], "plancher_poids": c["emb"]["plancher_poids"],
+                         "rho_exact": c["emb"]["rho_exact"], "rho_poids": c["emb"]["rho_poids"]}
+        jumeau = next((r for r in memes if r["res"]["graine"] == c["res"]["graine"]), None)
+        if jumeau is not None:
+            diff = jumeau["eval"] - c["eval"]
+            V["controle"].update({"jumeau": jumeau["nom"], "perte_jumeau": jumeau["res"]["perte_eval"], "ecart_apparie": float(diff.mean()),
+                                  "ecart_apparie_erreur_type": float(diff.std(ddof=1) / math.sqrt(len(diff))),
+                                  "ecart_en_doublements": float(diff.mean() / (tab_perte["moyennes"][-2] - tab_perte["moyennes"][-1])),
+                                  "frobenius_emb_jumeau": jumeau["stats"]["emb.frobenius"]})
 
     # --- critères de chaîne cassée (§7)
     p_eval = c_eval / c_eval.sum()
@@ -414,8 +435,9 @@ def main() -> None:
                       (axes[1], "Fréquences du texte de référence", "expositions attendues f_réf · D")):
         ax.set_xscale("log"); ax.set_yscale("log"); ax.set_title(t); ax.set_xlabel(xl)
     axes[0].set_ylabel("norme de la ligne d'embedding (médiane par classe)")
-    axes[1].legend(fontsize=7.5, title="budget (pointillé : plancher)", title_fontsize=7.5, loc="lower right")
-    fig.tight_layout(); fig.savefig(FIG / f"{a.sorties}-lignes.png"); plt.close(fig)
+    fig.legend(*axes[1].get_legend_handles_labels(), fontsize=7.5, ncol=len(budgets), loc="lower center",
+               title="budget (pointillé : plancher des lignes jamais vues)", title_fontsize=7.5)
+    fig.tight_layout(rect=(0, 0.11, 1, 1)); fig.savefig(FIG / f"{a.sorties}-lignes.png"); plt.close(fig)
 
     # plancher contre exp(−ρ)
     fig, ax = plt.subplots(figsize=(5.2, 3.8))
@@ -468,6 +490,59 @@ def main() -> None:
     T.append("| 8. tests du dépôt | voir rapport | `uv run pytest` au commit des runs |")
     (RAPPORTS / f"{a.sorties}-tableaux.md").write_text("\n".join(T) + "\n")
 
+    import time as _time
+    V["date_analyse"] = _time.strftime("%Y-%m-%d")
+    V["commits_des_runs"] = sorted({r["res"]["commit"] for r in tous.values()})
+    V["commit_court"] = ", ".join(c[:7] + c[40:] for c in V["commits_des_runs"])
+    V["n_runs"] = len(tous)
+    for cle_m in ("meilleure", "meilleure_invariante"):
+        if cle_m in V:
+            V[cle_m]["nom"] = nom_lisible(V[cle_m]["cle"])
+    V["graines_min"] = min(V["graines_par_budget"].values())
+    V["ddl"] = tabs["emb.frobenius"]["ddl"]
+    V["parametres_vocabulaire"] = 2 * cfg["modele"]["vocab"] * d
+    V["parametres_corps_M"] = (V["parametres"] - V["parametres_vocabulaire"]) / 1e6
+    V["parametres_M"] = V["parametres"] / 1e6
+    V["tokens_par_parametre_min"] = budgets_D[budgets[0]] / V["parametres"]
+    V["tokens_par_parametre_max"] = budgets_D[budgets[-1]] / V["parametres"]
+    V["fenetre_oubli_pas"] = 1.0 / (V["eta_pic"] * V["lam"])
+    V["rho_poids_erreur_relative_max_rho_ge_2"] = max(abs(r["emb"]["rho_poids"] / r["res"]["rho"] - 1) for r in echelle if r["res"]["rho"] >= 2)
+    V["rho_poids_erreur_relative_max_rho_lt_1"] = max(abs(r["emb"]["rho_poids"] / r["res"]["rho"] - 1) for r in echelle if r["res"]["rho"] < 1)
+    V["front_desaccord_max"] = max(abs(E[b]["front_ref_fois_D"] / E[b]["front_exact"] - 1) for b in budgets)
+    V["sigma_init"] = sigma
+    V["n_primaires"] = len(primaires)
+    V["n_plus_precises_que_perte"] = sum(1 for k in separent if tabs[k]["erreur_mediane"] < V["perte"]["erreur_mediane"])
+    V["n_paires_toutes_sans_monotonie"] = sum(1 for k in tabs if all(tabs[k]["separe_paires"]) and not tabs[k]["monotone"])
+    V["liste_paires_toutes_sans_monotonie"] = " ; ".join(nom_lisible(k) for k in tabs if all(tabs[k]["separe_paires"]) and not tabs[k]["monotone"])
+    normes = [k for k in tabs if k.split(".")[-1] in ("frobenius", "spectrale")]
+    V["n_normes"] = len(normes)
+    V["n_normes_monotones"] = sum(1 for k in normes if tabs[k]["monotone"])
+    V["n_normes_separent"] = sum(1 for k in normes if tabs[k]["separe"])
+    V["liste_normes_separent"] = " ; ".join(nom_lisible(k) for k in normes if tabs[k]["separe"])
+    V["liste_normes_maximum"] = " ; ".join(f"{nom_lisible(k)} (maximum à {budgets[int(np.argmax(tabs[k]['moyennes']))]}×)" for k in normes
+                                           if not tabs[k]["monotone"] and 0 < int(np.argmax(tabs[k]["moyennes"])) < len(budgets) - 1)
+    V["n_normes_maximum_interieur"] = sum(1 for k in normes if not tabs[k]["monotone"] and 0 < int(np.argmax(tabs[k]["moyennes"])) < len(budgets) - 1)
+    V["liste_saturent"] = " ; ".join(nom_lisible(k) for k in V["saturent"])
+    V["n_separent_dont_embeddings"] = sum(1 for k in separent if k in NOMS_EMB)
+    V["bruit_perte_doublements_max"] = float(max(tab_perte["bruit_doublements"]))
+    V["tableau_budgets"] = "\n".join(
+        ["| Budget | Pas | D (tokens) | ρ | Modèles | Perte d'évaluation (nats/token) | Écart-type entre graines |", "|---|---|---|---|---|---|---|"]
+        + [f"| {b}× | {V[f'pas_{b}']} | {budgets_D[b]} | {fmt(rho_b[b], '.4f')} | {V['graines_par_budget'][b]} | {fmt(tab_perte['moyennes'][i], '.3f')} | {fmt(tab_perte['ecarts_types'][i], '.3f')} |"
+           for i, b in enumerate(budgets)])
+    V["tableau_separent"] = "\n".join(
+        ["| Statistique | Invariante à l'échelle | d′ minimal sur les 4 paires | Bruit maximal (doublements) | Sature à grand ρ | Erreur médiane (doublements) | Erreur maximale |", "|---|---|---|---|---|---|---|"]
+        + [f"| {nom_lisible(k)} | {'oui' if k.split('.')[-1] in stats.INVARIANTES_ECHELLE else ('—' if k in NOMS_EMB else 'non')} | {fmt(min(tabs[k]['dprime']), '.3g')} | "
+           f"{fmt(max(tabs[k]['bruit_doublements']), '.2g')} | {'oui' if tabs[k]['sature'] else 'non'} | {fmt(tabs[k]['erreur_mediane'], '.3f')} | {fmt(tabs[k]['erreur_max'], '.3f')} |" for k in separent]
+        + [f"| *perte d'évaluation (repère, demande des données)* | — | {fmt(min(tab_perte['dprime']), '.3g')} | {fmt(max(tab_perte['bruit_doublements']), '.2g')} | non | "
+           f"{fmt(V['perte']['erreur_mediane'], '.3f')} | {fmt(V['perte']['erreur_max'], '.3f')} |"])
+    V["tableau_plancher"] = "\n".join(
+        ["| Budget | ρ journalisé | ρ̂ exact | ρ̂ référence | ρ̂ poids seuls | Lignes jamais vues | Lignes comptées au plancher | dont vues en réalité | log₂(D̂/D) par comptage |", "|---|---|---|---|---|---|---|---|---|"]
+        + [f"| {b}× | {fmt(rho_b[b], '.4f')} | {fmt(E[b]['rho_exact'], '.4f')} | {fmt(E[b]['rho_ref'], '.4f')} | {fmt(E[b]['rho_poids'], '.4f')} | {fmt(E[b]['jamais_vus'], '.0f')} | "
+           f"{fmt(E[b]['n_plancher'], '.0f')} | {fmt(E[b]['plancher_faux_positifs'], '.0f')} | {fmt(E[b]['log2_erreur_D_comptage'], '+.2f')} |" for b in budgets])
+    V["tableau_front"] = "\n".join(
+        ["| Budget | Front, comptes exacts (expositions) | Front, fréquences de référence × D (expositions attendues) |", "|---|---|---|"]
+        + [f"| {b}× | {fmt(E[b]['front_exact'], '.3g')} ± {fmt(E[b]['front_exact_sd'], '.2g')} | {fmt(E[b]['front_ref_fois_D'], '.3g')} ± {fmt(E[b]['front_ref_fois_D_sd'], '.2g')} |" for b in budgets])
+    V["tableau_criteres"] = "\n".join(["| Critère | Cassé | Mesure |", "|---|---|---|"] + [f"| {c['critere']} | {'OUI' if c['casse'] else 'non'} | {c['detail'].replace('.', ',')} |" for c in V["criteres"]])
     V["tabs"] = {k: {kk: vv for kk, vv in tb.items() if kk != "valeurs"} for k, tb in tabs.items()}
     (RAPPORTS / f"{a.sorties}-valeurs.json").write_text(json.dumps(V, indent=1, ensure_ascii=False, default=float))
 
@@ -477,9 +552,12 @@ def main() -> None:
         def remplacer(m):
             chemin, _, f = m.group(1).partition("|")
             v = V
-            for p in chemin.strip().split("."):
+            for p in re.split(r"(?<!\\)\.", chemin.strip()):
+                p = p.replace("\\.", ".")
                 v = v[int(p)] if isinstance(v, list) else v[p]
-            return fmt(v, f.strip() or ".3g") if isinstance(v, (int, float)) and not isinstance(v, bool) else str(v)
+            if isinstance(v, bool):
+                return "oui" if v else "non"
+            return fmt(v, f.strip() or ".3g") if isinstance(v, (int, float)) else str(v)
         texte = re.sub(r"\{\{(.+?)\}\}", remplacer, gabarit.read_text())
         (RAPPORTS / f"{a.sorties}.md").write_text(texte)
     print(json.dumps({k: V[k] for k in ("decision", "n_stats", "n_separent", "n_separent_et_precises", "n_saturent", "chaine_cassee", "runs_manquants")}, ensure_ascii=False, indent=1))
