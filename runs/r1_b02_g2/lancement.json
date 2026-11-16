@@ -1,0 +1,27 @@
+[
+  {
+    "date": "2026-11-16 14:54:34",
+    "commit": "338bfdd38835b31515d1c7b08b121f44afa40af5",
+    "branche": "etape-1",
+    "arbre_propre": false,
+    "arbre_propre_hors_sorties_de_runs": true,
+    "suivis_modifies": [],
+    "non_suivis": [
+      "runs/r025_b16_g1/",
+      "runs/r1_b01_g2/",
+      "runs/r4_b01_g2/",
+      "runs/r4_b02_g2/",
+      "runs/r4_b04_g2/",
+      "runs/r4_b08_g2/"
+    ],
+    "empreintes": {
+      "src": "6aaf8f7387da32044c6ab11bee8a3af0fdc7b20d",
+      "configs/etape0.yaml": "953128a176e5988eb4d577c07f9b9a25bf3b9da1",
+      "uv.lock": "29efc35589dd2b2144f3fa832aeb144e1c578d82",
+      "pyproject.toml": "fae52281d14da02d4b948b436cc441ee02b17f68"
+    },
+    "enregistrement_tests": "verifications/tests/2026-11-15_131852_37d4366.json",
+    "commit_des_tests": "37d436682463f346b5d89f543a76e6fd60ce36ec",
+    "reprise": false
+  }
+]

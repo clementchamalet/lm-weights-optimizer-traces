@@ -1,0 +1,12 @@
+2026-11-16 12:47:41 début : 1000 pas, lot 16, ctx 256, D = 4096000 tokens, eta_pic 0.002, lambda 0.9985029940119762, 30519040 paramètres, mps
+2026-11-16 12:48:25 pas 100/1000 taux 1.987e-03 perte 7.7903 9264 tok/s reste 6.6 min
+2026-11-16 12:49:12 pas 200/1000 taux 1.881e-03 perte 6.7138 9008 tok/s reste 6.1 min
+2026-11-16 12:49:58 pas 300/1000 taux 1.680e-03 perte 6.5445 8990 tok/s reste 5.3 min
+2026-11-16 12:50:43 pas 400/1000 taux 1.405e-03 perte 6.4488 8989 tok/s reste 4.6 min
+2026-11-16 12:51:29 pas 500/1000 taux 1.086e-03 perte 6.3385 8974 tok/s reste 3.8 min
+2026-11-16 12:52:16 pas 600/1000 taux 7.577e-04 perte 6.3243 8938 tok/s reste 3.1 min
+2026-11-16 12:53:01 pas 700/1000 taux 4.558e-04 perte 6.2383 8946 tok/s reste 2.3 min
+2026-11-16 12:53:47 pas 800/1000 taux 2.129e-04 perte 6.2095 8948 tok/s reste 1.5 min
+2026-11-16 12:54:33 pas 900/1000 taux 5.526e-05 perte 6.1536 8951 tok/s reste 0.8 min
+2026-11-16 12:55:19 pas 1000/1000 taux 5.468e-09 perte 6.1863 8943 tok/s reste 0.0 min
+2026-11-16 12:55:56 fin : perte d'évaluation 6.1219, rho 1.0005, 7.6 min
