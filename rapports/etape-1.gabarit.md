@@ -8,12 +8,22 @@ Analyse du {{date_analyse}}. Tous les chiffres de ce document sont injectés par
 
 Règle : préenregistrement, section 6. Un estimateur qui n'utilise que les poids « survit » s'il estime D à recette non vue (étalonné sur deux niveaux de ρ, testé sur le troisième) avec une erreur médiane d'au plus 0,5 doublement dans chacune des trois rotations et une erreur maximale inférieure à 2.
 
-- Estimateurs qui survivent : {{n_survivants}}, dont {{n_stats_survivent}} statistiques seules. Parmi eux, {{n_survivants_battent}} battent l'inversion de la perte et {{n_survivants_completent}} la complètent.
+- Estimateurs qui survivent : {{n_survivants}} ({{liste_survivants}}), dont statistiques seules : {{n_stats_survivent}}. Parmi les survivants, nombre qui battent l'inversion de la perte : {{n_survivants_battent}} ; qui la complètent : {{n_survivants_completent}}.
 - Inversion de la perte, même protocole : erreur médiane {{est.perte.mediane|.3f}} doublement, maximale {{est.perte.max|.3f}}. Estimateur qui ne sait rien : {{est.ne_sait_rien.mediane|.3f}} et {{est.ne_sait_rien.max|.3f}}.
 - Estimateur à plusieurs statistiques : médiane {{est.multi.mediane|.3f}}, maximum {{est.multi.max|.3f}}, survit : {{est.multi.survit}}.
 - Estimateur composé (ρ̂ lu sur le plancher, λ̂ lu sur une statistique) : médiane {{est.compose_poids.mediane|.3f}}, maximum {{est.compose_poids.max|.3f}}, survit : {{est.compose_poids.survit}}.
 - Classement des {{n_stats_retenues}} statistiques : {{n_classe.horloge de durée}} horloges de durée, {{n_classe.mesure de ρ}} mesures de ρ, {{n_classe.mesure de la recette}} mesures de la recette (λ), {{n_classe.mixte}} mixtes, {{n_classe.insensible}} insensibles.
 - Chaîne de mesure cassée : {{chaine_cassee}}. Tous les niveaux sains : {{tous_niveaux_sains}}.
+
+« Résultat positif » est l'étiquette de la règle préenregistrée. Ce qu'elle recouvre ici, et ce qu'elle ne recouvre pas :
+
+- **Un seul estimateur survit, et il repose sur des normes.** C'est l'estimateur à plusieurs statistiques. Dans deux rotations sur trois il ne retient qu'une statistique, la norme de Frobenius d'une matrice d'attention (Q ou K ; section 6). Aucune statistique seule ne survit.
+- **La marge est faible quand le niveau ρ = 4 est absent de l'étalonnage** : médiane {{est.multi.par_rotation.r4.mediane|.3f}} pour un seuil de 0,5 (contre {{est.multi.par_rotation.r025.mediane|.3f}} et {{est.multi.par_rotation.r1.mediane|.3f}} dans les deux autres rotations).
+- **Le maximum est un minorant.** Les estimations sont bornées à [0,5× ; 32×] (préenregistrement, 5.3). {{est.multi.n_bornes}} estimations sur {{n_estimations}} de cet estimateur sont à une borne ({{est.perte.n_bornes}} pour la perte) : leur erreur réelle est au moins celle affichée. Le critère sur les médianes n'en dépend pas.
+- **La perte battue est l'inversion de la perte à recette non vue, pour une seule taille de modèle.** Elle est biaisée par la recette (section 6, erreurs signées). La barre complète de P3, perte(N, D), n'est pas testée.
+- **L'estimateur motivé par la théorie échoue.** Le composé (ρ̂ du plancher divisé par λ̂) ne survit dans aucune variante : la lecture de λ ne se transporte pas à un niveau non vu.
+- **P1 n'est pas réfutée par la règle, mais elle est fragilisée.** La règle demande qu'une norme classée « horloge de durée » survive seule. La norme de Frobenius de Q est classée horloge de durée (dominante, non pure) et ne survit pas seule ; ce sont pourtant les normes de Frobenius de Q et de K que retient l'estimateur qui survit.
+- **« Recette non vue » veut dire ici : un λ non vu.** Tout le reste est commun à l'étalonnage et au test (section 8).
 
 ## 2. Ce qui a été entraîné
 
@@ -63,6 +73,8 @@ Tableau complet : [etape-1-tableaux.md](etape-1-tableaux.md). Carte des R² : [f
 
 **Hors grille.** Les modèles de l'étape 0 aux budgets {{liste_hors_grille_budgets}} (λ = 0,25) ne sont pas dans la grille. Sur les {{n_classees_une_variable}} statistiques classées sur une variable, {{n_confirmees_hors_grille}} sont confirmées : le modèle retenu y a la plus petite erreur des trois. Ces points sont à des niveaux de D et de λ de la grille, pas de ρ : le test est plus dur pour le modèle « ρ seul », qui doit interpoler.
 
+**Horloges « pures ».** Les deux statistiques classées horloges pures ont aussi la plus faible erreur du modèle constant parmi les statistiques classées (colonne « E constante ») : leur variation sur toute la grille ne dépasse que de peu leur bruit de graine. Elles suivent D sans le mesurer finement ; aucune ne survit comme estimateur (section 6).
+
 **Statistiques mixtes.** {{n_mixtes_M2_R2_090}} des {{n_classe.mixte}} sont décrites à R² ≥ 0,9 par le modèle quadratique à deux variables ; {{n_mixtes_M2_adequat}} le sont au bruit de graine près.
 
 ## 6. Estimer D à recette non vue
@@ -85,6 +97,19 @@ Variantes et diagnostics, hors décision :
 
 L'estimateur composé suppose connus η_pic, la forme de la courbe, la taille de lot et σ_init.
 
+Erreur signée moyenne, log₂(D̂/D), par niveau de test et par budget (ajout après résultats, `deviations.md`, E19) :
+
+{{tableau_erreurs_signees}}
+
+La colonne « Aux bornes » des tableaux ci-dessus compte les estimations ramenées à 0,5× ou 32× (même ajout).
+
+Lecture, sans aller au-delà des tableaux :
+
+- L'inversion de la perte se trompe dans un sens qui dépend du niveau : elle surestime D quand le niveau de test est plus faible que ceux de l'étalonnage, et le sous-estime quand il est plus fort. À budget égal, un ρ plus élevé donne une perte plus haute (section 2) ; l'inversion lit cette différence comme une différence de durée.
+- L'estimateur à plusieurs statistiques a des erreurs plus petites dans les trois rotations. Sa plus grande erreur systématique est au niveau ρ = 4, aux deux bouts de la plage de budgets.
+- La sélection groupée (exploratoire, E16) ne fait pas mieux : elle ne survit pas et ne bat pas la perte.
+- Diagnostic du composé : avec le vrai λ, ρ̂ lu sur les poids donne D à peu de chose près aux niveaux ρ = 1 et ρ = 4, pas au niveau ρ = 0,25. Avec le vrai ρ et λ̂ lu sur une statistique, l'erreur reste proche de celle du composé. Dans ces données, c'est la lecture de λ qui limite le composé.
+
 ## 7. Erreurs des poids et erreurs de la perte
 
 {{tableau_correlation}}
@@ -92,6 +117,8 @@ L'estimateur composé suppose connus η_pic, la forme de la courbe, la taille de
 Sont listés : l'estimateur à plusieurs statistiques, l'estimateur composé, et au plus six statistiques seules parmi celles qui survivent.
 
 La combinaison est la moyenne des deux log₂ D̂, à poids égaux.
+
+Les erreurs de l'estimateur à plusieurs statistiques et celles de la perte sont corrélées positivement, et leur combinaison a une erreur médiane plus grande que l'estimateur par les poids seul : il bat la perte, il ne la complète pas au sens du préenregistrement.
 
 ![Erreurs signées](figures/etape-1-erreurs-croisees.png)
 
@@ -103,12 +130,23 @@ La combinaison est la moyenne des deux log₂ D̂, à poids égaux.
 - **Trois niveaux de ρ.** Le modèle « ρ seul » est saturé (trois niveaux, trois moyennes) : il ne peut être mis en défaut que hors grille.
 - **{{n_echelles}} graines par cellule, appariées entre niveaux.** s repose sur {{ddl_s}} degrés de liberté nominaux, non indépendants.
 - **67 statistiques testées une à une.** Une statistique seule qui survit est à confirmer par des graines nouvelles.
+- **Estimations bornées.** Les bornes [0,5× ; 32×] plafonnent l'erreur des budgets extrêmes du côté extérieur de la plage : le critère « maximum < 2 » ne peut pas échouer de ce côté.
+- **L'estimateur qui survit n'est pas stable d'une rotation à l'autre** : les statistiques retenues changent (section 6). Sa survie est celle d'une procédure de sélection fixée d'avance, pas celle d'une statistique identifiée ; elle est à confirmer par des graines nouvelles et par une recette qui change autre chose que λ.
 - Le texte de référence a la distribution du corpus d'entraînement.
 - L'inversion de la perte est celle d'une seule taille de modèle : la barre de P3 complète, perte(N, D), n'est pas testée.
 
 ## 9. Écarts au préenregistrement
 
-Détail dans `deviations.md` (E12 à E16 et suivants).
+Détail dans `deviations.md`. Aucun écart ne change une règle de décision.
+
+- **E12.** P1 réécrite comme comparaison de modèles, avant tout entraînement.
+- **E13.** Corrections de littérature dans des documents déjà commités.
+- **E14.** Trois défauts de l'étape 0 corrigés (test qui écrivait dans un fichier suivi, enregistrement des tests, état de l'arbre git).
+- **E15.** Entraînements lancés depuis un worktree git.
+- **E16.** Limite de l'estimateur à plusieurs statistiques constatée sur données synthétiques avant tout résultat ; variante exploratoire ajoutée, hors décision.
+- **E17.** Chaîne interrompue une fois puis relancée détachée ; un run repris à son checkpoint ; une mise en veille pendant un run.
+- **E18.** Plafond de temps d'entraînement relevé avant la fin de l'échelle 0.
+- **E19.** Ajouts au script d'analyse après lecture des résultats : compte des estimations aux bornes, tableau des erreurs signées. Ils décrivent ; ils n'entrent pas dans la décision.
 
 ## 10. Régénérer ce rapport
 

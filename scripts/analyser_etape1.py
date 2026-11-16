@@ -199,7 +199,7 @@ def main() -> None:
                 3: "3. ρ journalisé = ρ cible du niveau", 4: "4. appariement : mêmes expositions et même initialisation que le modèle de l'étape 0",
                 5: f"5. code d'entraînement identique à {COMMIT_ETAPE0}, testé, versions identiques", 6: "6. trace de lancement présente"}
     details = {1: f"écart médian relatif max {ecart_chaine:.1e}", 2: "vérifié sur tous les runs", 3: f"écart relatif max {ecart_rho:.1e}",
-               4: "comptes d'exposition et normes initiales identiques", 5: "empreintes git de src, de la recette et de uv.lock ; enregistrement de tests réussi",
+               4: "comptes d'exposition et normes initiales identiques", 5: "empreintes git de src, de la recette et des dépendances ; enregistrement de tests réussi",
                6: f"{n_lanc} lancements tracés"}
     V["criteres"] = [{"critere": libelles[i], "casse": bool(pb[i]), "detail": details[i] if not pb[i] else "en défaut : " + ", ".join(pb[i])} for i in range(1, 7)]
     V["chaine_cassee"] = any(pb[i] for i in pb)
@@ -299,10 +299,14 @@ def main() -> None:
     V["meilleure_stat"] = ({"cle": etal[0], "nom": nom_lisible(etal[0]), "mediane": R[f"stat:{etal[0]}"]["mediane"], "max": R[f"stat:{etal[0]}"]["max"],
                             "survit": R[f"stat:{etal[0]}"]["survit"], "classe": A2[etal[0]]["classe"]} if etal else None)
 
+    def aux_bornes(e: str) -> int:
+        """Ajout après résultats (deviations.md, E19) : estimations ramenées à une borne de [0,5× ; 32×]."""
+        return int(np.sum((U[e] <= G.BORNES_U[0]) | (U[e] >= G.BORNES_U[1])))
+
     def fiche(e: str) -> dict:
         r = R[e]
         out = {"nom": nom_est(e), "etalonnable": r["etalonnable"], "mediane": r["mediane"], "max": r["max"], "survit": r["survit"],
-               "par_rotation": {n: r["par_rotation"][n] for n in niveaux}}
+               "par_rotation": {n: r["par_rotation"][n] for n in niveaux}, "n_bornes": aux_bornes(e)}
         if e in C and C[e]["defini"]:
             out.update({"difference_moyenne": C[e]["difference_moyenne"], "ic95": list(C[e]["ic95"]), "bat": C[e]["bat"],
                         "mediane_combinaison": K[e]["mediane_combinaison"], "complete": K[e]["complete"], "ic95_combinaison": list(K[e]["ic95"])})
@@ -377,15 +381,23 @@ def main() -> None:
         cmp = "—"
         if e in C and C[e]["defini"]:
             cmp = f"{fmt(C[e]['difference_moyenne'], '+.3f')} [{fmt(C[e]['ic95'][0], '+.3f')} ; {fmt(C[e]['ic95'][1], '+.3f')}]"
-        return (f"| {nom_est(e)} | {rot} | {fmt(r['mediane'], '.3f')} | {fmt(r['max'], '.3f')} | {ouinon(r['survit']) if e not in ('perte', 'ne_sait_rien') else '—'} | {cmp} | "
+        return (f"| {nom_est(e)} | {rot} | {fmt(r['mediane'], '.3f')} | {fmt(r['max'], '.3f')} | {aux_bornes(e)} | {ouinon(r['survit']) if e not in ('perte', 'ne_sait_rien') else '—'} | {cmp} | "
                 f"{ouinon(C[e]['bat']) if e in C and C[e]['defini'] else '—'} | {fmt(K[e]['mediane_combinaison'], '.3f') if e in K and K[e]['defini'] else '—'} | {ouinon(K[e]['complete']) if e in K and K[e]['defini'] else '—'} |")
 
-    entete_est = ["| Estimateur | " + " | ".join(f"Médiane, test {n}" for n in niveaux) + " | Médiane, ensemble | Maximum | Survit | Écart à la perte, moyenne [IC 95 %] | Bat la perte | Médiane combinée à la perte | Complète la perte |",
-                  "|---|" + "---|" * (len(niveaux) + 7)]
+    entete_est = ["| Estimateur | " + " | ".join(f"Médiane, test {n}" for n in niveaux) + " | Médiane, ensemble | Maximum | Aux bornes | Survit | Écart à la perte, moyenne [IC 95 %] | Bat la perte | Médiane combinée à la perte | Complète la perte |",
+                  "|---|" + "---|" * (len(niveaux) + 8)]
     meilleures = [f"stat:{k}" for k in etal[:8]]
     V["tableau_estimateurs"] = "\n".join(entete_est + [ligne_est(e) for e in ["perte", "ne_sait_rien", "multi", "compose_poids"]]
                                          + [ligne_est(e) for e in meilleures])
     V["tableau_estimateurs_annexes"] = "\n".join(entete_est + [ligne_est(e) for e in ["compose_ref", "compose_vrai_lambda", "compose_vrai_rho", "multi_groupe"]])
+    # ajout après résultats (deviations.md, E19) : erreur signée moyenne par niveau de test et par budget
+    def ligne_signee(e: str, n: str) -> str:
+        return f"| {nom_est(e)} | {n} | " + " | ".join(fmt(float(np.mean((U[e] - g.u)[(g.niveau == n) & (g.b == b)])), "+.2f") for b in BUDGETS) + " |"
+
+    V["tableau_erreurs_signees"] = "\n".join(
+        ["| Estimateur | Niveau de test | " + " | ".join(f"{b}×" for b in BUDGETS) + " |", "|---|---|" + "---|" * len(BUDGETS)]
+        + [ligne_signee(e, n) for e in ("perte", "multi") for n in niveaux])
+    V["n_estimations"] = int(len(g.u))
     V["tableau_choix"] = "\n".join(
         ["| Niveau de test | Étalonnage | Plusieurs statistiques : choix | Statistique choisie pour λ̂ | Sa classe (5.2) | Erreur de transfert sur log₂ λ | Sélection groupée (exploratoire) |", "|---|---|---|---|---|---|---|"]
         + [f"| {n} | {' + '.join(choix[n]['etalonnage'])} | {' ; '.join(V['choix'][n]['multi'])} | {V['choix'][n]['lecteur_lambda']} | {V['choix'][n]['lecteur_lambda_classe']} | {fmt(choix[n]['lecteur_lambda_critere'], '.3f')} | {' ; '.join(V['choix'][n]['multi_groupe'])} |" for n in niveaux])
