@@ -1,0 +1,22 @@
+2026-11-16 05:30:44 début : 2000 pas, lot 16, ctx 256, D = 8192000 tokens, eta_pic 0.002, lambda 0.4997502497502499, 30519040 paramètres, mps
+2026-11-16 05:31:27 pas 100/2000 taux 2.000e-03 perte 8.0099 9491 tok/s reste 13.7 min
+2026-11-16 05:32:12 pas 200/2000 taux 1.987e-03 perte 6.7540 9350 tok/s reste 13.1 min
+2026-11-16 05:32:56 pas 300/2000 taux 1.946e-03 perte 6.5360 9319 tok/s reste 12.5 min
+2026-11-16 05:33:40 pas 400/2000 taux 1.880e-03 perte 6.4672 9305 tok/s reste 11.7 min
+2026-11-16 05:34:25 pas 500/2000 taux 1.790e-03 perte 6.3782 9294 tok/s reste 11.0 min
+2026-11-16 05:35:09 pas 600/2000 taux 1.678e-03 perte 6.3101 9289 tok/s reste 10.3 min
+2026-11-16 05:35:53 pas 700/2000 taux 1.548e-03 perte 6.2608 9283 tok/s reste 9.6 min
+2026-11-16 05:36:38 pas 800/2000 taux 1.403e-03 perte 6.1566 9278 tok/s reste 8.8 min
+2026-11-16 05:37:22 pas 900/2000 taux 1.247e-03 perte 6.1196 9275 tok/s reste 8.1 min
+2026-11-16 05:38:06 pas 1000/2000 taux 1.084e-03 perte 6.0465 9273 tok/s reste 7.4 min
+2026-11-16 05:38:50 pas 1100/2000 taux 9.191e-04 perte 6.0074 9270 tok/s reste 6.6 min
+2026-11-16 05:39:35 pas 1200/2000 taux 7.561e-04 perte 5.9675 9268 tok/s reste 5.9 min
+2026-11-16 05:40:19 pas 1300/2000 taux 5.998e-04 perte 5.9742 9269 tok/s reste 5.2 min
+2026-11-16 05:41:03 pas 1400/2000 taux 4.544e-04 perte 5.9037 9263 tok/s reste 4.4 min
+2026-11-16 05:41:48 pas 1500/2000 taux 3.239e-04 perte 5.9002 9265 tok/s reste 3.7 min
+2026-11-16 05:42:32 pas 1600/2000 taux 2.119e-04 perte 5.8302 9266 tok/s reste 2.9 min
+2026-11-16 05:43:16 pas 1700/2000 taux 1.213e-04 perte 5.8195 9267 tok/s reste 2.2 min
+2026-11-16 05:44:00 pas 1800/2000 taux 5.472e-05 perte 5.8225 9267 tok/s reste 1.5 min
+2026-11-16 05:44:44 pas 1900/2000 taux 1.391e-05 perte 5.8138 9267 tok/s reste 0.7 min
+2026-11-16 05:45:28 pas 2000/2000 taux 1.367e-09 perte 5.7723 9267 tok/s reste 0.0 min
+2026-11-16 05:46:05 fin : perte d'évaluation 5.7697, rho 1.0005, 14.7 min

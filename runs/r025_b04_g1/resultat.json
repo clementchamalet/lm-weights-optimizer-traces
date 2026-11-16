@@ -1,0 +1,23 @@
+{
+  "nom": "r025_b04_g1",
+  "facteur": 4,
+  "graine": 1004,
+  "pas": 4000,
+  "lot": 16,
+  "ctx": 256,
+  "tokens_D": 16384000,
+  "eta_pic": 0.002,
+  "lam": 0.06259370314842577,
+  "chauffe": 200,
+  "rho": 0.2505,
+  "log_produit": -0.25051169726798117,
+  "somme_taux": 4.002000000000001,
+  "perte_eval": 5.367010302317794,
+  "perte_eval_erreur_type": 0.009478647028981886,
+  "n_eval_fenetres": 4096,
+  "perte_train_finale": 5.373342990875244,
+  "tokens_jamais_vus": 636,
+  "duree_s": 1772.8914048329461,
+  "tokens_par_s": 9241.400773525556,
+  "commit": "d69dde2ae54b1a8be32b96a182a761d6c513ce05"
+}
