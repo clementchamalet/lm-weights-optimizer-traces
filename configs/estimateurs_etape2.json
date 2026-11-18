@@ -1,0 +1,394 @@
+{
+ "etalonnage": {
+  "modeles": [
+   "b01_g0",
+   "b01_g1",
+   "b01_g2",
+   "r025_b02_g0",
+   "r025_b02_g1",
+   "r025_b02_g2",
+   "r025_b04_g0",
+   "r025_b04_g1",
+   "r025_b04_g2",
+   "r025_b08_g0",
+   "r025_b08_g1",
+   "r025_b08_g2",
+   "r025_b16_g0",
+   "r025_b16_g1",
+   "r025_b16_g2",
+   "r1_b01_g0",
+   "r1_b01_g1",
+   "r1_b01_g2",
+   "r1_b02_g0",
+   "r1_b02_g1",
+   "r1_b02_g2",
+   "b04_g0",
+   "b04_g1",
+   "b04_g2",
+   "r1_b08_g0",
+   "r1_b08_g1",
+   "r1_b08_g2",
+   "r1_b16_g0",
+   "r1_b16_g1",
+   "r1_b16_g2",
+   "r4_b01_g0",
+   "r4_b01_g1",
+   "r4_b01_g2",
+   "r4_b02_g0",
+   "r4_b02_g1",
+   "r4_b02_g2",
+   "r4_b04_g0",
+   "r4_b04_g1",
+   "r4_b04_g2",
+   "r4_b08_g0",
+   "r4_b08_g1",
+   "r4_b08_g2",
+   "b16_g0",
+   "b16_g1",
+   "b16_g2"
+  ],
+  "n": 45,
+  "u": [
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   2.0,
+   2.0,
+   2.0,
+   3.0,
+   3.0,
+   3.0,
+   4.0,
+   4.0,
+   4.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   2.0,
+   2.0,
+   2.0,
+   3.0,
+   3.0,
+   3.0,
+   4.0,
+   4.0,
+   4.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   2.0,
+   2.0,
+   2.0,
+   3.0,
+   3.0,
+   3.0,
+   4.0,
+   4.0,
+   4.0
+  ],
+  "D_1x": 4096000
+ },
+ "bornes_u": [
+  -1.0,
+  5.0
+ ],
+ "estimateurs": {
+  "multi_brut": {
+   "type": "lineaire",
+   "jeu": "brut",
+   "stats": [
+    "k.frobenius"
+   ],
+   "noms": [
+    "norme de Frobenius, K"
+   ],
+   "critere_selection": [
+    0.2106288593797525
+   ],
+   "coef": [
+    -4.851226127486227,
+    2.7133471202650723
+   ],
+   "n_candidates": 67,
+   "erreur_mediane_ajustement": 0.12813830362938194
+  },
+  "multi_replie": {
+   "type": "lineaire",
+   "jeu": "replie",
+   "stats": [
+    "sortie.kurtosis",
+    "mlp_proj.alpha_hill"
+   ],
+   "noms": [
+    "kurtosis en excès, matrice de sortie (replié)",
+    "α de Hill, MLP 2 (replié)"
+   ],
+   "critere_selection": [
+    0.443314832838275,
+    0.31331415746339264
+   ],
+   "coef": [
+    -2.805127397503015,
+    0.09184794721237549,
+    2.220011339613172
+   ],
+   "n_candidates": 81,
+   "erreur_mediane_ajustement": 0.3154224800554304
+  },
+  "multi_invariant": {
+   "type": "lineaire",
+   "jeu": "invariant",
+   "stats": [
+    "sortie.kurtosis",
+    "mlp_proj.alpha_hill"
+   ],
+   "noms": [
+    "kurtosis en excès, matrice de sortie (replié)",
+    "α de Hill, MLP 2 (replié)"
+   ],
+   "critere_selection": [
+    0.443314832838275,
+    0.31331415746339264
+   ],
+   "coef": [
+    -2.805127397503015,
+    0.09184794721237549,
+    2.220011339613172
+   ],
+   "n_candidates": 44,
+   "erreur_mediane_ajustement": 0.3154224800554304
+  },
+  "seule:brut:q.frobenius": {
+   "type": "courbe",
+   "jeu": "brut",
+   "stats": [
+    "q.frobenius"
+   ],
+   "noms": [
+    "norme de Frobenius, Q"
+   ],
+   "etalonnable": true,
+   "secondaire": false,
+   "moyennes": [
+    1.7240282205590782,
+    2.267073363336758,
+    2.6708407450515863,
+    2.929075868218888,
+    3.1921798384911604
+   ],
+   "cibles_u": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "moyennes_par_budget": [
+    1.7240282205590782,
+    2.267073363336758,
+    2.6708407450515863,
+    2.929075868218888,
+    3.1921798384911604
+   ]
+  },
+  "seule:brut:k.frobenius": {
+   "type": "courbe",
+   "jeu": "brut",
+   "stats": [
+    "k.frobenius"
+   ],
+   "noms": [
+    "norme de Frobenius, K"
+   ],
+   "etalonnable": true,
+   "secondaire": false,
+   "moyennes": [
+    1.759245651611279,
+    2.290507467156142,
+    2.5686851403807185,
+    2.8525997664665868,
+    3.154007395807277
+   ],
+   "cibles_u": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "moyennes_par_budget": [
+    1.759245651611279,
+    2.290507467156142,
+    2.5686851403807185,
+    2.8525997664665868,
+    3.154007395807277
+   ]
+  },
+  "seule:replie:q.frobenius": {
+   "type": "courbe",
+   "jeu": "replie",
+   "stats": [
+    "q.frobenius"
+   ],
+   "noms": [
+    "norme de Frobenius, Q (replié)"
+   ],
+   "etalonnable": true,
+   "secondaire": false,
+   "moyennes": [
+    0.051270482898077376,
+    0.8472956783605622,
+    1.4011687365282253,
+    1.6898821780536215,
+    1.995721740315415
+   ],
+   "cibles_u": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "moyennes_par_budget": [
+    0.051270482898077376,
+    0.8472956783605622,
+    1.4011687365282253,
+    1.6898821780536215,
+    1.995721740315415
+   ]
+  },
+  "seule:replie:k.frobenius": {
+   "type": "courbe",
+   "jeu": "replie",
+   "stats": [
+    "k.frobenius"
+   ],
+   "noms": [
+    "norme de Frobenius, K (replié)"
+   ],
+   "etalonnable": true,
+   "secondaire": false,
+   "moyennes": [
+    0.10267314955223518,
+    0.8922155299301848,
+    1.3942250112568473,
+    1.7770570558663303,
+    2.079435206682477
+   ],
+   "cibles_u": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "moyennes_par_budget": [
+    0.10267314955223518,
+    0.8922155299301848,
+    1.3942250112568473,
+    1.7770570558663303,
+    2.079435206682477
+   ]
+  },
+  "seule:brut:sortie.kurtosis": {
+   "type": "courbe",
+   "jeu": "brut",
+   "stats": [
+    "sortie.kurtosis"
+   ],
+   "noms": [
+    "kurtosis en excès, matrice de sortie"
+   ],
+   "etalonnable": true,
+   "secondaire": true,
+   "moyennes": [
+    0.23020253978734453,
+    2.868226471154062,
+    8.937355926950788,
+    19.143379379569765,
+    23.8865194761904
+   ],
+   "cibles_u": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "moyennes_par_budget": [
+    0.23020253978734453,
+    2.868226471154062,
+    8.937355926950788,
+    19.143379379569765,
+    23.8865194761904
+   ]
+  },
+  "seule:replie:sortie.kurtosis": {
+   "type": "courbe",
+   "jeu": "replie",
+   "stats": [
+    "sortie.kurtosis"
+   ],
+   "noms": [
+    "kurtosis en excès, matrice de sortie (replié)"
+   ],
+   "etalonnable": false,
+   "secondaire": true,
+   "moyennes": null,
+   "cibles_u": null,
+   "moyennes_par_budget": [
+    0.5117035800396702,
+    2.7276294598870323,
+    9.621139222917211,
+    19.40323784827781,
+    19.386155006433604
+   ]
+  },
+  "perte": {
+   "type": "courbe",
+   "jeu": "perte",
+   "stats": [
+    "perte"
+   ],
+   "noms": [
+    "perte d'évaluation"
+   ],
+   "etalonnable": true,
+   "moyennes": [
+    4.866846160795022,
+    5.146913147796618,
+    5.494515800221254,
+    5.8708819105069985,
+    6.236554731847718
+   ],
+   "cibles_u": [
+    4.0,
+    3.0,
+    2.0,
+    1.0,
+    0.0
+   ],
+   "moyennes_par_budget": [
+    6.236554731847718,
+    5.8708819105069985,
+    5.494515800221254,
+    5.146913147796618,
+    4.866846160795022
+   ]
+  },
+  "ne_sait_rien": {
+   "type": "constante",
+   "u": 2.0
+  }
+ },
+ "empreinte_recette_C": "91e52ce051cf5f33cdd42d953abd97992d8a75d9"
+}

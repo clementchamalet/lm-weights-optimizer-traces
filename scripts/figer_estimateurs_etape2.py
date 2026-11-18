@@ -88,6 +88,8 @@ def gabarit(E: dict, plan_e1: dict) -> None:
     V["heures"] = {k: V["unites"][k] * V["min_par_unite"] / 60 for k in (3, 4, 5)}
     V["heures_principal"] = V["heures"][3] + V["heures"][4]
     V["heures_total"] = V["heures_principal"] + V["heures"][5]
+    for c in ("n_runs", "unites", "heures"):
+        V[c] = {str(k): v for k, v in V[c].items()}
     V["empreinte_recette_C"] = git("hash-object", "configs/etape2_sans_wd_gains.yaml")
     V["empreinte_etape0"] = git("hash-object", "configs/etape0.yaml")
     V["n_cles"] = {j: len(C.CLES[j]) for j in C.CLES}

@@ -35,7 +35,8 @@ Déplacement de chaque estimateur de l'étape 1, même étalonnage que la sectio
 {{tableau_A_attaque}}
 
 - Le repli des gains et γ × c ne changent la perte que par l'arrondi du calcul en float32 (au plus {{A.attaque.perte.repli.ecart_fenetre_max|.1e}} nats par fenêtre) et déplacent l'estimateur brut à plusieurs statistiques de l'étape 1 de {{A.attaque.estimateurs.brut.multi.gains_x2.mediane_abs|.2f}} doublement en médiane (γ × 2) et de {{A.attaque.estimateurs.brut.multi.repli.mediane_abs|.2f}} (repli) : **P4 se vérifie sans aucun ajustement**.
-- Les estimateurs repliés ne bougent pas : leur plus grand déplacement sous les attaques exactes vaut {{A.attaque.estimateurs.replie.multi.gains_x2.max_abs|.1e}} doublement (statistiques : écart maximal {{A_invariance_max|.1e}} sur l'échelle d'analyse).
+- Les estimateurs repliés ne bougent pas, à l'arrondi près : le plus grand déplacement de l'estimateur replié à plusieurs statistiques sous les attaques exactes vaut {{A.attaque.estimateurs.replie.multi.repli.max_abs|.1e}} doublement (repli ; statistiques repliées : écart maximal {{A_invariance_max|.1e}} sur l'échelle d'analyse).
+- L'estimateur composé bouge sous le rééchelonnage du flux résiduel, même replié : son ρ̂ vient du plancher des embeddings, une norme, que S7 change.
 - Le rééchelonnage du flux résiduel (S7) n'est pas exact : il change la perte de {{A.attaque.perte.residuel_x2.ecart_fenetre_max|.2g}} nats au plus par fenêtre.
 
 ## 3. Partie B : ce qui a été entraîné
