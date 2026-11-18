@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-18 23:16:39",
+  "commit": "51941b84b8164126d5a9e0298864449f08031b20",
+  "branche": "etape-2-verifications-994a59",
+  "arbre_au_lancement": {
+    "suivis_modifies": [],
+    "non_suivis": [],
+    "propre": true
+  },
+  "empreintes": {
+    "src": "6aaf8f7387da32044c6ab11bee8a3af0fdc7b20d",
+    "configs/etape0.yaml": "953128a176e5988eb4d577c07f9b9a25bf3b9da1",
+    "uv.lock": "29efc35589dd2b2144f3fa832aeb144e1c578d82",
+    "pyproject.toml": "fae52281d14da02d4b948b436cc441ee02b17f68",
+    "configs/etape2_sans_wd_gains.yaml": "91e52ce051cf5f33cdd42d953abd97992d8a75d9"
+  },
+  "empreinte_tests": "79ce3177c3c66830709ae2f33d1eb04edd2901c5",
+  "code_entrainement_modifie_hors_commit": false,
+  "commande": "python -m pytest -p no:cacheprovider  (options de pyproject.toml : -q)",
+  "code_retour": 0,
+  "resume": "52 passed in 14.14s",
+  "comptes": {
+    "passed": 52
+  },
+  "duree_s": 14.8,
+  "tests_ne_modifient_aucun_fichier_suivi": true,
+  "torch": "2.15.0",
+  "mps_disponible": true,
+  "non_determinisme_mps": {
+    "torch": "2.15.0",
+    "pas": 300,
+    "meme_graine": {
+      "ecart_max_abs_poids": 1.996755599975586e-06,
+      "ecart_relatif_norme": 2.3505344870500267e-05,
+      "ecart_perte_eval": 3.725290298461914e-09,
+      "bit_a_bit": false
+    },
+    "graines_differentes": {
+      "ecart_max_abs_poids": 0.5424315929412842,
+      "ecart_relatif_norme": 1.592708706855774,
+      "ecart_perte_eval": 0.001934252679347992,
+      "bit_a_bit": false
+    }
+  },
+  "sortie_fin": [
+    "....................................................                     [100%]",
+    "52 passed in 14.14s"
+  ],
+  "reussi": true
+}
