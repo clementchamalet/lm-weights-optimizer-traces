@@ -1,0 +1,49 @@
+# Plan de l'étape 2 : recettes A, B, C, 5 budgets, graines nouvelles. Produit par scripts/generer_plan_etape2.py ; ne pas modifier à la main.
+config: configs/etape0.yaml   # recette par défaut ; chaque run donne la sienne
+racine: runs
+limite_h: 40
+niveaux:   # une « recette » par entrée, pour scripts/sante_etape1.py
+  A: {rho: 2.0005, eta_pic: 0.002, config: configs/etape0.yaml}
+  B: {rho: 1.00025, eta_pic: 0.001, config: configs/etape0.yaml}
+  C: {rho: 1.0005000000000002, eta_pic: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+rho_par_budget:
+  A: {1: 2.0005, 2: 2.0005, 4: 2.0005, 8: 2.0005, 16: 2.0005}
+  B: {1: 1.00025, 2: 1.00025, 4: 1.00025, 8: 1.00025, 16: 1.00025}
+  C: {1: 1.0005000000000002, 2: 1.0005000000000002, 4: 1.0005000000000002, 8: 1.0005000000000002, 16: 1.0005000000000002}
+existants: []
+runs:
+  - {nom: A_b01_g3, groupe: e3, niveau: A, facteur: 1, graine: 3001, lam: 1.9965069860279443, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: B_b01_g3, groupe: e3, niveau: B, facteur: 1, graine: 3001, lam: 1.9965069860279443, eta: 0.001, config: configs/etape0.yaml}
+  - {nom: C_b01_g3, groupe: e3, niveau: C, facteur: 1, graine: 3001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+  - {nom: A_b02_g3, groupe: e3, niveau: A, facteur: 2, graine: 3002, lam: 0.9992507492507494, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: B_b02_g3, groupe: e3, niveau: B, facteur: 2, graine: 3002, lam: 0.9992507492507494, eta: 0.001, config: configs/etape0.yaml}
+  - {nom: C_b02_g3, groupe: e3, niveau: C, facteur: 2, graine: 3002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+  - {nom: A_b04_g3, groupe: e3, niveau: A, facteur: 4, graine: 3004, lam: 0.49987506246876556, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: B_b04_g3, groupe: e3, niveau: B, facteur: 4, graine: 3004, lam: 0.49987506246876556, eta: 0.001, config: configs/etape0.yaml}
+  - {nom: C_b04_g3, groupe: e3, niveau: C, facteur: 4, graine: 3004, lam: 0.25, eta: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+  - {nom: A_b08_g3, groupe: e3, niveau: A, facteur: 8, graine: 3008, lam: 0.25, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: B_b08_g3, groupe: e3, niveau: B, facteur: 8, graine: 3008, lam: 0.25, eta: 0.001, config: configs/etape0.yaml}
+  - {nom: C_b08_g3, groupe: e3, niveau: C, facteur: 8, graine: 3008, lam: 0.12503124218945263, eta: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+  - {nom: A_b16_g3, groupe: e3, niveau: A, facteur: 16, graine: 3016, lam: 0.1250156230471191, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: B_b16_g3, groupe: e3, niveau: B, facteur: 16, graine: 3016, lam: 0.1250156230471191, eta: 0.001, config: configs/etape0.yaml}
+  - {nom: C_b16_g3, groupe: e3, niveau: C, facteur: 16, graine: 3016, lam: 0.06252343457067866, eta: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+  - {nom: A_b01_g4, groupe: e4, niveau: A, facteur: 1, graine: 4001, lam: 1.9965069860279443, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: B_b01_g4, groupe: e4, niveau: B, facteur: 1, graine: 4001, lam: 1.9965069860279443, eta: 0.001, config: configs/etape0.yaml}
+  - {nom: C_b01_g4, groupe: e4, niveau: C, facteur: 1, graine: 4001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+  - {nom: A_b02_g4, groupe: e4, niveau: A, facteur: 2, graine: 4002, lam: 0.9992507492507494, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: B_b02_g4, groupe: e4, niveau: B, facteur: 2, graine: 4002, lam: 0.9992507492507494, eta: 0.001, config: configs/etape0.yaml}
+  - {nom: C_b02_g4, groupe: e4, niveau: C, facteur: 2, graine: 4002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+  - {nom: A_b04_g4, groupe: e4, niveau: A, facteur: 4, graine: 4004, lam: 0.49987506246876556, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: B_b04_g4, groupe: e4, niveau: B, facteur: 4, graine: 4004, lam: 0.49987506246876556, eta: 0.001, config: configs/etape0.yaml}
+  - {nom: C_b04_g4, groupe: e4, niveau: C, facteur: 4, graine: 4004, lam: 0.25, eta: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+  - {nom: A_b08_g4, groupe: e4, niveau: A, facteur: 8, graine: 4008, lam: 0.25, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: B_b08_g4, groupe: e4, niveau: B, facteur: 8, graine: 4008, lam: 0.25, eta: 0.001, config: configs/etape0.yaml}
+  - {nom: C_b08_g4, groupe: e4, niveau: C, facteur: 8, graine: 4008, lam: 0.12503124218945263, eta: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+  - {nom: A_b16_g4, groupe: e4, niveau: A, facteur: 16, graine: 4016, lam: 0.1250156230471191, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: B_b16_g4, groupe: e4, niveau: B, facteur: 16, graine: 4016, lam: 0.1250156230471191, eta: 0.001, config: configs/etape0.yaml}
+  - {nom: C_b16_g4, groupe: e4, niveau: C, facteur: 16, graine: 4016, lam: 0.06252343457067866, eta: 0.002, config: configs/etape2_sans_wd_gains.yaml}
+  - {nom: A_b01_g5, groupe: e5, niveau: A, facteur: 1, graine: 5001, lam: 1.9965069860279443, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: A_b02_g5, groupe: e5, niveau: A, facteur: 2, graine: 5002, lam: 0.9992507492507494, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: A_b04_g5, groupe: e5, niveau: A, facteur: 4, graine: 5004, lam: 0.49987506246876556, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: A_b08_g5, groupe: e5, niveau: A, facteur: 8, graine: 5008, lam: 0.25, eta: 0.002, config: configs/etape0.yaml}
+  - {nom: A_b16_g5, groupe: e5, niveau: A, facteur: 16, graine: 5016, lam: 0.1250156230471191, eta: 0.002, config: configs/etape0.yaml}

@@ -27,7 +27,7 @@ import yaml
 
 import grille as G
 from analyser_etape0 import (CATEG, DISCRET, ENCRE, ENCRE2, NOMS_EMB, charger, fmt, maj, mesures_embeddings, nom_lisible)
-from enregistrer_tests import CHEMINS_ENTRAINEMENT, git
+from enregistrer_tests import CHEMINS_ENTRAINEMENT_ETAPE1 as CHEMINS_ENTRAINEMENT, git  # chemins contrôlés à l'étape 1
 from odometre import stats
 from sante_etape1 import cellules, entropie_unigramme, sante
 
@@ -93,6 +93,9 @@ def main() -> None:
     c_ref = np.load(RACINE / "frequences" / "comptes_ref.npy")
     f_ref = c_ref / c_ref.sum()
     V: dict = {"date_analyse": time.strftime("%Y-%m-%d"), "niveaux": niveaux, "repli": niveaux != ["r025", "r1", "r4"]}
+    # ajout du 18 novembre 2026 (deviations.md, E21) : valeurs de la revérification citées par le rapport
+    f_revue = RACINE / "verifications" / "revue-etape-1.json"
+    V["revue"] = json.loads(f_revue.read_text()) if f_revue.exists() else {}
 
     # ------------------------------------------------------------------ chargement
     cel = cellules(plan)                                   # (niveau, budget, échelle) -> nom

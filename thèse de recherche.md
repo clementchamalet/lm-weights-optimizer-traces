@@ -2,7 +2,7 @@
 
 **Les poids d'un LLM fini se souviennent-ils de la durée de son entraînement ?**
 
-Document de cadrage du projet. État de la littérature vérifié au 15 novembre 2026. P1 et les critères de l'étape 1 ont été réécrits le 15 novembre 2026, avant tout entraînement de l'étape 1 (`deviations.md`, E12).
+Document de cadrage du projet. État de la littérature vérifié au 18 novembre 2026. P1 et les critères de l'étape 1 ont été réécrits le 15 novembre 2026, avant tout entraînement de l'étape 1 (`deviations.md`, E12). Révision du 18 novembre 2026, après l'étape 1 et sa revérification, avant tout entraînement de l'étape 2 : verdict de P1 et P1 réécrite sur des statistiques invariantes (section 5), ordre des étapes (6.1), précaution d'invariance rendue concrète (6.2), Power Lines (6.5), un facteur de confusion (9) ; `deviations.md`, E20 et E22.
 
 ---
 
@@ -86,6 +86,10 @@ Les poids ne peuvent identifier que certaines combinaisons : `ρ` (un produit de
 
 Version antérieure, retirée le 15 novembre 2026 : « réfutée si ces statistiques séparent encore les budgets à `ρ` constant ». À `η` fixe, tenir `ρ` constant impose `λ ∝ 1/D` : une statistique qui sépare les budgets à `ρ` constant peut lire `λ` sans rien savoir de `D`. Ce critère ne distinguait donc pas les deux.
 
+**Verdict de l'étape 1 : non réfutée par le critère préenregistré** (`rapports/etape-1.md`, section 1). Ce que recouvre ce verdict (revue de l'étape 1, B3) : la norme de Frobenius brute de W_Q est classée « horloge de durée », et c'est elle, ou celle de W_K, que retient le seul estimateur qui survit ; sa version repliée, ‖W_Q·diag(γ)‖ avec γ le gain de la LayerNorm qui alimente Q, K et V, est classée « mesure de la recette » et n'estime plus `D`. La norme brute n'est pas une propriété de la fonction : (γ, W_Q, W_K, W_V) → (cγ, W_Q/c, W_K/c, W_V/c) la change sans changer une sortie. Le critère des étapes 0 et 1 n'exigeait pas l'invariance que demandait la section 6.2 ; le verdict ne dit donc rien de ce que lit la fonction.
+
+**P1 pour les étapes suivantes** (réécrite le 18 novembre 2026, avant tout entraînement de l'étape 2 ; `deviations.md`, E22). Les statistiques de norme et d'échelle spectrale **invariantes aux symétries exactes du réseau** (jeu replié, `preenregistrement-etape-2.md`, section 2) lisent la recette, pas la durée. *Réfutée si* un estimateur qui n'utilise que le jeu replié, figé sur la grille de l'étape 1, estime `D` sur les trois recettes hors famille de l'étape 2 (critère « survit » de `preenregistrement-etape-2.md`, section 6). Les statistiques qui ne sont pas invariantes (normes brutes, gains de LayerNorm, ligne moyenne de la matrice de sortie) sont rapportées comme **variables de jauge** : ce qu'elles lisent renseigne sur l'optimiseur, pas sur la fonction apprise, et un export peut les changer à coût nul.
+
 **P2 — Deux horloges résiduelles.** Dans les embeddings d'entrée non liés :
 - avec weight decay, la norme plancher des tokens jamais vus permet d'estimer `ρ` ;
 - sans weight decay, la courbe « état de la ligne en fonction de la fréquence du token » se décale avec `D`, et les courbes de modèles de budgets différents se superposent une fois tracées en fonction de `f · D` ;
@@ -120,9 +124,11 @@ Un checkpoint pris au milieu d'un entraînement n'est pas un modèle fini : son 
 |---|---|---|---|
 | 0 | Budget seul, recette fixe (non liés, weight decay partout, cosinus) | Critère d'arrêt | 5, plus 2 graines répétées |
 | 1 | Grille complète : 5 budgets × 3 niveaux de `ρ` (0,25 ; 1 ; 4), `η` fixe, `λ` fixé par la cellule. Chaque niveau est un bras à `ρ` constant, la règle de réglage recommandée par Wang & Aitchison (tenir l'échelle de temps constante en époques) ; la diagonale `λ` = 0,25 est l'étape 0 | Tester P1 ; estimer `D` à recette non vue | + 12 cellules × 3 échelles |
-| 2 | Recette d'embeddings : weight decay coupé, puis embeddings liés | Tester P2 | + 10 |
-| 3 | Forme de la courbe : cosinus contre palier puis chute | Robustesse | + 5 |
-| 4 | Graines supplémentaires sur les cellules décisives | Barres d'erreur | selon résultats |
+| 2 | Hors de la famille « λ seul varie », graines nouvelles : ρ intermédiaire non vu (A), `η` divisé par deux à (D, λ) égaux (B), gains de LayerNorm sans weight decay (C). Estimateurs figés sur l'étape 1, bruts et repliés | Confirmer ou réfuter le résultat de l'étape 1 hors de sa famille ; dire s'il vit dans la fonction ou dans la jauge | 3 recettes × 5 budgets × 2 graines, + 1 graine pour A si le temps le permet |
+| 3 | Recette d'embeddings : weight decay coupé, puis embeddings liés, avec les graines supplémentaires nécessaires | Tester P2 | + 10 au moins |
+| 4 | Forme de la courbe : cosinus contre palier puis chute, en contrôle réduit, ou déclarée comme limite | Robustesse | ≤ 5 |
+
+Ordre révisé le 18 novembre 2026 (`deviations.md`, E20). L'étape 2 prévue (P2, recettes d'embeddings) devient l'étape 3, la forme de la courbe l'étape 4. Raison : le résultat positif de l'étape 1 est la thèse centrale du papier, et il est à la fois fragile (marge faible au test ρ = 4, qui dépend du tirage des graines : revue, B1) et peut-être dû à une jauge (revue, B3) ; il faut le confirmer ou le réfuter avant de bâtir dessus. Les graines supplémentaires ne sont plus une étape à part : elles entrent dans les étapes 2 et 3.
 
 ### 6.2 Statistiques mesurées sur les poids
 
@@ -134,7 +140,7 @@ Toutes sont calculées sans données d'entraînement.
 - **Embeddings** : norme de chaque ligne en fonction de la fréquence du token, norme plancher des tokens jamais vus, position du front de maturation.
 
 Deux précautions :
-- privilégier les versions invariantes aux reparamétrisations exactes du réseau (permutations de neurones, rééchelonnages entre couches) ;
+- calculer les statistiques sur une forme canonique du réseau, invariante à ses reparamétrisations exactes. Dans notre architecture (pré-LN, LayerNorm à gain seul, sans biais), elles sont : les permutations ; la symétrie **gain ↔ projection**, γ → c ⊙ γ avec les matrices qui lisent la sortie de la LayerNorm multipliées par diag(1/c) ; la direction 1 du flux résiduel, que toute LayerNorm retire ; le décalage commun des logits ; Q ↔ K et V ↔ O par tête. La forme canonique **replie chaque gain dans les matrices qui lisent sa sortie** (γ = 1, comme le fait un export qui replie la normalisation dans la couche suivante, par exemple FlashNorm, arXiv 2407.09577), retire les deux directions nulles, et traite Q ↔ K et V ↔ O par les formes bilinéaires par tête. Définitions : `scripts/jauge.py` et `preenregistrement-etape-2.md`, section 2. Les étapes 0 et 1 ont oublié cette précaution pour Q, K, V, la première matrice du MLP et la matrice de sortie : une reparamétrisation exacte (γ × 2) déplace l'estimateur retenu à l'étape 1 sans changer une sortie (revue, B3). Le rééchelonnage de tout le flux résiduel n'est exact qu'à ε de LayerNorm près : les normes des matrices qui écrivent dans le flux n'y sont pas invariantes ;
 - estimer les fréquences des tokens sur un corpus de référence générique, **pas** sur les données d'entraînement, puis mesurer la sensibilité du résultat à ce choix.
 
 ### 6.3 Estimateurs de comparaison
@@ -162,6 +168,13 @@ Deux précautions :
 
 Les trajectoires servent de contrôle de cohérence dans le régime où `ρ` est petit, pas de preuve.
 
+**Power Lines** (Bergsma et al., arXiv 2505.13738v2, vérifié dans le texte : éq. 2 p. 3, Finding 3 p. 5, annexe p. 24). L'article normalise l'échelle de temps d'AdamW en τ = B/(η·λ·D) et trouve un optimum τ_opt ≈ 1,084·TPP^−0,527, TPP = D/N, avec une décroissance linéaire jusqu'à zéro. Pour une courbe qui finit à zéro (cosinus ou linéaire), τ ≈ 1/(2ρ). Trois conséquences pour ce projet :
+1. la correction de C1 (`litterature.md`, E5) : le bras à `ρ` constant n'est pas le régime bien réglé ;
+2. une recette bien réglée selon cette loi n'est pas à `ρ` constant : son `ρ` croît comme TPP^0,53. Le `ρ` lu sur le plancher (P2) porte donc une information sur D/N **sous l'hypothèse que la recette a été réglée ainsi**. C'est un estimateur candidat pour la validation sur modèles publics, conditionnel à une hypothèse sur les pratiques, pas une propriété des poids ;
+3. un contrôle à faire à la validation : comparer le `ρ` des recettes publiques (`scripts/rho_publics.py`) à celui que prédit cette loi.
+
+Rien n'est entraîné pour Power Lines à l'étape 2.
+
 ### 6.6 Une seule attaque
 
 Renormaliser les lignes d'embeddings, puis ajuster brièvement le modèle. Mesurer le déplacement de l'estimation, la perte de qualité et le calcul dépensé par l'attaquant.
@@ -175,6 +188,8 @@ Après l'étape 1 (définitions exactes dans `preenregistrement-etape-1.md`, sec
 - **Un estimateur « survit »** s'il estime `D` à recette non vue : étalonné sur deux niveaux de `ρ`, testé sur le troisième, dans les trois rotations. S'il survit et qu'il bat l'inversion de la perte ou la complète, c'est le résultat positif du papier.
 - **Si rien ne survit**, le papier devient la carte de l'identifiable : ce que chaque statistique lit (`D`, `ρ`, `λ` ou un mélange), ce que les poids donnent (`ρ`, `f · D` selon la recette) et ce qu'ils ne donnent pas.
 - Un bras unique à `ρ` constant ne suffit pas à trancher : voir P1.
+
+Après l'étape 2 (définitions exactes et conséquences de chaque issue pour P1 et pour cette section : `preenregistrement-etape-2.md`, section 6) : le résultat de l'étape 1 est **confirmé hors famille**, **limité à la famille λ**, déclaré **artefact de jauge**, ou **rien ne survit**. Seule la première issue garde « estimer `D` par les poids » comme thèse centrale.
 
 ## 8. Données et calcul
 
@@ -191,10 +206,11 @@ Après l'étape 1 (définitions exactes dans `preenregistrement-etape-1.md`, sec
 - Pré-entraînement poursuivi, données synthétiques, post-entraînement.
 - Fréquences réelles des tokens rares dans les données d'entraînement, inconnues de l'extérieur.
 - Transfert des petits modèles vers les grands : à établir, pas à supposer.
+- **Répartition d'échelle entre normalisation et projection.** Le gain d'une LayerNorm et les matrices qui lisent sa sortie se partagent une échelle que la fonction ne voit pas ; c'est l'optimiseur qui la fixe. Une statistique de norme brute peut lire cette répartition plutôt que la fonction : elle dépend alors du traitement des gains (weight decay ou non, ce que les implémentations publiques ne font pas toutes de la même façon : Wang et al., arXiv 2605.26895v2, §2.2), et un export qui replie les gains la change à coût nul. AdamW fait d'ailleurs dériver les paramètres le long de ces orbites de symétrie, ce que la descente de gradient ne fait pas (Shirodkar, arXiv 2606.29176v1, §5.2 ; Singh, arXiv 2608.05136v1, résumé et §1).
 
 ## 10. Positionnement dans la littérature
 
-Aucun travail trouvé n'estime la durée d'entraînement d'un modèle de langage à partir de ses seuls poids (recherche refaite le 15 novembre 2026, détail dans `litterature.md`, sections D et E).
+Aucun travail trouvé n'estime la durée d'entraînement d'un modèle de langage à partir de ses seuls poids (recherche refaite le 18 novembre 2026, détail dans `litterature.md`, sections D, E et F).
 
 | Travail | Ce qu'il fait | Ce qu'il laisse ouvert |
 |---|---|---|
@@ -207,6 +223,8 @@ Aucun travail trouvé n'estime la durée d'entraînement d'un modèle de langage
 | [Model Zoos](https://arxiv.org/pdf/2209.14764) (2022) | Prédit des propriétés d'entraînement depuis les poids, dont l'époque : R² de 98 à 99,9 % à recette fixe, 14 à 19 % quand les hyperparamètres varient (Tableau 3) | L'époque est un indice de checkpoint dans un entraînement de longueur fixe ; CNN et ResNet-18 de vision ; pas de modèles de langage |
 | [Who Built This Model?](https://arxiv.org/html/2608.07786v1), [empreintes spectrales](https://arxiv.org/html/2610.30626v1) (2026) | Lignée par les poids | Pas de quantité d'entraînement |
 | [Approximating Training Data from Weights](https://arxiv.org/html/2506.15553v1) (2025) | Reconstruit des données d'entraînement | Suppose le nombre de pas connu |
+| Wang et al., [*On Scale Vectors in LLMs*](https://arxiv.org/abs/2605.26895) (2026) | En pré-norm, les gains de normalisation n'ajoutent pas d'expressivité ; le weight decay sur ces gains varie d'une implémentation publique à l'autre ; sans weight decay sur γ, sa norme n'est pas bornée (modèle linéaire, SGD) | Ne relie pas les gains à la durée d'entraînement |
+| Shirodkar, [*Dead-Direction Conditioners*](https://arxiv.org/abs/2606.29176) (2026) ; Singh, [*The Loss Does Not See the Basis, but Adam Does*](https://arxiv.org/abs/2608.05136) (2026) | Adam dérive le long des orbites de symétrie (échelle de LayerNorm, décalage des logits, base QK par tête) ; deux transformers de même fonction initiale finissent différents | Ne lisent pas la durée dans la position sur l'orbite |
 | Martin & Mahoney, *Heavy-Tailed Self-Regularization* ([JMLR 22(165), 2021](https://jmlr.org/papers/v22/20-410.html)) ; Martin, Peng & Mahoney ([Nature Communications 2021](https://arxiv.org/abs/2002.06716)) ; Martin & Hinrichs, [SETOL](https://arxiv.org/abs/2507.17912) (2025) ; [AlphaPruning](https://arxiv.org/abs/2410.10912) | Mesure sans données de la qualité d'entraînement d'une couche | Pas d'estimation de durée ni de budget |
 
 ## 11. Points à vérifier avant de démarrer

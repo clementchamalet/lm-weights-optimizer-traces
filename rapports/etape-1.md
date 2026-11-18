@@ -1,10 +1,12 @@
 # Étape 1 — rapport
 
-Analyse du 2026-11-16. Tous les chiffres de ce document sont injectés par `scripts/analyser_etape1.py` à partir des fichiers bruts de `runs/` ; le texte est dans `rapports/etape-1.gabarit.md`. Tableaux complets : [etape-1-tableaux.md](etape-1-tableaux.md). Valeurs nommées : `etape-1-valeurs.json`. Règles appliquées : `preenregistrement-etape-1.md`.
+Analyse du 2026-11-18. Tous les chiffres de ce document sont injectés par `scripts/analyser_etape1.py` à partir des fichiers bruts de `runs/` ; le texte est dans `rapports/etape-1.gabarit.md`. Tableaux complets : [etape-1-tableaux.md](etape-1-tableaux.md). Valeurs nommées : `etape-1-valeurs.json`. Règles appliquées : `preenregistrement-etape-1.md`.
 
 ## 1. Décision
 
-**RÉSULTAT POSITIF.** P1 (version réécrite) : non réfutée.
+**RÉSULTAT POSITIF.** P1 (version réécrite) : non réfutée par le critère préenregistré.
+
+*Corrigé le 18 novembre 2026 après la revérification de l'étape 1 ([verifications/revue-etape-1.md](../verifications/revue-etape-1.md), `deviations.md`, E21) : deux phrases de la liste ci-dessous et une limite (section 8). Les chiffres et la décision sont inchangés. La revue a reproduit tous les chiffres de ce rapport avec un code indépendant ; ses constats sont postérieurs aux résultats, donc exploratoires, et l'étape 2 les rejoue sous préenregistrement.*
 
 Règle : préenregistrement, section 6. Un estimateur qui n'utilise que les poids « survit » s'il estime D à recette non vue (étalonné sur deux niveaux de ρ, testé sur le troisième) avec une erreur médiane d'au plus 0,5 doublement dans chacune des trois rotations et une erreur maximale inférieure à 2.
 
@@ -22,8 +24,8 @@ Règle : préenregistrement, section 6. Un estimateur qui n'utilise que les poid
 - **Le maximum est un minorant.** Les estimations sont bornées à [0,5× ; 32×] (préenregistrement, 5.3). 2 estimations sur 45 de cet estimateur sont à une borne (3 pour la perte) : leur erreur réelle est au moins celle affichée. Le critère sur les médianes n'en dépend pas.
 - **La perte battue est l'inversion de la perte à recette non vue, pour une seule taille de modèle.** Elle est biaisée par la recette (section 6, erreurs signées). La barre complète de P3, perte(N, D), n'est pas testée.
 - **L'estimateur motivé par la théorie échoue.** Le composé (ρ̂ du plancher divisé par λ̂) ne survit dans aucune variante : la lecture de λ ne se transporte pas à un niveau non vu.
-- **P1 n'est pas réfutée par la règle, mais elle est fragilisée.** La règle demande qu'une norme classée « horloge de durée » survive seule. La norme de Frobenius de Q est classée horloge de durée (dominante, non pure) et ne survit pas seule ; ce sont pourtant les normes de Frobenius de Q et de K que retient l'estimateur qui survit.
-- **« Recette non vue » veut dire ici : un λ non vu.** Tout le reste est commun à l'étalonnage et au test (section 8).
+- **P1 est non réfutée par le critère préenregistré, et ce qui porte D est une jauge.** La règle demande qu'une norme classée « horloge de durée » survive seule. La norme de Frobenius brute de W_Q est classée horloge de durée (dominante, R²_D = 0,907) et ne survit pas seule ; c'est pourtant elle, ou celle de W_K, que retient l'estimateur qui survit. Sa version repliée, ‖W_Q·diag(γ)‖, où γ est le gain de la LayerNorm qui alimente Q, K et V, est classée « mesure de la recette (dominante) » (R²_λ = 0,977) et donne à recette non vue une erreur médiane de 1,875 doublement (revue, B3). Or (γ, W_Q, W_K, W_V) → (cγ, W_Q/c, W_K/c, W_V/c) ne change pas la fonction du réseau : l'information sur D est dans la répartition d'échelle entre le gain et la projection, que fixe l'optimiseur, pas dans ce que calcule le réseau.
+- **« Recette non vue » veut dire ici : une combinaison (D, λ) non vue, pas un λ non vu.** Les valeurs de λ du niveau de test (arrondies en log₂) figurent à l'étalonnage, à d'autres budgets : 3 sur 5 au test ρ = 0,25, 5 sur 5 au test ρ = 1, 3 sur 5 au test ρ = 4 (revue, B2). Tout le reste est commun à l'étalonnage et au test (section 8).
 
 ## 2. Ce qui a été entraîné
 
@@ -210,7 +212,7 @@ Les erreurs de l'estimateur à plusieurs statistiques et celles de la perte sont
 
 - **Échelle des modèles.** 30,5 M de paramètres, dont 4,8 M dans le corps du réseau ; de 0,13 à 2,1 tokens par paramètre. Les modèles à poids ouverts notables de 2025 sont entraînés à environ 300 tokens par paramètre (`litterature.md`, E3). Rien ici n'établit que le classement des statistiques se transporte à cette échelle.
 - **Les grands ρ sont atteints par un produit η·λ élevé, pas par un entraînement long.** Au budget 1× du niveau le plus haut, la fenêtre d'oubli au pic vaut 125 pas. Un ρ de 4 obtenu en un million de pas avec un λ usuel n'est pas testé.
-- **« Recette non vue » est étroit.** Seul λ change d'une recette à l'autre. η, la forme de la courbe, la taille de lot, la taille du modèle et la recette d'embeddings sont fixes ; l'étalonnage et le test partagent tout le reste.
+- **« Recette non vue » est étroit.** Seule la combinaison (D, λ) change d'une recette à l'autre ; la plupart des valeurs de λ du test sont vues à l'étalonnage (section 1). η, la forme de la courbe, la taille de lot, la taille du modèle et la recette d'embeddings sont fixes ; l'étalonnage et le test partagent tout le reste.
 - **Trois niveaux de ρ.** Le modèle « ρ seul » est saturé (trois niveaux, trois moyennes) : il ne peut être mis en défaut que hors grille.
 - **3 graines par cellule, appariées entre niveaux.** s repose sur 30 degrés de liberté nominaux, non indépendants.
 - **67 statistiques testées une à une.** Une statistique seule qui survit est à confirmer par des graines nouvelles.

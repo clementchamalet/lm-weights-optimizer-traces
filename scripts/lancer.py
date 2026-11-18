@@ -10,7 +10,8 @@ Usage : caffeinate -i -s uv run python scripts/lancer.py --plan configs/plan_eta
 - refuse de démarrer si la suite de tests n'a pas été enregistrée comme réussie pour le code d'entraînement courant
   (scripts/enregistrer_tests.py) ou si ce code diffère de son dernier commit ;
 - écrit dans runs/<nom>/lancement.json, à chaque lancement ou reprise, le commit et l'état de l'arbre git ;
-- extrait les statistiques des poids après chaque run.
+- extrait les statistiques des poids après chaque run (brutes, puis repliées : scripts/extraire_stats_replie.py) ;
+- prend la recette de chaque run dans sa clé « config » si elle existe, sinon celle du plan.
 
 Ce script ne change rien à l'entraînement lui-même (src/odometre), qu'il appelle dans un sous-processus.
 """
@@ -153,7 +154,7 @@ def main() -> None:
         })
         f_lanc.write_text(json.dumps(lancements, indent=2, ensure_ascii=False) + "\n")
 
-        cmd = [sys.executable, "-m", "odometre.entrainer", "--config", plan["config"], "--nom", nom,
+        cmd = [sys.executable, "-m", "odometre.entrainer", "--config", run.get("config", plan["config"]), "--nom", nom,
                "--facteur", str(run["facteur"]), "--graine", str(run["graine"]), "--racine", plan["racine"]]
         for cle in ("lam", "eta"):
             if cle in run:
@@ -172,6 +173,7 @@ def main() -> None:
             log(f"ÉCHEC de {nom} (code {code}) : arrêt du plan")
             sys.exit(code)
         subprocess.run([sys.executable, "scripts/extraire_stats.py", "--racine", plan["racine"], "--nom", nom], cwd=RACINE, check=True)
+        subprocess.run([sys.executable, "scripts/extraire_stats_replie.py", "--racine", plan["racine"], "--nom", nom], cwd=RACINE, check=True)
     log(f"plan terminé ou interrompu ; entraînement cumulé du plan {cumul_s() / 3600:.2f} h sur {limite_h} h")
 
 

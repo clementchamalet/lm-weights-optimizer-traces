@@ -13,6 +13,9 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `rapports/etape-0.md` | résultats de l'étape 0 et décision du critère d'arrêt |
 | `preenregistrement-etape-1.md` | étape 1 : grille budget × ρ, critères de santé, analyse, définitions et décision, fixés avant les entraînements |
 | `rapports/etape-1.md` | résultats de l'étape 1 : ce que chaque statistique lit, estimation de D à recette non vue |
+| `verifications/revue-etape-1.md` | revérification de l'étape 1 : reproduction et quatre limites (exploratoire) |
+| `preenregistrement-etape-2.md` | étape 2 : jeu replié, estimateurs figés, recettes A, B, C, santé, issues, fixés avant les entraînements |
+| `rapports/etape-2.md` | résultats de l'étape 2 : partie A (jeu replié, attaque à coût nul) et partie B (recettes hors famille) |
 
 ## Installation
 
@@ -42,6 +45,19 @@ uv run python scripts/sante_etape1.py                   # critères de santé de
 uv run python scripts/analyser_etape1.py                # tableaux, figures, rapport
 ```
 
+## Refaire l'étape 2
+
+```bash
+uv run python verifications/revue_etape1.py            # revue de l'étape 1 (CPU, moins d'une minute)
+uv run python scripts/extraire_stats_replie.py         # jeu replié des modèles existants (poids finaux nécessaires)
+uv run python scripts/attaque_jauge.py                 # partie A.3 : reparamétrisations exactes, perte sur MPS (environ 2 h)
+uv run python scripts/analyser_etape2_a.py             # partie A : rejeu de l'étape 1, brut et replié, et attaque
+uv run python scripts/generer_plan_etape2.py           # configs/plan_etape2.yaml : recettes A, B, C
+uv run python scripts/figer_estimateurs_etape2.py      # estimateurs figés et preenregistrement-etape-2.md
+caffeinate -i -s uv run python scripts/enchainer_etape2.py   # partie B : 30 à 35 runs, contrôles de santé
+uv run python scripts/analyser_etape2.py               # rapports/etape-2.md
+```
+
 L'étape 1 réutilise neuf modèles de l'étape 0 et le même code d'entraînement. Le lanceur refuse de démarrer si les tests ne sont pas enregistrés pour ce code, et écrit dans `runs/<nom>/lancement.json` le commit et l'état de l'arbre git.
 
 Un run seul : `uv run python -m odometre.entrainer --config configs/etape0.yaml --nom essai --facteur 1 --graine 0`.
@@ -51,7 +67,7 @@ Les entraînements sont reprenables : relancer la même commande. Pour arrêter 
 
 ```
 src/odometre/   modele.py, courbe.py, optim.py, donnees.py, entrainer.py, stats.py
-scripts/        téléchargement, préparation, lancement, extraction, analyse (grille.py : calculs de l'étape 1)
+scripts/        téléchargement, préparation, lancement, extraction, analyse (grille.py : calculs de l'étape 1 ; jauge.py : jeu replié)
 tests/          tests à réponse connue (décroissance exacte, spectres, groupes d'optimiseur, non-déterminisme, apprentissage)
 configs/        recette et plan de runs
 runs/           un dossier par modèle : journaux, comptes d'exposition, statistiques (versionnés) ; poids (non versionnés)

@@ -1,6 +1,6 @@
 # Étape 0 — rapport
 
-Analyse du 2026-11-15. Tous les chiffres de ce document sont injectés par `scripts/analyser_etape0.py` à partir des fichiers bruts de `runs/` ; le texte est dans `rapports/etape-0.gabarit.md`. Tableaux complets : [etape-0-tableaux.md](etape-0-tableaux.md). Valeurs nommées : `etape-0-valeurs.json`.
+Analyse du 2026-11-18. Tous les chiffres de ce document sont injectés par `scripts/analyser_etape0.py` à partir des fichiers bruts de `runs/` ; le texte est dans `rapports/etape-0.gabarit.md`. Tableaux complets : [etape-0-tableaux.md](etape-0-tableaux.md). Valeurs nommées : `etape-0-valeurs.json`.
 
 ## 1. Décision
 
@@ -121,7 +121,7 @@ Moyennes sur les graines. ρ̂ = ln(σ_init·√d / plancher), avec σ_init = 0,
 
 ![ρ estimé](figures/etape-0-rho.png)
 
-Ce résultat confirme la première branche de P2 sur des modèles finis avec courbe de taux, là où Liu et al. (2026) l'avaient vérifiée à taux constant, avec une réserve : sans savoir quelles lignes n'ont jamais été vues, la lecture n'est fiable qu'à partir de ρ ≈ 1. Il porte sur ρ, pas sur D, et suppose σ_init connu.
+Ce résultat confirme la première branche de P2. Liu et al. (2026) avaient vérifié la relation plancher = Π(1 − ηₜ·λ) à taux constant sur un modèle jouet, et en ordre de grandeur sur un modèle public fini (OLMoE-1B-7B) à partir de sa recette publiée (`litterature.md`, E4). Ici, la relation est vérifiée sur des modèles finis dont on connaît exactement la courbe (écart relatif médian au produit attendu d'au plus 8,0e-06, section 3), puis inversée pour estimer ρ (erreur maximale de la version exacte : 0,0035). Réserve : sans savoir quelles lignes n'ont jamais été vues, la lecture n'est fiable qu'à partir de ρ ≈ 1. Le résultat porte sur ρ, pas sur D, et suppose σ_init connu. *Phrase corrigée le 18 novembre 2026 (`deviations.md`, E23).*
 
 ### 6.2 La courbe norme–exposition ne se superpose pas en f·D
 
@@ -135,7 +135,7 @@ Ce résultat confirme la première branche de P2 sur des modèles finis avec cou
 | 8× | 14,3 ± 1,1 | 13,4 ± 1,1 |
 | 16× | 4,47 ± 0,22 | 3,98 ± 0,28 |
 
-Les courbes des cinq budgets ne coïncident pas une fois tracées en fonction du nombre d'expositions : à expositions égales, une ligne peu vue a une norme d'autant plus basse que le budget est grand. Le front de maturation passe de 29,1 à 4,47 expositions entre 1× et 16× ; ce déplacement tient en partie à sa définition, puisque le plancher descend avec ρ. L'absence de superposition est cohérente avec la thèse (4.3), qui ne l'attend que dans la recette sans weight decay sur les embeddings, testée à l'étape 2. La cause n'est pas isolée ici.
+Les courbes des cinq budgets ne coïncident pas une fois tracées en fonction du nombre d'expositions : à expositions égales, une ligne peu vue a une norme d'autant plus basse que le budget est grand. Le front de maturation passe de 29,1 à 4,47 expositions entre 1× et 16× ; ce déplacement tient en partie à sa définition, puisque le plancher descend avec ρ. L'absence de superposition est cohérente avec la thèse (4.3), qui ne l'attend que dans la recette sans weight decay sur les embeddings, testée à l'étape 3 (ordre des étapes révisé le 18 novembre 2026, `deviations.md`, E20). La cause n'est pas isolée ici.
 
 Les versions exacte et référence du front diffèrent d'au plus 11 % selon le budget. Le texte de référence est ici de même distribution que l'entraînement.
 

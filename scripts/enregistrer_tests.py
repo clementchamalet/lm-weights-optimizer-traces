@@ -20,7 +20,9 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 # Ce dont dépend un entraînement : le code, la recette, les dépendances.
-CHEMINS_ENTRAINEMENT = ("src", "configs/etape0.yaml", "uv.lock", "pyproject.toml")
+CHEMINS_ENTRAINEMENT_ETAPE1 = ("src", "configs/etape0.yaml", "uv.lock", "pyproject.toml")
+# Étape 2 : second fichier de recette (gains sans weight decay), contrôlé comme le premier.
+CHEMINS_ENTRAINEMENT = CHEMINS_ENTRAINEMENT_ETAPE1 + ("configs/etape2_sans_wd_gains.yaml",)
 
 
 def git(*args: str) -> str:
