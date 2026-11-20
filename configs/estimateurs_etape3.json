@@ -1,0 +1,20 @@
+{
+ "date": "2026-11-20",
+ "regle": "preenregistrement-etape-3.md, section 8",
+ "poids": {
+  "jetons:ref": 0.22440119870434366,
+  "fenetres:ref": 0.2835524569054663,
+  "perte": 22.768689405268834
+ },
+ "mse": {
+  "jetons:ref": 4.456304180966228,
+  "fenetres:ref": 3.526684307071233,
+  "perte": 0.04391996316523133
+ },
+ "n_fini": {
+  "jetons:ref": 35,
+  "fenetres:ref": 35,
+  "perte": 35
+ },
+ "modeles": "A, B, C (35 modèles)"
+}
