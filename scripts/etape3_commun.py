@@ -26,6 +26,15 @@ GRAINE_BOOT = 20261120
 D1 = 1000 * 16 * 256       # D au budget 1×
 
 
+NOMS = {"jetons:ref": "jetons, référence, poids (décisif)", "fenetres:ref": "fenêtres, référence, poids (décisif)",
+        "jetons:train": "jetons, entraînement, poids", "exact:train": "exact, entraînement, poids",
+        "jetons:ref_q4": "jetons, quart de la référence, poids", "jetons:ref_q16": "jetons, seizième de la référence, poids",
+        "jetons:ref:brut": "jetons, référence, poids, lignes brutes (étape 0)",
+        "jetons:ref:oracle": "jetons, référence, détection exacte", "fenetres:ref:oracle": "fenêtres, référence, détection exacte",
+        "jetons:train:oracle": "jetons, entraînement, détection exacte", "exact:train:oracle": "exact, entraînement, détection exacte",
+        "perte": "inversion de la perte (figée, étape 2)"}
+
+
 # --- corpus ----------------------------------------------------------------------------------------------------
 
 class Corpus:

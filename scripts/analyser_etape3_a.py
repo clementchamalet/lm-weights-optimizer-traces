@@ -192,13 +192,7 @@ def main() -> None:
     (RACINE / "rapports" / "etape-3-a-valeurs.json").write_text(json.dumps(V, indent=1, ensure_ascii=False, default=float))
 
     # ---------------------------------------------------------------- tableaux
-    noms_e = {"jetons:ref": "jetons, référence, poids (décisif)", "fenetres:ref": "fenêtres, référence, poids (décisif)",
-              "jetons:train": "jetons, entraînement, poids", "exact:train": "exact, entraînement, poids",
-              "jetons:ref_q4": "jetons, quart de la référence, poids", "jetons:ref_q16": "jetons, seizième de la référence, poids",
-              "jetons:ref:brut": "jetons, référence, poids, lignes brutes (étape 0)",
-              "jetons:ref:oracle": "jetons, référence, détection exacte", "fenetres:ref:oracle": "fenêtres, référence, détection exacte",
-              "jetons:train:oracle": "jetons, entraînement, détection exacte", "exact:train:oracle": "exact, entraînement, détection exacte",
-              "perte": "inversion de la perte (figée, étape 2)"}
+    noms_e = C.NOMS
     V["noms_estimateurs"] = noms_e
     T = ["# Étape 3, partie A : tableaux", "", f"Produit par `uv run python scripts/analyser_etape3_a.py` le {V['date_analyse']}.", "",
          "## A.1 ρ̂ par les poids seuls", "", "| Recette | n | ρ | erreur abs. max | erreur rel. max | rel. max à ρ ≥ 1 | exacte, rel. max | référence, rel. max | ρ se lit |", "|---|---|---|---|---|---|---|---|---|"]
