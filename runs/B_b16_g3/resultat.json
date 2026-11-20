@@ -1,0 +1,23 @@
+{
+  "nom": "B_b16_g3",
+  "facteur": 16,
+  "graine": 3016,
+  "pas": 16000,
+  "lot": 16,
+  "ctx": 256,
+  "tokens_D": 65536000,
+  "eta_pic": 0.001,
+  "lam": 0.1250156230471191,
+  "chauffe": 800,
+  "rho": 1.00025,
+  "log_produit": -1.0002966372771116,
+  "somme_taux": 8.001000000000001,
+  "perte_eval": 4.874675415398087,
+  "perte_eval_erreur_type": 0.009000780154765384,
+  "n_eval_fenetres": 4096,
+  "perte_train_finale": 4.879070281982422,
+  "tokens_jamais_vus": 335,
+  "duree_s": 6757.419976665988,
+  "tokens_par_s": 9698.376040900524,
+  "commit": "fe47f6ba5a6e9275e25bf02dafcc226e100ed240"
+}

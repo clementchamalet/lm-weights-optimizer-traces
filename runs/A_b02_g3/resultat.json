@@ -1,0 +1,23 @@
+{
+  "nom": "A_b02_g3",
+  "facteur": 2,
+  "graine": 3002,
+  "pas": 2000,
+  "lot": 16,
+  "ctx": 256,
+  "tokens_D": 8192000,
+  "eta_pic": 0.002,
+  "lam": 0.9992507492507494,
+  "chauffe": 100,
+  "rho": 2.0005,
+  "log_produit": -2.001993083691859,
+  "somme_taux": 2.002,
+  "perte_eval": 5.907594386138953,
+  "perte_eval_erreur_type": 0.009208021008384469,
+  "n_eval_fenetres": 4096,
+  "perte_train_finale": 5.932559967041016,
+  "tokens_jamais_vus": 1010,
+  "duree_s": 875.6174655000214,
+  "tokens_par_s": 9355.683643566837,
+  "commit": "fe47f6ba5a6e9275e25bf02dafcc226e100ed240"
+}

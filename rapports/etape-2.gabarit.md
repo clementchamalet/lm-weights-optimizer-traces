@@ -6,7 +6,11 @@ Analyse du {{date_analyse}}. Tous les chiffres de ce document sont injectés par
 
 **{{issue_complete}}.** P1 (version de l'étape 2) : {{P1}}.
 
-{{PARTIE_B_RESUME}}
+- **Ce qui survit.** Un seul estimateur décisif survit sur les trois recettes : celui à plusieurs statistiques du jeu replié (identique pour le jeu invariant total), qui combine {{liste_multi.replie}}. Erreur médiane non bornée : A {{est.multi_replie.par_recette.A.mediane|.2f}}, B {{est.multi_replie.par_recette.B.mediane|.2f}}, C {{est.multi_replie.par_recette.C.mediane|.2f}} doublement. Erreur maximale : {{est.multi_replie.par_recette.A.max|.2f}}, {{est.multi_replie.par_recette.B.max|.2f}}, {{est.multi_replie.par_recette.C.max|.2f}}.
+- **Il ne bat pas la perte.** L'inversion de la perte fait mieux sur chaque recette : {{est.perte.par_recette.A.mediane|.2f}}, {{est.perte.par_recette.B.mediane|.2f}}, {{est.perte.par_recette.C.mediane|.2f}} doublement. Sur les trois recettes réunies, l'erreur de l'estimateur replié dépasse celle de la perte de {{est.multi_replie.bat.difference_moyenne|.2f}} doublement en moyenne [IC 95 % {{est.multi_replie.bat.ic95.0|.2f}} ; {{est.multi_replie.bat.ic95.1|.2f}}]. Il fait mieux que l'estimateur qui ne sait rien ({{est.ne_sait_rien.par_recette.A.mediane|.2f}}).
+- **La survie est au seuil.** Pour chaque recette, la probabilité que la médiane dépasse 0,5 vaut {{est.multi_replie.par_recette.A.p_sup_05|.2f}} (A), {{est.multi_replie.par_recette.B.p_sup_05|.2f}} (B) et {{est.multi_replie.par_recette.C.p_sup_05|.2f}} (C), par rééchantillonnage des groupes de graine. La probabilité que la survie tienne sur les trois recettes à la fois vaut {{explo.p_survie.multi_replie.trois|.2f}} (exploratoire, section 5). Le verdict suit la règle préenregistrée, qui porte sur la médiane observée ; un autre tirage de graines l'aurait plus probablement renversé que confirmé.
+- **L'estimateur de l'étape 1 ne survit pas hors de sa famille.** La norme brute de K survit sur A ({{est.multi_brut.par_recette.A.mediane|.2f}}), qui ne change que ρ, et échoue sur B ({{est.multi_brut.par_recette.B.mediane|.2f}}) et sur C ({{est.multi_brut.par_recette.C.mediane|.2f}}). Les normes brutes seules font de même. Ce qui portait D à l'étape 1 dépendait de η et du weight decay des gains.
+- **Conséquence fixée d'avance** (préenregistrement, section 9). Les poids portent D hors de la famille de l'étape 1, par une statistique de la fonction, sans rien ajouter à la perte. Le papier devient la carte de l'identifiable, avec cette survie comme résultat ; « estimer D par les poids » n'est plus la thèse centrale.
 
 ## 2. Partie A : le résultat de l'étape 1 rejoué sur le jeu replié
 
@@ -75,7 +79,17 @@ Erreur signée moyenne log₂(D̂/D) par recette et par budget :
 
 {{tableau_signees}}
 
-{{PARTIE_B_LECTURE}}
+Ce que montrent ces tableaux :
+
+- **Normes brutes : elles suivent η.** Sur B, qui divise η par deux à (D, λ) égaux, l'estimateur brut sous-estime D de {{est.multi_brut.par_recette.B.signee.1|+.2f}} doublement à 1× et de {{est.multi_brut.par_recette.B.signee.16|+.2f}} à 16×. Les normes brutes de Q et de K baissent nettement de A à B (section 6, A contre B), alors que la perte change peu. Sur C, il sous-estime aussi ({{est.multi_brut.par_recette.C.signee.1|+.2f}} à 1×). Hors de la famille « λ seul varie », la norme brute lit une combinaison de η, λ et D, ainsi que le traitement des gains.
+- **Normes repliées : elles suivent le weight decay des gains.** Elles survivent sur A et sur B et échouent sur C, où elles surestiment D de {{est.seule:replie:q\.frobenius.par_recette.C.signee.1|+.2f}} doublement à 1× et de {{est.seule:replie:q\.frobenius.par_recette.C.signee.16|+.2f}} à 16× (norme de Q). Sans weight decay, les gains grandissent (section 6, C contre ρ = 1), donc la norme repliée aussi. Elle est invariante aux symétries, mais la recette change la fonction apprise : c'est une mesure de la recette, comme dans la partie A.
+- **L'estimateur replié à plusieurs statistiques : du bruit sur A et B, un biais sur C.** Sur A et B, ses erreurs signées changent de signe d'un budget à l'autre (A : {{est.multi_replie.par_recette.A.signee.1|+.2f}} à 1×, {{est.multi_replie.par_recette.A.signee.8|+.2f}} à 8×, {{est.multi_replie.par_recette.A.signee.16|+.2f}} à 16×). Sur C, elles sont positives à tous les budgets, de {{est.multi_replie.par_recette.C.signee.2|+.2f}} (2×) à {{est.multi_replie.par_recette.C.signee.1|+.2f}} (1×) : sans weight decay des gains, il surestime D. Son erreur médiane reste juste sous le seuil de 0,5 sur chaque recette (section 1). La kurtosis repliée de la matrice de sortie, seule, n'est pas étalonnable : ses moyennes par budget ne sont pas monotones. Elle ne porte D qu'en combinaison avec l'α de Hill.
+- **L'inversion de la perte reste meilleure, même sur C, où elle se dégrade.** C a une perte plus basse à D égal, donc la perte surestime D ({{est.perte.par_recette.C.signee.1|+.2f}} doublement à 1×). Son erreur médiane sur C reste sous celle de tous les estimateurs par les poids.
+- **L'invariance tient.** Sous l'attaque de la partie A, les estimateurs repliés figés ne bougent qu'à l'arrondi près ({{deplacement.multi_replie.repli.max_abs|.1e}} doublement au plus). L'estimateur brut bouge de {{deplacement.multi_brut.gains_x2.mediane_abs|.2f}} doublement sous γ × 2.
+
+Probabilité de survie par rééchantillonnage des groupes de graine (budget, échelle), tirés ensemble pour les trois recettes, qui les partagent. Exploratoire, ajoutée après lecture des résultats (`deviations.md`, E27) ; la décision n'en dépend pas.
+
+{{tableau_explo_survie}}
 
 ## 6. Analyses secondaires (hors décision)
 
@@ -93,13 +107,20 @@ Erreur signée moyenne log₂(D̂/D) par recette et par budget :
 
 ## 7. Limites
 
-{{PARTIE_B_LIMITES}}
+- **Survie au seuil.** Le verdict « P1 réfutée » tient à une médiane observée sous 0,5 sur chaque recette. Par rééchantillonnage, il ne tient sur les trois recettes à la fois qu'avec une probabilité de {{explo.p_survie.multi_replie.trois|.2f}} (section 5). C'est un résultat faible, à confirmer avec plus de graines avant d'en faire un résultat de papier.
+- **Interpolation en ρ.** Les recettes nouvelles ont ρ = 2 (A) ou ρ = 1 (B, C), à l'intérieur de l'intervalle d'étalonnage [0,25 ; 4]. Avec les règles de l'étape 1, le même jeu replié échouait en extrapolation (médiane {{A.jeux.replie.est.multi.par_rotation.r4|.2f}} au test ρ = 4, partie A). La survie hors de [0,25 ; 4] n'est pas testée.
+- **Ce qui n'a pas varié.** Une seule architecture et une seule taille (embeddings non liés), un seul jeu de données, une seule courbe de taux (cosinus jusqu'à zéro), AdamW. η ne varie que d'un facteur 2, et un seul autre choix de weight decay a été testé, celui des gains.
+- **Peu de graines.** Trois groupes de graine pour A, deux pour B et C (10 modèles chacune). Les intervalles de la section 5 sont larges ; celui de la médiane sur B va de {{est.multi_replie.par_recette.B.ic95.0|.2f}} à {{est.multi_replie.par_recette.B.ic95.1|.2f}}.
+- **Même référence pour tous les estimateurs.** Les estimateurs par les poids et l'inversion de la perte sont étalonnés sur la même grille, même architecture et mêmes données. La comparaison ne dit rien du cas où la perte d'évaluation ne serait pas mesurable.
+- **Partie A exploratoire.** Le jeu replié et ses conclusions ont été définis après les résultats de l'étape 1 ; seule la partie B est préenregistrée.
 
 ## 8. Écarts au préenregistrement
 
 Détail dans `deviations.md`.
 
-{{PARTIE_B_ECARTS}}
+- **Avant l'entraînement** : E20 à E26 (ordre des étapes, corrections des rapports des étapes 0 et 1 et de la thèse, P1 réécrite, choix de la partie A, outillage).
+- **Pendant l'entraînement** : aucun. {{n_runs}} runs sur {{n_runs_plan}}, sans interruption ni reprise, tous lancés depuis le commit {{commits}}, sans fichier suivi modifié. Durée cumulée de {{duree_h|.1f}} h, sous le garde-fou de 40 h. Le débit par run a varié de {{debit_min|.0f}} à {{debit_max|.0f}} tokens/s, plus bas pendant la journée du 19 novembre ; macOS n'a enregistré aucun bridage thermique, et la cause n'a pas été vérifiée.
+- **Après les résultats (E27).** Le script d'analyse a été exécuté tel que commité avant l'entraînement ; il a donné l'issue et tous les tableaux. Ont été ajoutés ensuite : les textes d'interprétation (prévus, à écrire après les résultats), la probabilité de survie conjointe de la section 5 (exploratoire), le débit minimal et maximal par run, et la lecture des clés entières (budgets) dans le gabarit ; aucune valeur de la décision n'a changé. Dans la thèse, le verdict de P1 et l'issue de l'étape 2 ont été reportés, et les renvois à la section des issues du préenregistrement corrigés (section 9, et non 6).
 
 ## 9. Régénérer ce rapport
 

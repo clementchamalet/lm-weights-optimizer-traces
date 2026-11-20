@@ -1,0 +1,23 @@
+{
+  "nom": "C_b08_g3",
+  "facteur": 8,
+  "graine": 3008,
+  "pas": 8000,
+  "lot": 16,
+  "ctx": 256,
+  "tokens_D": 32768000,
+  "eta_pic": 0.002,
+  "lam": 0.12503124218945263,
+  "chauffe": 400,
+  "rho": 1.0005000000000002,
+  "log_produit": -1.000593319961693,
+  "somme_taux": 8.002,
+  "perte_eval": 5.057555328006856,
+  "perte_eval_erreur_type": 0.009384517434460133,
+  "n_eval_fenetres": 4096,
+  "perte_train_finale": 5.0962138175964355,
+  "tokens_jamais_vus": 443,
+  "duree_s": 3433.0839997079456,
+  "tokens_par_s": 9544.770824945615,
+  "commit": "fe47f6ba5a6e9275e25bf02dafcc226e100ed240"
+}

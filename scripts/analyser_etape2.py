@@ -92,6 +92,8 @@ def main() -> None:
     V["n_runs_par_recette"] = {R: sum(1 for r in runs if r["recette"] == R) for R in RECETTES}
     V["duree_h"] = sum(r["res"]["duree_s"] for r in runs) / 3600
     V["debit_moyen"] = sum(r["res"]["tokens_D"] for r in runs) / max(1e-9, sum(r["res"]["duree_s"] for r in runs))
+    V["debit_min"] = min((r["res"]["tokens_par_s"] for r in runs), default=math.nan)   # par run (E27)
+    V["debit_max"] = max((r["res"]["tokens_par_s"] for r in runs), default=math.nan)
     V["min_par_unite"] = sum(r["res"]["duree_s"] for r in runs) / 60 / max(1, sum(r["b"] for r in runs))
     V["n_runs_plan"] = len(plan["runs"])
     V["runs_non_faits"] = sorted(set(info) - {r["nom"] for r in runs})
@@ -251,6 +253,28 @@ def main() -> None:
     V["P1"] = ("réfutée" if any(e in FAMILLE_REPLIEE for e in tout) else "non réfutée")
     V["est"] = {e: {"nom": nom_est(e, EST), "par_recette": Rz[e], **({"bat": B[e]} if e in B else {})} for e in noms_est}
 
+    # exploratoire, ajouté après lecture des résultats (deviations.md, E27) : probabilité que la survie tienne sur les
+    # trois recettes à la fois, en rééchantillonnant ensemble les groupes de graine (budget, échelle), communs aux recettes
+    ug_all = np.unique(grp)
+    tirages = np.random.default_rng(GRAINE_BOOT + 1).integers(0, len(ug_all), size=(a.n_boot, len(ug_all)))
+    V["explo"] = {"p_survie": {}}
+    for e in DECISIFS:
+        err = np.abs(U[e] - u)
+        if not np.all(np.isfinite(err)):
+            continue
+        ok = np.ones(a.n_boot, bool)
+        okR = {R: np.ones(a.n_boot, bool) for R in RECETTES}
+        for t, tir in enumerate(tirages):
+            for R in RECETTES:
+                x = np.concatenate([err[(rec == R) & (grp == ug_all[j])] for j in tir])
+                okR[R][t] = x.size > 0 and np.median(x) <= G.SEUIL_MEDIANE and x.max() < G.SEUIL_MAX
+            ok[t] = all(okR[R][t] for R in RECETTES)
+        V["explo"]["p_survie"][e] = {"trois": float(ok.mean()), **{R: float(okR[R].mean()) for R in RECETTES}}
+    V["tableau_explo_survie"] = "\n".join(
+        ["| Estimateur | P(survit sur A) | P(survit sur B) | P(survit sur C) | P(survit sur les trois) |", "|---|---|---|---|---|"]
+        + [f"| {nom_est(e, EST)} | " + " | ".join(fmt(V['explo']['p_survie'][e][R], '.2f') for R in RECETTES) + f" | {fmt(V['explo']['p_survie'][e]['trois'], '.2f')} |"
+           for e in V["explo"]["p_survie"] if e != "multi_invariant"])
+
     def ligne(e: str) -> str:
         cel = []
         for R in RECETTES:
@@ -352,7 +376,7 @@ def main() -> None:
             v = V
             for p in re.split(r"(?<!\\)\.", chemin.strip()):
                 p = p.replace("\\.", ".")
-                v = v[int(p)] if isinstance(v, list) else v[p]
+                v = v[int(p)] if isinstance(v, list) or (p not in v and p.isdigit()) else v[p]   # budgets : clés entières
             if isinstance(v, bool):
                 return "oui" if v else "non"
             return fmt(v, f.strip() or ".3g") if isinstance(v, (int, float)) else str(v)
