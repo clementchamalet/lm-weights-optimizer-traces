@@ -74,6 +74,16 @@ def main() -> None:
     sorties = Path(a.dossier_sorties) if a.dossier_sorties else RACINE / "rapports"
     fr = C.Frequences()
     V: dict = {"date_analyse": time.strftime("%Y-%m-%d"), "essai": a.essai}
+    # ajout du 20 novembre 2026 (deviations.md, E28) : valeurs de la revérification citées par le rapport (section 7)
+    f_revue = RACINE / "verifications" / "revue-etape-2.json"
+    V["revue"] = json.loads(f_revue.read_text()) if f_revue.exists() else {}
+    if V["revue"]:
+        paires = V["revue"]["sensibilite_paires"]
+        survit = lambda p, R: p[R][0] <= 0.5 and p[R][1] < 2          # critère « survit » de l'étape 2, section 9
+        V["revue_R1_suivantes"] = " ; ".join(
+            f"{C.nom(p['stats'][1], 'replie')}, échoue sur {', '.join(R for R in RECETTES if not survit(p, R)) or 'aucune'}"
+            for p in paires[1:])
+        V["revue_R1_n_suivantes_echouent"] = sum(1 for p in paires[1:] if not all(survit(p, R) for R in RECETTES))
 
     # ------------------------------------------------------------------ chargement
     info = {r["nom"]: r for r in plan["runs"]}

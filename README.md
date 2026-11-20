@@ -16,6 +16,21 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `verifications/revue-etape-1.md` | revérification de l'étape 1 : reproduction et quatre limites (exploratoire) |
 | `preenregistrement-etape-2.md` | étape 2 : jeu replié, estimateurs figés, recettes A, B, C, santé, issues, fixés avant les entraînements |
 | `rapports/etape-2.md` | résultats de l'étape 2 : partie A (jeu replié, attaque à coût nul) et partie B (recettes hors famille) |
+| `verifications/revue-etape-2.md` | revérification de l'étape 2 : reproduction et quatre constats (exploratoire) |
+| `carte.md` | carte de l'identifiable : ce que les poids donnent, par grandeur et par recette (plan de l'article) |
+| `preenregistrement-etape-3.md` | étape 3 : comptage des tokens jamais vus, front de maturation, embeddings liés ; recettes E, F, G, issues, fixés avant les calculs |
+
+## Refaire l'étape 3
+
+```bash
+uv run python verifications/revue_etape2.py            # revue de l'étape 2 (CPU, 20 s)
+uv run python scripts/compter_fenetres.py              # comptes par fenêtre des corpus (frequences/fenetres.npz)
+uv run python scripts/generer_plan_etape3.py           # configs/plan_etape3.yaml : recettes E, F, G
+uv run python scripts/analyser_etape3_a.py             # partie A : ρ̂ et comptage sur les 88 modèles existants
+caffeinate -i -s uv run python scripts/enchainer_etape3.py   # partie B : 30 runs, contrôles de santé
+uv run python scripts/analyser_etape3.py               # rapports/etape-3.md
+uv run python scripts/generer_carte.py                 # carte.md
+```
 
 ## Installation
 

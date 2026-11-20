@@ -2,7 +2,7 @@
 
 **Les poids d'un LLM fini se souviennent-ils de la durée de son entraînement ?**
 
-Document de cadrage du projet. État de la littérature vérifié au 18 novembre 2026. P1 et les critères de l'étape 1 ont été réécrits le 15 novembre 2026, avant tout entraînement de l'étape 1 (`deviations.md`, E12). Révision du 18 novembre 2026, après l'étape 1 et sa revérification, avant tout entraînement de l'étape 2 : verdict de P1 et P1 réécrite sur des statistiques invariantes (section 5), ordre des étapes (6.1), précaution d'invariance rendue concrète (6.2), Power Lines (6.5), un facteur de confusion (9) ; `deviations.md`, E20 et E22. Révision du 20 novembre 2026, après l'étape 2 : verdict de P1 (section 5) et issue de l'étape 2 (section 7) ; `deviations.md`, E27.
+Document de cadrage du projet. État de la littérature vérifié au 18 novembre 2026. P1 et les critères de l'étape 1 ont été réécrits le 15 novembre 2026, avant tout entraînement de l'étape 1 (`deviations.md`, E12). Révision du 18 novembre 2026, après l'étape 1 et sa revérification, avant tout entraînement de l'étape 2 : verdict de P1 et P1 réécrite sur des statistiques invariantes (section 5), ordre des étapes (6.1), précaution d'invariance rendue concrète (6.2), Power Lines (6.5), un facteur de confusion (9) ; `deviations.md`, E20 et E22. Révision du 20 novembre 2026, après l'étape 2 : verdict de P1 (section 5) et issue de l'étape 2 (section 7) ; `deviations.md`, E27. Révision du 20 novembre 2026, avant l'étape 3 : verdict de P3 (section 5), décision sur la survie de l'étape 2 (section 7), carte de l'identifiable (`carte.md`) ; `deviations.md`, E29 à E31.
 
 ---
 
@@ -105,6 +105,8 @@ Version antérieure, retirée le 15 novembre 2026 : « réfutée si ces statisti
 
 *Réfutée si* l'estimateur par les poids est à la fois moins précis et redondant.
 
+**Verdict après l'étape 2 (20 novembre 2026 ; `deviations.md`, E30).** Dans le cadre de l'étape 2, l'estimateur par les poids qui survit est moins précis que l'inversion de la perte sur chaque recette (A, B, C ; `rapports/etape-2.md`, section 5). Ses erreurs sont décorrélées de celles de la perte, mais la moyenne simple des deux fait moins bien que la perte seule (revue de l'étape 2, R3, exploratoire ; aucune pondération optimale n'a été testée). P3 est donc réfutée pour les statistiques de la fonction, dans ce cadre. Limite de la comparaison : la perte y est étalonnée sur les mêmes données, le même tokenizer et la même architecture que le modèle testé, le cas où elle est la plus forte. Le seul cas où un estimateur par les poids pourrait servir, une perte non comparable (données, tokenizer ou architecture différents, ou perte non mesurable), n'a pas été testé. L'étape 3 teste P3 pour les estimateurs par les embeddings, avec une règle de combinaison fixée d'avance (`preenregistrement-etape-3.md`).
+
 **P4 — Fragilité (secondaire).** Une renormalisation des embeddings suivie d'un court ajustement déplace fortement l'estimation par les poids pour une perte de qualité négligeable.
 *Réfutée si* l'estimation résiste à cette manipulation.
 
@@ -193,7 +195,9 @@ Après l'étape 1 (définitions exactes dans `preenregistrement-etape-1.md`, sec
 
 Après l'étape 2 (définitions exactes et conséquences de chaque issue pour P1 et pour cette section : `preenregistrement-etape-2.md`, section 9) : le résultat de l'étape 1 est **confirmé hors famille**, **survit sans avantage**, est déclaré **artefact de jauge**, **limité à la famille λ**, **rien ne survit**, ou l'issue est **partielle**. Seule la première issue garde « estimer `D` par les poids » comme thèse centrale.
 
-**Issue de l'étape 2 : survie sans avantage hors famille** (`rapports/etape-2.md`, section 1). Un estimateur du jeu replié survit sur les trois recettes nouvelles, au seuil, sans battre l'inversion de la perte ; l'estimateur brut de l'étape 1 échoue dès que η ou le weight decay des gains change. Suite fixée d'avance : le papier est la carte de l'identifiable, avec cette survie comme résultat. Avant d'en faire un résultat de papier, la survie doit être confirmée avec plus de graines ; elle n'est pas testée hors de l'intervalle de ρ de l'étalonnage.
+**Issue de l'étape 2 : survie sans avantage hors famille** (`rapports/etape-2.md`, section 1). Un estimateur du jeu replié survit sur les trois recettes nouvelles, au seuil, sans battre l'inversion de la perte ; l'estimateur brut de l'étape 1 échoue dès que η ou le weight decay des gains change. Suite fixée d'avance : le papier est la carte de l'identifiable, avec cette survie comme résultat.
+
+**Décision du 20 novembre 2026 : la survie n'est pas confirmée par plus de graines** (`deviations.md`, E29). Qu'elle se confirme ou non, la conclusion du papier est la même : l'estimateur ne bat pas la perte, il échoue en extrapolation hors de l'intervalle de ρ de l'étalonnage (partie A de l'étape 2) et sa survie tient à une seule paire de statistiques (revue de l'étape 2, R1). Le papier la présente comme un **résultat faible**, avec son intervalle et sa probabilité de survie conjointe (`rapports/etape-2.md`, sections 1 et 5). Le calcul va à l'étape 3 (P2).
 
 ## 8. Données et calcul
 

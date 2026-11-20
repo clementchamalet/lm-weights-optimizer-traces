@@ -1,0 +1,44 @@
+# Plan de l'étape 3 : recettes E, F, G, 5 budgets, graines nouvelles. Produit par scripts/generer_plan_etape3.py ; ne pas modifier à la main.
+config: configs/etape3_sans_wd_emb.yaml   # recette par défaut ; chaque run donne la sienne
+racine: runs
+limite_h: 40
+niveaux:   # une « recette » par entrée, pour scripts/sante_etape1.py
+  E: {rho: 1.0005000000000002, eta_pic: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  F: {rho: 0.5002500000000001, eta_pic: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  G: {rho: 1.0005000000000002, eta_pic: 0.002, config: configs/etape3_lies.yaml}
+rho_par_budget:   # ρ = λ·Σηₜ des paramètres avec weight decay (sans les embeddings pour E et F)
+  E: {1: 1.0005000000000002, 2: 1.0005000000000002, 4: 1.0005000000000002, 8: 1.0005000000000002, 16: 1.0005000000000002}
+  F: {1: 0.5002500000000001, 2: 0.5002500000000001, 4: 0.5002500000000001, 8: 0.5002500000000001, 16: 0.5002500000000001}
+  G: {1: 1.0005000000000002, 2: 1.0005000000000002, 4: 1.0005000000000002, 8: 1.0005000000000002, 16: 1.0005000000000002}
+existants: []
+runs:
+  - {nom: E_b01_g6, groupe: e6, niveau: E, facteur: 1, graine: 6001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: F_b01_g6, groupe: e6, niveau: F, facteur: 1, graine: 6001, lam: 0.9985029940119762, eta: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: G_b01_g6, groupe: e6, niveau: G, facteur: 1, graine: 6001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape3_lies.yaml}
+  - {nom: E_b02_g6, groupe: e6, niveau: E, facteur: 2, graine: 6002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: F_b02_g6, groupe: e6, niveau: F, facteur: 2, graine: 6002, lam: 0.4997502497502499, eta: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: G_b02_g6, groupe: e6, niveau: G, facteur: 2, graine: 6002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape3_lies.yaml}
+  - {nom: E_b04_g6, groupe: e6, niveau: E, facteur: 4, graine: 6004, lam: 0.25, eta: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: F_b04_g6, groupe: e6, niveau: F, facteur: 4, graine: 6004, lam: 0.25, eta: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: G_b04_g6, groupe: e6, niveau: G, facteur: 4, graine: 6004, lam: 0.25, eta: 0.002, config: configs/etape3_lies.yaml}
+  - {nom: E_b08_g6, groupe: e6, niveau: E, facteur: 8, graine: 6008, lam: 0.12503124218945263, eta: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: F_b08_g6, groupe: e6, niveau: F, facteur: 8, graine: 6008, lam: 0.12503124218945263, eta: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: G_b08_g6, groupe: e6, niveau: G, facteur: 8, graine: 6008, lam: 0.12503124218945263, eta: 0.002, config: configs/etape3_lies.yaml}
+  - {nom: E_b16_g6, groupe: e6, niveau: E, facteur: 16, graine: 6016, lam: 0.06252343457067866, eta: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: F_b16_g6, groupe: e6, niveau: F, facteur: 16, graine: 6016, lam: 0.06252343457067866, eta: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: G_b16_g6, groupe: e6, niveau: G, facteur: 16, graine: 6016, lam: 0.06252343457067866, eta: 0.002, config: configs/etape3_lies.yaml}
+  - {nom: E_b01_g7, groupe: e7, niveau: E, facteur: 1, graine: 7001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: F_b01_g7, groupe: e7, niveau: F, facteur: 1, graine: 7001, lam: 0.9985029940119762, eta: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: G_b01_g7, groupe: e7, niveau: G, facteur: 1, graine: 7001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape3_lies.yaml}
+  - {nom: E_b02_g7, groupe: e7, niveau: E, facteur: 2, graine: 7002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: F_b02_g7, groupe: e7, niveau: F, facteur: 2, graine: 7002, lam: 0.4997502497502499, eta: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: G_b02_g7, groupe: e7, niveau: G, facteur: 2, graine: 7002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape3_lies.yaml}
+  - {nom: E_b04_g7, groupe: e7, niveau: E, facteur: 4, graine: 7004, lam: 0.25, eta: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: F_b04_g7, groupe: e7, niveau: F, facteur: 4, graine: 7004, lam: 0.25, eta: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: G_b04_g7, groupe: e7, niveau: G, facteur: 4, graine: 7004, lam: 0.25, eta: 0.002, config: configs/etape3_lies.yaml}
+  - {nom: E_b08_g7, groupe: e7, niveau: E, facteur: 8, graine: 7008, lam: 0.12503124218945263, eta: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: F_b08_g7, groupe: e7, niveau: F, facteur: 8, graine: 7008, lam: 0.12503124218945263, eta: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: G_b08_g7, groupe: e7, niveau: G, facteur: 8, graine: 7008, lam: 0.12503124218945263, eta: 0.002, config: configs/etape3_lies.yaml}
+  - {nom: E_b16_g7, groupe: e7, niveau: E, facteur: 16, graine: 7016, lam: 0.06252343457067866, eta: 0.002, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: F_b16_g7, groupe: e7, niveau: F, facteur: 16, graine: 7016, lam: 0.06252343457067866, eta: 0.001, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: G_b16_g7, groupe: e7, niveau: G, facteur: 16, graine: 7016, lam: 0.06252343457067866, eta: 0.002, config: configs/etape3_lies.yaml}
