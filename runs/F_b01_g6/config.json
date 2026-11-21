@@ -1,0 +1,55 @@
+{
+  "nom": "F_b01_g6",
+  "facteur": 1,
+  "graine": 6001,
+  "pas": 1000,
+  "chauffe": 50,
+  "tokens_D": 4096000,
+  "cfg": {
+    "modele": {
+      "vocab": 50257,
+      "ctx": 256,
+      "d": 256,
+      "couches": 6,
+      "tetes": 4,
+      "lie": false,
+      "sigma_init": 0.02
+    },
+    "optim": {
+      "eta_pic": 0.001,
+      "lam": 0.9985029940119762,
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "eps": 1e-08,
+      "clip": 1.0,
+      "frac_chauffe": 0.05,
+      "wd_emb": false,
+      "wd_pos": true,
+      "wd_sortie": true,
+      "wd_gains": true
+    },
+    "donnees": {
+      "train": "data/prep/train.bin",
+      "eval": "data/prep/eval.bin",
+      "n_eval": 4096
+    },
+    "budget": {
+      "pas_unite": 1000,
+      "lot": 16
+    },
+    "divers": {
+      "appareil": "mps",
+      "journal_pas": 100,
+      "ckpt_minutes": 10,
+      "pause_s": 0.0,
+      "lot_eval": 16
+    }
+  },
+  "parametres": 30519040,
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "python": "3.12.14",
+  "machine": "macOS-26.6.2-arm64-arm-64bit",
+  "appareil": "mps",
+  "commit": "53f399bf5b97d6e3793f5295b2c87ab987f537b7"
+}

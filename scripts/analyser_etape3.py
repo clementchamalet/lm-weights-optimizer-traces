@@ -378,6 +378,21 @@ def main() -> None:
         fin = np.isfinite(ee)
         p3[e] = {"ensemble": "+".join(Rs), "poids": we, "bat": C.bat_la_perte(ee, ep, g, n_boot=a.n_boot), "complete": C.bat_la_perte(uc, ep, g, n_boot=a.n_boot),
                  "corr": float(np.corrcoef(ee[fin], ep[fin])[0, 1]) if fin.sum() > 2 else math.nan}
+    # contrôle exploratoire, ajouté après les résultats (deviations.md, E36) : la combinaison avec un estimateur
+    # sans information sur D (log₂ D̂ constant, égal à la médiane des log₂ D̂ du comptage sur l'ensemble), mêmes poids.
+    for e in ("jetons:ref", "fenetres:ref"):
+        if e not in p3:
+            continue
+        rr = [r for r in runs if r["recette"] in ens[e] and e in r["err"]]
+        ee, ep = np.array([r["err"][e] for r in rr]), np.array([r["err"]["perte"] for r in rr])
+        lD = np.log2([r["D"] for r in rr])
+        fin = np.isfinite(ee)
+        cst = float(np.median((ee + lD)[fin]))
+        uc0 = C.combiner(cst - lD, ep, w[e], w["perte"])
+        g = [r["groupe"] for r in rr]
+        p3[e]["controle_constant"] = {"log2_D_constant": cst, "part_du_poids": w[e] / (w[e] + w["perte"]),
+                                      "complete": C.bat_la_perte(uc0, ep, g, n_boot=a.n_boot),
+                                      "reel_contre_constant": C.bat_la_perte(C.combiner(ee, ep, w[e], w["perte"]), uc0, g, n_boot=a.n_boot)}
     V["p3"] = p3
     gagnants = [e for e in p3 if p3[e]["bat"]["bat"] or p3[e]["complete"]["bat"]]
     V["P3_embeddings"] = ("non réfutée (" + ", ".join(gagnants) + ")") if gagnants else "réfutée"
@@ -471,9 +486,9 @@ def main() -> None:
         return fmt(x["mediane"], ".2f").replace("inf", "∞") if x else "—"
     lc = []
     if comp:
-        lc.append(f"| D | comptage des tokens jamais vus, détection exacte (borne) | toutes : grille, A, B, C, E, F | médiane, exact sur l'entraînement : "
-                  + " / ".join(f"{fmt(VA['comptage']['exact:train:oracle'][R]['mediane'], '.2f')}" for R in ("grille", "A", "B", "C")) + f" / {ligne('exact:train:oracle', 'E')} / {ligne('exact:train:oracle', 'F')} ; "
-                  f"fenêtres de référence : " + " / ".join(f"{fmt(VA['comptage']['fenetres:ref:oracle'][R]['mediane'], '.2f')}" for R in ("grille", "A", "B", "C")) + f" / {ligne('fenetres:ref:oracle', 'E')} / {ligne('fenetres:ref:oracle', 'F')} | 3 |")
+        lc.append(f"| D | comptage des tokens jamais vus, détection exacte (borne) | grille, A, B, C, E, F, G | médiane, exact sur l'entraînement : "
+                  + " / ".join(f"{fmt(VA['comptage']['exact:train:oracle'][R]['mediane'], '.2f')}" for R in ("grille", "A", "B", "C")) + f" / {ligne('exact:train:oracle', 'E')} / {ligne('exact:train:oracle', 'F')} / {ligne('exact:train:oracle', 'G')} ; "
+                  f"fenêtres de référence : " + " / ".join(f"{fmt(VA['comptage']['fenetres:ref:oracle'][R]['mediane'], '.2f')}" for R in ("grille", "A", "B", "C")) + f" / {ligne('fenetres:ref:oracle', 'E')} / {ligne('fenetres:ref:oracle', 'F')} / {ligne('fenetres:ref:oracle', 'G')} | 3 |")
         lc.append(f"| D | même comptage, détection sur les poids seuls (fenêtres, référence) | E / F / G | {ligne('fenetres:ref', 'E')} / {ligne('fenetres:ref', 'F')} / {ligne('fenetres:ref', 'G')} ; F − E : "
                   f"{fmt(V['diff_F_moins_E']['fenetres:ref']['moyenne'], '+.2f')} doublement | 3 |")
     if "a" in fr.get(st, {}):
@@ -482,7 +497,7 @@ def main() -> None:
     if "front" in V["front_est"]:
         lc.append(f"| D | front étalonné sur E, appliqué à F (η différent) | F | {fmt(V['front_est']['front']['F']['mediane'], '.2f')} ; corrigé par η connu : {fmt(V['front_est']['front_eta']['F']['mediane'], '.2f')} | 3 |")
     if G:
-        lc.append(f"| — | embeddings liés : plancher, détection, comptage | G | écart au plancher ≥ {fmt(100 * G['ecart_plancher'][0], '.0f')} % ; AUC max {fmt(G['auc_norme_max'], '.2f')} (norme), {fmt(G['auc_magikarp_max'], '.2f')} (Magikarp) ; reste : {G['reste']} | 3 |")
+        lc.append(f"| — | embeddings liés : plancher, détection, comptage | G | écart au plancher ≥ {fmt(100 * G['ecart_plancher'][0], '.0f')} % ; AUC de −\\|s\\| au plus {fmt(G['auc_norme_max'], '.3f')} (\\|s\\| classe les tokens jamais vus à l'envers de la règle préenregistrée), Magikarp {fmt(G['auc_magikarp_max'], '.4f')} ; comptage par la règle \\|s\\| < 0,15 : échoue | 3 |")
     V["lignes_carte"] = lc
 
     # ------------------------------------------------------------------ sorties

@@ -1,0 +1,40 @@
+[
+  {
+    "date": "2026-11-21 02:34:55",
+    "commit": "e2c8e17f536eb7a433e217eb65d6063dd29936fb",
+    "branche": "etape-3-decision-4096f9",
+    "arbre_propre": false,
+    "arbre_propre_hors_sorties_de_runs": true,
+    "suivis_modifies": [],
+    "non_suivis": [
+      "runs/E_b01_g6/",
+      "runs/E_b01_g7/",
+      "runs/E_b02_g6/",
+      "runs/E_b04_g6/",
+      "runs/E_b08_g6/",
+      "runs/E_b16_g6/",
+      "runs/F_b01_g6/",
+      "runs/F_b02_g6/",
+      "runs/F_b04_g6/",
+      "runs/F_b08_g6/",
+      "runs/F_b16_g6/",
+      "runs/G_b01_g6/",
+      "runs/G_b02_g6/",
+      "runs/G_b04_g6/",
+      "runs/G_b08_g6/",
+      "runs/G_b16_g6/"
+    ],
+    "empreintes": {
+      "src": "6aaf8f7387da32044c6ab11bee8a3af0fdc7b20d",
+      "configs/etape0.yaml": "953128a176e5988eb4d577c07f9b9a25bf3b9da1",
+      "uv.lock": "29efc35589dd2b2144f3fa832aeb144e1c578d82",
+      "pyproject.toml": "fae52281d14da02d4b948b436cc441ee02b17f68",
+      "configs/etape2_sans_wd_gains.yaml": "91e52ce051cf5f33cdd42d953abd97992d8a75d9",
+      "configs/etape3_sans_wd_emb.yaml": "b0131d23b81c5939e9808722416d34a01662f196",
+      "configs/etape3_lies.yaml": "773884efc7ab0f2a84542f5fec39ad6793ad25ee"
+    },
+    "enregistrement_tests": "verifications/tests/2026-11-20_111007_65f6cf0.json",
+    "commit_des_tests": "65f6cf02dd099fc3d87c7d03dbda07995c389e99",
+    "reprise": false
+  }
+]

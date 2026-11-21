@@ -8,7 +8,14 @@ Analyse du {{date_analyse}}. Tous les chiffres de ce document sont injectés par
 
 P2 : {{P2}}. P3 pour les embeddings : {{P3_embeddings}}.
 
-*(Interprétation : écrite après les résultats.)*
+Lecture des quatre composantes.
+
+- **ρ** : par les poids seuls, ρ ne se lit à 5 % près que sur la recette A ; l'erreur vient de l'estimation de n̂₀ (version exacte : {{A.rho.par_recette.grille.rel_max_exact|.3f}} sur la grille), donc de la même lecture des poids que le comptage.
+- **Comptage** : D est dans les embeddings par le nombre de tokens jamais vus. Avec la détection exacte, les quatre comptages survivent sur les sept recettes (erreur médiane de {{comptage.exact:train:oracle.E.mediane|.2f}} à {{comptage.jetons:ref:oracle.E.mediane|.2f}} doublement sur E). Sur les poids seuls, aucun comptage décisif ne survit sur E, F ou G : la détection |s| < 0,15 est le verrou.
+- **Front** : il existe sur E et F, recule vers les tokens rares quand D croît, mais dépend de η bien plus que prévu (â = {{front.0\.25.a|.2f}}, au-delà de f·D·η²) et sa pente en log D diffère entre E et F : la forme préenregistrée ne tient pas.
+- **Liés** : pas de plancher, mais les tokens jamais vus sont parfaitement détectables, par la règle inverse de celle des embeddings non liés (section 6).
+
+P2 est réfutée sur ses trois branches. P3 pour les embeddings est « non réfutée » par la règle fixée d'avance, mais le contrôle de la section 7 montre que ce verdict ne tient qu'à une correction du biais de la perte : il ne montre pas que les embeddings ajoutent une information sur D.
 
 ## 2. Partie A : les 88 modèles existants
 
@@ -60,7 +67,9 @@ Erreur signée moyenne par budget :
 
 ![Comptage](figures/etape-3-comptage.png)
 
-*(Interprétation : écrite après les résultats.)*
+Avec la détection exacte, l'erreur des comptages est la même sur E, F et G (mêmes graines, donc mêmes données vues dans le même ordre) : les comptes d'exposition ne dépendent que des données, et la différence F − E est nulle par construction. Ce n'est donc pas un test de l'indépendance à η du comptage : η n'agit que sur la lecture des poids. Le modèle de comptage, lui, tient : `exact:train` reste sous {{comptage.exact:train:oracle.E.max|.2f}} doublement ; `jetons:ref` dérive vers la surestimation au budget 16× ({{comptage.jetons:ref:oracle.E.signee_par_budget.16|+.2f}} en moyenne), à l'approche de D_sat.
+
+Sur les poids seuls, E et F n'ont pas de weight decay sur les embeddings : une ligne jamais vue reste à l'initialisation, mais une ligne vue peu de fois, ou tard quand ηₜ est petit, en reste à moins de 0,15 en log. Sur {{detection.E.n_jamais_moyen|.0f}} lignes jamais vues, la détection en compte {{detection.E.n_det_moyen|.0f}} sur E et {{detection.F.n_det_moyen|.0f}} sur F : D̂ est sous-estimé de {{comptage.jetons:ref.E.signee_moyenne|.1f}} doublements en moyenne sur E et de {{comptage.jetons:ref.F.signee_moyenne|.1f}} sur F. Diviser η par deux augmente fortement les faux positifs (F − E décisive : {{diff_F_moins_E.jetons:ref.moyenne|+.2f}} doublement). Les erreurs diminuent quand D croît sur E et F, et augmentent sur G, où la règle de détection ne voit aucune ligne jamais vue.
 
 ## 5. Front de maturation
 
@@ -80,13 +89,15 @@ Estimateur de D par le front (médiane / maximum) :
 
 Composante « front » : **{{composante_front}}**.
 
-*(Interprétation : écrite après les résultats.)*
+Le front se mesure sur les 20 modèles de E et F (aucun indéfini à s* = 0,25) et se déplace régulièrement avec D : pente de {{pente_front.E|.2f}} décade de fréquence par décade de D sur E, {{pente_front.F|.2f}} sur F. Mais il dépend de η : à D égal, le front de F est nettement plus haut (tableau ci-dessus), soit â = {{front.0\.25.a|.2f}} [{{front.0\.25.ic_a.0|.2f}} ; {{front.0\.25.ic_a.1|.2f}}], hors des trois classes. Comme les pentes en log D diffèrent entre E et F, la régression additive en log D et log η ne décrit pas ces données ; la valeur de â dépend du seuil s* ({{front.0\.1.a|.2f}} à 0,1, {{front.0\.5.a|.2f}} à 0,5). Avec deux valeurs de η seulement, â repose sur un seul contraste. La figure montre pourquoi : les courbes ne font pas que se décaler, leur plateau monte avec D et avec η, si bien qu'aucune variable d'échelle unique ne les superpose.
+
+Étalonné sur E, le front donne D sur E à {{front_est.front.E.mediane|.2f}} doublement près (dans l'échantillon) et le sous-estime sur F (erreur signée moyenne {{front_est.front.F.signee_moyenne|+.2f}} doublements) ; même en corrigeant par η connu (`front_eta`), l'erreur médiane sur F reste {{front_est.front_eta.F.mediane|.2f}}. Le front lit une exposition pondérée par une puissance de η supérieure à 1, pas D. Sur G, pas de front ({{pente_front.G_n_indefini}} fronts indéfinis sur 10) : la courbe de l'état ne franchit jamais le seuil par le bas.
 
 ## 6. Embeddings liés (G)
 
 Écart du rapport norme finale / norme initiale des lignes jamais vues à Π(1 − ηₜλ) : {{G.ecart_plancher.0|.3f}} à {{G.ecart_plancher.1|.3f}} (G1 « pas de plancher » : {{G.G1_pas_de_plancher}}). AUC maximales : norme {{G.auc_norme_max|.3f}}, Magikarp {{G.auc_magikarp_max|.3f}} (G2 « non détectables » : {{G.G2_non_detectables}}). Comptages décisifs : échouent sur G : {{G.G3_comptage_echoue}}. Composante « liés » : **{{composante_lies}}** ; ce qui reste : {{G.reste}}.
 
-*(Interprétation : écrite après les résultats.)*
+Sans weight decay séparé, la matrice liée reçoit le gradient de la sortie sur chaque ligne à chaque pas : les lignes jamais vues sont poussées dans une direction commune et leur norme s'écarte du plancher (écart relatif de {{G.ecart_plancher.0|.0f}} à {{G.ecart_plancher.1|.0f}}). Elles ne sont pas près de n̂₀ : elles sont les plus éloignées. L'AUC de −|s| proche de 0 signifie que |s| les classe presque parfaitement, à l'envers de la règle préenregistrée ; le score à la Magikarp les sépare aussi ({{G.auc_magikarp_max|.4f}}). Le comptage échoue sur G parce que la règle |s| < 0,15 ne vise pas ces lignes, pas faute de signal. Une règle de détection propre aux embeddings liés n'a pas été préenregistrée ; elle n'est pas testée ici. C'est le cas des modèles publics liés (open-sci-ref, SmolLM3).
 
 ## 7. P3 : embeddings contre la perte
 
@@ -94,15 +105,26 @@ Composante « front » : **{{composante_front}}**.
 
 Poids de la combinaison figés avant l'entraînement (`configs/estimateurs_etape3.json`). Perte : estimateur figé de l'étape 2.
 
-*(Interprétation : écrite après les résultats.)*
+La règle fixée d'avance donne « complète » pour les deux comptages décisifs ; aucun ne bat la perte seul. Le poids du comptage dans la combinaison est de {{p3.jetons:ref.controle_constant.part_du_poids|.1%}} (jetons) et {{p3.fenetres:ref.controle_constant.part_du_poids|.1%}} (fenêtres) : la combinaison est la perte décalée vers le bas d'une fraction de doublement, alors que la perte surestime D sur E, F et G (erreur signée moyenne {{perte_par_recette.E.signee_moyenne|+.2f}}, {{perte_par_recette.F.signee_moyenne|+.2f}}, {{perte_par_recette.G.signee_moyenne|+.2f}}).
+
+Contrôle exploratoire, ajouté après les résultats (`deviations.md`, E36) : même combinaison, mêmes poids, avec à la place du comptage un estimateur sans aucune information sur D (log₂ D̂ constant, égal à la médiane des log₂ D̂ du comptage sur E, F, G). Il « complète » aussi la perte : écart moyen {{p3.jetons:ref.controle_constant.complete.diff_moyenne|+.3f}} [{{p3.jetons:ref.controle_constant.complete.ic95.0|+.3f}} ; {{p3.jetons:ref.controle_constant.complete.ic95.1|+.3f}}] (jetons), contre {{p3.jetons:ref.complete.diff_moyenne|+.3f}} pour la vraie combinaison. La vraie combinaison ne bat pas ce contrôle : écart {{p3.jetons:ref.controle_constant.reel_contre_constant.diff_moyenne|+.3f}} [{{p3.jetons:ref.controle_constant.reel_contre_constant.ic95.0|+.3f}} ; {{p3.jetons:ref.controle_constant.reel_contre_constant.ic95.1|+.3f}}] (jetons), {{p3.fenetres:ref.controle_constant.reel_contre_constant.diff_moyenne|+.3f}} [{{p3.fenetres:ref.controle_constant.reel_contre_constant.ic95.0|+.3f}} ; {{p3.fenetres:ref.controle_constant.reel_contre_constant.ic95.1|+.3f}}] (fenêtres). Le gain vient de la correction d'un biais de la perte propre à ces recettes, pas des embeddings. Le verdict préenregistré est rapporté tel quel ; il ne soutient pas l'idée que les embeddings complètent la perte.
 
 ## 8. Limites
 
-*(Écrites après les résultats.)*
+- Une taille de modèle, un corpus, un tokenizer. D_sat ({{A.grand_D.jetons:ref.D_sat|.2g}} tokens) borne le comptage bien en dessous des modèles publics : à grand D, il ne reste que les tokens absents du corpus.
+- E, F et G partagent leurs graines : les comptes d'exposition sont identiques entre recettes. L'indépendance du comptage à η n'est établie que pour le modèle de comptage, pas pour la lecture des poids, qui en dépend.
+- Deux valeurs de η : la dépendance du front à η repose sur un contraste d'un facteur 2, avec 10 groupes de graine.
+- Les poids de la combinaison de P3 viennent de A, B, C, où la perte a un autre biais que sur E, F, G ; sur G, la perte vient d'une autre architecture.
+- Le front et la détection reposent sur des seuils fixés à l'étape 0 (0,15 ; 0,25) ; â change avec le seuil.
+- Durées : {{min_par_unite|.2f}} min par unité, plus que l'estimation du préenregistrement ; la machine s'est mise en veille pendant des runs (débranchée, capot fermé ou batterie vide). Un run en veille est suspendu puis continue au même pas : aucun run n'a été repris d'un checkpoint, les résultats ne changent pas, seules les durées sont gonflées.
 
 ## 9. Écarts au préenregistrement
 
-*(Écrits après les résultats ; détail dans `deviations.md`.)*
+Détail dans `deviations.md`.
+
+- **E35** : l'attente du secteur sous 40 % de batterie a été retirée du lanceur pendant la partie B ; les runs portent deux commits (`53f399b`, `e2c8e17`), qui ne diffèrent que par `scripts/lancer.py`. Le critère 5 de la chaîne (code d'entraînement et recettes à leur empreinte) tient sur les 30 runs.
+- **E36** : contrôle de la combinaison de P3 par un estimateur constant, ajouté après les résultats. Exploratoire, il ne change pas le verdict préenregistré mais en limite la portée (section 7).
+- Aucune autre règle n'a été changée après les résultats : seuils, classes, estimateurs décisifs, poids de la combinaison et ensembles de décision sont ceux du préenregistrement.
 
 ## 10. Régénérer ce rapport
 

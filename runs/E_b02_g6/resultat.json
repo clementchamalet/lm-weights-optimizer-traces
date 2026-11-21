@@ -1,0 +1,23 @@
+{
+  "nom": "E_b02_g6",
+  "facteur": 2,
+  "graine": 6002,
+  "pas": 2000,
+  "lot": 16,
+  "ctx": 256,
+  "tokens_D": 8192000,
+  "eta_pic": 0.002,
+  "lam": 0.4997502497502499,
+  "chauffe": 100,
+  "rho": 1.0005000000000002,
+  "log_produit": -1.0008732509584282,
+  "somme_taux": 2.002,
+  "perte_eval": 5.778891916677821,
+  "perte_eval_erreur_type": 0.009289433255821308,
+  "n_eval_fenetres": 4096,
+  "perte_train_finale": 5.799795627593994,
+  "tokens_jamais_vus": 1081,
+  "duree_s": 894.5978420000756,
+  "tokens_par_s": 9157.18730293931,
+  "commit": "53f399bf5b97d6e3793f5295b2c87ab987f537b7"
+}
