@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-21 23:55:43",
+  "commit": "fb561da8c1a1f5b843e85f29978fcc3dd9a26dd2",
+  "branche": "etape-4-revision-bb84a8",
+  "arbre_au_lancement": {
+    "suivis_modifies": [],
+    "non_suivis": [],
+    "propre": true
+  },
+  "empreintes": {
+    "src": "b6086bdba3619ebfd5ae6c076403db7a878dce76",
+    "configs/etape0.yaml": "953128a176e5988eb4d577c07f9b9a25bf3b9da1",
+    "uv.lock": "29efc35589dd2b2144f3fa832aeb144e1c578d82",
+    "pyproject.toml": "fae52281d14da02d4b948b436cc441ee02b17f68",
+    "configs/etape2_sans_wd_gains.yaml": "91e52ce051cf5f33cdd42d953abd97992d8a75d9",
+    "configs/etape3_sans_wd_emb.yaml": "b0131d23b81c5939e9808722416d34a01662f196",
+    "configs/etape3_lies.yaml": "773884efc7ab0f2a84542f5fec39ad6793ad25ee",
+    "configs/etape4_palier_sans_wd_emb.yaml": "890645c2da68dc9e48d373660a27acb53e489ff3",
+    "configs/etape4_palier.yaml": "07bc3a76f61ec8e3a93c7ce50819cfe2ce2ddae0"
+  },
+  "empreinte_tests": "580a377916349dce4d9975ddf33ccf57ee7bb902",
+  "code_entrainement_modifie_hors_commit": false,
+  "commande": "python -m pytest -p no:cacheprovider  (options de pyproject.toml : -q)",
+  "code_retour": 0,
+  "resume": "88 passed in 21.30s",
+  "comptes": {
+    "passed": 88
+  },
+  "duree_s": 21.9,
+  "tests_ne_modifient_aucun_fichier_suivi": true,
+  "torch": "2.15.0",
+  "mps_disponible": true,
+  "non_determinisme_mps": {
+    "torch": "2.15.0",
+    "pas": 300,
+    "meme_graine": {
+      "ecart_max_abs_poids": 6.854534149169922e-06,
+      "ecart_relatif_norme": 5.205014531384222e-05,
+      "ecart_perte_eval": 0.0,
+      "bit_a_bit": false
+    },
+    "graines_differentes": {
+      "ecart_max_abs_poids": 0.5424315929412842,
+      "ecart_relatif_norme": 1.5927082300186157,
+      "ecart_perte_eval": 0.0019341632723808289,
+      "bit_a_bit": false
+    }
+  },
+  "sortie_fin": [
+    "........................................................................ [ 81%]",
+    "................                                                         [100%]",
+    "88 passed in 21.30s"
+  ],
+  "reussi": true
+}
