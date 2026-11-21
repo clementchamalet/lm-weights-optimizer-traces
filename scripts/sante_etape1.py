@@ -39,15 +39,16 @@ def sante(plan: dict, racine: Path, entropie: float, echelles: list[int] | None 
             f = racine / nom / "resultat.json"
             if f.exists():
                 pertes[(b, k)] = json.loads(f.read_text())["perte_eval"]
+        budgets = tuple(plan["niveaux"][niveau].get("budgets", BUDGETS))   # étape 4 : H n'a que 1× à 8×
         ks = sorted({k for (_, k) in pertes})
-        complets = [k for k in ks if all((b, k) in pertes for b in BUDGETS)]
+        complets = [k for k in ks if all((b, k) in pertes for b in budgets)]
         d = {"echelles_completes": complets, "runs_en_echec": echec, "n_runs": len(pertes),
              "pertes": {f"{b}x_g{k}": v for (b, k), v in sorted(pertes.items())}}
         if complets:
-            M = np.array([[pertes[(b, k)] for k in complets] for b in BUDGETS])
+            M = np.array([[pertes[(b, k)] for k in complets] for b in budgets])
             moy = M.mean(axis=1)
             ecarts = np.abs(np.diff(moy))
-            sd = M.std(axis=1, ddof=1) if len(complets) > 1 else np.full(len(BUDGETS), math.nan)
+            sd = M.std(axis=1, ddof=1) if len(complets) > 1 else np.full(len(budgets), math.nan)
             d.update({
                 "moyennes": moy.tolist(), "ecarts_types": sd.tolist(),
                 "S1_sous_entropie_unigramme": bool((M < entropie).all()), "perte_max": float(M.max()),

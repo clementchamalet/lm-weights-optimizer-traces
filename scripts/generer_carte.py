@@ -2,7 +2,8 @@
 
 Usage : uv run python scripts/generer_carte.py
 Lit : rapports/etape-0-valeurs.json, rapports/etape-2-valeurs.json (dont la partie A et la revue de l'étape 2),
-      rapports/etape-3-valeurs.json et rapports/etape-3-a-valeurs.json s'ils existent.
+      rapports/etape-3-valeurs.json, rapports/etape-3-a-valeurs.json, verifications/revue-etape-3.json et
+      rapports/etape-4-valeurs.json s'ils existent.
 Aucun chiffre n'est écrit à la main : tous viennent de ces fichiers.
 """
 import json
@@ -14,6 +15,11 @@ RAP = RACINE / "rapports"
 
 def lire(nom: str) -> dict | None:
     f = RAP / nom
+    return json.loads(f.read_text()) if f.exists() else None
+
+
+def lire_revue() -> dict | None:
+    f = RACINE / "verifications" / "revue-etape-3.json"
     return json.loads(f.read_text()) if f.exists() else None
 
 
@@ -41,12 +47,18 @@ def main() -> None:
          "OpenWebText, cosinus jusqu'à zéro, AdamW. A : ρ = 2 ; B : η / 2 ; C : gains sans weight decay ; grille : λ seul varie, ρ ∈ {0,25 ; 1 ; 4}.", "",
          "| Grandeur | Ce qui la lit | Recette | Erreur | Étape |", "|---|---|---|---|---|"]
 
-    # ρ
+    # ρ : erreur médiane et maximale par recette à ρ ≥ 1, et sa cause (revue de l'étape 3, R3 ; deviations.md, E40)
     if e3a:
         r = e3a["rho"]
+        par = []
+        for R in ("grille", "A", "B", "C"):
+            x = [abs(m["rho_poids"] / m["rho"] - 1) for m in e3a["runs"] if m["recette"] == R and m["rho"] >= 1 - 1e-9]
+            x.sort()
+            med = x[len(x) // 2] if len(x) % 2 else 0.5 * (x[len(x) // 2 - 1] + x[len(x) // 2])
+            par.append(f"{R} {f2(100 * med, '.1f')} / {f2(100 * max(x), '.1f')} %")
         L.append(f"| ρ = λ·Σηₜ | plancher des lignes d'embedding jamais vues, poids seuls (estimateur en deux temps) | non liés, weight decay sur les embeddings ; ρ ≥ 1 | "
-                 f"erreur relative max {f2(100 * r['erreur_relative_max_rho_ge_1'], '.1f')} % sur {r['n_rho_ge_1']} modèles (grille, A, B, C) ; "
-                 f"à ρ = 0,25 jusqu'à {f2(100 * r['erreur_relative_max_rho_lt_1'], '.0f')} % | 0, 3 (partie A) |")
+                 f"erreur relative médiane / maximale : {' ; '.join(par)} ; à ρ = 0,25 jusqu'à {f2(100 * r['erreur_relative_max_rho_lt_1'], '.0f')} %. "
+                 f"Cause : biais de n̂₀ par les faux positifs, plus fort à petit η (revue de l'étape 3, R3) | 0, 3 (partie A) |")
     else:
         L.append(f"| ρ = λ·Σηₜ | plancher des lignes d'embedding jamais vues, poids seuls (estimateur en deux temps) | non liés, weight decay sur les embeddings | "
                  f"erreur relative max {f2(100 * e0['rho_poids_erreur_relative_max_rho_ge_2'], '.1f')} % à ρ ≥ 2, {f2(100 * e0['rho_poids_erreur_relative_max_rho_lt_1'], '.0f')} % à ρ < 1 (15 modèles) | 0 |")
@@ -67,19 +79,46 @@ def main() -> None:
              f"{f2(A['replie']['est']['multi']['par_rotation']['r4'])} en extrapolation (ρ = 4) ; tient à une paire (R1) | 2 |")
     L.append(f"| D | inversion de la perte d'évaluation (référence, P3) | A, B, C ; même données et architecture que l'étalonnage | A / B / C : {trois('perte')} | 2 |")
 
-    # embeddings : étape 3
-    if e3a:
-        c = e3a["comptage"]
-        L.append(f"| D | comptage des tokens jamais vus, sans étalonnage, fréquences de référence, détection sur les poids seuls | "
-                 f"non liés, weight decay sur les embeddings (88 modèles) | {c['resume_carte']} | 3 (partie A) |")
-    if e3:
-        for ligne in e3["lignes_carte"]:
-            L.append(ligne)
+    # embeddings : étape 3. Lignes construites ici à partir des valeurs (deviations.md, E40) : la borne du modèle de tirage
+    # (détection exacte, qui lit le journal d'entraînement et pas les poids) est séparée de la lecture sur les poids.
+    rv = lire_revue()
+    if e3a and e3:
+        c, cb = e3a["comptage"], e3["comptage"]
+        def med(e, R):
+            x = c[e][R] if R in ("grille", "A", "B", "C") else cb[e][R]
+            return f2(x["mediane"]).replace("inf", "∞")
+        tous = ("grille", "A", "B", "C", "E", "F", "G")
+        L.append(f"| D (borne) | modèle de tirage : nombre exact de tokens jamais vus, lu dans le journal d'entraînement (détection exacte : n'utilise pas les poids) | "
+                 f"{', '.join(tous)} | médiane, exact sur l'entraînement : {' / '.join(med('exact:train:oracle', R) for R in tous)} ; "
+                 f"fenêtres de référence : {' / '.join(med('fenetres:ref:oracle', R) for R in tous)} ; vaut jusqu'à D_sat ≈ {f2(e3a['grand_D']['jetons:ref']['D_sat'], '.1e')} tokens (revue, R2 et R4) | 3 |")
+        L.append(f"| D | même comptage, lecture sur les poids seuls (détection \\|s\\| < 0,15, fréquences de référence) | non liés, weight decay sur les embeddings (88 modèles) | "
+                 f"jetons : {' / '.join(f'{R} ' + med('jetons:ref', R) for R in ('grille', 'A', 'B', 'C'))} | 3 (partie A) |")
+        L.append(f"| D | même lecture sur les poids seuls (fenêtres, référence) | E / F / G | {' / '.join(med('fenetres:ref', R) for R in ('E', 'F', 'G'))} ; F − E : "
+                 f"{f2(e3['diff_F_moins_E']['fenetres:ref']['moyenne'], '+.2f')} doublement. Détection : "
+                 + (f"{' et '.join(f2(rv['resume_comptage'][R]['detectes_sur_jamais_vus'], '.1f') for R in ('E', 'F'))} lignes détectées par ligne jamais vue sur E et F, " if rv else "")
+                 + "en partie par principe (token vu quand ηₜ ≈ 0 ; revue, R2) | 3 |")
+        fr, st = e3["front"], "0.25"
+        r1 = (f" ; â / b̂ = {f2(rv['regression_front']['k=a/b'])} [{f2(rv['regression_front']['k_ic95'][0])} ; {f2(rv['regression_front']['k_ic95'][1])}] : "
+              f"la position du front suit D·η² (revue, R1, exploratoire)") if rv else ""
+        L.append(f"| D·η² | position du front de maturation, sans weight decay sur les embeddings | E, F | â = {f2(fr[st]['a'])} [{f2(fr[st]['ic_a'][0])} ; {f2(fr[st]['ic_a'][1])}], "
+                 f"b̂ = {f2(fr[st]['b'])} : classé {fr[st]['classe']} par la règle préenregistrée (pente en log D ≠ 1){r1} | 3 |")
+        fe = e3["front_est"]
+        L.append(f"| D | front étalonné sur E, appliqué à F (η différent) | F | {f2(fe['front']['F']['mediane'])} ; corrigé par η (f·D·η) : {f2(fe['front_eta']['F']['mediane'])}"
+                 + (f" ; corrigé en D·η² (η connu ; revue, R1, exploratoire) : {f2(rv['front_eta2_sur_F']['mediane'])}" if rv else "") + " | 3 |")
+        G = e3["G"]
+        L.append(f"| — | embeddings liés : plancher, détection, comptage | G | écart au plancher ≥ {f2(100 * G['ecart_plancher'][0], '.0f')} % ; AUC de −\\|s\\| au plus {f2(G['auc_norme_max'], '.3f')} "
+                 f"(\\|s\\| classe les tokens jamais vus à l'envers de la règle préenregistrée), Magikarp {f2(G['auc_magikarp_max'], '.4f')} ; comptage par la règle \\|s\\| < 0,15 : échoue | 3 |")
     else:
         L.append("| D, f·D ou f·D·η | front de maturation, comptage sans weight decay sur les embeddings, embeddings liés | E, F, G | étape 3, partie B : à venir | 3 |")
 
-    L += ["", "Ce que la carte ne couvre pas : une seule taille de modèle et un seul jeu de données ; une seule forme de courbe de taux ; "
-          "ρ entre 0,25 et 4 ; la perte de comparaison est toujours étalonnée sur les mêmes données et la même architecture."]
+    # étape 4 : lignes produites par scripts/analyser_etape4.py à partir de ses valeurs
+    e4 = lire("etape-4-valeurs.json")
+    if e4:
+        L += e4["lignes_carte"]
+
+    L += ["", "Ce que la carte ne couvre pas : une seule taille de modèle et un seul jeu de données ; "
+          + ("deux formes de courbe (cosinus, palier puis chute) ; " if e4 else "une seule forme de courbe de taux ; ")
+          + "ρ entre 0,25 et 4 ; la perte de comparaison est toujours étalonnée sur les mêmes données et la même architecture."]
     (RACINE / "carte.md").write_text("\n".join(L) + "\n")
     print("carte.md écrite :", len(L), "lignes")
 

@@ -227,5 +227,35 @@ def combiner(u_est: np.ndarray, u_perte: np.ndarray, w_est: float, w_perte: floa
     return out
 
 
+# --- fichiers figés (ajout du 21 novembre 2026, deviations.md, E41) ----------------------------------------------------------------------------------------------
+
+def sans(d: dict, cles: tuple) -> dict:
+    return {k: v for k, v in d.items() if k not in cles}
+
+
+def ecrire_fige(chemin: Path, contenu: dict | str, ignorer: tuple = ("date",)) -> str:
+    """Écrit un fichier figé s'il n'existe pas ; sinon le relit et s'arrête s'il diffère (clés `ignorer` exceptées,
+    pour un JSON). Ne réécrit jamais un fichier existant. Retourne « écrit » ou « identique »."""
+    chemin = Path(chemin)
+    if isinstance(contenu, dict):
+        texte = json.dumps(contenu, indent=1, ensure_ascii=False, default=float) + "\n"
+    else:
+        texte = contenu
+    if chemin.exists():
+        ancien = chemin.read_text()
+        if isinstance(contenu, dict):
+            a = sans(json.loads(ancien), ignorer)
+            n = sans(json.loads(texte), ignorer)
+            egal = json.dumps(a, sort_keys=True, default=float) == json.dumps(n, sort_keys=True, default=float)
+        else:
+            egal = ancien == texte
+        if not egal:
+            raise SystemExit(f"ARRÊT : le fichier figé {chemin.relative_to(RACINE)} diffère de ce que ce script écrirait ; "
+                             f"il n'est pas réécrit (revue de l'étape 3, R5)")
+        return "identique"
+    chemin.write_text(texte)
+    return "écrit"
+
+
 def lire_json(f: Path) -> dict:
     return json.loads(f.read_text())

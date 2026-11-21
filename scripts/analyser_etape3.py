@@ -74,6 +74,12 @@ def main() -> None:
     M = C.estimateurs_comptage(corpus)
     f_ref = corpus.f["ref"]
     V: dict = {"date_analyse": time.strftime("%Y-%m-%d"), "essai": a.essai, "A": VA}
+    # ajout du 21 novembre 2026 (deviations.md, E38) : valeurs de la revérification citées par le rapport (sections 1 et 5)
+    f_revue = RACINE / "verifications" / "revue-etape-3.json"
+    V["revue"] = json.loads(f_revue.read_text()) if f_revue.exists() else {}
+    if V["revue"]:
+        V["revue_R3"] = " ; ".join(f"{R} {fmt(100 * x['med_rel'], '.1f')} % / {fmt(100 * x['max_rel_rho_ge_1'], '.1f')} %" for R, x in V["revue"]["resume_rho"].items())
+        V["revue_R2"] = " ; ".join(f"{R} {fmt(x['detectes_sur_jamais_vus'], '.1f')}" for R, x in V["revue"]["resume_comptage"].items() if R in ("E", "F"))
 
     # ------------------------------------------------------------------ chargement
     runs = []

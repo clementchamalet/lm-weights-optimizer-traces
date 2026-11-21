@@ -1,0 +1,52 @@
+# Plan de l'étape 4 : recettes H (et son repli H3), W, V ; graines nouvelles. Produit par scripts/generer_plan_etape4.py ; ne pas modifier à la main.
+config: configs/etape3_sans_wd_emb.yaml   # recette par défaut ; chaque run donne la sienne
+racine: runs
+limite_h: 40
+niveaux:   # une « recette » par entrée, pour scripts/sante_etape1.py (budgets propres à chaque recette)
+  H: {rho: 2.0010000000000003, eta_pic: 0.004, forme: cosinus, config: configs/etape3_sans_wd_emb.yaml, budgets: [1, 2, 4, 8]}
+  H3: {rho: 1.5007500000000003, eta_pic: 0.003, forme: cosinus, config: configs/etape3_sans_wd_emb.yaml, budgets: [1, 2, 4, 8]}
+  W: {rho: 1.7493772455089829, eta_pic: 0.002, forme: palier, config: configs/etape4_palier_sans_wd_emb.yaml, budgets: [1, 2, 4, 8, 16]}
+  V: {rho: 1.0, eta_pic: 0.002, forme: palier, config: configs/etape4_palier.yaml, budgets: [1, 2, 4, 8, 16]}
+rho_par_budget:   # ρ = λ·Σηₜ des paramètres avec weight decay (sans les embeddings pour H, H3 et W)
+  H: {1: 2.0010000000000003, 2: 2.0010000000000003, 4: 2.0010000000000003, 8: 2.0010000000000003}
+  H3: {1: 1.5007500000000003, 2: 1.5007500000000005, 4: 1.50075, 8: 1.50075}
+  W: {1: 1.7493772455089829, 2: 1.7501253746253758, 4: 1.7505000000000006, 8: 1.7506874531367165, 16: 1.7507812148481445}
+  V: {1: 1.0, 2: 1.0, 4: 1.0, 8: 0.9999999999999999, 16: 0.9999999999999999}
+existants: []
+runs:
+  - {nom: H_b01_g8, groupe: h1, niveau: H, facteur: 1, graine: 8001, lam: 0.9985029940119762, eta: 0.004, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H_b02_g8, groupe: h, niveau: H, facteur: 2, graine: 8002, lam: 0.4997502497502499, eta: 0.004, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H_b04_g8, groupe: h, niveau: H, facteur: 4, graine: 8004, lam: 0.25, eta: 0.004, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H_b08_g8, groupe: h, niveau: H, facteur: 8, graine: 8008, lam: 0.12503124218945263, eta: 0.004, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H_b01_g9, groupe: h, niveau: H, facteur: 1, graine: 9001, lam: 0.9985029940119762, eta: 0.004, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H_b02_g9, groupe: h, niveau: H, facteur: 2, graine: 9002, lam: 0.4997502497502499, eta: 0.004, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H_b04_g9, groupe: h, niveau: H, facteur: 4, graine: 9004, lam: 0.25, eta: 0.004, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H_b08_g9, groupe: h, niveau: H, facteur: 8, graine: 9008, lam: 0.12503124218945263, eta: 0.004, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H3_b01_g8, groupe: h3, niveau: H3, facteur: 1, graine: 8001, lam: 0.9985029940119762, eta: 0.003, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H3_b02_g8, groupe: h3, niveau: H3, facteur: 2, graine: 8002, lam: 0.4997502497502499, eta: 0.003, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H3_b04_g8, groupe: h3, niveau: H3, facteur: 4, graine: 8004, lam: 0.25, eta: 0.003, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H3_b08_g8, groupe: h3, niveau: H3, facteur: 8, graine: 8008, lam: 0.12503124218945263, eta: 0.003, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H3_b01_g9, groupe: h3, niveau: H3, facteur: 1, graine: 9001, lam: 0.9985029940119762, eta: 0.003, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H3_b02_g9, groupe: h3, niveau: H3, facteur: 2, graine: 9002, lam: 0.4997502497502499, eta: 0.003, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H3_b04_g9, groupe: h3, niveau: H3, facteur: 4, graine: 9004, lam: 0.25, eta: 0.003, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: H3_b08_g9, groupe: h3, niveau: H3, facteur: 8, graine: 9008, lam: 0.12503124218945263, eta: 0.003, config: configs/etape3_sans_wd_emb.yaml}
+  - {nom: W_b01_g8, groupe: e8, niveau: W, facteur: 1, graine: 8001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape4_palier_sans_wd_emb.yaml}
+  - {nom: V_b01_g8, groupe: e8, niveau: V, facteur: 1, graine: 8001, lam: 0.5707762557077624, eta: 0.002, config: configs/etape4_palier.yaml}
+  - {nom: W_b02_g8, groupe: e8, niveau: W, facteur: 2, graine: 8002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape4_palier_sans_wd_emb.yaml}
+  - {nom: V_b02_g8, groupe: e8, niveau: V, facteur: 2, graine: 8002, lam: 0.28555111364934316, eta: 0.002, config: configs/etape4_palier.yaml}
+  - {nom: W_b04_g8, groupe: e8, niveau: W, facteur: 4, graine: 8004, lam: 0.25, eta: 0.002, config: configs/etape4_palier_sans_wd_emb.yaml}
+  - {nom: V_b04_g8, groupe: e8, niveau: V, facteur: 4, graine: 8004, lam: 0.1428163381890888, eta: 0.002, config: configs/etape4_palier.yaml}
+  - {nom: W_b08_g8, groupe: e8, niveau: W, facteur: 8, graine: 8008, lam: 0.12503124218945263, eta: 0.002, config: configs/etape4_palier_sans_wd_emb.yaml}
+  - {nom: V_b08_g8, groupe: e8, niveau: V, facteur: 8, graine: 8008, lam: 0.07141836880445647, eta: 0.002, config: configs/etape4_palier.yaml}
+  - {nom: W_b16_g8, groupe: e8, niveau: W, facteur: 16, graine: 8016, lam: 0.06252343457067866, eta: 0.002, config: configs/etape4_palier_sans_wd_emb.yaml}
+  - {nom: V_b16_g8, groupe: e8, niveau: V, facteur: 16, graine: 8016, lam: 0.035711734876080266, eta: 0.002, config: configs/etape4_palier.yaml}
+  - {nom: W_b01_g9, groupe: e9, niveau: W, facteur: 1, graine: 9001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape4_palier_sans_wd_emb.yaml}
+  - {nom: V_b01_g9, groupe: e9, niveau: V, facteur: 1, graine: 9001, lam: 0.5707762557077624, eta: 0.002, config: configs/etape4_palier.yaml}
+  - {nom: W_b02_g9, groupe: e9, niveau: W, facteur: 2, graine: 9002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape4_palier_sans_wd_emb.yaml}
+  - {nom: V_b02_g9, groupe: e9, niveau: V, facteur: 2, graine: 9002, lam: 0.28555111364934316, eta: 0.002, config: configs/etape4_palier.yaml}
+  - {nom: W_b04_g9, groupe: e9, niveau: W, facteur: 4, graine: 9004, lam: 0.25, eta: 0.002, config: configs/etape4_palier_sans_wd_emb.yaml}
+  - {nom: V_b04_g9, groupe: e9, niveau: V, facteur: 4, graine: 9004, lam: 0.1428163381890888, eta: 0.002, config: configs/etape4_palier.yaml}
+  - {nom: W_b08_g9, groupe: e9, niveau: W, facteur: 8, graine: 9008, lam: 0.12503124218945263, eta: 0.002, config: configs/etape4_palier_sans_wd_emb.yaml}
+  - {nom: V_b08_g9, groupe: e9, niveau: V, facteur: 8, graine: 9008, lam: 0.07141836880445647, eta: 0.002, config: configs/etape4_palier.yaml}
+  - {nom: W_b16_g9, groupe: e9, niveau: W, facteur: 16, graine: 9016, lam: 0.06252343457067866, eta: 0.002, config: configs/etape4_palier_sans_wd_emb.yaml}
+  - {nom: V_b16_g9, groupe: e9, niveau: V, facteur: 16, graine: 9016, lam: 0.035711734876080266, eta: 0.002, config: configs/etape4_palier.yaml}

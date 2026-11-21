@@ -2,7 +2,7 @@
  "date_analyse": "2026-11-21",
  "essai": false,
  "A": {
-  "date_analyse": "2026-11-20",
+  "date_analyse": "2026-11-21",
   "n_modeles": 88,
   "estimateurs": [
    "jetons:ref",
@@ -4431,6 +4431,1849 @@
    }
   ]
  },
+ "revue": {
+  "bit_exact": {
+   "F_b01_g6": true,
+   "F_b01_g7": true,
+   "F_b02_g6": true,
+   "F_b02_g7": true,
+   "F_b04_g6": true,
+   "F_b04_g7": true,
+   "F_b08_g6": true,
+   "F_b08_g7": true,
+   "F_b16_g6": true,
+   "F_b16_g7": true
+  },
+  "comptage": {
+   "A_b01_g3": {
+    "rec": "A",
+    "D": 4096000,
+    "jamais_vus": 2064,
+    "detectes": 3128,
+    "exact_oracle": 0.020012098293283636,
+    "jetons_ref_oracle": -0.2653030625149768,
+    "jetons_ref_poids": -0.789959843743694
+   },
+   "A_b01_g4": {
+    "rec": "A",
+    "D": 4096000,
+    "jamais_vus": 2035,
+    "detectes": 3094,
+    "exact_oracle": 0.03844964423430141,
+    "jetons_ref_oracle": -0.24662420429305992,
+    "jetons_ref_poids": -0.7765583985839012
+   },
+   "A_b01_g5": {
+    "rec": "A",
+    "D": 4096000,
+    "jamais_vus": 2075,
+    "detectes": 3192,
+    "exact_oracle": 0.013102892167771593,
+    "jetons_ref_oracle": -0.27230045371700984,
+    "jetons_ref_poids": -0.8147682586840098
+   },
+   "A_b02_g3": {
+    "rec": "A",
+    "D": 8192000,
+    "jamais_vus": 1010,
+    "detectes": 1399,
+    "exact_oracle": 0.08225053998852745,
+    "jetons_ref_oracle": -0.17097479369018267,
+    "jetons_ref_poids": -0.7165942403901607
+   },
+   "A_b02_g4": {
+    "rec": "A",
+    "D": 8192000,
+    "jamais_vus": 1049,
+    "detectes": 1437,
+    "exact_oracle": 0.01640845884593575,
+    "jetons_ref_oracle": -0.24005775268963464,
+    "jetons_ref_poids": -0.7573090240577233
+   },
+   "A_b02_g5": {
+    "rec": "A",
+    "D": 8192000,
+    "jamais_vus": 1067,
+    "detectes": 1482,
+    "exact_oracle": -0.012692752202183672,
+    "jetons_ref_oracle": -0.27053166495396636,
+    "jetons_ref_poids": -0.8035185240487376
+   },
+   "A_b04_g3": {
+    "rec": "A",
+    "D": 16384000,
+    "jamais_vus": 649,
+    "detectes": 792,
+    "exact_oracle": -0.019323390515647843,
+    "jetons_ref_oracle": -0.2046989356450941,
+    "jetons_ref_poids": -0.6812186179170083
+   },
+   "A_b04_g4": {
+    "rec": "A",
+    "D": 16384000,
+    "jamais_vus": 645,
+    "detectes": 804,
+    "exact_oracle": -0.0047587652343876385,
+    "jetons_ref_oracle": -0.1885526010695607,
+    "jetons_ref_poids": -0.7141454192528143
+   },
+   "A_b04_g5": {
+    "rec": "A",
+    "D": 16384000,
+    "jamais_vus": 630,
+    "detectes": 779,
+    "exact_oracle": 0.0512603053623923,
+    "jetons_ref_oracle": -0.12625491816190346,
+    "jetons_ref_poids": -0.6445275951258316
+   },
+   "A_b08_g3": {
+    "rec": "A",
+    "D": 32768000,
+    "jamais_vus": 443,
+    "detectes": 527,
+    "exact_oracle": 0.017808398354989815,
+    "jetons_ref_oracle": 0.020826178416511805,
+    "jetons_ref_poids": -0.6034153833830894
+   },
+   "A_b08_g4": {
+    "rec": "A",
+    "D": 32768000,
+    "jamais_vus": 451,
+    "detectes": 529,
+    "exact_oracle": -0.03807588499006797,
+    "jetons_ref_oracle": -0.050578924089962486,
+    "jetons_ref_poids": -0.6155727020737828
+   },
+   "A_b08_g5": {
+    "rec": "A",
+    "D": 32768000,
+    "jamais_vus": 464,
+    "detectes": 545,
+    "exact_oracle": -0.12508884107206736,
+    "jetons_ref_oracle": -0.1601896388210081,
+    "jetons_ref_poids": -0.7094150072789129
+   },
+   "A_b16_g3": {
+    "rec": "A",
+    "D": 65536000,
+    "jamais_vus": 335,
+    "detectes": 378,
+    "exact_oracle": 0.024630968595606016,
+    "jetons_ref_oracle": 0.4982836523072314,
+    "jetons_ref_poids": -0.24463258041180688
+   },
+   "A_b16_g4": {
+    "rec": "A",
+    "D": 65536000,
+    "jamais_vus": 346,
+    "detectes": 387,
+    "exact_oracle": -0.10730440808202843,
+    "jetons_ref_oracle": 0.27684171593354734,
+    "jetons_ref_poids": -0.36733053757088735
+   },
+   "A_b16_g5": {
+    "rec": "A",
+    "D": 65536000,
+    "jamais_vus": 335,
+    "detectes": 383,
+    "exact_oracle": 0.024630968595606016,
+    "jetons_ref_oracle": 0.4982836523072314,
+    "jetons_ref_poids": -0.31385984139372924
+   },
+   "B_b01_g3": {
+    "rec": "B",
+    "D": 4096000,
+    "jamais_vus": 2064,
+    "detectes": 25704,
+    "exact_oracle": 0.020012098293283636,
+    "jetons_ref_oracle": -0.2653030625149768,
+    "jetons_ref_poids": -4.330423906601303
+   },
+   "B_b01_g4": {
+    "rec": "B",
+    "D": 4096000,
+    "jamais_vus": 2035,
+    "detectes": 25645,
+    "exact_oracle": 0.03844964423430141,
+    "jetons_ref_oracle": -0.24662420429305992,
+    "jetons_ref_poids": -4.322885975304678
+   },
+   "B_b02_g3": {
+    "rec": "B",
+    "D": 8192000,
+    "jamais_vus": 1010,
+    "detectes": 13959,
+    "exact_oracle": 0.08225053998852745,
+    "jetons_ref_oracle": -0.17097479369018267,
+    "jetons_ref_poids": -3.8620804235646538
+   },
+   "B_b02_g4": {
+    "rec": "B",
+    "D": 8192000,
+    "jamais_vus": 1049,
+    "detectes": 14032,
+    "exact_oracle": 0.01640845884593575,
+    "jetons_ref_oracle": -0.24005775268963464,
+    "jetons_ref_poids": -3.8716800337513355
+   },
+   "B_b04_g3": {
+    "rec": "B",
+    "D": 16384000,
+    "jamais_vus": 649,
+    "detectes": 5297,
+    "exact_oracle": -0.019323390515647843,
+    "jetons_ref_oracle": -0.2046989356450941,
+    "jetons_ref_poids": -3.437093658864144
+   },
+   "B_b04_g4": {
+    "rec": "B",
+    "D": 16384000,
+    "jamais_vus": 645,
+    "detectes": 5364,
+    "exact_oracle": -0.0047587652343876385,
+    "jetons_ref_oracle": -0.1885526010695607,
+    "jetons_ref_poids": -3.452910445109354
+   },
+   "B_b08_g3": {
+    "rec": "B",
+    "D": 32768000,
+    "jamais_vus": 443,
+    "detectes": 2011,
+    "exact_oracle": 0.017808398354989815,
+    "jetons_ref_oracle": 0.020826178416511805,
+    "jetons_ref_poids": -3.230905099717072
+   },
+   "B_b08_g4": {
+    "rec": "B",
+    "D": 32768000,
+    "jamais_vus": 451,
+    "detectes": 1911,
+    "exact_oracle": -0.03807588499006797,
+    "jetons_ref_oracle": -0.050578924089962486,
+    "jetons_ref_poids": -3.1626846760398926
+   },
+   "B_b16_g3": {
+    "rec": "B",
+    "D": 65536000,
+    "jamais_vus": 335,
+    "detectes": 969,
+    "exact_oracle": 0.024630968595606016,
+    "jetons_ref_oracle": 0.4982836523072314,
+    "jetons_ref_poids": -3.0933887004493337
+   },
+   "B_b16_g4": {
+    "rec": "B",
+    "D": 65536000,
+    "jamais_vus": 346,
+    "detectes": 979,
+    "exact_oracle": -0.10730440808202843,
+    "jetons_ref_oracle": 0.27684171593354734,
+    "jetons_ref_poids": -3.1128141956051976
+   },
+   "C_b01_g3": {
+    "rec": "C",
+    "D": 4096000,
+    "jamais_vus": 2064,
+    "detectes": 5753,
+    "exact_oracle": 0.020012098293283636,
+    "jetons_ref_oracle": -0.2653030625149768,
+    "jetons_ref_poids": -1.5416618658787613
+   },
+   "C_b01_g4": {
+    "rec": "C",
+    "D": 4096000,
+    "jamais_vus": 2035,
+    "detectes": 5730,
+    "exact_oracle": 0.03844964423430141,
+    "jetons_ref_oracle": -0.24662420429305992,
+    "jetons_ref_poids": -1.5365518147986348
+   },
+   "C_b02_g3": {
+    "rec": "C",
+    "D": 8192000,
+    "jamais_vus": 1010,
+    "detectes": 2426,
+    "exact_oracle": 0.08225053998852745,
+    "jetons_ref_oracle": -0.17097479369018267,
+    "jetons_ref_poids": -1.4739387731526532
+   },
+   "C_b02_g4": {
+    "rec": "C",
+    "D": 8192000,
+    "jamais_vus": 1049,
+    "detectes": 2395,
+    "exact_oracle": 0.01640845884593575,
+    "jetons_ref_oracle": -0.24005775268963464,
+    "jetons_ref_poids": -1.4576117129909258
+   },
+   "C_b04_g3": {
+    "rec": "C",
+    "D": 16384000,
+    "jamais_vus": 649,
+    "detectes": 1145,
+    "exact_oracle": -0.019323390515647843,
+    "jetons_ref_oracle": -0.2046989356450941,
+    "jetons_ref_poids": -1.393488606115776
+   },
+   "C_b04_g4": {
+    "rec": "C",
+    "D": 16384000,
+    "jamais_vus": 645,
+    "detectes": 1108,
+    "exact_oracle": -0.0047587652343876385,
+    "jetons_ref_oracle": -0.1885526010695607,
+    "jetons_ref_poids": -1.3369092385921741
+   },
+   "C_b08_g3": {
+    "rec": "C",
+    "D": 32768000,
+    "jamais_vus": 443,
+    "detectes": 664,
+    "exact_oracle": 0.017808398354989815,
+    "jetons_ref_oracle": 0.020826178416511805,
+    "jetons_ref_poids": -1.2635978778337502
+   },
+   "C_b08_g4": {
+    "rec": "C",
+    "D": 32768000,
+    "jamais_vus": 451,
+    "detectes": 672,
+    "exact_oracle": -0.03807588499006797,
+    "jetons_ref_oracle": -0.050578924089962486,
+    "jetons_ref_poids": -1.2939924489448127
+   },
+   "C_b16_g3": {
+    "rec": "C",
+    "D": 65536000,
+    "jamais_vus": 335,
+    "detectes": 452,
+    "exact_oracle": 0.024630968595606016,
+    "jetons_ref_oracle": 0.4982836523072314,
+    "jetons_ref_poids": -1.0592844678369648
+   },
+   "C_b16_g4": {
+    "rec": "C",
+    "D": 65536000,
+    "jamais_vus": 346,
+    "detectes": 471,
+    "exact_oracle": -0.10730440808202843,
+    "jetons_ref_oracle": 0.27684171593354734,
+    "jetons_ref_poids": -1.2162017628913124
+   },
+   "E_b01_g6": {
+    "rec": "E",
+    "D": 4096000,
+    "jamais_vus": 2142,
+    "detectes": 18322,
+    "exact_oracle": -0.028022584673490558,
+    "jetons_ref_oracle": -0.3139260849730642,
+    "jetons_ref_poids": -3.4147117183133986
+   },
+   "E_b01_g7": {
+    "rec": "E",
+    "D": 4096000,
+    "jamais_vus": 2070,
+    "detectes": 18110,
+    "exact_oracle": 0.01623777499953459,
+    "jetons_ref_oracle": -0.2691257097690707,
+    "jetons_ref_poids": -3.3885180321023465
+   },
+   "E_b02_g6": {
+    "rec": "E",
+    "D": 8192000,
+    "jamais_vus": 1081,
+    "detectes": 8673,
+    "exact_oracle": -0.034799980427891494,
+    "jetons_ref_oracle": -0.29365764121496163,
+    "jetons_ref_poids": -3.0946704924365114
+   },
+   "E_b02_g7": {
+    "rec": "E",
+    "D": 8192000,
+    "jamais_vus": 1017,
+    "detectes": 8707,
+    "exact_oracle": 0.07013854048202009,
+    "jetons_ref_oracle": -0.1836972161211194,
+    "jetons_ref_poids": -3.100303427240361
+   },
+   "E_b04_g6": {
+    "rec": "E",
+    "D": 16384000,
+    "jamais_vus": 675,
+    "detectes": 3265,
+    "exact_oracle": -0.11039696234178627,
+    "jetons_ref_oracle": -0.3052154736582757,
+    "jetons_ref_poids": -2.842428402809656
+   },
+   "E_b04_g7": {
+    "rec": "E",
+    "D": 16384000,
+    "jamais_vus": 644,
+    "detectes": 3255,
+    "exact_oracle": -0.0010935180876629116,
+    "jetons_ref_oracle": -0.18448607798953953,
+    "jetons_ref_poids": -2.8386781572461457
+   },
+   "E_b08_g6": {
+    "rec": "E",
+    "D": 32768000,
+    "jamais_vus": 449,
+    "detectes": 1332,
+    "exact_oracle": -0.024277810773548927,
+    "jetons_ref_oracle": -0.03302404156091211,
+    "jetons_ref_poids": -2.6406265039379337
+   },
+   "E_b08_g7": {
+    "rec": "E",
+    "D": 32768000,
+    "jamais_vus": 438,
+    "detectes": 1325,
+    "exact_oracle": 0.053698700974489866,
+    "jetons_ref_oracle": 0.06712110505038253,
+    "jetons_ref_poids": -2.63235686573453
+   },
+   "E_b16_g6": {
+    "rec": "E",
+    "D": 65536000,
+    "jamais_vus": 328,
+    "detectes": 764,
+    "exact_oracle": 0.11365648822318661,
+    "jetons_ref_oracle": 0.6554236625773517,
+    "jetons_ref_poids": -2.6008024392899483
+   },
+   "E_b16_g7": {
+    "rec": "E",
+    "D": 65536000,
+    "jamais_vus": 335,
+    "detectes": 728,
+    "exact_oracle": 0.024630968595606016,
+    "jetons_ref_oracle": 0.4982836523072314,
+    "jetons_ref_poids": -2.489236964622125
+   },
+   "F_b01_g6": {
+    "rec": "F",
+    "D": 4096000,
+    "jamais_vus": 2142,
+    "detectes": 40879,
+    "exact_oracle": -0.028022584673490558,
+    "jetons_ref_oracle": -0.3139260849730642,
+    "jetons_ref_poids": -6.813180033934915
+   },
+   "F_b01_g7": {
+    "rec": "F",
+    "D": 4096000,
+    "jamais_vus": 2070,
+    "detectes": 40989,
+    "exact_oracle": 0.01623777499953459,
+    "jetons_ref_oracle": -0.2691257097690707,
+    "jetons_ref_poids": -6.83954393277485
+   },
+   "F_b02_g6": {
+    "rec": "F",
+    "D": 8192000,
+    "jamais_vus": 1081,
+    "detectes": 30978,
+    "exact_oracle": -0.034799980427891494,
+    "jetons_ref_oracle": -0.29365764121496163,
+    "jetons_ref_poids": -6.04033635327166
+   },
+   "F_b02_g7": {
+    "rec": "F",
+    "D": 8192000,
+    "jamais_vus": 1017,
+    "detectes": 30963,
+    "exact_oracle": 0.07013854048202009,
+    "jetons_ref_oracle": -0.1836972161211194,
+    "jetons_ref_poids": -6.038185164934139
+   },
+   "F_b04_g6": {
+    "rec": "F",
+    "D": 16384000,
+    "jamais_vus": 675,
+    "detectes": 18181,
+    "exact_oracle": -0.11039696234178627,
+    "jetons_ref_oracle": -0.3052154736582757,
+    "jetons_ref_poids": -5.3972945325974715
+   },
+   "F_b04_g7": {
+    "rec": "F",
+    "D": 16384000,
+    "jamais_vus": 644,
+    "detectes": 18384,
+    "exact_oracle": -0.0010935180876629116,
+    "jetons_ref_oracle": -0.18448607798953953,
+    "jetons_ref_poids": -5.422365444706434
+   },
+   "F_b08_g6": {
+    "rec": "F",
+    "D": 32768000,
+    "jamais_vus": 449,
+    "detectes": 7530,
+    "exact_oracle": -0.024277810773548927,
+    "jetons_ref_oracle": -0.03302404156091211,
+    "jetons_ref_poids": -4.896509344458905
+   },
+   "F_b08_g7": {
+    "rec": "F",
+    "D": 32768000,
+    "jamais_vus": 438,
+    "detectes": 7265,
+    "exact_oracle": 0.053698700974489866,
+    "jetons_ref_oracle": 0.06712110505038253,
+    "jetons_ref_poids": -4.847752512980513
+   },
+   "F_b16_g6": {
+    "rec": "F",
+    "D": 65536000,
+    "jamais_vus": 328,
+    "detectes": 2595,
+    "exact_oracle": 0.11365648822318661,
+    "jetons_ref_oracle": 0.6554236625773517,
+    "jetons_ref_poids": -4.558796056853436
+   },
+   "F_b16_g7": {
+    "rec": "F",
+    "D": 65536000,
+    "jamais_vus": 335,
+    "detectes": 2697,
+    "exact_oracle": 0.024630968595606016,
+    "jetons_ref_oracle": 0.4982836523072314,
+    "jetons_ref_poids": -4.60694882687552
+   },
+   "G_b01_g6": {
+    "rec": "G",
+    "D": 4096000,
+    "jamais_vus": 2142,
+    "detectes": 2999,
+    "exact_oracle": -0.028022584673490558,
+    "jetons_ref_oracle": -0.3139260849730642,
+    "jetons_ref_poids": -0.738252959358218
+   },
+   "G_b01_g7": {
+    "rec": "G",
+    "D": 4096000,
+    "jamais_vus": 2070,
+    "detectes": 2826,
+    "exact_oracle": 0.01623777499953459,
+    "jetons_ref_oracle": -0.2691257097690707,
+    "jetons_ref_poids": -0.6649522358000008
+   },
+   "G_b02_g6": {
+    "rec": "G",
+    "D": 8192000,
+    "jamais_vus": 1081,
+    "detectes": 3803,
+    "exact_oracle": -0.034799980427891494,
+    "jetons_ref_oracle": -0.29365764121496163,
+    "jetons_ref_poids": -2.028492419180982
+   },
+   "G_b02_g7": {
+    "rec": "G",
+    "D": 8192000,
+    "jamais_vus": 1017,
+    "detectes": 3906,
+    "exact_oracle": 0.07013854048202009,
+    "jetons_ref_oracle": -0.1836972161211194,
+    "jetons_ref_poids": -2.0610885563316588
+   },
+   "G_b04_g6": {
+    "rec": "G",
+    "D": 16384000,
+    "jamais_vus": 675,
+    "detectes": 5312,
+    "exact_oracle": -0.11039696234178627,
+    "jetons_ref_oracle": -0.3052154736582757,
+    "jetons_ref_poids": -3.440649153502381
+   },
+   "G_b04_g7": {
+    "rec": "G",
+    "D": 16384000,
+    "jamais_vus": 644,
+    "detectes": 4663,
+    "exact_oracle": -0.0010935180876629116,
+    "jetons_ref_oracle": -0.18448607798953953,
+    "jetons_ref_poids": -3.278325100101906
+   },
+   "G_b08_g6": {
+    "rec": "G",
+    "D": 32768000,
+    "jamais_vus": 449,
+    "detectes": 5516,
+    "exact_oracle": -0.024277810773548927,
+    "jetons_ref_oracle": -0.03302404156091211,
+    "jetons_ref_poids": -4.48819574015872
+   },
+   "G_b08_g7": {
+    "rec": "G",
+    "D": 32768000,
+    "jamais_vus": 438,
+    "detectes": 5761,
+    "exact_oracle": 0.053698700974489866,
+    "jetons_ref_oracle": 0.06712110505038253,
+    "jetons_ref_poids": -4.543435444551729
+   },
+   "G_b16_g6": {
+    "rec": "G",
+    "D": 65536000,
+    "jamais_vus": 328,
+    "detectes": 4817,
+    "exact_oracle": 0.11365648822318661,
+    "jetons_ref_oracle": 0.6554236625773517,
+    "jetons_ref_poids": -5.318538142012343
+   },
+   "G_b16_g7": {
+    "rec": "G",
+    "D": 65536000,
+    "jamais_vus": 335,
+    "detectes": 5471,
+    "exact_oracle": 0.024630968595606016,
+    "jetons_ref_oracle": 0.4982836523072314,
+    "jetons_ref_poids": -5.47783370945128
+   },
+   "b01_g0": {
+    "rec": "grille",
+    "D": 4096000,
+    "jamais_vus": 2139,
+    "detectes": 15180,
+    "exact_oracle": -0.026215257096647956,
+    "jetons_ref_oracle": -0.3120976540714017,
+    "jetons_ref_poids": -3.0206079020673084
+   },
+   "b01_g0_bis": {
+    "rec": "grille",
+    "D": 4096000,
+    "jamais_vus": 2139,
+    "detectes": 15142,
+    "exact_oracle": -0.026215257096647956,
+    "jetons_ref_oracle": -0.3120976540714017,
+    "jetons_ref_poids": -3.0157336781130444
+   },
+   "b01_g1": {
+    "rec": "grille",
+    "D": 4096000,
+    "jamais_vus": 2082,
+    "detectes": 15120,
+    "exact_oracle": 0.008729800254364475,
+    "jetons_ref_oracle": -0.2767287353706273,
+    "jetons_ref_poids": -3.0129101830207814
+   },
+   "b01_g2": {
+    "rec": "grille",
+    "D": 4096000,
+    "jamais_vus": 2076,
+    "detectes": 15174,
+    "exact_oracle": 0.012477042954148043,
+    "jetons_ref_oracle": -0.2729342309208197,
+    "jetons_ref_poids": -3.0198385158954855
+   },
+   "b02_g0": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1084,
+    "detectes": 4990,
+    "exact_oracle": -0.0394790854517515,
+    "jetons_ref_oracle": -0.2985497278764151,
+    "jetons_ref_poids": -2.3623900140623872
+   },
+   "b02_g1": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1089,
+    "detectes": 4857,
+    "exact_oracle": -0.047232855321108616,
+    "jetons_ref_oracle": -0.30665440809746086,
+    "jetons_ref_poids": -2.328797736794526
+   },
+   "b02_g2": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1045,
+    "detectes": 4807,
+    "exact_oracle": 0.022982305422163594,
+    "jetons_ref_oracle": -0.23316879447850852,
+    "jetons_ref_poids": -2.3159615843451453
+   },
+   "b04_g0": {
+    "rec": "grille",
+    "D": 16384000,
+    "jamais_vus": 629,
+    "detectes": 1106,
+    "exact_oracle": 0.05507594793598836,
+    "jetons_ref_oracle": -0.12200005341963495,
+    "jetons_ref_poids": -1.3337642112670447
+   },
+   "b04_g1": {
+    "rec": "grille",
+    "D": 16384000,
+    "jamais_vus": 636,
+    "detectes": 1167,
+    "exact_oracle": 0.02858199926721606,
+    "jetons_ref_oracle": -0.1515129405797534,
+    "jetons_ref_poids": -1.4257618252620727
+   },
+   "b04_g2": {
+    "rec": "grille",
+    "D": 16384000,
+    "jamais_vus": 672,
+    "detectes": 1198,
+    "exact_oracle": -0.1001946793414781,
+    "jetons_ref_oracle": -0.29399244894481263,
+    "jetons_ref_poids": -1.4696327494201067
+   },
+   "b08_g0": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 439,
+    "detectes": 513,
+    "exact_oracle": 0.04645963899746863,
+    "jetons_ref_oracle": 0.057755287122416524,
+    "jetons_ref_poids": -0.5154398297050476
+   },
+   "b08_g1": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 445,
+    "detectes": 534,
+    "exact_oracle": 0.0036626472414453947,
+    "jetons_ref_oracle": 0.0026744992311522305,
+    "jetons_ref_poids": -0.6455398214374023
+   },
+   "b08_g2": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 422,
+    "detectes": 515,
+    "exact_oracle": 0.17389907867756155,
+    "jetons_ref_oracle": 0.22480381868044136,
+    "jetons_ref_poids": -0.5283267803855393
+   },
+   "b16_g0": {
+    "rec": "grille",
+    "D": 65536000,
+    "jamais_vus": 334,
+    "detectes": 352,
+    "exact_oracle": 0.03709533107537281,
+    "jetons_ref_oracle": 0.5198720094197792,
+    "jetons_ref_poids": 0.16676200182212045
+   },
+   "b16_g0_lam_faible": {
+    "rec": "grille",
+    "D": 65536000,
+    "jamais_vus": 334,
+    "detectes": 699,
+    "exact_oracle": 0.03709533107537281,
+    "jetons_ref_oracle": 0.5198720094197792,
+    "jetons_ref_poids": -2.3917500561548115
+   },
+   "b16_g1": {
+    "rec": "grille",
+    "D": 65536000,
+    "jamais_vus": 326,
+    "detectes": 340,
+    "exact_oracle": 0.13988074274177772,
+    "jetons_ref_oracle": 0.7031296813198915,
+    "jetons_ref_poids": 0.39417253480235204
+   },
+   "b16_g2": {
+    "rec": "grille",
+    "D": 65536000,
+    "jamais_vus": 337,
+    "detectes": 354,
+    "exact_oracle": -5.388775327338345e-05,
+    "jetons_ref_oracle": 0.45589389459430446,
+    "jetons_ref_poids": 0.13152401094008848
+   },
+   "r025_b02_g0": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1084,
+    "detectes": 6661,
+    "exact_oracle": -0.0394790854517515,
+    "jetons_ref_oracle": -0.2985497278764151,
+    "jetons_ref_poids": -2.731751412591111
+   },
+   "r025_b02_g1": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1089,
+    "detectes": 6580,
+    "exact_oracle": -0.047232855321108616,
+    "jetons_ref_oracle": -0.30665440809746086,
+    "jetons_ref_poids": -2.7156226239782515
+   },
+   "r025_b02_g2": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1045,
+    "detectes": 6499,
+    "exact_oracle": 0.022982305422163594,
+    "jetons_ref_oracle": -0.23316879447850852,
+    "jetons_ref_poids": -2.699346132324241
+   },
+   "r025_b04_g0": {
+    "rec": "grille",
+    "D": 16384000,
+    "jamais_vus": 629,
+    "detectes": 2480,
+    "exact_oracle": 0.05507594793598836,
+    "jetons_ref_oracle": -0.12200005341963495,
+    "jetons_ref_poids": -2.5017929450010543
+   },
+   "r025_b04_g1": {
+    "rec": "grille",
+    "D": 16384000,
+    "jamais_vus": 636,
+    "detectes": 2578,
+    "exact_oracle": 0.02858199926721606,
+    "jetons_ref_oracle": -0.1515129405797534,
+    "jetons_ref_poids": -2.550557859017365
+   },
+   "r025_b04_g2": {
+    "rec": "grille",
+    "D": 16384000,
+    "jamais_vus": 672,
+    "detectes": 2527,
+    "exact_oracle": -0.1001946793414781,
+    "jetons_ref_oracle": -0.29399244894481263,
+    "jetons_ref_poids": -2.5254574968621752
+   },
+   "r025_b08_g0": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 439,
+    "detectes": 1092,
+    "exact_oracle": 0.04645963899746863,
+    "jetons_ref_oracle": 0.057755287122416524,
+    "jetons_ref_poids": -2.3114882279399644
+   },
+   "r025_b08_g1": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 445,
+    "detectes": 1105,
+    "exact_oracle": 0.0036626472414453947,
+    "jetons_ref_oracle": 0.0026744992311522305,
+    "jetons_ref_poids": -2.332188245228364
+   },
+   "r025_b08_g2": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 422,
+    "detectes": 1139,
+    "exact_oracle": 0.17389907867756155,
+    "jetons_ref_oracle": 0.22480381868044136,
+    "jetons_ref_poids": -2.384514405811598
+   },
+   "r025_b16_g0": {
+    "rec": "grille",
+    "D": 65536000,
+    "jamais_vus": 334,
+    "detectes": 673,
+    "exact_oracle": 0.03709533107537281,
+    "jetons_ref_oracle": 0.5198720094197792,
+    "jetons_ref_poids": -2.2977439055227773
+   },
+   "r025_b16_g1": {
+    "rec": "grille",
+    "D": 65536000,
+    "jamais_vus": 326,
+    "detectes": 663,
+    "exact_oracle": 0.13988074274177772,
+    "jetons_ref_oracle": 0.7031296813198915,
+    "jetons_ref_poids": -2.259749904605366
+   },
+   "r025_b16_g2": {
+    "rec": "grille",
+    "D": 65536000,
+    "jamais_vus": 337,
+    "detectes": 665,
+    "exact_oracle": -5.388775327338345e-05,
+    "jetons_ref_oracle": 0.45589389459430446,
+    "jetons_ref_poids": -2.267434915341383
+   },
+   "r1_b01_g0": {
+    "rec": "grille",
+    "D": 4096000,
+    "jamais_vus": 2139,
+    "detectes": 5697,
+    "exact_oracle": -0.026215257096647956,
+    "jetons_ref_oracle": -0.3120976540714017,
+    "jetons_ref_poids": -1.529191209355398
+   },
+   "r1_b01_g1": {
+    "rec": "grille",
+    "D": 4096000,
+    "jamais_vus": 2082,
+    "detectes": 5893,
+    "exact_oracle": 0.008729800254364475,
+    "jetons_ref_oracle": -0.2767287353706273,
+    "jetons_ref_poids": -1.5724202626579813
+   },
+   "r1_b01_g2": {
+    "rec": "grille",
+    "D": 4096000,
+    "jamais_vus": 2076,
+    "detectes": 5833,
+    "exact_oracle": 0.012477042954148043,
+    "jetons_ref_oracle": -0.2729342309208197,
+    "jetons_ref_poids": -1.5593099195944873
+   },
+   "r1_b02_g0": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1084,
+    "detectes": 2563,
+    "exact_oracle": -0.0394790854517515,
+    "jetons_ref_oracle": -0.2985497278764151,
+    "jetons_ref_poids": -1.5432361154188106
+   },
+   "r1_b02_g1": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1089,
+    "detectes": 2566,
+    "exact_oracle": -0.047232855321108616,
+    "jetons_ref_oracle": -0.30665440809746086,
+    "jetons_ref_poids": -1.5447044586473304
+   },
+   "r1_b02_g2": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1045,
+    "detectes": 2486,
+    "exact_oracle": 0.022982305422163594,
+    "jetons_ref_oracle": -0.23316879447850852,
+    "jetons_ref_poids": -1.504843321679972
+   },
+   "r1_b08_g0": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 439,
+    "detectes": 652,
+    "exact_oracle": 0.04645963899746863,
+    "jetons_ref_oracle": 0.057755287122416524,
+    "jetons_ref_poids": -1.2166846509540452
+   },
+   "r1_b08_g1": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 445,
+    "detectes": 671,
+    "exact_oracle": 0.0036626472414453947,
+    "jetons_ref_oracle": 0.0026744992311522305,
+    "jetons_ref_poids": -1.2902304764156578
+   },
+   "r1_b08_g2": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 422,
+    "detectes": 663,
+    "exact_oracle": 0.17389907867756155,
+    "jetons_ref_oracle": 0.22480381868044136,
+    "jetons_ref_poids": -1.2597499046053662
+   },
+   "r1_b16_g0": {
+    "rec": "grille",
+    "D": 65536000,
+    "jamais_vus": 334,
+    "detectes": 459,
+    "exact_oracle": 0.03709533107537281,
+    "jetons_ref_oracle": 0.5198720094197792,
+    "jetons_ref_poids": -1.1189243444712855
+   },
+   "r1_b16_g1": {
+    "rec": "grille",
+    "D": 65536000,
+    "jamais_vus": 326,
+    "detectes": 460,
+    "exact_oracle": 0.13988074274177772,
+    "jetons_ref_oracle": 0.7031296813198915,
+    "jetons_ref_poids": -1.1272641071194098
+   },
+   "r1_b16_g2": {
+    "rec": "grille",
+    "D": 65536000,
+    "jamais_vus": 337,
+    "detectes": 473,
+    "exact_oracle": -5.388775327338345e-05,
+    "jetons_ref_oracle": 0.45589389459430446,
+    "jetons_ref_poids": -1.2318442982527404
+   },
+   "r4_b01_g0": {
+    "rec": "grille",
+    "D": 4096000,
+    "jamais_vus": 2139,
+    "detectes": 2462,
+    "exact_oracle": -0.026215257096647956,
+    "jetons_ref_oracle": -0.3120976540714017,
+    "jetons_ref_poids": -0.492589057194249
+   },
+   "r4_b01_g1": {
+    "rec": "grille",
+    "D": 4096000,
+    "jamais_vus": 2082,
+    "detectes": 2450,
+    "exact_oracle": 0.008729800254364475,
+    "jetons_ref_oracle": -0.2767287353706273,
+    "jetons_ref_poids": -0.4864086059223824
+   },
+   "r4_b01_g2": {
+    "rec": "grille",
+    "D": 4096000,
+    "jamais_vus": 2076,
+    "detectes": 2443,
+    "exact_oracle": 0.012477042954148043,
+    "jetons_ref_oracle": -0.2729342309208197,
+    "jetons_ref_poids": -0.4827866761199817
+   },
+   "r4_b02_g0": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1084,
+    "detectes": 1211,
+    "exact_oracle": -0.0394790854517515,
+    "jetons_ref_oracle": -0.2985497278764151,
+    "jetons_ref_poids": -0.4875011897038535
+   },
+   "r4_b02_g1": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1089,
+    "detectes": 1211,
+    "exact_oracle": -0.047232855321108616,
+    "jetons_ref_oracle": -0.30665440809746086,
+    "jetons_ref_poids": -0.4875011897038535
+   },
+   "r4_b02_g2": {
+    "rec": "grille",
+    "D": 8192000,
+    "jamais_vus": 1045,
+    "detectes": 1180,
+    "exact_oracle": 0.022982305422163594,
+    "jetons_ref_oracle": -0.23316879447850852,
+    "jetons_ref_poids": -0.44438127580708076
+   },
+   "r4_b04_g0": {
+    "rec": "grille",
+    "D": 16384000,
+    "jamais_vus": 629,
+    "detectes": 682,
+    "exact_oracle": 0.05507594793598836,
+    "jetons_ref_oracle": -0.12200005341963495,
+    "jetons_ref_poids": -0.3310420615204378
+   },
+   "r4_b04_g1": {
+    "rec": "grille",
+    "D": 16384000,
+    "jamais_vus": 636,
+    "detectes": 697,
+    "exact_oracle": 0.02858199926721606,
+    "jetons_ref_oracle": -0.1515129405797534,
+    "jetons_ref_poids": -0.38475099652480854
+   },
+   "r4_b04_g2": {
+    "rec": "grille",
+    "D": 16384000,
+    "jamais_vus": 672,
+    "detectes": 724,
+    "exact_oracle": -0.1001946793414781,
+    "jetons_ref_oracle": -0.29399244894481263,
+    "jetons_ref_poids": -0.476217852332954
+   },
+   "r4_b08_g0": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 439,
+    "detectes": 466,
+    "exact_oracle": 0.04645963899746863,
+    "jetons_ref_oracle": 0.057755287122416524,
+    "jetons_ref_poids": -0.17639797643103391
+   },
+   "r4_b08_g1": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 445,
+    "detectes": 472,
+    "exact_oracle": 0.0036626472414453947,
+    "jetons_ref_oracle": 0.0026744992311522305,
+    "jetons_ref_poids": -0.22404259389205142
+   },
+   "r4_b08_g2": {
+    "rec": "grille",
+    "D": 32768000,
+    "jamais_vus": 422,
+    "detectes": 461,
+    "exact_oracle": 0.17389907867756155,
+    "jetons_ref_oracle": 0.22480381868044136,
+    "jetons_ref_poids": -0.13556010507801408
+   }
+  },
+  "rho": {
+   "A_b01_g3": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.008356616359130986
+   },
+   "A_b01_g4": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.007862600131971043
+   },
+   "A_b01_g5": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.007315667735263376
+   },
+   "A_b02_g3": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.008019402927049946
+   },
+   "A_b02_g4": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.00831950585966068
+   },
+   "A_b02_g5": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.0067414805382448595
+   },
+   "A_b04_g3": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.009315807367808016
+   },
+   "A_b04_g4": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.007496035881681018
+   },
+   "A_b04_g5": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.007595028882361521
+   },
+   "A_b08_g3": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.0083248526222085
+   },
+   "A_b08_g4": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.009271839621842193
+   },
+   "A_b08_g5": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.00927634704652791
+   },
+   "A_b16_g3": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.008809133524459223
+   },
+   "A_b16_g4": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.009410013507320625
+   },
+   "A_b16_g5": {
+    "rec": "A",
+    "rho": 2.0005,
+    "rel": 0.00842695675723637
+   },
+   "B_b01_g3": {
+    "rec": "B",
+    "rho": 1.00025,
+    "rel": 0.11825070919526393
+   },
+   "B_b01_g4": {
+    "rec": "B",
+    "rho": 1.00025,
+    "rel": 0.11869377584435992
+   },
+   "B_b02_g3": {
+    "rec": "B",
+    "rho": 1.00025,
+    "rel": 0.14750959112155604
+   },
+   "B_b02_g4": {
+    "rec": "B",
+    "rho": 1.00025,
+    "rel": 0.14770501998863017
+   },
+   "B_b04_g3": {
+    "rec": "B",
+    "rho": 1.00025,
+    "rel": 0.15221189610154096
+   },
+   "B_b04_g4": {
+    "rec": "B",
+    "rho": 1.00025,
+    "rel": 0.15520462619534814
+   },
+   "B_b08_g3": {
+    "rec": "B",
+    "rho": 1.00025,
+    "rel": 0.14187339920415498
+   },
+   "B_b08_g4": {
+    "rec": "B",
+    "rho": 1.00025,
+    "rel": 0.14075210565171103
+   },
+   "B_b16_g3": {
+    "rec": "B",
+    "rho": 1.00025,
+    "rel": 0.10921354749001388
+   },
+   "B_b16_g4": {
+    "rec": "B",
+    "rho": 1.00025,
+    "rel": 0.11899871255536976
+   },
+   "C_b01_g3": {
+    "rec": "C",
+    "rho": 1.0005000000000002,
+    "rel": 0.068216542062292
+   },
+   "C_b01_g4": {
+    "rec": "C",
+    "rho": 1.0005000000000002,
+    "rel": 0.06788500439448075
+   },
+   "C_b02_g3": {
+    "rec": "C",
+    "rho": 1.0005000000000002,
+    "rel": 0.07240236098301622
+   },
+   "C_b02_g4": {
+    "rec": "C",
+    "rho": 1.0005000000000002,
+    "rel": 0.07161616582519892
+   },
+   "C_b04_g3": {
+    "rec": "C",
+    "rho": 1.0005000000000002,
+    "rel": 0.061806329349541556
+   },
+   "C_b04_g4": {
+    "rec": "C",
+    "rho": 1.0005000000000002,
+    "rel": 0.05570299291245706
+   },
+   "C_b08_g3": {
+    "rec": "C",
+    "rho": 1.0005000000000002,
+    "rel": 0.04662294581058102
+   },
+   "C_b08_g4": {
+    "rec": "C",
+    "rho": 1.0005000000000002,
+    "rel": 0.0483716062888222
+   },
+   "C_b16_g3": {
+    "rec": "C",
+    "rho": 1.0005000000000002,
+    "rel": 0.041013901396051655
+   },
+   "C_b16_g4": {
+    "rec": "C",
+    "rho": 1.0005000000000002,
+    "rel": 0.04042344097664685
+   },
+   "b01_g0": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.4817802033684784
+   },
+   "b01_g0_bis": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.4780398893254001
+   },
+   "b01_g1": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.4763818767718103
+   },
+   "b01_g2": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.48552098613038785
+   },
+   "b02_g0": {
+    "rec": "grille",
+    "rho": 0.5005,
+    "rel": 0.2523089967020724
+   },
+   "b02_g1": {
+    "rec": "grille",
+    "rho": 0.5005,
+    "rel": 0.24709236053603578
+   },
+   "b02_g2": {
+    "rec": "grille",
+    "rho": 0.5005,
+    "rel": 0.2583106267706856
+   },
+   "b04_g0": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.054027890984103766
+   },
+   "b04_g1": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.06608097411428249
+   },
+   "b04_g2": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.05686585077137807
+   },
+   "b08_g0": {
+    "rec": "grille",
+    "rho": 2.0005,
+    "rel": 0.008948853189063244
+   },
+   "b08_g1": {
+    "rec": "grille",
+    "rho": 2.0005,
+    "rel": 0.011427009130538734
+   },
+   "b08_g2": {
+    "rec": "grille",
+    "rho": 2.0005,
+    "rel": 0.007954520695557799
+   },
+   "b16_g0": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.0058673650570522096
+   },
+   "b16_g0_lam_faible": {
+    "rec": "grille",
+    "rho": 0.16002000000000002,
+    "rel": 0.5487531988728724
+   },
+   "b16_g1": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.0041895185899180065
+   },
+   "b16_g2": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.0033697119637005057
+   },
+   "r025_b02_g0": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.5197370060877672
+   },
+   "r025_b02_g1": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.5308024097319398
+   },
+   "r025_b02_g2": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.5304074105831293
+   },
+   "r025_b04_g0": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.5255246377218576
+   },
+   "r025_b04_g1": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.5345595449211183
+   },
+   "r025_b04_g2": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.49950706791539545
+   },
+   "r025_b08_g0": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.43620815061607765
+   },
+   "r025_b08_g1": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.4014302754925747
+   },
+   "r025_b08_g2": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.4284888870507958
+   },
+   "r025_b16_g0": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.36915466957013854
+   },
+   "r025_b16_g1": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.3999120246146899
+   },
+   "r025_b16_g2": {
+    "rec": "grille",
+    "rho": 0.2505,
+    "rel": 0.32797946928472055
+   },
+   "r1_b01_g0": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.06802603006355878
+   },
+   "r1_b01_g1": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.06793229820766444
+   },
+   "r1_b01_g2": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.06790069492457262
+   },
+   "r1_b02_g0": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.07169140126327433
+   },
+   "r1_b02_g1": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.07560243684247969
+   },
+   "r1_b02_g2": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.07717469400944754
+   },
+   "r1_b08_g0": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.04699857983526268
+   },
+   "r1_b08_g1": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.04934355875475638
+   },
+   "r1_b08_g2": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.047953747235800814
+   },
+   "r1_b16_g0": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.05891027585080311
+   },
+   "r1_b16_g1": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.05363400217720815
+   },
+   "r1_b16_g2": {
+    "rec": "grille",
+    "rho": 1.0005000000000002,
+    "rel": 0.051056914027124756
+   },
+   "r4_b01_g0": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.0019115050586666626
+   },
+   "r4_b01_g1": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.001827820944692915
+   },
+   "r4_b01_g2": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.001240054897912346
+   },
+   "r4_b02_g0": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.00034046268486631615
+   },
+   "r4_b02_g1": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.0008931849129145686
+   },
+   "r4_b02_g2": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.00014572540769153264
+   },
+   "r4_b04_g0": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.0007221415556517563
+   },
+   "r4_b04_g1": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.0012817598099666982
+   },
+   "r4_b04_g2": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.0009554844010168928
+   },
+   "r4_b08_g0": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.0024362897932328487
+   },
+   "r4_b08_g1": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.003737647929897281
+   },
+   "r4_b08_g2": {
+    "rec": "grille",
+    "rho": 4.000500000000001,
+    "rel": 0.002337928098081865
+   }
+  },
+  "front": {
+   "E_b01_g6": {
+    "0.1": -5.847808484247746,
+    "0.25": -5.462862846843548,
+    "0.5": -4.834859294126597
+   },
+   "E_b01_g7": {
+    "0.1": -5.855882848646143,
+    "0.25": -5.46232190073614,
+    "0.5": -4.8428451197240525
+   },
+   "E_b02_g6": {
+    "0.1": -6.1379039697068105,
+    "0.25": -5.855865043583506,
+    "0.5": -5.383272290221837
+   },
+   "E_b02_g7": {
+    "0.1": -6.163505233038486,
+    "0.25": -5.851061237974608,
+    "0.5": -5.390246244525672
+   },
+   "E_b04_g6": {
+    "0.1": -6.517203838569884,
+    "0.25": -6.214840399905623,
+    "0.5": -5.843531879325045
+   },
+   "E_b04_g7": {
+    "0.1": -6.502406609537095,
+    "0.25": -6.203360050432576,
+    "0.5": -5.8378487967405155
+   },
+   "E_b08_g6": {
+    "0.1": -6.930081534565138,
+    "0.25": -6.592354849613504,
+    "0.5": -6.245048171594418
+   },
+   "E_b08_g7": {
+    "0.1": -6.918393129913136,
+    "0.25": -6.61515542069674,
+    "0.5": -6.2485470471056015
+   },
+   "E_b16_g6": {
+    "0.1": -7.279185054617436,
+    "0.25": -6.956505760516116,
+    "0.5": -6.590531141380181
+   },
+   "E_b16_g7": {
+    "0.1": -7.2616777545301625,
+    "0.25": -6.982013305717994,
+    "0.5": -6.6142508367812605
+   },
+   "F_b01_g6": {
+    "0.1": -5.143533207321381,
+    "0.25": -4.300428380957248,
+    "0.5": NaN
+   },
+   "F_b01_g7": {
+    "0.1": -5.135892500814162,
+    "0.25": -4.297554476845608,
+    "0.5": NaN
+   },
+   "F_b02_g6": {
+    "0.1": -5.490353902648372,
+    "0.25": -4.987201364134799,
+    "0.5": -3.5990657957753633
+   },
+   "F_b02_g7": {
+    "0.1": -5.49280401281728,
+    "0.25": -4.986159207255583,
+    "0.5": -3.6191455641502204
+   },
+   "F_b04_g6": {
+    "0.1": -5.841055078268136,
+    "0.25": -5.46527971329299,
+    "0.5": -4.725001984482289
+   },
+   "F_b04_g7": {
+    "0.1": -5.841197511947337,
+    "0.25": -5.454405954384956,
+    "0.5": -4.729279139154149
+   },
+   "F_b08_g6": {
+    "0.1": -6.166193678425882,
+    "0.25": -5.887896891119685,
+    "0.5": -5.405709551267229
+   },
+   "F_b08_g7": {
+    "0.1": -6.179607053452798,
+    "0.25": -5.901843508940891,
+    "0.5": -5.418711907919732
+   },
+   "F_b16_g6": {
+    "0.1": -6.538569462117857,
+    "0.25": -6.258131602241314,
+    "0.5": -5.889343766978943
+   },
+   "F_b16_g7": {
+    "0.1": -6.5327330877147975,
+    "0.25": -6.246008698354915,
+    "0.5": -5.881178888391812
+   },
+   "G_b01_g6": {
+    "0.1": NaN,
+    "0.25": NaN,
+    "0.5": NaN
+   },
+   "G_b01_g7": {
+    "0.1": NaN,
+    "0.25": NaN,
+    "0.5": NaN
+   },
+   "G_b02_g6": {
+    "0.1": NaN,
+    "0.25": NaN,
+    "0.5": NaN
+   },
+   "G_b02_g7": {
+    "0.1": NaN,
+    "0.25": NaN,
+    "0.5": NaN
+   },
+   "G_b04_g6": {
+    "0.1": NaN,
+    "0.25": NaN,
+    "0.5": NaN
+   },
+   "G_b04_g7": {
+    "0.1": NaN,
+    "0.25": NaN,
+    "0.5": NaN
+   },
+   "G_b08_g6": {
+    "0.1": NaN,
+    "0.25": NaN,
+    "0.5": NaN
+   },
+   "G_b08_g7": {
+    "0.1": NaN,
+    "0.25": NaN,
+    "0.5": NaN
+   },
+   "G_b16_g6": {
+    "0.1": NaN,
+    "0.25": NaN,
+    "0.5": NaN
+   },
+   "G_b16_g7": {
+    "0.1": NaN,
+    "0.25": NaN,
+    "0.5": NaN
+   }
+  },
+  "resume_comptage": {
+   "grille": {
+    "exact_oracle": [
+     0.03709533107537281,
+     0.17389907867756155
+    ],
+    "jetons_ref_oracle": [
+     0.2767287353706273,
+     0.7031296813198915
+    ],
+    "jetons_ref_poids": [
+     1.4696327494201067,
+     3.0206079020673084
+    ],
+    "detectes_sur_jamais_vus": 2.6030469783504193
+   },
+   "A": {
+    "exact_oracle": [
+     0.024630968595606016,
+     0.12508884107206736
+    ],
+    "jetons_ref_oracle": [
+     0.24005775268963464,
+     0.4982836523072314
+    ],
+    "jetons_ref_poids": [
+     0.7094150072789129,
+     0.8147682586840098
+    ],
+    "detectes_sur_jamais_vus": 1.2899204974346796
+   },
+   "B": {
+    "exact_oracle": [
+     0.022321533444444826,
+     0.10730440808202843
+    ],
+    "jetons_ref_oracle": [
+     0.22237834416736435,
+     0.4982836523072314
+    ],
+    "jetons_ref_poids": [
+     3.445002051986749,
+     4.330423906601303
+    ],
+    "detectes_sur_jamais_vus": 8.322963260513399
+   },
+   "C": {
+    "exact_oracle": [
+     0.022321533444444826,
+     0.10730440808202843
+    ],
+    "jetons_ref_oracle": [
+     0.22237834416736435,
+     0.4982836523072314
+    ],
+    "jetons_ref_poids": [
+     1.365198922353975,
+     1.5416618658787613
+    ],
+    "detectes_sur_jamais_vus": 1.9469639068953324
+   },
+   "E": {
+    "exact_oracle": [
+     0.031411282550691026,
+     0.11365648822318661
+    ],
+    "jetons_ref_oracle": [
+     0.28139167549201616,
+     0.6554236625773517
+    ],
+    "jetons_ref_poids": [
+     2.8405532800279008,
+     3.4147117183133986
+    ],
+    "detectes_sur_jamais_vus": 5.4272556474563425
+   },
+   "F": {
+    "exact_oracle": [
+     0.031411282550691026,
+     0.11365648822318661
+    ],
+    "jetons_ref_oracle": [
+     0.28139167549201616,
+     0.6554236625773517
+    ],
+    "jetons_ref_poids": [
+     5.4098299886519525,
+     6.83954393277485
+    ],
+    "detectes_sur_jamais_vus": 20.278926635820113
+   },
+   "G": {
+    "exact_oracle": [
+     0.031411282550691026,
+     0.11365648822318661
+    ],
+    "jetons_ref_oracle": [
+     0.28139167549201616,
+     0.6554236625773517
+    ],
+    "jetons_ref_poids": [
+     3.3594871268021436,
+     5.47783370945128
+    ],
+    "detectes_sur_jamais_vus": 8.168973531981509
+   }
+  },
+  "resume_rho": {
+   "grille": {
+    "n": 53,
+    "med_rel": 0.06608097411428249,
+    "max_rel": 0.5487531988728724,
+    "max_rel_rho_ge_1": 0.07717469400944754
+   },
+   "A": {
+    "n": 15,
+    "med_rel": 0.0083248526222085,
+    "max_rel": 0.009410013507320625,
+    "max_rel_rho_ge_1": 0.009410013507320625
+   },
+   "B": {
+    "n": 10,
+    "med_rel": 0.141312752427933,
+    "max_rel": 0.15520462619534814,
+    "max_rel_rho_ge_1": 0.15520462619534814
+   },
+   "C": {
+    "n": 10,
+    "med_rel": 0.05875466113099931,
+    "max_rel": 0.07240236098301622,
+    "max_rel_rho_ge_1": 0.07240236098301622
+   }
+  },
+  "test_D_eta_k": {
+   "k=0": {
+    "paires": 10,
+    "x_f_ecart_abs_median": 0.7397008344799589,
+    "x_f_ecart_abs_max": 1.7842064944464733,
+    "courbe_ecart_max_median": 0.6880100896792856,
+    "courbe_ecart_max_max": 0.7353836483860052
+   },
+   "k=1": {
+    "paires": 8,
+    "x_f_ecart_abs_median": 0.37740338227008197,
+    "x_f_ecart_abs_max": 1.2357934983512333,
+    "courbe_ecart_max_median": 0.39794161946050544,
+    "courbe_ecart_max_max": 0.5145698932482436
+   },
+   "k=2": {
+    "paires": 6,
+    "x_f_ecart_abs_median": 0.029396070785881356,
+    "x_f_ecart_abs_max": 0.11356598056990386,
+    "courbe_ecart_max_median": 0.2118587066338809,
+    "courbe_ecart_max_max": 0.2643561829986687
+   }
+  },
+  "regression_front": {
+   "a": 2.794216901853683,
+   "b": 1.4247705866052538,
+   "k=a/b": 1.9611696985627394,
+   "k_ic95": [
+    1.8165181449960235,
+    2.157665143932182
+   ]
+  },
+  "front_eta2_sur_F": {
+   "mediane": 0.13748495903733265,
+   "max": 1.1047011786122747
+  }
+ },
+ "revue_R3": "grille 6,6 % / 7,7 % ; A 0,8 % / 0,9 % ; B 14,1 % / 15,5 % ; C 5,9 % / 7,2 %",
+ "revue_R2": "E 5,4 ; F 20,3",
  "n_runs": 30,
  "n_runs_plan": 30,
  "runs_non_faits": [],

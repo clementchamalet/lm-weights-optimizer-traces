@@ -24,7 +24,9 @@ CHEMINS_ENTRAINEMENT_ETAPE1 = ("src", "configs/etape0.yaml", "uv.lock", "pyproje
 # Étape 2 : second fichier de recette (gains sans weight decay), contrôlé comme le premier.
 CHEMINS_ENTRAINEMENT_ETAPE2 = CHEMINS_ENTRAINEMENT_ETAPE1 + ("configs/etape2_sans_wd_gains.yaml",)
 # Étape 3 : recettes d'embeddings (E et F sans weight decay sur les embeddings, G embeddings liés).
-CHEMINS_ENTRAINEMENT = CHEMINS_ENTRAINEMENT_ETAPE2 + ("configs/etape3_sans_wd_emb.yaml", "configs/etape3_lies.yaml")
+CHEMINS_ENTRAINEMENT_ETAPE3 = CHEMINS_ENTRAINEMENT_ETAPE2 + ("configs/etape3_sans_wd_emb.yaml", "configs/etape3_lies.yaml")
+# Étape 4 : recettes à courbe palier puis chute (W sans weight decay sur les embeddings, V avec).
+CHEMINS_ENTRAINEMENT = CHEMINS_ENTRAINEMENT_ETAPE3 + ("configs/etape4_palier_sans_wd_emb.yaml", "configs/etape4_palier.yaml")
 
 
 def git(*args: str) -> str:

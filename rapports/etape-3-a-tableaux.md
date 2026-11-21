@@ -1,6 +1,6 @@
 # Étape 3, partie A : tableaux
 
-Produit par `uv run python scripts/analyser_etape3_a.py` le 2026-11-20.
+Produit par `uv run python scripts/analyser_etape3_a.py` le 2026-11-21.
 
 ## A.1 ρ̂ par les poids seuls
 

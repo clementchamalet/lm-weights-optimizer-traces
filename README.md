@@ -19,6 +19,9 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `verifications/revue-etape-2.md` | revérification de l'étape 2 : reproduction et quatre constats (exploratoire) |
 | `carte.md` | carte de l'identifiable : ce que les poids donnent, par grandeur et par recette (plan de l'article) |
 | `preenregistrement-etape-3.md` | étape 3 : comptage des tokens jamais vus, front de maturation, embeddings liés ; recettes E, F, G, issues, fixés avant les calculs |
+| `rapports/etape-3.md` | résultats de l'étape 3 : ρ, comptage, front, embeddings liés |
+| `verifications/revue-etape-3.md` | revérification de l'étape 3 : reproduction et six constats (exploratoire) |
+| `preenregistrement-etape-4.md` | étape 4 : loi D·η² du front figée, prédictions par run, recettes H, W, V, issues, fixés avant les entraînements (produit par script, figé) |
 
 ## Refaire l'étape 3
 
@@ -29,6 +32,17 @@ uv run python scripts/generer_plan_etape3.py           # configs/plan_etape3.yam
 uv run python scripts/analyser_etape3_a.py             # partie A : ρ̂ et comptage sur les 88 modèles existants
 caffeinate -i -s uv run python scripts/enchainer_etape3.py   # partie B : 30 runs, contrôles de santé
 uv run python scripts/analyser_etape3.py               # rapports/etape-3.md
+uv run python scripts/generer_carte.py                 # carte.md
+```
+
+## Refaire l'étape 4
+
+```bash
+uv run python verifications/revue_etape3.py            # revue de l'étape 3 (CPU, 20 s)
+uv run python scripts/generer_plan_etape4.py           # configs/plan_etape4.yaml : recettes H (et repli H3), W, V
+uv run python scripts/figer_front_etape4.py            # partie A : loi figée, prédictions, préenregistrement (relit les fichiers figés)
+caffeinate -i -s uv run python scripts/enchainer_etape4.py   # partie B : 28 runs (154 unités), repli de H, contrôles de santé
+uv run python scripts/analyser_etape4.py               # rapports/etape-4.md
 uv run python scripts/generer_carte.py                 # carte.md
 ```
 

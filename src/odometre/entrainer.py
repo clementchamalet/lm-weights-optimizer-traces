@@ -84,6 +84,8 @@ def entrainer(cfg: dict, nom: str, facteur: int, graine: int, racine: str | Path
     pas = cb["pas_unite"] * facteur
     chauffe = max(1, round(co["frac_chauffe"] * pas))
     lam, eta_pic = co["lam"], co["eta_pic"]
+    forme = co.get("forme", "cosinus")   # étape 4 : « palier » ; absente des recettes antérieures, donc cosinus
+    fin = courbe.fin_palier(pas, co["frac_palier"]) if forme == "palier" else None
     wd = {"emb": co["wd_emb"], "pos": co["wd_pos"], "sortie": co["wd_sortie"],
           "gains": co["wd_gains"], "matrices": True}
 
@@ -155,7 +157,7 @@ def entrainer(cfg: dict, nom: str, facteur: int, graine: int, racine: str | Path
 
     modele.train()
     for t in range(debut, pas):
-        lr = courbe.taux(t, pas, chauffe, eta_pic)
+        lr = courbe.taux(t, pas, chauffe, eta_pic, forme, fin)
         for g in opt.param_groups:
             g["lr"] = lr
         taux_log[t] = lr
@@ -207,6 +209,7 @@ def entrainer(cfg: dict, nom: str, facteur: int, graine: int, racine: str | Path
     res = {
         "nom": nom, "facteur": facteur, "graine": graine, "pas": pas, "lot": lot, "ctx": ctx,
         "tokens_D": pas * lot * ctx, "eta_pic": eta_pic, "lam": lam, "chauffe": chauffe,
+        "forme": forme, "fin_palier": fin,
         "rho": courbe.rho(taux_log, lam), "log_produit": courbe.log_produit(taux_log, lam),
         "somme_taux": float(taux_log.sum()),
         "perte_eval": float(pertes_eval.mean()),

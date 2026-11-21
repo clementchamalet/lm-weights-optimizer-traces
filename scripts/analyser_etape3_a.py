@@ -181,7 +181,8 @@ def main() -> None:
     fig = {"date": V["date_analyse"], "regle": "preenregistrement-etape-3.md, section 8",
            "poids": {e: poids[e]["poids"] for e in poids}, "mse": {e: poids[e]["mse"] for e in poids},
            "n_fini": {e: poids[e]["n_fini"] for e in poids}, "modeles": "A, B, C (35 modèles)"}
-    (RACINE / "configs" / "estimateurs_etape3.json").write_text(json.dumps(fig, indent=1, ensure_ascii=False) + "\n")
+    # fichier figé avant l'entraînement : jamais réécrit ; relu et comparé (date exceptée) s'il existe (deviations.md, E41)
+    print("configs/estimateurs_etape3.json :", C.ecrire_fige(RACINE / "configs" / "estimateurs_etape3.json", fig))
 
     # carte
     c = comp["jetons:ref"]

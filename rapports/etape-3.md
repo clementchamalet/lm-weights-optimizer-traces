@@ -15,6 +15,11 @@ Lecture des quatre composantes.
 - **Front** : il existe sur E et F, recule vers les tokens rares quand D croît, mais dépend de η bien plus que prévu (â = 2,79, au-delà de f·D·η²) et sa pente en log D diffère entre E et F : la forme préenregistrée ne tient pas.
 - **Liés** : pas de plancher, mais les tokens jamais vus sont parfaitement détectables, par la règle inverse de celle des embeddings non liés (section 6).
 
+Revérification (`verifications/revue-etape-3.md`, constats faits après les résultats, exploratoires) :
+- **R1** : la position du front ne dépend de η que par D·η² : â / b̂ = 1,96 [1,82 ; 2,16]. Le classement « non résolu » vient de la pente en log D (1,42 au lieu de 1), pas de la dépendance à η (section 5).
+- **R2** : la détection exacte compte les tokens de compte nul dans le journal d'entraînement ; elle valide le modèle de tirage, pas une lecture des poids. Sur les poids seuls, la détection compte trop de lignes (lignes détectées par ligne jamais vue : E 5,4 ; F 20,3), en partie par principe : un token vu une fois quand ηₜ est presque nul ne se distingue pas d'un token jamais vu.
+- **R3** : ρ se lit à environ 15 % près au pire à ρ ≥ 1, pas « pas du tout » (erreur relative médiane / maximale à ρ ≥ 1 : grille 6,6 % / 7,7 % ; A 0,8 % / 0,9 % ; B 14,1 % / 15,5 % ; C 5,9 % / 7,2 %) ; l'erreur est un biais de n̂₀ dû aux faux positifs, plus fort à petit η.
+
 P2 est réfutée sur ses trois branches. P3 pour les embeddings est « non réfutée » par la règle fixée d'avance, mais le contrôle de la section 7 montre que ce verdict ne tient qu'à une correction du biais de la perte : il ne montre pas que les embeddings ajoutent une information sur D.
 
 ## 2. Partie A : les 88 modèles existants
@@ -151,9 +156,9 @@ Estimateur de D par le front (médiane / maximum) :
 
 Composante « front » : **NON RÉSOLU**.
 
-Le front se mesure sur les 20 modèles de E et F (aucun indéfini à s* = 0,25) et se déplace régulièrement avec D : pente de 1,25 décade de fréquence par décade de D sur E, 1,60 sur F. Mais il dépend de η : à D égal, le front de F est nettement plus haut (tableau ci-dessus), soit â = 2,79 [2,48 ; 3,18], hors des trois classes. Comme les pentes en log D diffèrent entre E et F, la régression additive en log D et log η ne décrit pas ces données ; la valeur de â dépend du seuil s* (2,34 à 0,1, 3,81 à 0,5). Avec deux valeurs de η seulement, â repose sur un seul contraste. La figure montre pourquoi : les courbes ne font pas que se décaler, leur plateau monte avec D et avec η, si bien qu'aucune variable d'échelle unique ne les superpose.
+Le front se mesure sur les 20 modèles de E et F (aucun indéfini à s* = 0,25) et se déplace régulièrement avec D : pente de 1,25 décade de fréquence par décade de D sur E, 1,60 sur F. Mais il dépend de η : à D égal, le front de F est nettement plus haut (tableau ci-dessus), soit â = 2,79 [2,48 ; 3,18], hors des trois classes. Comme les pentes en log D diffèrent entre E et F, la régression additive en log D et log η ne décrit pas ces données ; la valeur de â dépend du seuil s* (2,34 à 0,1, 3,81 à 0,5). Avec deux valeurs de η seulement, â repose sur un seul contraste. Les courbes entières ne se superposent pas : leur plateau monte avec D et avec η (figure). La position du front, elle, ne dépend de η que par D·η² (revue, R1, exploratoire) : â / b̂ = 1,96 [1,82 ; 2,16], et F au budget b a le même front que E au budget b/4, à 0,03 décade près en médiane, contre 0,74 au même budget. La règle préenregistrée exigeait aussi une pente de 1 en log D ; elle est de 1,42, et la différence de pente entre E et F vient de la courbure de x_f en log(D·η²).
 
-Étalonné sur E, le front donne D sur E à 0,02 doublement près (dans l'échantillon) et le sous-estime sur F (erreur signée moyenne -2,23 doublements) ; même en corrigeant par η connu (`front_eta`), l'erreur médiane sur F reste 1,22. Le front lit une exposition pondérée par une puissance de η supérieure à 1, pas D. Sur G, pas de front (10 fronts indéfinis sur 10) : la courbe de l'état ne franchit jamais le seuil par le bas.
+Étalonné sur E, le front donne D sur E à 0,02 doublement près (dans l'échantillon) et le sous-estime sur F (erreur signée moyenne -2,23 doublements) ; même en corrigeant par η connu (`front_eta`), l'erreur médiane sur F reste 1,22. Le front ne lit pas D seul. La correction préenregistrée (f·D·η) ne suffit pas ; corrigé en D·η² à η connu (revue, R1, exploratoire), l'estimateur étalonné sur E a sur F une erreur médiane de 0,14 doublement (maximum 1,10). Cette loi est testée hors échantillon à l'étape 4. Sur G, pas de front (10 fronts indéfinis sur 10) : la courbe de l'état ne franchit jamais le seuil par le bas.
 
 ## 6. Embeddings liés (G)
 

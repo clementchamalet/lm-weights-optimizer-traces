@@ -2,7 +2,7 @@
 
 **Les poids d'un LLM fini se souviennent-ils de la durée de son entraînement ?**
 
-Document de cadrage du projet. État de la littérature vérifié au 18 novembre 2026. P1 et les critères de l'étape 1 ont été réécrits le 15 novembre 2026, avant tout entraînement de l'étape 1 (`deviations.md`, E12). Révision du 18 novembre 2026, après l'étape 1 et sa revérification, avant tout entraînement de l'étape 2 : verdict de P1 et P1 réécrite sur des statistiques invariantes (section 5), ordre des étapes (6.1), précaution d'invariance rendue concrète (6.2), Power Lines (6.5), un facteur de confusion (9) ; `deviations.md`, E20 et E22. Révision du 20 novembre 2026, après l'étape 2 : verdict de P1 (section 5) et issue de l'étape 2 (section 7) ; `deviations.md`, E27. Révision du 20 novembre 2026, avant l'étape 3 : verdict de P3 (section 5), décision sur la survie de l'étape 2 (section 7), carte de l'identifiable (`carte.md`) ; `deviations.md`, E29 à E31 Révision du 21 novembre 2026, après l'étape 3 : verdicts de P2 et de P3 pour les embeddings (section 5), issue de l'étape 3 (section 7) ; `deviations.md`, E35 et E36.
+Document de cadrage du projet. État de la littérature vérifié au 18 novembre 2026. P1 et les critères de l'étape 1 ont été réécrits le 15 novembre 2026, avant tout entraînement de l'étape 1 (`deviations.md`, E12). Révision du 18 novembre 2026, après l'étape 1 et sa revérification, avant tout entraînement de l'étape 2 : verdict de P1 et P1 réécrite sur des statistiques invariantes (section 5), ordre des étapes (6.1), précaution d'invariance rendue concrète (6.2), Power Lines (6.5), un facteur de confusion (9) ; `deviations.md`, E20 et E22. Révision du 20 novembre 2026, après l'étape 2 : verdict de P1 (section 5) et issue de l'étape 2 (section 7) ; `deviations.md`, E27. Révision du 20 novembre 2026, avant l'étape 3 : verdict de P3 (section 5), décision sur la survie de l'étape 2 (section 7), carte de l'identifiable (`carte.md`) ; `deviations.md`, E29 à E31 Révision du 21 novembre 2026, après l'étape 3 : verdicts de P2 et de P3 pour les embeddings (section 5), issue de l'étape 3 (section 7) ; `deviations.md`, E35 et E36. Révision du 21 novembre 2026, après la revue de l'étape 3 et avant l'étape 4 : verdict de P2 et section 7 réécrits (revue, R1, R2, R4), étape 4 réorientée vers la loi du front et la forme de la courbe, validation sur modèles publics renvoyée à l'étape 5 (6.1) ; `deviations.md`, E37 et E39.
 
 ---
 
@@ -100,11 +100,11 @@ Version antérieure, retirée le 15 novembre 2026 : « réfutée si ces statisti
 *Réfutée si* les courbes ne se superposent pas, ou si le plancher ne suit pas `exp(−ρ)`.
 
 **Verdict de l'étape 3 (21 novembre 2026) : réfutée sur ses trois branches** (`rapports/etape-3.md`, sections 1, 2.1, 5 et 6).
-- Plancher : par les poids seuls, `ρ` ne se lit à 5 % près que sur la recette A ; la version exacte tient partout, c'est l'estimation de l'amas n̂₀ qui échoue.
-- Front : il existe sans weight decay et se déplace avec `D`, mais il dépend de η plus fortement que `f · D · η²` et la forme préenregistrée (additive en log D et log η) ne décrit pas les données. Il ne donne pas `D`, même à η connu.
+- Plancher : le critère préenregistré (erreur relative maximale ≤ 5 % à `ρ` ≥ 1) n'est atteint que sur la recette A. Mais `ρ` se lit par les poids seuls à environ 15 % près au pire, et à moins de 1 % à 14 % en médiane selon la recette ; l'erreur est un biais de l'estimation du plancher dû aux faux positifs, plus fort à petit η ; la version exacte tient partout (revue de l'étape 3, R3).
+- Front : **réfutée telle qu'écrite** (superposition en `f · D`). La position du front dépend de η, et seulement par `D · η²` (revue de l'étape 3, R1, exploratoire : un contraste de deux valeurs de η) ; la règle préenregistrée l'a classée « non résolu » parce que la pente en log D vaut environ 1,4 et non 1. Branche réécrite : **la position du front suit `D · η²`**, testée hors échantillon à l'étape 4 (`preenregistrement-etape-4.md`).
 - Embeddings liés : pas de plancher, mais les tokens jamais vus sont parfaitement détectables, par l'écart à l'amas et par un score à la Magikarp.
 
-Ce que P2 ne prévoyait pas : **le nombre de tokens jamais vus contient `D` sans passer par l'optimiseur**. Avec la détection exacte, un modèle de comptage sans étalonnage estime `D` avec une erreur médiane sous un demi-doublement sur les sept recettes, jusqu'à la saturation du vocabulaire. Sur les poids seuls, c'est la détection qui échoue : petit η, petit `ρ`, ou embeddings liés avec la règle préenregistrée.
+Ce que P2 ne prévoyait pas : **le nombre de tokens jamais vus détermine `D` sans passer par l'optimiseur**. Avec le compte exact des tokens jamais vus, lu dans le journal d'entraînement, un modèle de comptage sans étalonnage retrouve `D` avec une erreur médiane sous un demi-doublement sur les sept recettes : c'est le modèle de tirage qui est validé, pas une lecture des poids (revue de l'étape 3, R2). Les poids ne livrent l'ensemble des tokens jamais vus que de façon imparfaite (5 à 20 fois trop de lignes sans weight decay ; règle inversée pour les embeddings liés), et en partie par principe : un token vu une seule fois quand ηₜ est presque nul ne se distingue pas d'un token jamais vu. Le mécanisme ne vaut qu'à petit `D` : au-delà de la saturation du vocabulaire (environ 2,5·10⁸ tokens avec notre corpus de référence), il ne reste que les tokens absents du corpus ; il ne concerne pas les modèles publics (R4).
 
 **P3 — La barre à battre.** Un estimateur simple existe déjà : mesurer la perte du modèle sur un corpus de référence et inverser une loi d'échelle `perte(N, D)`. L'estimateur par les poids n'a d'intérêt que dans l'un de ces deux cas :
 - il est plus précis que cette inversion ;
@@ -139,9 +139,12 @@ Un checkpoint pris au milieu d'un entraînement n'est pas un modèle fini : son 
 | 1 | Grille complète : 5 budgets × 3 niveaux de `ρ` (0,25 ; 1 ; 4), `η` fixe, `λ` fixé par la cellule. Chaque niveau est un bras à `ρ` constant, la règle de réglage recommandée par Wang & Aitchison (tenir l'échelle de temps constante en époques) ; la diagonale `λ` = 0,25 est l'étape 0 | Tester P1 ; estimer `D` à recette non vue | + 12 cellules × 3 échelles |
 | 2 | Hors de la famille « λ seul varie », graines nouvelles : ρ intermédiaire non vu (A), `η` divisé par deux à (D, λ) égaux (B), gains de LayerNorm sans weight decay (C). Estimateurs figés sur l'étape 1, bruts et repliés | Confirmer ou réfuter le résultat de l'étape 1 hors de sa famille ; dire s'il vit dans la fonction ou dans la jauge | 3 recettes × 5 budgets × 2 graines, + 1 graine pour A si le temps le permet |
 | 3 | Recette d'embeddings : weight decay coupé, puis embeddings liés, avec les graines supplémentaires nécessaires | Tester P2 | + 10 au moins |
-| 4 | Forme de la courbe : cosinus contre palier puis chute, en contrôle réduit, ou déclarée comme limite | Robustesse | ≤ 5 |
+| 4 | Loi du front et forme de la courbe : H (cosinus, η_pic × 2) ; W (palier puis chute, sans weight decay sur les embeddings) ; V (palier puis chute, avec, ρ = 1) | La position du front est-elle une fonction de `D · η²` hors échantillon ; quelle grandeur de la courbe la remplace ; la carte tient-elle sous une autre forme de courbe | 3 recettes, 2 graines : 28 runs (154 unités) |
+| 5 | Validation sur modèles publics (6.5) | Transfert | — |
 
 Ordre révisé le 18 novembre 2026 (`deviations.md`, E20). L'étape 2 prévue (P2, recettes d'embeddings) devient l'étape 3, la forme de la courbe l'étape 4. Raison : le résultat positif de l'étape 1 est la thèse centrale du papier, et il est à la fois fragile (marge faible au test ρ = 4, qui dépend du tirage des graines : revue, B1) et peut-être dû à une jauge (revue, B3) ; il faut le confirmer ou le réfuter avant de bâtir dessus. Les graines supplémentaires ne sont plus une étape à part : elles entrent dans les étapes 2 et 3.
+
+Étape 4 réorientée le 21 novembre 2026, avant tout calcul de l'étape 4 (`deviations.md`, E37). La revue de l'étape 3 (R1) a trouvé que la position du front ne dépend de η que par `D · η²`. Si cette loi tient hors échantillon, `D` se lit à η connu, et η est souvent publié avec la recette. L'étape 4 teste donc cette loi (recette H), cherche quelle grandeur de la courbe de taux la remplace quand la forme change (recette W), et vérifie sous une autre forme de courbe ce que la carte dit de `ρ` et des estimateurs figés (recette V). La forme de la courbe, prévue comme contrôle réduit, y entre par ces deux dernières recettes. La validation sur modèles publics devient l'étape 5, puis vient la rédaction.
 
 ### 6.2 Statistiques mesurées sur les poids
 
@@ -216,9 +219,12 @@ Après l'étape 3 (issues et conséquences fixées d'avance : `preenregistrement
 - front : non résolu ;
 - embeddings liés : signal résiduel, des tokens jamais vus détectables.
 
-Conséquence fixée d'avance : un résultat positif conditionnel. `D` est dans les embeddings par le comptage des tokens jamais vus, indépendamment de l'optimiseur et sans étalonnage ; le verrou est la lecture sur les poids seuls, et l'article chiffre où elle tient. Le papier reste la carte de l'identifiable (`carte.md`), avec ce résultat. Deux limites le bornent :
+Conséquence fixée d'avance : un résultat positif conditionnel, que la revue de l'étape 3 (R2, R4) restreint. Le comptage des tokens jamais vus détermine `D` sans étalonnage et indépendamment de l'optimiseur : le modèle de tirage est validé. Les poids ne livrent l'ensemble des tokens jamais vus que de façon imparfaite, en partie par principe ; et le mécanisme ne vaut qu'à petit `D`. Le papier reste la carte de l'identifiable (`carte.md`), avec ce résultat présenté comme un mécanisme de petit `D` et une borne, pas comme une lecture de `D` sur les poids. Trois limites le bornent :
 - la saturation du vocabulaire (D_sat), qui dépend de la taille du corpus de référence ;
-- une règle de détection pour les embeddings liés, non préenregistrée, qui serait nécessaire pour les modèles publics liés.
+- une règle de détection pour les embeddings liés, non préenregistrée, qui serait nécessaire pour les modèles publics liés ;
+- la détection sur les poids seuls, limitée en partie par principe (tokens vus quand ηₜ est presque nul).
+
+Front : réfuté tel qu'écrit ; sa position suit `D · η²` (revue, R1, exploratoire). Si l'étape 4 le confirme, la carte gagne une ligne : `D` à η connu, par le front, sans weight decay sur les embeddings. Issues et conséquences fixées d'avance : `preenregistrement-etape-4.md`.
 
 ## 8. Données et calcul
 
