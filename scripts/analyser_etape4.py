@@ -454,7 +454,7 @@ def main() -> None:
         lc.append(f"| variable de la courbe | front sous palier puis chute | W | {V['issue_courbe']} ; facteur effectif {fmt(Wd['facteur_effectif'], '.2f')} (exploratoire) | 4 |")
     if VV:
         lc.append(f"| ρ, comptage, estimateurs figés | sous palier puis chute, sans réétalonnage | V | ρ̂ : {fmt(100 * VV['rho']['max'], '.1f')} % au pire ; "
-                  f"comptage (fenêtres) {fmt(VV['comptage']['fenetres:ref']['V']['mediane'], '.2f')} ; perte {fmt(est['perte']['V']['mediane'], '.2f')} ; replié {fmt(est['multi_replie']['V']['mediane'], '.2f')} ; "
+                  f"comptage : jetons {fmt(VV['comptage']['jetons:ref']['V']['mediane'], '.2f')} (r1 {fmt(VV['comptage']['jetons:ref']['ref_r1']['mediane'], '.2f')}), fenêtres {fmt(VV['comptage']['fenetres:ref']['V']['mediane'], '.2f')} (r1 {fmt(VV['comptage']['fenetres:ref']['ref_r1']['mediane'], '.2f')}) ; perte {fmt(est['perte']['V']['mediane'], '.2f')} ; replié {fmt(est['multi_replie']['V']['mediane'], '.2f')} ; "
                   f"tient : {VV['tient']} ; casse : {VV['casse']} | 4 |")
     V["lignes_carte"] = lc
 

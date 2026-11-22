@@ -2,7 +2,7 @@
 
 **Les poids d'un LLM fini se souviennent-ils de la durée de son entraînement ?**
 
-Document de cadrage du projet. État de la littérature vérifié au 18 novembre 2026. P1 et les critères de l'étape 1 ont été réécrits le 15 novembre 2026, avant tout entraînement de l'étape 1 (`deviations.md`, E12). Révision du 18 novembre 2026, après l'étape 1 et sa revérification, avant tout entraînement de l'étape 2 : verdict de P1 et P1 réécrite sur des statistiques invariantes (section 5), ordre des étapes (6.1), précaution d'invariance rendue concrète (6.2), Power Lines (6.5), un facteur de confusion (9) ; `deviations.md`, E20 et E22. Révision du 20 novembre 2026, après l'étape 2 : verdict de P1 (section 5) et issue de l'étape 2 (section 7) ; `deviations.md`, E27. Révision du 20 novembre 2026, avant l'étape 3 : verdict de P3 (section 5), décision sur la survie de l'étape 2 (section 7), carte de l'identifiable (`carte.md`) ; `deviations.md`, E29 à E31 Révision du 21 novembre 2026, après l'étape 3 : verdicts de P2 et de P3 pour les embeddings (section 5), issue de l'étape 3 (section 7) ; `deviations.md`, E35 et E36. Révision du 21 novembre 2026, après la revue de l'étape 3 et avant l'étape 4 : verdict de P2 et section 7 réécrits (revue, R1, R2, R4), étape 4 réorientée vers la loi du front et la forme de la courbe, validation sur modèles publics renvoyée à l'étape 5 (6.1) ; `deviations.md`, E37 et E39.
+Document de cadrage du projet. État de la littérature vérifié au 18 novembre 2026. P1 et les critères de l'étape 1 ont été réécrits le 15 novembre 2026, avant tout entraînement de l'étape 1 (`deviations.md`, E12). Révision du 18 novembre 2026, après l'étape 1 et sa revérification, avant tout entraînement de l'étape 2 : verdict de P1 et P1 réécrite sur des statistiques invariantes (section 5), ordre des étapes (6.1), précaution d'invariance rendue concrète (6.2), Power Lines (6.5), un facteur de confusion (9) ; `deviations.md`, E20 et E22. Révision du 20 novembre 2026, après l'étape 2 : verdict de P1 (section 5) et issue de l'étape 2 (section 7) ; `deviations.md`, E27. Révision du 20 novembre 2026, avant l'étape 3 : verdict de P3 (section 5), décision sur la survie de l'étape 2 (section 7), carte de l'identifiable (`carte.md`) ; `deviations.md`, E29 à E31 Révision du 21 novembre 2026, après l'étape 3 : verdicts de P2 et de P3 pour les embeddings (section 5), issue de l'étape 3 (section 7) ; `deviations.md`, E35 et E36. Révision du 21 novembre 2026, après la revue de l'étape 3 et avant l'étape 4 : verdict de P2 et section 7 réécrits (revue, R1, R2, R4), étape 4 réorientée vers la loi du front et la forme de la courbe, validation sur modèles publics renvoyée à l'étape 5 (6.1) ; `deviations.md`, E37 et E39. Révision du 22 novembre 2026, après l'étape 4 : verdicts de P2 (branche front) et de P3 pour le front (section 5), issue de l'étape 4 (section 7) ; `deviations.md`, E45.
 
 ---
 
@@ -101,7 +101,7 @@ Version antérieure, retirée le 15 novembre 2026 : « réfutée si ces statisti
 
 **Verdict de l'étape 3 (21 novembre 2026) : réfutée sur ses trois branches** (`rapports/etape-3.md`, sections 1, 2.1, 5 et 6).
 - Plancher : le critère préenregistré (erreur relative maximale ≤ 5 % à `ρ` ≥ 1) n'est atteint que sur la recette A. Mais `ρ` se lit par les poids seuls à environ 15 % près au pire, et à moins de 1 % à 14 % en médiane selon la recette ; l'erreur est un biais de l'estimation du plancher dû aux faux positifs, plus fort à petit η ; la version exacte tient partout (revue de l'étape 3, R3).
-- Front : **réfutée telle qu'écrite** (superposition en `f · D`). La position du front dépend de η, et seulement par `D · η²` (revue de l'étape 3, R1, exploratoire : un contraste de deux valeurs de η) ; la règle préenregistrée l'a classée « non résolu » parce que la pente en log D vaut environ 1,4 et non 1. Branche réécrite : **la position du front suit `D · η²`**, testée hors échantillon à l'étape 4 (`preenregistrement-etape-4.md`).
+- Front : **réfutée telle qu'écrite** (superposition en `f · D`). La position du front dépend de η, et seulement par `D · η²` (revue de l'étape 3, R1, exploratoire : un contraste de deux valeurs de η) ; la règle préenregistrée l'a classée « non résolu » parce que la pente en log D vaut environ 1,4 et non 1. Branche réécrite : **la position du front suit `D · η²`**, testée hors échantillon à l'étape 4 (`preenregistrement-etape-4.md`). **Verdict de l'étape 4 (22 novembre 2026) : confirmée hors échantillon, sur un troisième η** (`rapports/etape-4.md`, sections 1 et 3). La loi figée sur E et F prédit le front de H (η doublé) à quelques centièmes de décade, sous le seuil fixé de 0,10. Sous palier puis chute (W), la grandeur que suit le front n'est pas η_pic²·D mais tokens par pas × Σηₜ², soit `D · ⟨η²⟩`, qui vaut `D · η²` au cosinus à un facteur près. Le lot étant fixe, la part « tokens par pas » n'est pas testée.
 - Embeddings liés : pas de plancher, mais les tokens jamais vus sont parfaitement détectables, par l'écart à l'amas et par un score à la Magikarp.
 
 Ce que P2 ne prévoyait pas : **le nombre de tokens jamais vus détermine `D` sans passer par l'optimiseur**. Avec le compte exact des tokens jamais vus, lu dans le journal d'entraînement, un modèle de comptage sans étalonnage retrouve `D` avec une erreur médiane sous un demi-doublement sur les sept recettes : c'est le modèle de tirage qui est validé, pas une lecture des poids (revue de l'étape 3, R2). Les poids ne livrent l'ensemble des tokens jamais vus que de façon imparfaite (5 à 20 fois trop de lignes sans weight decay ; règle inversée pour les embeddings liés), et en partie par principe : un token vu une seule fois quand ηₜ est presque nul ne se distingue pas d'un token jamais vu. Le mécanisme ne vaut qu'à petit `D` : au-delà de la saturation du vocabulaire (environ 2,5·10⁸ tokens avec notre corpus de référence), il ne reste que les tokens absents du corpus ; il ne concerne pas les modèles publics (R4).
@@ -115,6 +115,8 @@ Ce que P2 ne prévoyait pas : **le nombre de tokens jamais vus détermine `D` sa
 **Verdict après l'étape 2 (20 novembre 2026 ; `deviations.md`, E30).** Dans le cadre de l'étape 2, l'estimateur par les poids qui survit est moins précis que l'inversion de la perte sur chaque recette (A, B, C ; `rapports/etape-2.md`, section 5). Ses erreurs sont décorrélées de celles de la perte, mais la moyenne simple des deux fait moins bien que la perte seule (revue de l'étape 2, R3, exploratoire ; aucune pondération optimale n'a été testée). P3 est donc réfutée pour les statistiques de la fonction, dans ce cadre. Limite de la comparaison : la perte y est étalonnée sur les mêmes données, le même tokenizer et la même architecture que le modèle testé, le cas où elle est la plus forte. Le seul cas où un estimateur par les poids pourrait servir, une perte non comparable (données, tokenizer ou architecture différents, ou perte non mesurable), n'a pas été testé. L'étape 3 teste P3 pour les estimateurs par les embeddings, avec une règle de combinaison fixée d'avance (`preenregistrement-etape-3.md`).
 
 **Verdict après l'étape 3 (21 novembre 2026 ; `deviations.md`, E36).** Aucun estimateur par les embeddings ne bat la perte. La règle fixée d'avance déclare que les deux comptages décisifs la « complètent », donc P3 est non réfutée au sens strict pour les embeddings. Mais un estimateur constant, sans information sur `D`, la complète aussi avec les mêmes poids, et la vraie combinaison ne fait pas mieux que lui (`rapports/etape-3.md`, section 7, exploratoire). Le gain est une correction du biais de la perte sur ces recettes. Le papier ne présente donc pas les embeddings comme un complément de la perte. Le cas d'une perte non comparable reste non testé : sur G, l'architecture change, et pourtant la perte figée y reste meilleure que les comptages.
+
+**Verdict après l'étape 4 (22 novembre 2026 ; `rapports/etape-4.md`, section 6).** P3 est **non réfutée pour le front**. Le front inversé à η connu bat la perte figée sur H, et sur W à courbe connue (D·⟨η²⟩). Il la complète aussi, au-delà du contrôle constant fixé d'avance. Limite : la perte y est hors de son étalonnage (η, weight decay des embeddings, forme de courbe), ce qui avantage le front. C'est le premier estimateur par les poids qui bat la perte dans ce projet, mais il demande η, et même la courbe de taux, connus.
 
 **P4 — Fragilité (secondaire).** Une renormalisation des embeddings suivie d'un court ajustement déplace fortement l'estimation par les poids pour une perte de qualité négligeable.
 *Réfutée si* l'estimation résiste à cette manipulation.
@@ -224,7 +226,24 @@ Conséquence fixée d'avance : un résultat positif conditionnel, que la revue d
 - une règle de détection pour les embeddings liés, non préenregistrée, qui serait nécessaire pour les modèles publics liés ;
 - la détection sur les poids seuls, limitée en partie par principe (tokens vus quand ηₜ est presque nul).
 
-Front : réfuté tel qu'écrit ; sa position suit `D · η²` (revue, R1, exploratoire). Si l'étape 4 le confirme, la carte gagne une ligne : `D` à η connu, par le front, sans weight decay sur les embeddings. Issues et conséquences fixées d'avance : `preenregistrement-etape-4.md`.
+Front : réfuté tel qu'écrit ; sa position suit `D · η²` (revue, R1, exploratoire).
+
+**Issue de l'étape 4** (`rapports/etape-4.md`, section 1 ; issues fixées d'avance : `preenregistrement-etape-4.md`, section 9) :
+- loi : **LOI D·η² CONFIRMÉE** hors échantillon (H) ;
+- courbe : **tokens par pas × Σηₜ² retenue** sous palier puis chute (W) ; η_pic seul ne suffit pas ;
+- V : ρ̂ tient sous palier puis chute ; les deux estimateurs figés de l'étape 2 cassent ; le comptage sur les poids change de précision avec la forme (fenêtres : de l'échec à la survie).
+
+Conséquences fixées d'avance :
+- la carte gagne la ligne « `D` à η connu, par le front, sans weight decay sur les embeddings », à courbe de taux connue ;
+- pour un modèle public, il faut la courbe publiée, pas seulement η_pic ;
+- les lignes des estimateurs figés de l'étape 2 sont restreintes au cosinus.
+
+C'est le résultat positif du papier, avec trois réserves :
+- le weight decay doit être absent des embeddings ;
+- la courbe de taux doit être connue ;
+- la taille du lot n'a pas varié, et le facteur « tokens par pas » reste à tester.
+
+L'étape 5 (modèles publics) en dépend.
 
 ## 8. Données et calcul
 
@@ -234,7 +253,7 @@ Front : réfuté tel qu'écrit ; sa position suit `D · η²` (revue, R1, explor
 
 ## 9. Facteurs de confusion et limites
 
-- Forme de la courbe de taux d'apprentissage.
+- Forme de la courbe de taux d'apprentissage. Testée à l'étape 4 sur deux formes : le front suit tokens par pas × Σηₜ².
 - Taille de batch, qui sépare le nombre de pas du nombre de tokens.
 - Moyenne de plusieurs checkpoints avant publication.
 - Modèles distillés ou élagués à partir d'un plus gros, qui portent l'histoire du modèle d'origine.

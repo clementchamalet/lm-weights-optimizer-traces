@@ -22,6 +22,7 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `rapports/etape-3.md` | résultats de l'étape 3 : ρ, comptage, front, embeddings liés |
 | `verifications/revue-etape-3.md` | revérification de l'étape 3 : reproduction et six constats (exploratoire) |
 | `preenregistrement-etape-4.md` | étape 4 : loi D·η² du front figée, prédictions par run, recettes H, W, V, issues, fixés avant les entraînements (produit par script, figé) |
+| `rapports/etape-4.md` | étape 4 : loi D·η² confirmée hors échantillon (H), le front suit tokens par pas × Σηₜ² sous palier puis chute (W), carte sous une autre forme de courbe (V) |
 
 ## Refaire l'étape 3
 

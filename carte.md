@@ -18,5 +18,9 @@ Ce que les poids d'un modèle fini donnent, et ne donnent pas, selon la recette.
 | D·η² | position du front de maturation, sans weight decay sur les embeddings | E, F | â = 2,79 [2,48 ; 3,18], b̂ = 1,42 : classé NON RÉSOLU par la règle préenregistrée (pente en log D ≠ 1) ; â / b̂ = 1,96 [1,82 ; 2,16] : la position du front suit D·η² (revue, R1, exploratoire) | 3 |
 | D | front étalonné sur E, appliqué à F (η différent) | F | 2,02 ; corrigé par η (f·D·η) : 1,22 ; corrigé en D·η² (η connu ; revue, R1, exploratoire) : 0,14 | 3 |
 | — | embeddings liés : plancher, détection, comptage | G | écart au plancher ≥ 2676 % ; AUC de −\|s\| au plus 0,003 (\|s\| classe les tokens jamais vus à l'envers de la règle préenregistrée), Magikarp 0,9999 ; comptage par la règle \|s\| < 0,15 : échoue | 3 |
+| D·η² (hors échantillon) | position du front, loi figée sur E et F | H (η × 2) | écart médian au front prédit 0,033 décade [0,009 ; 0,047] : LOI D·η² CONFIRMÉE | 4 |
+| D, η connu | front inversé par la loi figée (D̂ = Q̂/η²), sans weight decay sur les embeddings | H / W | 0,11 / 1,15 (forme de la courbe ignorée) ; courbe connue (tokens par pas × Σηₜ² (D·⟨η²⟩)) : 0,04 | 4 |
+| variable de la courbe | front sous palier puis chute | W | tokens par pas × Σηₜ² (D·⟨η²⟩) RETENUE ; facteur effectif 2,23 (exploratoire) | 4 |
+| ρ, comptage, estimateurs figés | sous palier puis chute, sans réétalonnage | V | ρ̂ : 3,0 % au pire ; comptage : jetons 0,50 (r1 1,43), fenêtres 0,19 (r1 1,10) ; perte 0,58 ; replié 0,76 ; tient : ρ̂, comptage (jetons) ; casse : comptage (fenêtres), perte figée, replié figé | 4 |
 
-Ce que la carte ne couvre pas : une seule taille de modèle et un seul jeu de données ; une seule forme de courbe de taux ; ρ entre 0,25 et 4 ; la perte de comparaison est toujours étalonnée sur les mêmes données et la même architecture.
+Ce que la carte ne couvre pas : une seule taille de modèle et un seul jeu de données ; deux formes de courbe (cosinus, palier puis chute) ; ρ entre 0,25 et 4 ; la perte de comparaison est toujours étalonnée sur les mêmes données et la même architecture.

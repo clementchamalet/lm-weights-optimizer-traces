@@ -146,3 +146,10 @@ Registre : section G (recherche de nouveauté sur les embeddings, 20 novembre 20
 - Repli de H : la recette H3 (η_pic = 3·10⁻³) est écrite dans le plan d'avance, avec ses prédictions, et l'enchaîneur la lance si la règle s'applique ; aucun fichier suivi n'est modifié pendant l'entraînement.
 - P3 : « complète la perte » exige aussi de battre la combinaison avec un estimateur constant (contrôle E36 de l'étape 3, fixé d'avance).
 - V : référence cosinus explicite (les 15 modèles de la grille à ρ = 1) ; « tient » défini par composante.
+
+**E45. Après les résultats de l'étape 4 (22 novembre 2026).** Aucune règle de décision, aucun seuil, aucun ensemble ni aucun estimateur n'a changé ; l'analyse préenregistrée (`scripts/analyser_etape4.py`) a tourné telle quelle, sur les 28 runs, sans repli de H. Écrits après les résultats : le texte de lecture (sections 1 et 7) et les limites (section 9) de `rapports/etape-4.gabarit.md`, les verdicts de P2 (branche front) et de P3, et l'issue de l'étape 4 dans la thèse (sections 5, 7 et 9). Trois lectures ne sont pas fixées d'avance.
+- Sur V, la règle « tient si le verdict est celui de r1 » compte comme « casse » le passage du comptage par les fenêtres de l'échec à la survie : le rapport le dit.
+- La médiane du comptage par les jetons sur V est au seuil de 0,5 ; le rapport la donne à quatre décimales (section 7), injectée par le script.
+- L'interprétation de D·⟨η²⟩ par une marche aléatoire des lignes rares est donnée comme hypothèse non testée. Limite ajoutée après les résultats : le lot étant fixe, tokens par pas × Σηₜ² et Σηₜ² ne sont pas départagés.
+
+**E46. Carte, ligne V (22 novembre 2026, après les résultats).** `scripts/analyser_etape4.py` (`lignes_carte`) donne aussi, pour V, l'erreur du comptage par les jetons et celle de r1 pour les deux comptages. Seul l'affichage change : aucune valeur, aucune règle.
