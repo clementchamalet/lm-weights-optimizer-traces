@@ -1,6 +1,6 @@
 # Étape 3 : tableaux complets
 
-Produit par `uv run python scripts/analyser_etape3.py` le 2026-11-21.
+Produit par `uv run python scripts/analyser_etape3.py` le 2026-11-22.
 
 ## Comptage
 

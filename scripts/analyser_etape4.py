@@ -31,7 +31,7 @@ import etape2_commun as C2
 import etape3_commun as C
 import etape4_commun as C4
 from analyser_etape0 import fmt
-from enregistrer_tests import CHEMINS_ENTRAINEMENT, git
+from enregistrer_tests import CHEMINS_ENTRAINEMENT_ETAPE4 as CHEMINS_ENTRAINEMENT, git  # chemins contrôlés à l'étape 4 (E49)
 from odometre import courbe as courbe_taux
 from odometre.modele import ConfigModele, Decodeur
 from sante_etape1 import entropie_unigramme, sante
@@ -456,6 +456,14 @@ def main() -> None:
         lc.append(f"| ρ, comptage, estimateurs figés | sous palier puis chute, sans réétalonnage | V | ρ̂ : {fmt(100 * VV['rho']['max'], '.1f')} % au pire ; "
                   f"comptage : jetons {fmt(VV['comptage']['jetons:ref']['V']['mediane'], '.2f')} (r1 {fmt(VV['comptage']['jetons:ref']['ref_r1']['mediane'], '.2f')}), fenêtres {fmt(VV['comptage']['fenetres:ref']['V']['mediane'], '.2f')} (r1 {fmt(VV['comptage']['fenetres:ref']['ref_r1']['mediane'], '.2f')}) ; perte {fmt(est['perte']['V']['mediane'], '.2f')} ; replié {fmt(est['multi_replie']['V']['mediane'], '.2f')} ; "
                   f"tient : {VV['tient']} ; casse : {VV['casse']} | 4 |")
+    # ajout du 22 novembre 2026 (revue de l'étape 4, R5 ; deviations.md, E48) : ce que montre P3, affichage seulement
+    if p3:
+        V["part_front_combinaison"] = next(iter(p3.values()))["part_du_poids"]
+        V["poids_p3_front"], V["poids_p3_perte"] = wf, wp
+        battus = [k for k, x in p3.items() if x["bat"]["bat"]]
+        lc.append(f"| D (P3) | front inversé contre l'inversion de la perte figée de l'étape 2 | " + " ; ".join(f"{k.split(':')[1]} ({'η connu' if k.startswith('front_pic') else 'courbe connue'})" for k in battus) + " | bat une perte étalonnée ailleurs "
+                  f"(écart moyen d'erreur : " + " ; ".join(fmt(p3[k]['bat']['diff_moyenne'], '+.2f') for k in battus) + " doublement) ; "
+                  f"dans la combinaison fixée d'avance, le front pèse {fmt(100 * V['part_front_combinaison'], '.0f')} % : « complète » y veut dire « remplace » (revue, R5) | 4 |")
     V["lignes_carte"] = lc
 
     # ------------------------------------------------------------------ sorties

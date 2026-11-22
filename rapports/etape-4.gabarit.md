@@ -65,6 +65,8 @@ Lecture de D à η connu sur W : courbe connue {{lecture_W_courbe_connue}} ; η_
 
 {{tableau_p3}}
 
+**Lecture** (texte ajouté le 22 novembre 2026 d'après la revue de l'étape 4, R5 ; `deviations.md`, E48). La colonne « complète » applique la règle fixée d'avance. Ce qu'elle montre est plus étroit : dans la combinaison, le front pèse {{part_front_combinaison|.1%}} des poids (inverses de l'erreur quadratique : {{poids_p3_front|.0f}} pour le front, mesuré sur son propre étalonnage, contre {{poids_p3_perte|.1f}} pour la perte) ; la combinaison est donc le front, à peu de chose près. Et la perte de comparaison est hors de son étalonnage sur H et W. Ce qui est montré : **à η connu (H) et à courbe connue (W), le front bat une perte étalonnée ailleurs**. « Complète la perte » veut dire ici « remplace une perte étalonnée ailleurs ».
+
 ## 7. V : la carte sous une autre forme de courbe
 
 {{tableau_V}}

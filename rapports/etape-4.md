@@ -116,6 +116,8 @@ Lecture de D à η connu sur W : courbe connue oui ; η_pic seul non.
 | front, η_pic connu (forme ignorée) | W | 1,15 / 0,41 | +0,72 [+0,66 ; +0,79] | non | non | non | non | -0,16 |
 | front, courbe connue, hypothèse carres | W | 0,04 / 0,41 | -0,37 [-0,43 ; -0,31] | oui | oui | oui | oui | -0,16 |
 
+**Lecture** (texte ajouté le 22 novembre 2026 d'après la revue de l'étape 4, R5 ; `deviations.md`, E48). La colonne « complète » applique la règle fixée d'avance. Ce qu'elle montre est plus étroit : dans la combinaison, le front pèse 96,5 % des poids (inverses de l'erreur quadratique : 620 pour le front, mesuré sur son propre étalonnage, contre 22,8 pour la perte) ; la combinaison est donc le front, à peu de chose près. Et la perte de comparaison est hors de son étalonnage sur H et W. Ce qui est montré : **à η connu (H) et à courbe connue (W), le front bat une perte étalonnée ailleurs**. « Complète la perte » veut dire ici « remplace une perte étalonnée ailleurs ».
+
 ## 7. V : la carte sous une autre forme de courbe
 
 | Mesure | V (palier, ρ = 1) | référence : grille, cosinus, ρ = 1 | tient |

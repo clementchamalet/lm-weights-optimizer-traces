@@ -1,6 +1,6 @@
 # Étape 3 — rapport
 
-Analyse du 2026-11-21. Tous les chiffres de ce document sont injectés par `scripts/analyser_etape3.py` (partie B) à partir des fichiers bruts de `runs/`, et de `rapports/etape-3-a-valeurs.json` (partie A, `scripts/analyser_etape3_a.py`) ; le texte est dans `rapports/etape-3.gabarit.md`. Tableaux complets : [etape-3-tableaux.md](etape-3-tableaux.md) et [etape-3-a-tableaux.md](etape-3-a-tableaux.md). Règles appliquées : `preenregistrement-etape-3.md`.
+Analyse du 2026-11-22. Tous les chiffres de ce document sont injectés par `scripts/analyser_etape3.py` (partie B) à partir des fichiers bruts de `runs/`, et de `rapports/etape-3-a-valeurs.json` (partie A, `scripts/analyser_etape3_a.py`) ; le texte est dans `rapports/etape-3.gabarit.md`. Tableaux complets : [etape-3-tableaux.md](etape-3-tableaux.md) et [etape-3-a-tableaux.md](etape-3-a-tableaux.md). Règles appliquées : `preenregistrement-etape-3.md`.
 
 ## 1. Issue
 
@@ -11,8 +11,8 @@ P2 : réfutée (plancher → ρ, superposition en f·D, liés : rien). P3 pour l
 Lecture des quatre composantes.
 
 - **ρ** : par les poids seuls, ρ ne se lit à 5 % près que sur la recette A ; l'erreur vient de l'estimation de n̂₀ (version exacte : 0,015 sur la grille), donc de la même lecture des poids que le comptage.
-- **Comptage** : D est dans les embeddings par le nombre de tokens jamais vus. Avec la détection exacte, les quatre comptages survivent sur les sept recettes (erreur médiane de 0,03 à 0,28 doublement sur E). Sur les poids seuls, aucun comptage décisif ne survit sur E, F ou G : la détection |s| < 0,15 est le verrou.
-- **Front** : il existe sur E et F, recule vers les tokens rares quand D croît, mais dépend de η bien plus que prévu (â = 2,79, au-delà de f·D·η²) et sa pente en log D diffère entre E et F : la forme préenregistrée ne tient pas.
+- **Comptage** : le nombre de tokens jamais vus détermine D par le modèle de tirage ; les poids ne livrent l'ensemble de ces tokens que de façon imparfaite (revue, R2, ci-dessous). Avec la détection exacte, les quatre comptages survivent sur les sept recettes (erreur médiane de 0,03 à 0,28 doublement sur E). Sur les poids seuls, aucun comptage décisif ne survit sur E, F ou G : la détection |s| < 0,15 est le verrou.
+- **Front** : il existe sur E et F, recule vers les tokens rares quand D croît, et sa position ne dépend de η que par D·η² (â = 2,79, b̂ = 1,42, â / b̂ proche de 2 : revue, R1 ; loi confirmée hors échantillon à l'étape 4, `rapports/etape-4.md`) ; sa pente en log D diffère entre E et F : la forme préenregistrée ne tient pas.
 - **Liés** : pas de plancher, mais les tokens jamais vus sont parfaitement détectables, par la règle inverse de celle des embeddings non liés (section 6).
 
 Revérification (`verifications/revue-etape-3.md`, constats faits après les résultats, exploratoires) :

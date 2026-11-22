@@ -22,5 +22,6 @@ Ce que les poids d'un modèle fini donnent, et ne donnent pas, selon la recette.
 | D, η connu | front inversé par la loi figée (D̂ = Q̂/η²), sans weight decay sur les embeddings | H / W | 0,11 / 1,15 (forme de la courbe ignorée) ; courbe connue (tokens par pas × Σηₜ² (D·⟨η²⟩)) : 0,04 | 4 |
 | variable de la courbe | front sous palier puis chute | W | tokens par pas × Σηₜ² (D·⟨η²⟩) RETENUE ; facteur effectif 2,23 (exploratoire) | 4 |
 | ρ, comptage, estimateurs figés | sous palier puis chute, sans réétalonnage | V | ρ̂ : 3,0 % au pire ; comptage : jetons 0,50 (r1 1,43), fenêtres 0,19 (r1 1,10) ; perte 0,58 ; replié 0,76 ; tient : ρ̂, comptage (jetons) ; casse : comptage (fenêtres), perte figée, replié figé | 4 |
+| D (P3) | front inversé contre l'inversion de la perte figée de l'étape 2 | H (η connu) ; W (courbe connue) | bat une perte étalonnée ailleurs (écart moyen d'erreur : -0,10 ; -0,37 doublement) ; dans la combinaison fixée d'avance, le front pèse 96 % : « complète » y veut dire « remplace » (revue, R5) | 4 |
 
 Ce que la carte ne couvre pas : une seule taille de modèle et un seul jeu de données ; deux formes de courbe (cosinus, palier puis chute) ; ρ entre 0,25 et 4 ; la perte de comparaison est toujours étalonnée sur les mêmes données et la même architecture.

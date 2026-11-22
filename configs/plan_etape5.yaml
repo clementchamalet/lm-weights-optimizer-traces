@@ -1,0 +1,18 @@
+# Plan de l'étape 5, partie A : recette L (lot de 8 × 256) ; graines nouvelles. Produit par scripts/generer_plan_etape5.py ; ne pas modifier à la main.
+config: configs/etape5_lot8.yaml
+racine: runs
+limite_h: 6
+niveaux:   # une « recette » par entrée, pour scripts/sante_etape1.py
+  L: {rho: 0.999501497005988, eta_pic: 0.002, forme: cosinus, config: configs/etape5_lot8.yaml, budgets: [1, 2, 4]}
+rho_par_budget:   # ρ = λ·Σηₜ des paramètres avec weight decay (sans les embeddings)
+  L: {1: 0.999501497005988, 2: 1.0000002497502503, 4: 1.00025}
+rho_E_par_budget:   # ρ de E au même budget (configs/plan_etape3.yaml), pour comparaison
+  E: {1: 1.0005000000000002, 2: 1.0005000000000002, 4: 1.0005000000000002}
+existants: []
+runs:
+  - {nom: L_b01_g10, groupe: l1, niveau: L, facteur: 1, graine: 10001, lam: 0.4992514970059881, eta: 0.002, config: configs/etape5_lot8.yaml}
+  - {nom: L_b02_g10, groupe: l, niveau: L, facteur: 2, graine: 10002, lam: 0.24987512487512495, eta: 0.002, config: configs/etape5_lot8.yaml}
+  - {nom: L_b04_g10, groupe: l, niveau: L, facteur: 4, graine: 10004, lam: 0.125, eta: 0.002, config: configs/etape5_lot8.yaml}
+  - {nom: L_b01_g11, groupe: l, niveau: L, facteur: 1, graine: 11001, lam: 0.4992514970059881, eta: 0.002, config: configs/etape5_lot8.yaml}
+  - {nom: L_b02_g11, groupe: l, niveau: L, facteur: 2, graine: 11002, lam: 0.24987512487512495, eta: 0.002, config: configs/etape5_lot8.yaml}
+  - {nom: L_b04_g11, groupe: l, niveau: L, facteur: 4, graine: 11004, lam: 0.125, eta: 0.002, config: configs/etape5_lot8.yaml}

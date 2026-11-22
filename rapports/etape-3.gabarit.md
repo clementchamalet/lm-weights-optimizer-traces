@@ -11,8 +11,8 @@ P2 : {{P2}}. P3 pour les embeddings : {{P3_embeddings}}.
 Lecture des quatre composantes.
 
 - **ρ** : par les poids seuls, ρ ne se lit à 5 % près que sur la recette A ; l'erreur vient de l'estimation de n̂₀ (version exacte : {{A.rho.par_recette.grille.rel_max_exact|.3f}} sur la grille), donc de la même lecture des poids que le comptage.
-- **Comptage** : D est dans les embeddings par le nombre de tokens jamais vus. Avec la détection exacte, les quatre comptages survivent sur les sept recettes (erreur médiane de {{comptage.exact:train:oracle.E.mediane|.2f}} à {{comptage.jetons:ref:oracle.E.mediane|.2f}} doublement sur E). Sur les poids seuls, aucun comptage décisif ne survit sur E, F ou G : la détection |s| < 0,15 est le verrou.
-- **Front** : il existe sur E et F, recule vers les tokens rares quand D croît, mais dépend de η bien plus que prévu (â = {{front.0\.25.a|.2f}}, au-delà de f·D·η²) et sa pente en log D diffère entre E et F : la forme préenregistrée ne tient pas.
+- **Comptage** : le nombre de tokens jamais vus détermine D par le modèle de tirage ; les poids ne livrent l'ensemble de ces tokens que de façon imparfaite (revue, R2, ci-dessous). Avec la détection exacte, les quatre comptages survivent sur les sept recettes (erreur médiane de {{comptage.exact:train:oracle.E.mediane|.2f}} à {{comptage.jetons:ref:oracle.E.mediane|.2f}} doublement sur E). Sur les poids seuls, aucun comptage décisif ne survit sur E, F ou G : la détection |s| < 0,15 est le verrou.
+- **Front** : il existe sur E et F, recule vers les tokens rares quand D croît, et sa position ne dépend de η que par D·η² (â = {{front.0\.25.a|.2f}}, b̂ = {{front.0\.25.b|.2f}}, â / b̂ proche de 2 : revue, R1 ; loi confirmée hors échantillon à l'étape 4, `rapports/etape-4.md`) ; sa pente en log D diffère entre E et F : la forme préenregistrée ne tient pas.
 - **Liés** : pas de plancher, mais les tokens jamais vus sont parfaitement détectables, par la règle inverse de celle des embeddings non liés (section 6).
 
 Revérification (`verifications/revue-etape-3.md`, constats faits après les résultats, exploratoires) :
