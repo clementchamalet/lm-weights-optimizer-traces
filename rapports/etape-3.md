@@ -1,6 +1,6 @@
 # Étape 3 — rapport
 
-Analyse du 2026-11-22. Tous les chiffres de ce document sont injectés par `scripts/analyser_etape3.py` (partie B) à partir des fichiers bruts de `runs/`, et de `rapports/etape-3-a-valeurs.json` (partie A, `scripts/analyser_etape3_a.py`) ; le texte est dans `rapports/etape-3.gabarit.md`. Tableaux complets : [etape-3-tableaux.md](etape-3-tableaux.md) et [etape-3-a-tableaux.md](etape-3-a-tableaux.md). Règles appliquées : `preenregistrement-etape-3.md`.
+Analyse du 2026-11-29. Tous les chiffres de ce document sont injectés par `scripts/analyser_etape3.py` (partie B) à partir des fichiers bruts de `runs/`, et de `rapports/etape-3-a-valeurs.json` (partie A, `scripts/analyser_etape3_a.py`) ; le texte est dans `rapports/etape-3.gabarit.md`. Tableaux complets : [etape-3-tableaux.md](etape-3-tableaux.md) et [etape-3-a-tableaux.md](etape-3-a-tableaux.md). Règles appliquées : `preenregistrement-etape-3.md`.
 
 ## 1. Issue
 
@@ -18,7 +18,7 @@ Lecture des quatre composantes.
 Revérification (`verifications/revue-etape-3.md`, constats faits après les résultats, exploratoires) :
 - **R1** : la position du front ne dépend de η que par D·η² : â / b̂ = 1,96 [1,82 ; 2,16]. Le classement « non résolu » vient de la pente en log D (1,42 au lieu de 1), pas de la dépendance à η (section 5).
 - **R2** : la détection exacte compte les tokens de compte nul dans le journal d'entraînement ; elle valide le modèle de tirage, pas une lecture des poids. Sur les poids seuls, la détection compte trop de lignes (lignes détectées par ligne jamais vue : E 5,4 ; F 20,3), en partie par principe : un token vu une fois quand ηₜ est presque nul ne se distingue pas d'un token jamais vu.
-- **R3** : ρ se lit à environ 15 % près au pire à ρ ≥ 1, pas « pas du tout » (erreur relative médiane / maximale à ρ ≥ 1 : grille 6,6 % / 7,7 % ; A 0,8 % / 0,9 % ; B 14,1 % / 15,5 % ; C 5,9 % / 7,2 %) ; l'erreur est un biais de n̂₀ dû aux faux positifs, plus fort à petit η.
+- **R3** : ρ se lit à environ 15 % près au pire à ρ ≥ 1, pas « pas du tout » (erreur relative médiane / maximale à ρ ≥ 1 : grille 0,9 % / 7,7 % ; A 0,8 % / 0,9 % ; B 14,1 % / 15,5 % ; C 5,9 % / 7,2 %) ; l'erreur est un biais de n̂₀ dû aux faux positifs, plus fort à petit η.
 
 P2 est réfutée sur ses trois branches. P3 pour les embeddings est « non réfutée » par la règle fixée d'avance, mais le contrôle de la section 7 montre que ce verdict ne tient qu'à une correction du biais de la perte : il ne montre pas que les embeddings ajoutent une information sur D.
 

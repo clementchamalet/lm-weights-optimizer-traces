@@ -11,10 +11,11 @@ préenregistrement (section 3) sont réécrites ici à partir du texte.
 4. Front x_f(s*) par modèle sur E et F, et test exploratoire : l'état des lignes est-il fonction de (f, D·η^k) ?
    On compare F au budget b à E au budget b·2^-k (k = 0, 1, 2), sur x_f et sur les courbes médiannes entières.
 
-    uv run python verifications/revue_etape3.py
+    uv run python verifications/revue_etape3.py [--racine <dépôt principal>/runs]
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import re
@@ -25,6 +26,13 @@ from scipy.special import gammaln
 
 RACINE = Path(__file__).resolve().parents[1]
 RUNS = RACINE / "runs"
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--racine", default=None,
+                 help="dossier runs/ où lire <nom>/poids_final.pt, hors git (par exemple celui du dépôt principal, pour "
+                      "tourner depuis un worktree) ; défaut : runs/ du dépôt courant")
+_racine = _ap.parse_args().racine
+POIDS = Path(_racine) if _racine else RUNS   # deviations.md, E56
 FR = RACINE / "frequences"
 CTX = 256
 SIGMA, D_MOD = 0.02, 256
@@ -100,6 +108,8 @@ def front(cen, med, s_star):
 
 
 noms = sorted(p.name for p in RUNS.iterdir() if (p / "lignes_replie.npz").exists())
+# modèles de l'étape 3 seulement : les runs des étapes suivantes ont aussi lignes_replie.npz (deviations.md, E56)
+noms = [n for n in noms if (n[0] if n[1] == "_" else "grille") in ("grille", "A", "B", "C", "E", "F", "G")]
 R = {"bit_exact": {}, "comptage": {}, "rho": {}, "front": {}}
 
 # --- 1 à 3 -----------------------------------------------------------------------------------------------------
@@ -115,8 +125,8 @@ for nom in noms:
     if rec == "F":
         # E et F d'un même groupe partagent l'initialisation : leurs lignes jamais vues doivent être identiques au bit près
         import torch
-        wf = torch.load(RUNS / nom / "poids_final.pt", map_location="cpu")["emb.weight"]
-        we = torch.load(RUNS / ("E" + nom[1:]) / "poids_final.pt", map_location="cpu")["emb.weight"]
+        wf = torch.load(POIDS / nom / "poids_final.pt", map_location="cpu")["emb.weight"]
+        we = torch.load(POIDS / ("E" + nom[1:]) / "poids_final.pt", map_location="cpu")["emb.weight"]
         jv_e = np.load(RUNS / ("E" + nom[1:]) / "expositions.npz")["entree"] == 0
         m = torch.from_numpy(jv & jv_e)
         R["bit_exact"][nom] = bool(np.array_equal(jv, jv_e) and torch.equal(wf[m], we[m])
@@ -147,7 +157,9 @@ for rec in ("grille", "A", "B", "C", "E", "F", "G"):
     resume[rec]["detectes_sur_jamais_vus"] = float(np.mean([x["detectes"] / x["jamais_vus"] for x in L]))
 R["resume_comptage"] = resume
 R["resume_rho"] = {rec: {"n": len(L), "med_rel": float(np.median(L)), "max_rel": float(np.max(L)),
-                         "max_rel_rho_ge_1": float(max([v["rel"] for v in R["rho"].values() if v["rec"] == rec and v["rho"] >= 0.999] or [math.nan]))}
+                         "max_rel_rho_ge_1": float(max([v["rel"] for v in R["rho"].values() if v["rec"] == rec and v["rho"] >= 0.999] or [math.nan])),
+                         # deviations.md, E55 : médiane à ρ ≥ 1, à côté de celle sur tous les ρ
+                         "med_rel_rho_ge_1": float(np.median([v["rel"] for v in R["rho"].values() if v["rec"] == rec and v["rho"] >= 0.999] or [math.nan]))}
                    for rec in ("grille", "A", "B", "C") for L in [[v["rel"] for v in R["rho"].values() if v["rec"] == rec]]}
 
 # --- 4. front et test D·η^k ---------------------------------------------------------------------------------------
@@ -255,8 +267,10 @@ for rec, v in rc.items():
              f"{f(v['jetons_ref_poids'][0])} / {f(v['jetons_ref_poids'][1])} | {f(v['detectes_sur_jamais_vus'], 1)} |")
 L += [
     "",
-    "- ρ̂ par les poids seuls, erreur relative médiane / maximale : "
+    "- ρ̂ par les poids seuls, erreur relative médiane / maximale, sur tous les ρ : "
     + " ; ".join(f"{k} {f(100 * v['med_rel'], 1)} % / {f(100 * v['max_rel'], 1)} %" for k, v in rr.items())
+    + " ; à ρ ≥ 1 : "
+    + " ; ".join(f"{k} {f(100 * v['med_rel_rho_ge_1'], 1)} % / {f(100 * v['max_rel_rho_ge_1'], 1)} %" for k, v in rr.items())
     + ". Le maximum à ρ ≥ 1 est celui du rapport.",
     "",
     "## Constats",

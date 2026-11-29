@@ -20,7 +20,7 @@ Produite par `uv run python verifications/revue_etape3.py` (CPU, environ 15 s) ;
 | F | 0,03 / 0,11 | 0,28 / 0,66 | 5,41 / 6,84 | 20,3 |
 | G | 0,03 / 0,11 | 0,28 / 0,66 | 3,36 / 5,48 | 8,2 |
 
-- ρ̂ par les poids seuls, erreur relative médiane / maximale : grille 6,6 % / 54,9 % ; A 0,8 % / 0,9 % ; B 14,1 % / 15,5 % ; C 5,9 % / 7,2 %. Le maximum à ρ ≥ 1 est celui du rapport.
+- ρ̂ par les poids seuls, erreur relative médiane / maximale, sur tous les ρ : grille 6,6 % / 54,9 % ; A 0,8 % / 0,9 % ; B 14,1 % / 15,5 % ; C 5,9 % / 7,2 % ; à ρ ≥ 1 : grille 0,9 % / 7,7 % ; A 0,8 % / 0,9 % ; B 14,1 % / 15,5 % ; C 5,9 % / 7,2 %. Le maximum à ρ ≥ 1 est celui du rapport.
 
 ## Constats
 

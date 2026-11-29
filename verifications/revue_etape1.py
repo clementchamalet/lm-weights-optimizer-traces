@@ -3,7 +3,7 @@
 N'importe ni scripts/grille.py ni scripts/analyser_etape1.py : les règles sont réimplémentées à partir du texte de
 preenregistrement-etape-1.md (sections 5.2 et 5.3). Les mesures sur les poids utilisent src/odometre/stats.py.
 
-Usage : uv run python verifications/revue_etape1.py
+Usage : uv run python verifications/revue_etape1.py [--racine <dépôt principal>/runs]
 Sorties : verifications/revue-etape-1.json (valeurs) et verifications/revue-etape-1.md (constats, chiffres injectés).
 Durée : quelques minutes sur CPU (lecture des 45 fichiers de poids de la grille).
 
@@ -11,6 +11,7 @@ Toutes les analyses de la partie B sont postérieures aux résultats de l'étape
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -22,6 +23,13 @@ from odometre import stats as S
 
 RACINE = Path(__file__).resolve().parent.parent
 RUNS = RACINE / "runs"
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--racine", default=None,
+                 help="dossier runs/ où lire <nom>/poids_final.pt, hors git (par exemple celui du dépôt principal, pour "
+                      "tourner depuis un worktree) ; défaut : runs/ du dépôt courant")
+_racine = _ap.parse_args().racine
+POIDS = Path(_racine) if _racine else RUNS   # deviations.md, E56
 NIVEAUX = {"r025": 0.2505, "r1": 1.0005, "r4": 4.0005}
 BUDGETS = (1, 2, 4, 8, 16)
 EN_LOG = ("frobenius", "spectrale", "rang_stable", "rang_effectif")
@@ -233,7 +241,7 @@ dh = D_MODELE // TETES
 B = {c: np.empty(n) for c in ("log_gain_ln1", "log_q_brute", "log_q_effective", "log_qk_bilineaire",
                               "kurtosis_sortie_brute", "kurtosis_sortie_effective")}
 for i, g in enumerate(G):
-    w = {c: v.double().numpy() for c, v in torch.load(RUNS / g["nom"] / "poids_final.pt", map_location="cpu", weights_only=True).items()}
+    w = {c: v.double().numpy() for c, v in torch.load(POIDS / g["nom"] / "poids_final.pt", map_location="cpu", weights_only=True).items()}
     acc = {c: [] for c in ("log_gain_ln1", "log_q_brute", "log_q_effective", "log_qk_bilineaire")}
     for c in range(COUCHES):
         gam, W = w[f"blocs.{c}.ln1.weight"], w[f"blocs.{c}.attn.qkv.weight"]

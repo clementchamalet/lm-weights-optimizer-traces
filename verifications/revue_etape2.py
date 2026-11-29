@@ -12,10 +12,11 @@ rééchantillonnages sont réécrits ici.
 3. Recalcule les erreurs non bornées sur A, B, C, l'inversion de la perte, les intervalles par rééchantillonnage.
 4. Exploratoire : complémentarité avec la perte (P3), sensibilité au choix des statistiques.
 
-    uv run python verifications/revue_etape2.py
+    uv run python verifications/revue_etape2.py [--racine <dépôt principal>/runs]
 """
 from __future__ import annotations
 
+import argparse
 import itertools
 import json
 import math
@@ -29,6 +30,13 @@ from odometre.stats import alpha_hill, kurtosis_exces
 
 RACINE = Path(__file__).resolve().parents[1]
 RUNS = RACINE / "runs"
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--racine", default=None,
+                 help="dossier runs/ où lire <nom>/poids_final.pt, hors git (par exemple celui du dépôt principal, pour "
+                      "tourner depuis un worktree) ; défaut : runs/ du dépôt courant")
+_racine = _ap.parse_args().racine
+POIDS = Path(_racine) if _racine else RUNS   # deviations.md, E56
 EST = json.loads((RACINE / "configs/estimateurs_etape2.json").read_text())
 GRILLE = EST["etalonnage"]["modeles"]
 U_GRILLE = np.array(EST["etalonnage"]["u"])
@@ -50,7 +58,7 @@ def perte(nom: str) -> float:
 # --- 1. statistiques recalculées sur les poids ---------------------------------------------------------------
 
 def canon_stats(nom: str) -> tuple[float, float]:
-    sd = torch.load(RUNS / nom / "poids_final.pt", map_location="cpu")
+    sd = torch.load(POIDS / nom / "poids_final.pt", map_location="cpu")
     a = {k: v.double().numpy() for k, v in sd.items()}
     d = a["ln_f.weight"].shape[0]
     P = np.eye(d) - np.ones((d, d)) / d

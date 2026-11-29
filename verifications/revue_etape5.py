@@ -106,7 +106,7 @@ R: dict = {}
 
 # --- 1. A ------------------------------------------------------------------------------------------------------------
 loi = LOI["0.25"]
-noms_L = sorted(p.name for p in RUNS.iterdir() if re.match(r"^L_b\d\d_g\d+$", p.name))
+noms_L = sorted(p.name for p in RUNS.iterdir() if re.match(r"^L_b\d\d_g(10|11)$", p.name))   # runs de l'étape 5 seulement (E56)
 par_run = {r["nom"]: r for r in VAL["A"]["runs"]}
 A = {"runs": {}}
 for nom in noms_L:
@@ -255,7 +255,7 @@ R["C"] = C
 # --- 4. exploratoire sur nos modèles : niveau des tokens fréquents contre Σηₜ² -------------------------------------
 X = []
 for p in sorted(RUNS.iterdir()):
-    if not re.match(r"^[EFHWL]_b\d\d_g\d+$", p.name):
+    if not re.match(r"^[EFHWL]_b\d\d_g([6-9]|10|11)$", p.name):   # modèles des étapes 3 à 5 seulement (E56)
         continue
     r, c = info(p.name)
     s, n0 = etat(p.name)
