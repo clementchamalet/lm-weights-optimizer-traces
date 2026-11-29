@@ -1,0 +1,36 @@
+# Recette S de l'étape 6 (échelle d'initialisation) : celle de E (configs/etape3_sans_wd_emb.yaml) avec σ_init = 0,04 au lieu de 0,02.
+# Seule différence : modele.sigma_init. Le code l'applique à tout le réseau (projections résiduelles divisées par √(2·couches) comme avant).
+# λ et η sont donnés par run (configs/plan_etape6.yaml).
+modele:
+  vocab: 50257
+  ctx: 256
+  d: 256
+  couches: 6
+  tetes: 4
+  lie: false
+  sigma_init: 0.04
+optim:
+  eta_pic: 2.0e-3
+  lam: 0.25
+  beta1: 0.9
+  beta2: 0.95
+  eps: 1.0e-8
+  clip: 1.0
+  frac_chauffe: 0.05
+  wd_emb: false
+  wd_pos: true
+  wd_sortie: true
+  wd_gains: true
+donnees:
+  train: data/prep/train.bin
+  eval: data/prep/eval.bin
+  n_eval: 4096
+budget:
+  pas_unite: 1000
+  lot: 16
+divers:
+  appareil: mps
+  journal_pas: 100
+  ckpt_minutes: 10
+  pause_s: 0.0
+  lot_eval: 16

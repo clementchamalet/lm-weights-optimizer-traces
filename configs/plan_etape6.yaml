@@ -1,0 +1,39 @@
+# Plan de l'étape 6, partie A : recettes N (d = 512), S (σ_init = 0,04), K (lot de 32 × 256 par accumulation) et L à 8× ;
+# graines nouvelles. Produit par scripts/generer_plan_etape6.py ; ne pas modifier à la main.
+config: configs/etape6_accumulation.yaml   # recette par défaut ; chaque run donne la sienne (clé config)
+racine: runs
+limite_h: 15
+niveaux:   # une « recette » par entrée, pour scripts/sante_etape1.py (L à 8× seul : contrôle propre, enchaîneur)
+  N: {rho: 1.0005000000000002, eta_pic: 0.002, forme: cosinus, config: configs/etape6_largeur.yaml, budgets: [1, 2, 4]}
+  S: {rho: 1.0005000000000002, eta_pic: 0.002, forme: cosinus, config: configs/etape6_sigma.yaml, budgets: [1, 2, 4]}
+  K: {rho: 1.002497005988024, eta_pic: 0.002, forme: cosinus, config: configs/etape6_accumulation.yaml, budgets: [1, 2, 4, 8]}
+  L: {rho: 1.0003749687578107, eta_pic: 0.002, forme: cosinus, config: configs/etape5_lot8.yaml, budgets: [8]}
+rho_par_budget:   # ρ = λ·Σηₜ des paramètres avec weight decay (sans les embeddings)
+  N: {1: 1.0005000000000002, 2: 1.0005000000000002, 4: 1.0005000000000002}
+  S: {1: 1.0005000000000002, 2: 1.0005000000000002, 4: 1.0005000000000002}
+  K: {1: 1.002497005988024, 2: 1.0014995004995009, 4: 1.001, 8: 1.000750062484379}
+  L: {8: 1.0003749687578107}
+existants: []
+runs:
+  - {nom: N_b01_g12, groupe: n1, niveau: N, facteur: 1, graine: 12001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape6_largeur.yaml}
+  - {nom: N_b02_g12, groupe: g12, niveau: N, facteur: 2, graine: 12002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape6_largeur.yaml}
+  - {nom: N_b04_g12, groupe: g12, niveau: N, facteur: 4, graine: 12004, lam: 0.25, eta: 0.002, config: configs/etape6_largeur.yaml}
+  - {nom: S_b01_g12, groupe: g12, niveau: S, facteur: 1, graine: 12001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape6_sigma.yaml}
+  - {nom: S_b02_g12, groupe: g12, niveau: S, facteur: 2, graine: 12002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape6_sigma.yaml}
+  - {nom: S_b04_g12, groupe: g12, niveau: S, facteur: 4, graine: 12004, lam: 0.25, eta: 0.002, config: configs/etape6_sigma.yaml}
+  - {nom: K_b01_g12, groupe: g12, niveau: K, facteur: 1, graine: 12001, lam: 1.9970059880239523, eta: 0.002, config: configs/etape6_accumulation.yaml}
+  - {nom: K_b02_g12, groupe: g12, niveau: K, facteur: 2, graine: 12002, lam: 0.9995004995004998, eta: 0.002, config: configs/etape6_accumulation.yaml}
+  - {nom: K_b04_g12, groupe: g12, niveau: K, facteur: 4, graine: 12004, lam: 0.5, eta: 0.002, config: configs/etape6_accumulation.yaml}
+  - {nom: K_b08_g12, groupe: g12, niveau: K, facteur: 8, graine: 12008, lam: 0.25006248437890527, eta: 0.002, config: configs/etape6_accumulation.yaml}
+  - {nom: L_b08_g12, groupe: g12, niveau: L, facteur: 8, graine: 12008, lam: 0.06251562109472632, eta: 0.002, config: configs/etape5_lot8.yaml}
+  - {nom: N_b01_g13, groupe: g13, niveau: N, facteur: 1, graine: 13001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape6_largeur.yaml}
+  - {nom: N_b02_g13, groupe: g13, niveau: N, facteur: 2, graine: 13002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape6_largeur.yaml}
+  - {nom: N_b04_g13, groupe: g13, niveau: N, facteur: 4, graine: 13004, lam: 0.25, eta: 0.002, config: configs/etape6_largeur.yaml}
+  - {nom: S_b01_g13, groupe: g13, niveau: S, facteur: 1, graine: 13001, lam: 0.9985029940119762, eta: 0.002, config: configs/etape6_sigma.yaml}
+  - {nom: S_b02_g13, groupe: g13, niveau: S, facteur: 2, graine: 13002, lam: 0.4997502497502499, eta: 0.002, config: configs/etape6_sigma.yaml}
+  - {nom: S_b04_g13, groupe: g13, niveau: S, facteur: 4, graine: 13004, lam: 0.25, eta: 0.002, config: configs/etape6_sigma.yaml}
+  - {nom: K_b01_g13, groupe: g13, niveau: K, facteur: 1, graine: 13001, lam: 1.9970059880239523, eta: 0.002, config: configs/etape6_accumulation.yaml}
+  - {nom: K_b02_g13, groupe: g13, niveau: K, facteur: 2, graine: 13002, lam: 0.9995004995004998, eta: 0.002, config: configs/etape6_accumulation.yaml}
+  - {nom: K_b04_g13, groupe: g13, niveau: K, facteur: 4, graine: 13004, lam: 0.5, eta: 0.002, config: configs/etape6_accumulation.yaml}
+  - {nom: K_b08_g13, groupe: g13, niveau: K, facteur: 8, graine: 13008, lam: 0.25006248437890527, eta: 0.002, config: configs/etape6_accumulation.yaml}
+  - {nom: L_b08_g13, groupe: g13, niveau: L, facteur: 8, graine: 13008, lam: 0.06251562109472632, eta: 0.002, config: configs/etape5_lot8.yaml}

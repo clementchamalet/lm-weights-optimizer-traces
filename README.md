@@ -26,6 +26,7 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `preenregistrement-etape-5.md` | étape 5 : contraste de lot (L), plancher de Pythia, front d'OLMo 2 1B ; prédictions, domaine de fréquences, issues, fixés avant les entraînements et avant tout poids public (produit par script, figé) |
 | `rapports/etape-5.md` | étape 5 : lot (Σηₜ² seul rejetée, aucune grandeur retenue par la règle), plancher de Pythia (ρ à 0,3 % près, C3 tranchée), front d'OLMo 2 1B non testable (domaine trop étroit) |
 | `verifications/revue-etape-5.md` | revérification de l'étape 5 : reproduction et cinq constats (exploratoire) |
+| `preenregistrement-etape-6.md` | étape 6 : largeur (N), échelle d'initialisation (S), lot par accumulation (K, L à 8×), plancher d'OLMo 7B April 2024 ; prédictions, règle sur β, issues, fixés avant les entraînements et avant tout poids public (produit par script, figé) |
 | `article/` | l'article (anglais) : `main.pdf`, sources LaTeX, valeurs et figures générées, `affirmations.md` (source de chaque affirmation), `relecture.md` (relecture) ; voir `article/README.md` |
 
 ## Refaire l'étape 3
@@ -66,6 +67,24 @@ uv run python scripts/generer_carte.py                 # carte.md
 ```
 
 Les corrections des rapports des étapes 3 et 4 (E47, E48) se régénèrent avec `--racine` pointant vers un dossier `runs/` qui contient les poids finaux.
+
+## Refaire l'étape 6
+
+Depuis un worktree, avec l'interpréteur du dépôt principal et `PYTHONPATH` vers ce dossier (`deviations.md`, E54 et E57) :
+
+```bash
+export PYTHONPATH="$PWD/src:$PWD/scripts"; PY="<dépôt principal>/.venv/bin/python"
+$PY verifications/revue_etape5.py                      # revue de l'étape 5 (CPU, 1 s)
+$PY verifications/revue_etape3.py --racine "<dépôt principal>/runs"   # revues 1 à 3 : poids finaux du dépôt principal (E56)
+$PY scripts/recherche_arxiv_i.py litterature/arxiv_2026-11-29_i.json   # recherche de nouveauté
+$PY scripts/generer_plan_etape6.py                     # configs/plan_etape6.yaml : recettes N, S, K et L à 8×
+DATE_FIGE=2026-11-30 $PY scripts/figer_etape6.py       # prédictions, β, partie B : preenregistrement-etape-6.md (relit les fichiers figés)
+caffeinate -i -s $PY scripts/enchainer_etape6.py       # partie A : 22 runs (74 unités), contrôles de santé
+$PY scripts/extraire_poids_etape6.py                   # partie B : embedding d'OLMo 7B April 2024 par requêtes partielles (9,1 Go transférés)
+$PY scripts/analyser_etape6.py                         # rapports/etape-6.md
+$PY verifications/revue_etape6.py                      # revérification de l'étape 6
+$PY scripts/generer_carte.py                           # carte.md
+```
 
 ## Rédiger l'article
 

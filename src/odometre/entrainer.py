@@ -15,6 +15,11 @@ Sorties dans <racine>/<nom>/ :
     resultat.json      D, ρ, ln Π(1−ηλ), perte d'évaluation, durée
     journal.log        journal texte
 Reprise : relancer la même commande. checkpoint.pt est supprimé à la fin.
+
+Accumulation (étape 6, deviations.md, E57) : `budget.micro_lots` = k > 1 découpe le lot de chaque pas en k micro-lots de
+lot / k séquences, dont les gradients (pertes divisées par k) s'additionnent avant l'écrêtage et le pas d'AdamW : même
+mise à jour qu'un lot entier, à l'arrondi flottant près, sans le garder en mémoire. Clé absente : k = 1, et le pas est
+exactement celui du code antérieur.
 """
 from __future__ import annotations
 
@@ -81,6 +86,10 @@ def entrainer(cfg: dict, nom: str, facteur: int, graine: int, racine: str | Path
     cm, co, cd, cb, cv = cfg["modele"], cfg["optim"], cfg["donnees"], cfg["budget"], cfg.get("divers", {})
     appareil = torch.device(cv.get("appareil", "mps"))
     lot, ctx = cb["lot"], cm["ctx"]
+    micro = cb.get("micro_lots", 1)   # étape 6 : accumulation de gradients ; absent des recettes antérieures, donc 1
+    if micro < 1 or lot % micro:
+        raise ValueError(f"micro_lots invalide : {micro} pour un lot de {lot}")
+    taille_micro = lot // micro
     pas = cb["pas_unite"] * facteur
     chauffe = max(1, round(co["frac_chauffe"] * pas))
     lam, eta_pic = co["lam"], co["eta_pic"]
@@ -130,7 +139,7 @@ def entrainer(cfg: dict, nom: str, facteur: int, graine: int, racine: str | Path
         }
         (dossier / "config.json").write_text(json.dumps(config_complete, indent=2, ensure_ascii=False))
         np.save(dossier / "normes_init.npy", normes_init)
-        log(f"début : {pas} pas, lot {lot}, ctx {ctx}, D = {pas * lot * ctx} tokens, "
+        log(f"début : {pas} pas, lot {lot}" + (f" ({micro} micro-lots de {taille_micro})" if micro > 1 else "") + f", ctx {ctx}, D = {pas * lot * ctx} tokens, "
             f"eta_pic {eta_pic}, lambda {lam}, {modele.n_parametres()} paramètres, {appareil}")
 
     def checkpoint(t_suivant: int, duree: float) -> None:
@@ -163,10 +172,20 @@ def entrainer(cfg: dict, nom: str, facteur: int, graine: int, racine: str | Path
         taux_log[t] = lr
         x, y = fen.lot(ordre[t])
         expo.ajouter(t, x, y)
-        xb, yb = torch.from_numpy(x).to(appareil), torch.from_numpy(y).to(appareil)
-        perte = modele(xb, yb)
-        opt.zero_grad(set_to_none=False)  # gradients à zéro, jamais None : le decay s'applique à tout
-        perte.backward()
+        if micro == 1:
+            xb, yb = torch.from_numpy(x).to(appareil), torch.from_numpy(y).to(appareil)
+            perte = modele(xb, yb)
+            opt.zero_grad(set_to_none=False)  # gradients à zéro, jamais None : le decay s'applique à tout
+            perte.backward()
+        else:
+            opt.zero_grad(set_to_none=False)
+            perte = None
+            for k in range(micro):   # micro-lots dans l'ordre des fenêtres du lot (triées par Fenetres.lot)
+                sl = slice(k * taille_micro, (k + 1) * taille_micro)
+                xb, yb = torch.from_numpy(x[sl]).to(appareil), torch.from_numpy(y[sl]).to(appareil)
+                pk = modele(xb, yb) / micro   # moyenne sur le lot entier : micro-lots de même taille
+                pk.backward()
+                perte = pk.detach() if perte is None else perte + pk.detach()
         norme = torch.nn.utils.clip_grad_norm_(modele.parameters(), co["clip"])
         opt.step()
         tampon_perte.append(perte.detach())
@@ -208,6 +227,7 @@ def entrainer(cfg: dict, nom: str, facteur: int, graine: int, racine: str | Path
 
     res = {
         "nom": nom, "facteur": facteur, "graine": graine, "pas": pas, "lot": lot, "ctx": ctx,
+        **({"micro_lots": micro} if micro > 1 else {}),
         "tokens_D": pas * lot * ctx, "eta_pic": eta_pic, "lam": lam, "chauffe": chauffe,
         "forme": forme, "fin_palier": fin,
         "rho": courbe.rho(taux_log, lam), "log_produit": courbe.log_produit(taux_log, lam),

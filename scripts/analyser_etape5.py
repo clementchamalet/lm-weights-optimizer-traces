@@ -26,7 +26,7 @@ import etape4_commun as C4
 import etape5_commun as C5
 from analyser_etape0 import fmt
 from analyser_etape4 import init_reconstruite
-from enregistrer_tests import CHEMINS_ENTRAINEMENT, git
+from enregistrer_tests import CHEMINS_ENTRAINEMENT_ETAPE5 as CHEMINS_ENTRAINEMENT, git  # chemins contrôlés à l'étape 5 (E57)
 from frequences_olmo import TOKENS_SOURCE
 from odometre import stats as S
 from sante_etape1 import entropie_unigramme, sante

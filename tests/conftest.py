@@ -1,7 +1,15 @@
 import copy
+from pathlib import Path
 
 import numpy as np
 import pytest
+
+import odometre
+
+# Les tests doivent porter sur le code de ce dossier de travail, pas sur un paquet installé ailleurs (un worktree qui
+# emprunte l'environnement du dépôt principal importerait sinon le code du dépôt principal ; deviations.md, E57).
+_RACINE = Path(__file__).resolve().parent.parent
+assert _RACINE in Path(odometre.__file__).resolve().parents, f"odometre importé depuis {odometre.__file__}, hors de {_RACINE}"
 
 VOCAB, CTX = 512, 32
 

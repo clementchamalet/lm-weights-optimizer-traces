@@ -28,7 +28,10 @@ CHEMINS_ENTRAINEMENT_ETAPE3 = CHEMINS_ENTRAINEMENT_ETAPE2 + ("configs/etape3_san
 # Étape 4 : recettes à courbe palier puis chute (W sans weight decay sur les embeddings, V avec).
 CHEMINS_ENTRAINEMENT_ETAPE4 = CHEMINS_ENTRAINEMENT_ETAPE3 + ("configs/etape4_palier_sans_wd_emb.yaml", "configs/etape4_palier.yaml")
 # Étape 5 : recette L (lot de 8 × 256 ; deviations.md, E49).
-CHEMINS_ENTRAINEMENT = CHEMINS_ENTRAINEMENT_ETAPE4 + ("configs/etape5_lot8.yaml",)
+CHEMINS_ENTRAINEMENT_ETAPE5 = CHEMINS_ENTRAINEMENT_ETAPE4 + ("configs/etape5_lot8.yaml",)
+# Étape 6 : recettes N (d = 512), S (σ_init = 0,04), K (lot de 32 × 256 par accumulation ; deviations.md, E57).
+CHEMINS_ENTRAINEMENT = CHEMINS_ENTRAINEMENT_ETAPE5 + ("configs/etape6_largeur.yaml", "configs/etape6_sigma.yaml",
+                                                      "configs/etape6_accumulation.yaml")
 
 
 def git(*args: str) -> str:
