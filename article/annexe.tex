@@ -126,7 +126,7 @@ Recipes A to L have two seed groups except A. Seeds of a group are shared across
 \item[E51] Literature search before step 5; Pythia code and OLMo 2 configuration checked.
 \item[E52] After the step-5 results: public-weight statistics extracted twice after the first extraction was deleted, one run resumed after a system restart, transfer budget exceeded.
 \item[E53] Exploratory function added to the step-5 analysis; freeze date passed as a variable.
-\item[E54] Writing: recipe parameters and a short list of preregistered thresholds and literature figures, each with its source, added to the value script; Python environment of the main checkout used; Latin Modern fonts.
+\item[E54] Writing: recipe parameters and a short list of preregistered thresholds and literature figures, each with its source, added to the value script; Python environment of the main checkout used; official TMLR style files, with an empty local stand-in for an unused package.
 \end{description}
 \end{small}
 
@@ -134,6 +134,8 @@ Recipes A to L have two seed groups except A. Seeds of a group are shared across
 \label{app:repro}
 
 Everything in this article is regenerated from the repository. Python and its dependencies are pinned (\texttt{pyproject.toml}, \texttt{uv.lock}).
+
+\noindent\begin{minipage}{\textwidth}
 \begin{small}
 \begin{verbatim}
 uv sync && uv run pytest                          # environment and known-answer tests
@@ -146,4 +148,5 @@ uv run python scripts/verifier_article.py        # every macro defined and used
 cd article && latexmk -pdf main.tex
 \end{verbatim}
 \end{small}
+\end{minipage}
 The repository \texttt{README.md} gives, for each step, the commands that retrain the models and rerun the analysis; per-run statistics, logs and exposure counts are versioned, so every analysis and figure reruns without training. What cannot be regenerated from the repository alone: the final weights of our runs, kept outside version control and needed only to recompute statistics; the corpus, which must be downloaded and tokenized again; and the public weights. For those, the embedding tensors were read by range requests from Hugging Face, and \texttt{poids\_publics/manifeste.json} records each revision, commit and hash; the per-row statistics derived from them are versioned in \texttt{poids\_publics/}, so the step-5 analysis reruns without downloading. Training on the MPS backend is not bit-reproducible: two runs with the same seed see the same data but end with slightly different weights.

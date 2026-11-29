@@ -1,10 +1,10 @@
 # Article
 
-Sources LaTeX de l'article (en anglais) et fichiers de contrôle. Aucun chiffre n'est écrit à la main dans le texte : chaque nombre est une macro de `valeurs.tex`, produite par script à partir des fichiers de valeurs des rapports et des revues.
+Sources LaTeX de l'article (en anglais) et fichiers de contrôle. Revue visée : *Transactions on Machine Learning Research* (TMLR). Le PDF est la version de prépublication (`\usepackage[preprint]{tmlr}`, non anonyme, pour arXiv) ; pour la soumission à TMLR, anonyme, remplacer par `\usepackage{tmlr}` et ne pas lier de version nominative. Aucun chiffre n'est écrit à la main dans le texte : chaque nombre est une macro de `valeurs.tex`, produite par script à partir des fichiers de valeurs des rapports et des revues.
 
 | Fichier | Rôle | Produit par |
 |---|---|---|
-| `main.tex` | texte principal (9 pages au plus avant les références) | à la main |
+| `main.tex` | texte principal (9 pages avant les références ; TMLR n'impose pas de limite) | à la main |
 | `annexe.tex` | annexes : méthode, issues préenregistrées, recettes, écarts E1 à E54, reproductibilité | à la main |
 | `valeurs.tex` | une macro par nombre, avec en commentaire le fichier et la clé JSON | `scripts/valeurs_article.py` |
 | `figures/*.pdf` | les quatre figures | `scripts/figures_article.py` |
@@ -13,6 +13,8 @@ Sources LaTeX de l'article (en anglais) et fichiers de contrôle. Aucun chiffre 
 | `affirmations.md` | chaque affirmation factuelle, sa source (rapport, section, revue) et les clés JSON de ses nombres | `scripts/affirmations_article.py` |
 | `relecture.md` | rapport de la relecture du PDF et corrections faites | à la main |
 | `main.pdf` | l'article compilé | `latexmk` |
+| `tmlr.sty`, `tmlr.bst`, `fancyhdr.sty` | style officiel de *Transactions on Machine Learning Research* (TMLR), copié tel quel depuis `github.com/JmlrOrg/tmlr-style-file` (branche `main`, licence Apache-2.0) | téléchargé le 29 novembre 2026 |
+| `eso-pic.sty` | fichier vide : `tmlr.sty` charge `eso-pic` sans s'en servir, et TinyTeX ne l'a pas | à la main |
 
 ## Tout régénérer
 
@@ -26,7 +28,7 @@ uv run python scripts/verifier_references.py    # interroge l'API arXiv ; sort e
 uv run python scripts/verifier_article.py       # macros définies et utilisées, couvertes par affirmations.md, aucun chiffre écrit à la main
 ```
 
-Puis la compilation (TinyTeX, pdfLaTeX et BibTeX) :
+Puis la compilation (TinyTeX, pdfLaTeX et BibTeX ; le style TMLR est dans `article/`) :
 
 ```bash
 cd article && latexmk -C && latexmk -pdf main.tex
