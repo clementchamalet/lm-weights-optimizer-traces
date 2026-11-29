@@ -1,0 +1,148 @@
+% Annexes de l'article (incluses par main.tex après \appendix).
+
+\section{Method and record}
+\label{app:method}
+
+\paragraph{Steps and preregistrations.} The work ran in six steps (0 to 5). Each step has a preregistration committed to git before any training of that step, and before any public weight was read for step~5: the statistics, estimators, thresholds, decision rules and the consequence of each outcome for the hypotheses. Steps~2 to~5 also froze calibrated estimators, combination weights, laws or predictions in files that later scripts re-read and refuse to overwrite. The hypotheses were stated in a research plan before step~0: P1, norm and spectral statistics read the recipe, not the duration; P2, never-seen rows give $\rho$ under embedding weight decay, rows superpose in $fD$ without it, and tied embeddings give neither; P3, a weights-based estimator is useful only if it beats or complements inverting a loss scaling law \citep{hoffmann2022chinchilla}; P4, a cheap manipulation moves the estimate. P1 and P2 were rewritten before the steps that tested the new versions, and the rewrites are logged as deviations.
+
+\paragraph{Measurement-chain criteria.} Each step checked, before any analysis, that the measurement chain was sound: never-seen rows equal $\prod_t(1-\eta_t\lambda)$ times their initial norm under embedding decay, or their initialization bit for bit without it; input token counts equal steps times batch times context; the logged $\rho$ equals $\lambda\sumeta$ of the plan and the logged rates equal the planned schedule; runs of a seed group share data order and initialization; the training code and recipes match the fingerprint recorded at preregistration, with a recorded passing test suite; every launch is traced with the state of the git tree. Health criteria for a recipe: final losses below the unigram entropy, strictly decreasing with budget, seed noise below the smallest gap between budgets, and finite. No chain was broken and no recipe was unhealthy.
+
+\paragraph{Re-derivations.} After steps~1 to~5, a review script in \texttt{verifications/} recomputed every number of the step's report from raw files without importing the analysis code, checked the chronology of commits against the command history (steps~3 to~5), and reported findings. Findings made after the results are exploratory; where a review corrects a report, the review prevails, and the correction is logged as a deviation.
+
+\paragraph{Preregistered outcomes.} Table~\ref{tab:outcomes} lists every preregistered outcome with its original label.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Preregistered outcomes, as they fell. English translation and original label.}
+\label{tab:outcomes}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Step & Test & Outcome & Original label \\
+\midrule
+0 & stopping rule & continue to step 1 & CONTINUER vers l'étape 1 \\
+1 & P1, $\lambda$-only grid & positive result; P1 not refuted & RÉSULTAT POSITIF ; P1 non réfutée \\
+2 & P1, folded, three new recipes & survival without advantage outside the family; P1 refuted & SURVIE SANS AVANTAGE HORS FAMILLE ; P1 réfutée \\
+3 & $\rho$ on the weights & $\rho$ not read everywhere (grid no, A yes, B no, C no) & $\rho$ NE SE LIT PAS PARTOUT \\
+3 & counting never-seen tokens & combinatorial clock limited by detection & HORLOGE COMBINATOIRE LIMITÉE PAR LA DÉTECTION \\
+3 & front & unresolved & NON RÉSOLU \\
+3 & tied embeddings & residual signal & SIGNAL RÉSIDUEL \\
+3 & P2; P3 for embeddings & P2 refuted on its three branches; P3 not refuted & P2 réfutée ; P3 non réfutée \\
+4 & law on H & law $D\eta^2$ confirmed & LOI D·$\eta^2$ CONFIRMÉE \\
+4 & schedule variable on W & tokens per step $\times\sumetasq$ retained & tokens par pas × $\Sigma\eta_t^2$ RETENUE \\
+4 & map under schedule V & holds: $\hat\rho$, counting (tokens); breaks: counting (windows), frozen loss, frozen folded estimator & TIENT : $\hat\rho$, comptage (jetons) · CASSE : comptage (fenêtres), perte figée, replié figé \\
+4 & P3 for the front & not refuted (``complements'' means ``replaces'') & non réfutée \\
+5 & batch factor (L) & neither & AUCUNE DES DEUX \\
+5 & Pythia floor & Pythia's floor keeps $\rho$ & LE PLANCHER DE PYTHIA GARDE $\rho$ \\
+5 & OLMo 2 front & domain too narrow & DOMAINE TROP ÉTROIT \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Recipes.} Table~\ref{tab:recipes} lists the controlled recipes. All share the model, corpus and optimizer of Section~\ref{sec:framework}.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Controlled recipes. ``WD'': weight decay. The base recipe applies weight decay to every tensor, embeddings and LayerNorm gains included, with a cosine schedule to zero and batches of \VBatch{} sequences of \VCtx{} tokens.}
+\label{tab:recipes}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}lll>{\raggedright\arraybackslash}X@{}}
+\toprule
+Recipe & Step & Budgets & Change from the base recipe \\
+\midrule
+grid & 0, 1 & \bud{1}--\bud{16} & $\lambda$ set per cell for $\rho\in\{\VRhoLow,\VRhoMid,\VRhoHigh\}$; three seeds per cell \\
+A & 2 & \bud{1}--\bud{16} & $\rho=\VRhoA$; three seed groups \\
+B & 2 & \bud{1}--\bud{16} & peak learning rate \VEtaF, $\rho=\VRhoMid$ \\
+C & 2 & \bud{1}--\bud{16} & no WD on LayerNorm gains, $\rho=\VRhoMid$ \\
+E & 3 & \bud{1}--\bud{16} & no WD on the input embedding \\
+F & 3 & \bud{1}--\bud{16} & as E, peak learning rate \VEtaF \\
+G & 3 & \bud{1}--\bud{16} & tied input and output embeddings, with WD \\
+H & 4 & \bud{1}--\bud{8} & as E, peak learning rate \VEtaH \\
+W & 4 & \bud{1}--\bud{16} & as E, plateau for \VPlateau\,\% of steps then linear drop to zero \\
+V & 4 & \bud{1}--\bud{16} & plateau then linear drop, with WD on embeddings, $\rho=\VRhoMid$ \\
+L & 5 & \bud{1}--\bud{4} & as E, batches of \VBatchL{} sequences and twice the steps (same tokens) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Recipes A to L have two seed groups except A. Seeds of a group are shared across recipes of the same step, so that recipes differ only by the factor they change.
+
+\paragraph{Literature and novelty searches.} Every reference was checked in its primary text, and every arXiv identifier against its title (\texttt{scripts/verifier\_references.py}). Novelty searches on the arXiv API and the web were run before steps~0 to~5 and before writing (scripts \texttt{scripts/recherche\_arxiv\_*.py}, raw results in \texttt{litterature/}); none found a work that estimates the training tokens or duration of a finished language model from its weights.
+
+\paragraph{Deviations.} The register \texttt{deviations.md} logs \VNDeviations{} deviations from the plan, the instructions or the preregistrations, each with what was planned, what was done and why. In one line each:
+\begin{small}
+\begin{description}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item[E1] Step-0 preregistration in two commits: rules before pilots, exact configuration after calibration and before the first run.
+\item[E2] Weights-only floor estimator replaced by a two-stage estimator before any training, after a bias on a synthetic matrix.
+\item[E3] Corpus smaller than allowed, sufficient for the largest budget in a single pass.
+\item[E4] Reference frequencies from a held-out split of the training distribution, not a generic corpus.
+\item[E5] Throughput benchmark stopped because the machine overheated; throughput taken from the pilots.
+\item[E6] Model inside the planned size range, but most parameters in the embeddings (full GPT-2 vocabulary kept for rare tokens).
+\item[E7] ``Weight decay everywhere'' applied to LayerNorm gains as well.
+\item[E8] Last step-0 run interrupted and resumed from its checkpoint.
+\item[E9] Analysis choices not fixed in advance (extrapolation of calibration curves, log scales, duplicated floor statistics, saturation rule).
+\item[E10] Test-suite pass at the step-0 commit checked by hand, not recorded by script.
+\item[E11] Throughput measured on the pilots rather than a dedicated benchmark.
+\item[E12] P1 rewritten as a model comparison on a budget $\times$ $\rho$ grid, before any step-1 training.
+\item[E13] Literature corrections affecting committed documents (Liu et al.\ on a public model; Power Lines against the ``constant $\rho$ is well tuned'' reading).
+\item[E14] Three step-0 tooling defects fixed before step 1 (a test wrote to a tracked file; test passes and launch state now recorded).
+\item[E15] Training launched from a git worktree.
+\item[E16] Limit of the preregistered multi-statistic estimator found on synthetic data; exploratory variant added outside the decision.
+\item[E17] Training chain killed with the working session and relaunched detached; one run resumed from its checkpoint; one sleep during a run.
+\item[E18] Training-time cap raised before the end of the first scale, before any analysis.
+\item[E19] Descriptive additions to the step-1 analysis after the results (estimates at bounds, signed errors).
+\item[E20] Step order revised: out-of-family confirmation and gauge test moved before the embedding recipes.
+\item[E21] Step-1 report corrected after its review.
+\item[E22] P1 rewritten on folded statistics before step 2.
+\item[E23] Step-0 report sentence on Liu et al.\ corrected.
+\item[E24] Research plan and literature register updated (invariance, Power Lines, a confounder).
+\item[E25] Step-2 analysis of existing models extended beyond the instructions (null directions removed, extra statistic sets, an inexact fourth reparametrization).
+\item[E26] Step-2 tooling; analysis tried on fake data before training.
+\item[E27] After the step-2 results: exploratory survival probability and descriptive additions.
+\item[E28] Step-2 report linked to its review.
+\item[E29] Decision not to confirm the step-2 survival with more seeds.
+\item[E30] P3 verdict after step 2 added to the research plan.
+\item[E31] Map of the identifiable generated from report values.
+\item[E32] Step-3 seeds changed to avoid reusing seeds of step 2.
+\item[E33] Step-3 preregistration choices (two counting models, exact-detection variants, third front hypothesis $fD\eta^2$, criteria for tied embeddings, combination weights).
+\item[E34] Step-3 tooling and known-answer tests.
+\item[E35] Battery wait removed from the launcher during step 3.
+\item[E36] Constant-estimator control of the P3 combination added after the results (exploratory).
+\item[E37] Step 4 redirected to the front law and schedule shape, before any step-4 computation.
+\item[E38] Step-3 report corrected after its review.
+\item[E39] P2 verdict and step-3 outcome rewritten in the research plan after the review.
+\item[E40] Step-3 lines of the map built from the values, separating the log-based bound from the weights readout.
+\item[E41] Frozen files never rewritten by regeneration scripts.
+\item[E42] A literature title corrected.
+\item[E43] Plateau-then-drop schedule added to the training code before step 4, with known-answer tests.
+\item[E44] Step-4 preregistration choices (variables mapped onto the cosine law, decision budgets, three-way outcome, fallback recipe, constant control for P3).
+\item[E45] After the step-4 results: interpretation texts; three readings not fixed in advance stated as such.
+\item[E46] Map line for recipe V extended (display only).
+\item[E47] Step-3 report summary corrected after the step-4 review.
+\item[E48] P3 for the front: ``complements'' replaced by what is shown.
+\item[E49] Batch recipe L without any change to the training code; known-answer tests.
+\item[E50] Step-5 preregistration choices (Pythia checkpoints and detection threshold, exact gpt-neox schedule, OLMo 2 checkpoints and frequency domain, the prediction that the domain could be too narrow; no weight file read before).
+\item[E51] Literature search before step 5; Pythia code and OLMo 2 configuration checked.
+\item[E52] After the step-5 results: public-weight statistics extracted twice after the first extraction was deleted, one run resumed after a system restart, transfer budget exceeded.
+\item[E53] Exploratory function added to the step-5 analysis; freeze date passed as a variable.
+\end{description}
+\end{small}
+
+\section{Reproducibility}
+\label{app:repro}
+
+Everything in this article is regenerated from the repository. Python and its dependencies are pinned (\texttt{pyproject.toml}, \texttt{uv.lock}).
+\begin{small}
+\begin{verbatim}
+uv sync && uv run pytest                          # environment and known-answer tests
+uv run python verifications/revue_etape5.py      # reviews: revue_etape1.py ... revue_etape5.py
+uv run python scripts/generer_carte.py           # carte.md, the map
+uv run python scripts/valeurs_article.py         # article/valeurs.tex, one macro per number
+uv run python scripts/figures_article.py         # article/figures/*.pdf
+uv run python scripts/verifier_references.py     # arXiv identifiers against titles
+uv run python scripts/verifier_article.py        # every macro defined and used
+cd article && latexmk -pdf main.tex
+\end{verbatim}
+\end{small}
+The repository \texttt{README.md} gives, for each step, the commands that retrain the models and rerun the analysis; per-run statistics, logs and exposure counts are versioned, so every analysis and figure reruns without training. What cannot be regenerated from the repository alone: the final weights of our runs, kept outside version control and needed only to recompute statistics; the corpus, which must be downloaded and tokenized again; and the public weights. For those, the embedding tensors were read by range requests from Hugging Face, and \texttt{poids\_publics/manifeste.json} records each revision, commit and hash; the per-row statistics derived from them are versioned in \texttt{poids\_publics/}, so the step-5 analysis reruns without downloading. Training on the MPS backend is not bit-reproducible: two runs with the same seed see the same data but end with slightly different weights.

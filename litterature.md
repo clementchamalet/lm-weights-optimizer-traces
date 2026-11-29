@@ -210,3 +210,36 @@ Deux précisions pour le projet, vérifiées dans le texte primaire pour l'étap
 - **L10 (OLMo 2)** : `decay_embeddings: false` est vérifié dans la configuration d'entraînement du modèle 1B (`configs/official-0425/OLMo2-1B-stage1.yaml`) et dans le code qui construit les groupes de paramètres.
 
 Limites : arXiv et web, en anglais ; Semantic Scholar et OpenAlex non interrogés ; plusieurs articles lus en partie (indiqué).
+
+## J. Recherche de nouveauté du 29 novembre 2026 (rédaction) et références nouvelles de l'article
+
+Méthode : 36 requêtes sur l'API arXiv, toutes ciblées sur « estimer la durée, les tokens, les pas ou le calcul d'entraînement d'un modèle à partir de ses poids », avec les voisins directs (lire la recette ou le taux d'apprentissage dans les poids, plancher des embeddings jamais vus, front de fréquence). Script : `scripts/recherche_arxiv_h.py` ; résultats bruts : `litterature/arxiv_2026-11-29_h.json` (153 articles distincts, examinés sur titre ; résumés lus pour les sept candidats ci-dessous). 3 recherches web étendues.
+
+**Conclusion : aucun article déposé depuis le 22 novembre 2026 (date de la section I) ne fait ce que fait l'article**, ni aucun autre trouvé ici : aucun n'estime les tokens ou la durée d'entraînement d'un modèle de langage fini à partir de ses poids. Pas d'arrêt.
+
+- Déposés depuis le 22 novembre : 2611.29303 (revue historique de travaux influents) et 2611.31595 (LUCID, correction de notation de raisonnement) : hors sujet.
+- Candidats lus sur résumé : 2611.28543 (portes dérobées dans l'espace des poids, criminalistique de modèles : pas de quantité d'entraînement) ; 2611.28830 (sensibilité cachée du pré-entraînement : pas d'estimation de durée) ; 2611.25235 (mémoire paramétrique de l'utilisateur) ; 2609.37836 (dépendance à l'histoire d'entraînement de CNN sur MNIST : pas de durée) ; 2607.23967 (grokking et horloge du weight decay, modèles linéaires : pas d'estimation sur un modèle fini).
+- Web : aucun résultat pertinent ; les travaux voisins estiment le calcul par canaux auxiliaires matériels ou le nombre de paramètres par les sorties, pas les tokens par les poids.
+
+Limites : arXiv et web, en anglais ; Semantic Scholar et OpenAlex non interrogés.
+
+**Références nouvelles de l'article, vérifiées le 29 novembre 2026 dans leur texte primaire** (pages arXiv et HTML lues, passages lus mot à mot indiqués ; PDF relus localement quand la page ne s'affichait pas). Tous les identifiants arXiv de `article/references.bib` sont contrôlés contre leur titre et leur premier auteur par `scripts/verifier_references.py` (`article/references-verification.json`).
+
+| Référence | Ce que l'article lui attribue | Endroit | Statut |
+|---|---|---|---|
+| Loshchilov & Hutter, arXiv 1711.05101 (ICLR 2019) | weight decay découplé (AdamW) | résumé ; §2, Algorithme 2 | confirmé |
+| Kingma & Ba, arXiv 1412.6980 (ICLR 2015) | mise à jour m̂/(√v̂ + ε) | Algorithme 1 (PDF relu localement) | confirmé |
+| Biderman et al., arXiv 2304.01373 | checkpoints publics dès l'initialisation, mêmes données dans le même ordre | résumé ; §2.4 | confirmé |
+| Hoffmann et al., arXiv 2203.15556 | forme paramétrique L(N, D) | §3.3, éq. 2 | confirmé |
+| Hu et al. (MiniCPM), arXiv 2404.06395 | courbe Warmup-Stable-Decay | résumé ; §4.2 | confirmé |
+| Hägele et al., arXiv 2405.18392 (NeurIPS 2024) | taux constant puis refroidissement comparable au cosinus | résumé ; §3.2 | confirmé |
+| Tissue et al., arXiv 2408.11029 | perte = fonction de l'aire S₁ = Σηₜ et d'un terme de recuit | résumé ; éq. 1 | confirmé |
+| Graef et al. (FlashNorm), arXiv 2407.09577 | repli exact des poids de normalisation dans la couche linéaire suivante | résumé ; §3.1, Proposition 1 | confirmé |
+| Kosson et al., arXiv 2305.17212 (ICML 2024) | équilibre de norme et de rotation fixé par η et λ | résumé ; §3.2, éq. 18 | confirmé |
+| Bergsma et al. (Straight to Zero), arXiv 2502.15938 (ICLR 2025) | AdamW comme moyenne glissante, étendue aux courbes variables | résumé ; §2.3, §3.1 | confirmé |
+| Radford et al. 2019 (GPT-2) | vocabulaire de 50 257 tokens | §2.3 (PDF relu localement) | confirmé |
+| Gokaslan & Cohen 2019 (OpenWebText) | auteurs et année | bloc de citation de la page du corpus | confirmé |
+| Erben, Negele, Heim, Sevilla 2025 (JRC143255) | seuil de 10²⁵ FLOP, article 51(2) | p. 1 et suivantes (PDF relu localement) ; prénoms : initiales seulement sur la page de titre (« Negele, M. ») | confirmé ; le prénom de Negele n'est pas celui que donnait une première version du .bib, corrigé |
+| Somala & Edelman 2025 (Epoch AI) | tokens déduits du calcul pour les modèles ouverts sans taille de jeu publiée | page relue | confirmé ; prénom du second auteur : Yafah (corrigé dans le .bib) |
+| Carte du modèle OLMo-2-0425-1B-early-training | checkpoints tous les 1 000 pas sur 37 000 pas, générés après l'entraînement d'origine, non identiques | corps de la carte (aucune date affichée : citée avec la date de consultation) | confirmé |
+| Dépôt gpt-neox | code de la courbe de taux | lu à l'étape 5 (section I) ; cité avec la date de consultation | confirmé |

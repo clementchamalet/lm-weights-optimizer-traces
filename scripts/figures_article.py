@@ -1,0 +1,260 @@
+"""Régénère les quatre figures de l'article (article/figures/*.pdf) dans un style unique.
+
+Usage : uv run python scripts/figures_article.py
+Lit : statistiques des runs (runs/*/stats.json, stats_replie.json, lignes_replie.npz, resultat.json), fréquences de
+référence (frequences/comptes_ref.npy), loi figée du front (configs/front_etape4.json), fichiers de valeurs des étapes 3
+à 5 et revues des étapes 4 et 5. Ne lit aucun poids final : tout vient des fichiers versionnés du dépôt.
+
+Couleurs : trois premières teintes de la palette catégorielle de référence (validée toutes paires) ; au-delà de trois
+séries, les séries se distinguent par la forme des marqueurs et des étiquettes. Rampe séquentielle bleue pour les
+checkpoints d'OLMo 2.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("pdf")
+import matplotlib.pyplot as plt
+import numpy as np
+
+RACINE = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(RACINE / "scripts"), str(RACINE / "src")]
+import etape3_commun as C3  # noqa: E402
+
+SORTIE = RACINE / "article" / "figures"
+RUNS = RACINE / "runs"
+
+BLEU, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
+ENCRE, ENCRE2, GRILLE = "#0b0b0b", "#52514e", "#e4e3df"
+RAMPE = ["#9ec5f4", "#86b6ef", "#6da7ec", "#5598e7", "#3987e5", "#2a78d6", "#256abf", "#1c5cab", "#104281"]
+LARGEUR = 6.5
+
+
+def style() -> None:
+    plt.rcParams.update({
+        "font.family": "serif", "font.serif": ["cmr10"], "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True,
+        "axes.unicode_minus": False,
+        "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8.5, "legend.fontsize": 7, "xtick.labelsize": 7,
+        "ytick.labelsize": 7, "axes.edgecolor": ENCRE2, "axes.labelcolor": ENCRE, "xtick.color": ENCRE2,
+        "ytick.color": ENCRE2, "text.color": ENCRE, "axes.spines.top": False, "axes.spines.right": False,
+        "axes.grid": True, "grid.color": GRILLE, "grid.linewidth": 0.6, "axes.axisbelow": True,
+        "legend.frameon": False, "lines.linewidth": 1.4, "lines.markersize": 4.5, "savefig.bbox": "tight",
+        "savefig.pad_inches": 0.02, "pdf.fonttype": 42,
+    })
+
+
+def lire(rel: str) -> dict:
+    return json.loads((RACINE / rel).read_text())
+
+
+def titre(ax, lettre: str, texte: str) -> None:
+    ax.set_title(f"({lettre}) {texte}", loc="left", color=ENCRE)
+
+
+# --- figure 1 : la jauge ---------------------------------------------------------------------------------------------
+
+def grille_etape1() -> list[tuple[str, str, int]]:
+    """Les 45 modèles de la grille de l'étape 1 : (dossier, niveau, budget). La diagonale λ = 0,25 vient de l'étape 0."""
+    out = []
+    diag = {"r025": 1, "r1": 4, "r4": 16}
+    for niv in ("r025", "r1", "r4"):
+        for b in (1, 2, 4, 8, 16):
+            for g in (0, 1, 2):
+                nom = f"b{b:02d}_g{g}" if b == diag[niv] else f"{niv}_b{b:02d}_g{g}"
+                out.append((nom, niv, b))
+    return out
+
+
+def figure_jauge() -> None:
+    noms = {"r025": r"$\rho = 0.25$", "r1": r"$\rho = 1$", "r4": r"$\rho = 4$"}
+    coul = {"r025": BLEU, "r1": ORANGE, "r4": AQUA}
+    mk = {"r025": "o", "r1": "s", "r4": "^"}
+    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.25))
+    for ax, fichier, t in ((axs[0], "stats.json", r"raw $\|W_Q\|_F$: reads like a duration clock"),
+                           (axs[1], "stats_replie.json", r"folded $\|W_Q\,\mathrm{diag}(\gamma)\|_F$: reads the recipe")):
+        par = {}
+        for nom, niv, b in grille_etape1():
+            v = json.loads((RUNS / nom / fichier).read_text())["q.frobenius"]
+            par.setdefault(niv, []).append((math.log2(b), math.log(v)))
+        for niv, pts in par.items():
+            x, y = np.array(pts).T
+            ux = np.unique(x)
+            ax.plot(ux, [y[x == u].mean() for u in ux], color=coul[niv], lw=1.2, zorder=2)
+            ax.scatter(x, y, s=16, marker=mk[niv], color=coul[niv], edgecolor="white", linewidth=0.6, zorder=3, label=noms[niv])
+        ax.set_xticks(range(5), [r"1$\times$", r"2$\times$", r"4$\times$", r"8$\times$", r"16$\times$"])
+        ax.set_xlabel("budget $D$ (doublings)")
+        ax.set_ylabel(r"ln of mean Frobenius norm of $W_Q$")
+        titre(ax, "ab"[axs.tolist().index(ax)], t)
+    # la reparamétrisation exacte γ × 2, W_Q ÷ 2 : même fonction, ln‖W_Q‖ − ln 2
+    x0, y0 = math.log2(4), float(np.mean([math.log(json.loads((RUNS / f"b04_g{g}" / "stats.json").read_text())["q.frobenius"]) for g in range(3)]))
+    axs[0].annotate("", xy=(x0 + 0.25, y0 - math.log(2)), xytext=(x0 + 0.25, y0),
+                    arrowprops=dict(arrowstyle="->", color=ENCRE, lw=0.9))
+    axs[0].text(x0 + 0.35, y0 - 0.5 * math.log(2), r"$\gamma\times2$, $W_Q\div2$:" + "\nsame function", fontsize=6.5, va="center", color=ENCRE)
+    axs[0].legend(loc="upper left", handletextpad=0.3)
+    fig.tight_layout(w_pad=2.0)
+    fig.savefig(SORTIE / "jauge.pdf")
+    plt.close(fig)
+
+
+# --- figure 2 : Pythia -----------------------------------------------------------------------------------------------
+
+def figure_pythia() -> None:
+    e5, r5 = lire("rapports/etape-5-valeurs.json"), lire("verifications/revue-etape-5.json")
+    modeles = ("pythia-70m", "pythia-160m", "pythia-410m")
+    noms = {"pythia-70m": "70M", "pythia-160m": "160M", "pythia-410m": "410M"}
+    mk = {"pythia-70m": "o", "pythia-160m": "s", "pythia-410m": "^"}
+    coul = {"pythia-70m": BLEU, "pythia-160m": ORANGE, "pythia-410m": AQUA}
+    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.35))
+    ax = axs[0]
+    lim = [0.007, 12]
+    ax.plot(lim, lim, color=ENCRE2, lw=0.8, ls="--", zorder=1)
+    for m in modeles:
+        ck = e5["B"]["modeles"][m]["checkpoints"]
+        rp = np.array([c["rho_pub"] for c in ck])
+        ax.scatter(rp, [c["rho_hat"] for c in ck], s=18, marker=mk[m], color=coul[m], edgecolor="white", lw=0.6, zorder=3,
+                   label=f"{noms[m]}, rows aligned with step0")
+        ws = np.array([c["rho_poids_seuls"] for c in ck])
+        ok = ws > 0
+        ax.scatter(rp[ok], ws[ok], s=16, marker=mk[m], facecolor="none", edgecolor=coul[m], lw=0.8, zorder=3)
+    ax.scatter([], [], s=16, marker="o", facecolor="none", edgecolor=ENCRE2, lw=0.8, label="weights-only floor (positive values)")
+    ax.set_xscale("log"), ax.set_yscale("log"), ax.set_xlim(lim), ax.set_ylim(lim)
+    ax.set_xlabel(r"$\rho = \lambda\sum_t\eta_t$ from the published recipe")
+    ax.set_ylabel(r"$\hat\rho$ read on the input embedding")
+    ax.legend(loc="upper left", handletextpad=0.3, fontsize=6.3)
+    titre(ax, "a", "never-seen rows decay as $e^{-\\rho}$")
+    ax = axs[1]
+    formes = (("rel_c", "schedule as coded in gpt-neox (epoch)", BLEU, "-"),
+              ("rel_a", r"usual cosine to $0.1\eta$, progress $t/T$", ORANGE, "--"),
+              ("rel_b", r"usual cosine, progress $t/(T-T_{\mathrm{warmup}})$", AQUA, ":"))
+    for cle, nom, c, ls in formes:
+        for m in modeles:
+            ck = r5["B"]["modeles"][m]["checkpoints"]
+            ax.plot([k["pas"] for k in ck], [100 * k[cle] for k in ck], color=c, ls=ls, lw=1.1, marker=mk[m], ms=3.2,
+                    label=nom if m == modeles[0] else None)
+    ax.axhline(0, color=ENCRE2, lw=0.6)
+    ax.set_xscale("log")
+    ax.set_xlabel("training step")
+    ax.set_ylabel(r"relative error of $\hat\rho$ (%)")
+    ax.legend(loc="lower left", handlelength=2.4, fontsize=6.3)
+    titre(ax, "b", "the floor reads the schedule actually applied")
+    fig.tight_layout(w_pad=2.0)
+    fig.savefig(SORTIE / "pythia.pdf")
+    plt.close(fig)
+
+
+# --- figure 3 : le front et sa loi ----------------------------------------------------------------------------------
+
+def figure_front() -> None:
+    e3, e4, r5 = lire("rapports/etape-3-valeurs.json"), lire("rapports/etape-4-valeurs.json"), lire("verifications/revue-etape-5.json")
+    loi = lire("configs/front_etape4.json")["lois"]["0.25"]
+    st = 0.25
+    c_ref = np.load(RACINE / "frequences" / "comptes_ref.npy")
+    f_ref = c_ref / c_ref.sum()
+    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.9), gridspec_kw={"width_ratios": [1, 1.15]})
+    ax = axs[0]
+    for rec, c, ls in (("E", BLEU, "-"), ("F", ORANGE, "--")):
+        for b, a in ((1, 0.45), (4, 0.7), (16, 1.0)):
+            normes = np.load(RUNS / f"{rec}_b{b:02d}_g6" / "lignes_replie.npz")["normes_emb"]
+            s, _ = C3.etat(normes)
+            cen, med, _ = C3.courbe(s, f_ref)
+            ax.plot(cen, med, color=c, ls=ls, lw=1.1, alpha=a, label=f"{rec}, {b}" + r"$\times$")
+    ax.axhline(st, color=ENCRE2, lw=0.7, ls=":")
+    ax.text(-2.2, st + 0.04, r"$s^\ast$", color=ENCRE2, fontsize=7)
+    ax.set_xlabel(r"$\log_{10}$ reference frequency $f$")
+    ax.set_ylabel(r"median row state $s=\ln(n_v/\hat n_0)$")
+    ax.set_xlim(-8, -2)
+    ax.legend(loc="upper left", ncol=2, columnspacing=0.8, handlelength=1.8, fontsize=6.3)
+    titre(ax, "a", r"state curves, E ($\eta$) and F ($\eta/2$)")
+    ax = axs[1]
+    L = np.array(loi["niveaux"])
+    xs = np.linspace(L[0] - 0.3, 3.0, 50)
+    import etape4_commun as C4  # noqa: E402
+    ax.plot(xs, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="law frozen on E, F")
+    pts = []
+    for r in e3["runs"]:
+        if r["recette"] in ("E", "F"):
+            pts.append(("EF", math.log10(r["D"] * r["eta"] ** 2), r["front"]["0.25"]))
+    for r in e4["runs"]:
+        if r["recette"] == "H":
+            pts.append(("H", r["logQ"]["carres"], r["front"]["0.25"]))
+        elif r["recette"] == "W":
+            pts.append(("W", r["logQ"]["carres"], r["front"]["0.25"]))
+            pts.append(("Wpic", r["logQ"]["pic"], r["front"]["0.25"]))
+    for nom, r in r5["A"]["runs"].items():
+        pts.append(("L", r["lq"]["tokens"], r["x_f"]))
+        pts.append(("Lsq", r["lq"]["carres_seuls"], r["x_f"]))
+    spec = {"EF": (BLEU, "o", True, "E, F (cosine; calibration)"),
+            "H": (BLEU, "D", True, r"H (cosine, $2\eta$; out of sample)"),
+            "W": (ORANGE, "s", True, r"W (plateau then drop), $Q=B\sum_t\eta_t^2$"),
+            "Wpic": (ORANGE, "s", False, r"W with $Q=\eta_{\mathrm{peak}}^2 D$"),
+            "L": (AQUA, "^", True, r"L (half batch), $Q=B\sum_t\eta_t^2$"),
+            "Lsq": (AQUA, "^", False, r"L with $Q=\sum_t\eta_t^2$ alone")}
+    for k, (c, m, plein, nom) in spec.items():
+        x = [p[1] for p in pts if p[0] == k]
+        y = [p[2] for p in pts if p[0] == k]
+        if plein:
+            ax.scatter(x, y, s=22, marker=m, color=c, edgecolor="white", lw=0.5, zorder=3, label=nom)
+        else:
+            ax.scatter(x, y, s=15, marker=m, facecolor="none", edgecolor=c, lw=0.8, zorder=3, label=nom)
+    ax.set_xlabel(r"$\log_{10} Q$, $Q$ in units of $D\,\eta_{\mathrm{peak}}^2$ on the cosine")
+    ax.set_ylabel(r"front $x_f(s^\ast)$, $\log_{10} f$")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.30), ncol=2, fontsize=6.1, handletextpad=0.2, columnspacing=0.8)
+    titre(ax, "b", r"front position against $Q$")
+    fig.tight_layout(w_pad=1.6)
+    fig.savefig(SORTIE / "front.pdf")
+    plt.close(fig)
+
+
+# --- figure 4 : OLMo 2 ----------------------------------------------------------------------------------------------
+
+def figure_olmo() -> None:
+    e5, r5 = lire("rapports/etape-5-valeurs.json"), lire("verifications/revue-etape-5.json")
+    st = e5["seuils"]["s_etoile"]
+    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.3))
+    ax = axs[0]
+    ck = e5["C"]["checkpoints"]
+    for c, col in zip(ck, RAMPE):
+        ax.plot(c["centres"], c["medianes"], color=col, lw=1.2)
+        if c["pas"] >= 4000:
+            ax.text(c["centres"][-1] + 0.06, c["medianes"][-1], f"{c['pas'] // 1000}k", fontsize=5.8, va="center", color=ENCRE2)
+    ax.text(ck[0]["centres"][-1] + 0.06, 0.02, f"{ck[0]['pas'] // 1000}k–{ck[2]['pas'] // 1000}k", fontsize=5.8, va="center", color=ENCRE2)
+    ax.axhline(st, color=ENCRE2, lw=0.7, ls=":")
+    ax.text(-6.95, st - 0.08, r"$s^\ast$", color=ENCRE2, fontsize=7)
+    ax.set_xlim(-7.1, -2.3)
+    ax.set_xlabel(r"$\log_{10} f$ (reliable domain only)")
+    ax.set_ylabel(r"median row state $s$")
+    titre(ax, "a", "OLMo 2 1B: no front in the measurable range")
+    ax = axs[1]
+    ours = r5["exploratoire_nos_modeles"]["runs"]
+    ax.scatter([r["somme_carres"] for r in ours], [r["rapport"] for r in ours], s=14, marker="o", color=BLEU, edgecolor="white", lw=0.5,
+               label="our models without WD on embeddings (frequent tokens)")
+    pl = e5["X"]["C_plateau"]
+    ax.plot([p["somme_carres"] for p in pl], [p["rapport"] for p in pl], color=ORANGE, marker="s", ms=3.5, lw=1.0, label="OLMo 2 1B (common level)")
+    ax.set_xscale("log")
+    ax.set_ylim(0, 3800)
+    ax.set_xlabel(r"$\sum_t \eta_t^2$")
+    ax.set_ylabel(r"$(e^{2s}-1)/\sum_t\eta_t^2$")
+    ax.legend(loc="lower left", fontsize=6.3)
+    titre(ax, "b", "exploratory: random-walk scaling of the level")
+    fig.tight_layout(w_pad=2.0)
+    fig.savefig(SORTIE / "olmo.pdf")
+    plt.close(fig)
+
+
+def main() -> None:
+    SORTIE.mkdir(parents=True, exist_ok=True)
+    style()
+    figure_jauge()
+    figure_pythia()
+    figure_front()
+    figure_olmo()
+    print("figures écrites :", ", ".join(sorted(p.name for p in SORTIE.glob("*.pdf"))))
+
+
+if __name__ == "__main__":
+    main()

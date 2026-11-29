@@ -1,0 +1,378 @@
+"""Écrit article/valeurs.tex : une macro LaTeX par nombre de l'article, avec en commentaire le fichier et la clé d'où il vient.
+
+Usage : uv run python scripts/valeurs_article.py
+Lit : rapports/etape-{0..5}-valeurs.json (et les parties A), verifications/revue-etape-{1..5}.json, les recettes de configs/
+et configs/front_etape4.json. Les arrondis sont faits ici ; le texte de l'article n'écrit aucun chiffre à la main.
+
+Trois sortes de valeurs :
+- résultats (rapports, revues) : lus dans les fichiers de valeurs ;
+- paramètres des recettes : lus dans configs/*.yaml ;
+- constantes fixées dans un préenregistrement ou lues dans un texte primaire (littérature) et absentes des fichiers de
+  valeurs : écrites ici une fois, dans CONSTANTES, avec leur source (document et section). Aucune n'est un résultat.
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import statistics
+from pathlib import Path
+
+import yaml
+
+RACINE = Path(__file__).resolve().parent.parent
+SORTIE = RACINE / "article" / "valeurs.tex"
+
+_cache: dict[str, object] = {}
+
+
+def lire(rel: str):
+    if rel not in _cache:
+        f = RACINE / rel
+        _cache[rel] = yaml.safe_load(f.read_text()) if rel.endswith(".yaml") else json.loads(f.read_text())
+    return _cache[rel]
+
+
+def get(rel: str, cle: str):
+    """Valeur à la clé pointée `a.b.0.c` ; les clés peuvent contenir des points si elles sont entre crochets : a.[0.25].b"""
+    x = lire(rel)
+    for p in re.findall(r"\[([^\]]+)\]|([^.\[\]]+)", cle):
+        k = p[0] or p[1]
+        if isinstance(x, list):
+            x = x[int(k)]
+        else:
+            x = x[k]
+    return x
+
+
+MACROS: list[tuple[str, str, str]] = []
+NOMS: set[str] = set()
+
+
+def nombre(x: float, nd: int = 2, signe_plus: bool = False) -> str:
+    s = f"{x:.{nd}f}"
+    if float(s) == 0:
+        s = s.lstrip("-")
+        return s
+    if x < 0:
+        return f"\\ensuremath{{-{s.lstrip('-')}}}"
+    return f"\\ensuremath{{+{s}}}" if signe_plus else s
+
+
+def entier(x: float) -> str:
+    n = int(round(x))
+    s = f"{abs(n):,}".replace(",", "{,}")
+    return f"\\ensuremath{{-{s}}}" if n < 0 else s
+
+
+def sci(x: float, nd: int = 1) -> str:
+    """a × 10^b ; si a arrondi vaut 1, seulement 10^b."""
+    e = int(math.floor(math.log10(abs(x))))
+    m = x / 10 ** e
+    if round(m, nd) >= 10:
+        m, e = m / 10, e + 1
+    ms = f"{m:.{nd}f}"
+    if float(ms) == 1:
+        return f"\\ensuremath{{10^{{{e}}}}}"
+    return f"\\ensuremath{{{ms}\\times10^{{{e}}}}}"
+
+
+def pct(x: float, nd: int = 1) -> str:
+    return nombre(100 * x, nd)
+
+
+def put(nom: str, texte: str, source: str) -> None:
+    assert re.fullmatch(r"V[A-Za-z]+", nom), nom
+    assert nom not in NOMS, f"macro en double : {nom}"
+    NOMS.add(nom)
+    MACROS.append((nom, texte, source))
+
+
+def val(nom: str, rel: str, cle: str, f=nombre, *a, transfo=None, **k) -> float:
+    x = get(rel, cle)
+    x = transfo(x) if transfo else x
+    put(nom, f(x, *a, **k), f"{rel} : {cle}" + (" (transformé)" if transfo else ""))
+    return x
+
+
+E0, E1, E2, E2A = "rapports/etape-0-valeurs.json", "rapports/etape-1-valeurs.json", "rapports/etape-2-valeurs.json", "rapports/etape-2-a-valeurs.json"
+E3, E3A, E4, E4A = "rapports/etape-3-valeurs.json", "rapports/etape-3-a-valeurs.json", "rapports/etape-4-valeurs.json", "rapports/etape-4-a-valeurs.json"
+E5 = "rapports/etape-5-valeurs.json"
+R1, R2, R3, R4, R5 = (f"verifications/revue-etape-{i}.json" for i in range(1, 6))
+C0, CW, CL = "configs/etape0.yaml", "configs/etape4_palier_sans_wd_emb.yaml", "configs/etape5_lot8.yaml"
+
+# Constantes fixées dans un préenregistrement ou lues dans un texte primaire, absentes des fichiers de valeurs.
+CONSTANTES = [
+    ("VCI", 95, entier, "preenregistrements des étapes 1 à 5 : intervalles à 95 % par rééchantillonnage des groupes de graine"),
+    ("VCritRho", 5, entier, "preenregistrement-etape-3.md, section 4 (A.1) : « ρ se lit » si l'erreur relative maximale est ≤ 5 % à ρ ≥ 1"),
+    ("VTolDetect", 0.15, nombre, "preenregistrement-etape-3.md, section 3 : détection |s| < 0,15 (src/odometre/stats.py, au_plancher)"),
+    ("VClassWidth", 0.25, nombre, "preenregistrement-etape-3.md, section 3 : classes de 0,25 décade de log₁₀ f_ref"),
+    ("VFreqTokens", -4, entier, "verifications/revue_etape5.py (R4) : tokens fréquents, log₁₀ f ≥ −4"),
+    ("VPythiaLam", 0.1, lambda x: nombre(x, 1), "litterature.md, L12 : pythia-160m.yml, weight-decay 0.1"),
+    ("VPythiaFloor", 0.1, lambda x: nombre(x, 1), "litterature.md, section I et E50 : plancher de la courbe à 0,1·η (code d'époque de gpt-neox)"),
+    ("VLiuUntied", 67, entier, "litterature.md, E4 et I : Liu et al., §2.1, 67 des 190 checkpoints non liés"),
+    ("VLiuUntiedTotal", 190, entier, "litterature.md, E4 et I : Liu et al., §2.1"),
+    ("VLiuTied", 101, entier, "litterature.md, E4 et I : Liu et al., §2.1, aucun des 101 liés"),
+    ("VLiuRepos", 291, entier, "litterature.md, D et I : Liu et al., 291 dépôts"),
+    ("VLiuLog", 26.3, lambda x: nombre(x, 1), "litterature.md, E4 et I : Liu et al., §2.2, décroissance de −26,3 en logarithme"),
+    ("VLiuSumLo", 26, entier, "litterature.md, E4 et I : Liu et al., Σηₜλ ≈ 26–27"),
+    ("VLiuSumHi", 27, entier, "litterature.md, E4 et I : Liu et al., Σηₜλ ≈ 26–27"),
+    ("VZooFixedLo", 97.8, lambda x: nombre(x, 1), "litterature.md, C4 : Model Zoos, Tableau 3, R² 97,8 %"),
+    ("VZooFixedHi", 99.9, lambda x: nombre(x, 1), "litterature.md, C4 : Model Zoos, Tableau 3, R² 99,9 %"),
+    ("VZooHypLo", 14.3, lambda x: nombre(x, 1), "litterature.md, C4 : Model Zoos, Tableau 3, R² 14,3 %"),
+    ("VZooHypHi", 18.9, lambda x: nombre(x, 1), "litterature.md, C4 : Model Zoos, Tableau 3, R² 18,9 %"),
+    ("VPLCoef", 1.084, lambda x: nombre(x, 3), "litterature.md, F : Power Lines, τ_opt = 1,084·TPP^−0,527"),
+    ("VPLExp", 0.527, lambda x: nombre(x, 3), "litterature.md, F : Power Lines, τ_opt = 1,084·TPP^−0,527"),
+]
+
+
+def main() -> None:
+    # --- modèle, recette, budgets ----------------------------------------------------------------------------------
+    val("VParamsM", E0, "parametres_M", nombre, 1)
+    val("VEmbParamsM", E0, "parametres_vocabulaire", nombre, 1, transfo=lambda x: x / 1e6)
+    val("VVocab", C0, "modele.vocab", entier)
+    val("VDim", C0, "modele.d", entier)
+    val("VLayers", C0, "modele.couches", entier)
+    val("VHeads", C0, "modele.tetes", entier)
+    val("VCtx", C0, "modele.ctx", entier)
+    val("VBatch", C0, "budget.lot", entier)
+    val("VStepsUnit", C0, "budget.pas_unite", entier)
+    put("VTokensPerStep", entier(get(C0, "budget.lot") * get(C0, "modele.ctx")), f"{C0} : budget.lot × modele.ctx")
+    val("VBetaOne", C0, "optim.beta1", nombre, 1)
+    val("VBetaTwo", C0, "optim.beta2", nombre, 2)
+    val("VEps", C0, "optim.eps", sci, 0)
+    val("VClip", C0, "optim.clip", nombre, 1)
+    val("VWarmup", C0, "optim.frac_chauffe", entier, transfo=lambda x: 100 * x)
+    val("VSigmaInit", C0, "modele.sigma_init", nombre, 2)
+    val("VEtaPeak", C0, "optim.eta_pic", sci, 0)
+    val("VLamZero", C0, "optim.lam", nombre, 2)
+    val("VDOneM", E0, "D_1", nombre, 1, transfo=lambda x: x / 1e6)
+    val("VDSixteenM", E0, "D_16", nombre, 1, transfo=lambda x: x / 1e6)
+    val("VTppMin", E0, "tokens_par_parametre_min", nombre, 2)
+    val("VTppMax", E0, "tokens_par_parametre_max", nombre, 1)
+    val("VRhoLow", E1, "rho_niveaux.r025", nombre, 2)
+    val("VRhoMid", E1, "rho_niveaux.r1", nombre, 0)
+    val("VRhoHigh", E1, "rho_niveaux.r4", nombre, 0)
+    val("VLamMin", E1, "lam_min", nombre, 3)
+    val("VLamMax", E1, "lam_max", nombre, 1)
+    val("VEtaF", E3, "runs.10.eta", sci, 0)  # F_b01_g6
+    assert get(E3, "runs.10.recette") == "F"
+    val("VEtaH", E4, "runs.0.eta", sci, 0)
+    assert get(E4, "runs.0.recette") == "H"
+    val("VPlateau", CW, "optim.frac_palier", entier, transfo=lambda x: 100 * x)
+    val("VBatchL", CL, "budget.lot", entier)
+    put("VTokensPerStepL", entier(get(CL, "budget.lot") * get(CL, "modele.ctx")), f"{CL} : budget.lot × modele.ctx")
+
+    # volume total
+    runs = [get(E0, "n_runs"), get(E1, "n_runs_etape1"), get(E2, "n_runs"), get(E3, "n_runs"), get(E4, "n_runs"), get(E5, "A.n_runs")]
+    put("VNRunsTotal", entier(sum(runs)), "n_runs des étapes 0 (17), 1 (n_runs_etape1), 2, 3, 4 et 5 (A.n_runs)")
+    h = [get(E0, "duree_totale_h"), get(E1, "duree_etape1_h"), get(E2, "duree_h"), get(E3, "duree_h"), get(E4, "duree_h"), get(E5, "A.duree_h")]
+    put("VHoursTotal", entier(sum(h)), "duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5)")
+    n_ecarts = max(int(m) for m in re.findall(r"^\*\*E(\d+)\.", (RACINE / "deviations.md").read_text(), re.M))
+    put("VNDeviations", entier(n_ecarts), "deviations.md : plus grand numéro d'écart (**En.**)")
+
+    # seuils préenregistrés présents dans les fichiers de valeurs
+    val("VSurvMed", E5, "seuils.survie_mediane", nombre, 1)
+    val("VSurvMax", E5, "seuils.survie_max", nombre, 0)
+    val("VFrontThr", E5, "seuils.ecart_median_decade", nombre, 2)
+    val("VSStar", E5, "seuils.s_etoile", nombre, 2)
+
+    # --- étapes 0 et 1 : normes ------------------------------------------------------------------------------------
+    val("VNStatsZero", E0, "n_stats", entier)
+    val("VNSepZero", E0, "n_separent", entier)
+    val("VNGrid", E1, "n_modeles_grille", entier)
+    val("VNStatsOne", E1, "n_stats", entier)
+    val("VNClock", E1, "n_classe.[horloge de durée]", entier)
+    val("VNRhoClass", E1, "n_classe.[mesure de ρ]", entier)
+    val("VNRecipe", E1, "n_classe.[mesure de la recette]", entier)
+    val("VNMixed", E1, "n_classe.mixte", entier)
+    val("VNInsens", E1, "n_classe.insensible", entier)
+    val("VMultiOne", E1, "est.multi.mediane", nombre, 2)
+    val("VLossOne", E1, "est.perte.mediane", nombre, 2)
+    val("VQrawRD", E1, "revue.jauge.log_q_brute.classement.R2.MD", nombre, 2)
+    val("VQfoldRL", E1, "revue.jauge.log_q_effective.classement.R2.Mlam", nombre, 2)
+    val("VQfoldErr", E1, "revue.jauge.log_q_effective.recette_non_vue.mediane", nombre, 2)
+
+    # --- étape 2 : jauge et recettes hors famille -------------------------------------------------------------------
+    val("VAttGainMed", E2A, "attaque.estimateurs.brut.multi.gains_x2.mediane_abs", nombre, 2)
+    val("VAttGainMax", E2A, "attaque.estimateurs.brut.multi.gains_x2.max_abs", nombre, 2)
+    val("VAttFoldMed", E2A, "attaque.estimateurs.brut.multi.repli.mediane_abs", nombre, 2)
+    val("VAttFoldLoss", E2A, "attaque.perte.repli.ecart_fenetre_max", sci, 1)
+    val("VAttFoldedMax", E2A, "attaque.estimateurs.replie.multi.repli.max_abs", sci, 1)
+    val("VFoldReplayRfour", E2A, "jeux.replie.est.multi.par_rotation.r4", nombre, 2)
+    val("VNRunsTwo", E2, "n_runs", entier)
+    for R in "ABC":
+        val(f"VRaw{R}", E2, f"est.multi_brut.par_recette.{R}.mediane", nombre, 2)
+        val(f"VFold{R}", E2, f"est.multi_replie.par_recette.{R}.mediane", nombre, 2)
+        val(f"VLoss{R}", E2, f"est.perte.par_recette.{R}.mediane", nombre, 2)
+    val("VJointSurv", E2, "explo.p_survie.multi_replie.trois", nombre, 2)
+    val("VGapFold", E2, "est.multi_replie.bat.difference_moyenne", nombre, 2)
+    val("VGapFoldLo", E2, "est.multi_replie.bat.ic95.0", nombre, 2)
+    val("VGapFoldHi", E2, "est.multi_replie.bat.ic95.1", nombre, 2)
+    val("VQfoldC", E2, "est.[seule:replie:q.frobenius].par_recette.C.mediane", nombre, 2)
+    val("VNextPairsFail", E2, "revue_R1_n_suivantes_echouent", entier)
+    put("VRhoA", nombre(get(E3A, "runs.0.rho"), 0), f"{E3A} : runs.0.rho (recette A)")
+
+    # --- plancher : nos modèles -------------------------------------------------------------------------------------
+    val("VChainDev", E0, "chaine_ecart_median_max", sci, 0)
+    val("VRhoExactErr", E0, "rho_exact_erreur_max", nombre, 4)
+    val("VNModelsWD", E3A, "n_modeles", entier)
+    pr = get(E3A, "rho.par_recette")
+    put("VRhoWsMax", pct(max(pr[R]["rel_max_rho_ge_1"] for R in pr), 1), f"{E3A} : max de rho.par_recette.*.rel_max_rho_ge_1")
+    put("VRhoExactMaxRel", pct(max(pr[R]["rel_max_exact"] for R in pr), 1), f"{E3A} : max de rho.par_recette.*.rel_max_exact")
+    val("VRhoWsA", E3A, "rho.par_recette.A.rel_max_rho_ge_1", pct, 1)
+    val("VRhoVMed", E4, "V.rho.mediane", pct, 1)
+    val("VRhoVMax", E4, "V.rho.max", pct, 1)
+
+    # --- Pythia -----------------------------------------------------------------------------------------------------
+    val("VPythiaErr", R5, "B.rel_max_fige", pct, 1)
+    val("VPythiaUsualA", R5, "B.rel_max_a", pct, 1)
+    val("VPythiaUsualB", R5, "B.rel_max_b", pct, 1)
+    val("VPythiaNckpt", E5, "X.B_n_checkpoints", entier)
+    val("VPythiaPad", E5, "X.B_n_remplissage", entier)
+    val("VPythiaDelta", E5, "X.B_delta", sci, 2)
+    mods = get(E5, "B.modeles")
+    rp = [c["rho_pub"] for m in mods.values() for c in m["checkpoints"]]
+    put("VPythiaRhoMin", nombre(min(rp), 3), f"{E5} : min de B.modeles.*.checkpoints.*.rho_pub")
+    put("VPythiaRhoMax", nombre(max(rp), 2), f"{E5} : max de B.modeles.*.checkpoints.*.rho_pub")
+    nd = [c["n_detectes"] for m in mods.values() for c in m["checkpoints"]]
+    put("VPythiaNdetMin", entier(min(nd)), f"{E5} : min de B.modeles.*.checkpoints.*.n_detectes")
+    put("VPythiaNdetMax", entier(max(nd)), f"{E5} : max de B.modeles.*.checkpoints.*.n_detectes")
+    ws = [m["checkpoints"][-1]["rel_poids_seuls"] for m in mods.values()]
+    put("VPythiaWsLo", pct(min(ws), 0), f"{E5} : min de B.modeles.*.checkpoints.-1.rel_poids_seuls")
+    put("VPythiaWsHi", pct(max(ws), 0), f"{E5} : max de B.modeles.*.checkpoints.-1.rel_poids_seuls")
+    pentes = [get(R5, f"B.modeles.{m}.pente_origine") for m in mods]
+    put("VPythiaSlope", nombre(statistics.median(pentes), 4), f"{R5} : B.modeles.*.pente_origine (les trois valent {min(pentes):.4f} à {max(pentes):.4f})")
+
+    # --- front : étape 3 --------------------------------------------------------------------------------------------
+    val("VNRunsThree", E3, "n_runs", entier)
+    val("VFrontA", E3, "front.[0.25].a", nombre, 2)
+    val("VFrontALo", E3, "front.[0.25].ic_a.0", nombre, 2)
+    val("VFrontAHi", E3, "front.[0.25].ic_a.1", nombre, 2)
+    val("VFrontB", E3, "front.[0.25].b", nombre, 2)
+    val("VFrontBLo", E3, "front.[0.25].ic_b.0", nombre, 2)
+    val("VFrontBHi", E3, "front.[0.25].ic_b.1", nombre, 2)
+    val("VFrontK", R3, "regression_front.[k=a/b]", nombre, 2)
+    val("VFrontKLo", R3, "regression_front.k_ic95.0", nombre, 2)
+    val("VFrontKHi", R3, "regression_front.k_ic95.1", nombre, 2)
+    val("VPairKTwo", R3, "test_D_eta_k.[k=2].x_f_ecart_abs_median", nombre, 2)
+    val("VPairKZero", R3, "test_D_eta_k.[k=0].x_f_ecart_abs_median", nombre, 2)
+    val("VFrontEstF", E3, "front_est.front.F.mediane", nombre, 2)
+    val("VFrontEtaF", E3, "front_est.front_eta.F.mediane", nombre, 2)
+    val("VFrontEtaTwoF", R3, "front_eta2_sur_F.mediane", nombre, 2)
+
+    # --- front : étape 4 --------------------------------------------------------------------------------------------
+    val("VHDev", E4, "H.decision.mediane", nombre, 3)
+    val("VHDevLo", E4, "H.decision.ic95.0", nombre, 3)
+    val("VHDevHi", E4, "H.decision.ic95.1", nombre, 3)
+    val("VHInv", E4, "estimateurs.front_pic.H.mediane", nombre, 2)
+    val("VHInvMax", E4, "estimateurs.front_pic.H.max", nombre, 2)
+    val("VHSeed", R4, "bruit_graines_x_f.H.0", nombre, 3)
+    val("VWPic", E4, "W.par_hyp.pic.mediane", nombre, 2)
+    val("VWSomme", E4, "W.par_hyp.somme.mediane", nombre, 2)
+    val("VWCarres", E4, "W.par_hyp.carres.mediane", nombre, 3)
+    val("VWInvCarres", E4, "estimateurs.front_carres.W.mediane", nombre, 2)
+    val("VWInvPic", E4, "estimateurs.front_pic.W.mediane", nombre, 2)
+    val("VWFactor", R4, "W.facteur_effectif.0", nombre, 2)
+    val("VWFactorLo", R4, "W.facteur_effectif.1", nombre, 2)
+    val("VWFactorHi", R4, "W.facteur_effectif.2", nombre, 2)
+    val("VWRatioCarres", R4, "W.facteurs_candidats.[Σηₜ² (carres)]", nombre, 2)
+    val("VWRatioLin", R4, "W.facteurs_candidats.[η_pic·Σηₜ (linéaire)]", nombre, 2)
+    val("VWRatioSq", R4, "W.facteurs_candidats.[(Σηₜ)² (somme)]", nombre, 2)
+    val("VPHGap", E4, "p3.[front_pic:H].bat.diff_moyenne", nombre, 2)
+    val("VPHGapLo", E4, "p3.[front_pic:H].bat.ic95.0", nombre, 2)
+    val("VPHGapHi", E4, "p3.[front_pic:H].bat.ic95.1", nombre, 2)
+    val("VPWGap", E4, "p3.[front_carres:W].bat.diff_moyenne", nombre, 2)
+    val("VPWGapLo", E4, "p3.[front_carres:W].bat.ic95.0", nombre, 2)
+    val("VPWGapHi", E4, "p3.[front_carres:W].bat.ic95.1", nombre, 2)
+    val("VFrontWeight", E4, "part_front_combinaison", pct, 1)
+
+    # --- front : étape 5, lot ----------------------------------------------------------------------------------------
+    val("VNRunsFive", E5, "A.n_runs", entier)
+    val("VLSq", E5, "A.hypotheses.carres_seuls.[0.25].mediane", nombre, 2)
+    val("VLTok", E5, "A.hypotheses.tokens.[0.25].mediane", nombre, 3)
+    val("VLTokLo", E5, "A.hypotheses.tokens.[0.25].ic95.0", nombre, 3)
+    val("VLTokHi", E5, "A.hypotheses.tokens.[0.25].ic95.1", nombre, 3)
+    val("VLExceed", E5, "X.depassement_seuil_tokens", nombre, 3)
+    val("VLFacOne", R5, "A.facteur_par_budget.1", nombre, 2)
+    val("VLFacTwo", R5, "A.facteur_par_budget.2", nombre, 2)
+    val("VLFacFour", R5, "A.facteur_par_budget.4", nombre, 2)
+    fac = list(get(R5, "A.facteur_par_run").values())
+    val("VLNoiseEOne", R5, "A.bruit_E.1", nombre, 3)
+    val("VLDhat", E5, "A.estimateurs.tokens.mediane", nombre, 2)
+    val("VLDhatMax", E5, "A.estimateurs.tokens.max", nombre, 2)
+    val("VLMinusEOne", E5, "X.L_moins_E_par_budget.1", nombre, 2)
+
+    # --- OLMo 2 -----------------------------------------------------------------------------------------------------
+    val("VOlmoNckpt", E5, "X.C_n_checkpoints", entier)
+    val("VOlmoFirst", E5, "C.checkpoints.0.pas", entier)
+    val("VOlmoLast", E5, "X.C_pas_dernier", entier)
+    val("VOlmoTokStepM", E5, "X.C_tokens_par_pas", nombre, 1, transfo=lambda x: x / 1e6)
+    val("VOlmoPad", E5, "X.C_n_remplissage", entier)
+    val("VOlmoNeverFirst", E5, "C.checkpoints.0.n_jamais_vus", entier)
+    val("VOlmoNeverLast", E5, "C.checkpoints.8.n_jamais_vus", entier)
+    val("VOlmoSample", E5, "X.C_tokens_echantillon", sci, 2)
+    val("VOlmoDomMin", E5, "X.C_domaine.log10f_min", nombre, 2)
+    val("VOlmoDomMax", E5, "X.C_domaine.log10f_max", nombre, 2)
+    ck = get(E5, "C.checkpoints")
+    st = get(E5, "seuils.s_etoile")
+    sous = [c["pas"] for c in ck if max(c["medianes"]) < st]
+    dessus = [c["pas"] for c in ck if min(c["medianes"]) > st]
+    assert max(sous) < min(dessus)
+    put("VOlmoBelowUntil", entier(max(sous)), f"{E5} : dernier C.checkpoints.*.pas où toutes les medianes < seuils.s_etoile")
+    put("VOlmoAboveFrom", entier(min(dessus)), f"{E5} : premier C.checkpoints.*.pas où toutes les medianes > seuils.s_etoile")
+    val("VOlmoSpread", E5, "X.C_plateau_resume.dispersion_rel", pct, 0)
+    val("VOlmoRatioMin", E5, "X.C_plateau_resume.min", entier)
+    val("VOlmoRatioMax", E5, "X.C_plateau_resume.max", entier)
+    val("VOlmoSumFactor", E5, "X.C_plateau_resume.facteur_somme", entier)
+    val("VOlmoStepMin", E5, "X.C_plateau_resume.a_min", nombre, 2)
+    val("VOlmoStepMax", E5, "X.C_plateau_resume.a_max", nombre, 2)
+    val("VOlmoPlateauFrom", E5, "X.C_plateau.1.pas", entier)
+    val("VOursN", R5, "exploratoire_nos_modeles.n", entier)
+    val("VOursStepMin", R5, "exploratoire_nos_modeles.pas_implicite_min", nombre, 2)
+    val("VOursStepMax", R5, "exploratoire_nos_modeles.pas_implicite_max", nombre, 2)
+    val("VOursSlope", R5, "exploratoire_nos_modeles.pente_log_niveau_contre_log_somme", nombre, 2)
+    rE = [r for r in get(R5, "exploratoire_nos_modeles.runs") if r["nom"].startswith("E_")]
+    dmin, dmax = min(r["D"] for r in rE), max(r["D"] for r in rE)
+    put("VOursEFirst", entier(round(statistics.mean(r["rapport"] for r in rE if r["D"] == dmin), -2)),
+        f"{R5} : moyenne de exploratoire_nos_modeles.runs.*.rapport, E au plus petit D (arrondie à la centaine)")
+    put("VOursELast", entier(round(statistics.mean(r["rapport"] for r in rE if r["D"] == dmax), -2)),
+        f"{R5} : moyenne de exploratoire_nos_modeles.runs.*.rapport, E au plus grand D (arrondie à la centaine)")
+
+    # --- comptage, liés, P3 -------------------------------------------------------------------------------------------
+    c3a, c3 = get(E3A, "comptage"), get(E3, "comptage")
+    def med(e, R):
+        return (c3a[e][R] if R in ("grille", "A", "B", "C") else c3[e][R])["mediane"]
+    tous = ("grille", "A", "B", "C", "E", "F", "G")
+    ex = [med("exact:train:oracle", R) for R in tous]
+    fe = [med("fenetres:ref:oracle", R) for R in tous]
+    put("VCountExactMin", nombre(min(ex), 2), f"{E3A}, {E3} : min sur grille, A–G de comptage.[exact:train:oracle].*.mediane")
+    put("VCountExactMax", nombre(max(ex), 2), f"{E3A}, {E3} : max sur grille, A–G de comptage.[exact:train:oracle].*.mediane")
+    put("VCountWinMin", nombre(min(fe), 2), f"{E3A}, {E3} : min sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane")
+    put("VCountWinMax", nombre(max(fe), 2), f"{E3A}, {E3} : max sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane")
+    for R in "EFG":
+        val(f"VCountW{R}", E3, f"comptage.[fenetres:ref].{R}.mediane", nombre, 2)
+    val("VDetE", R3, "resume_comptage.E.detectes_sur_jamais_vus", nombre, 1)
+    val("VDetF", R3, "resume_comptage.F.detectes_sur_jamais_vus", nombre, 1)
+    val("VDsat", E3A, "grand_D.[jetons:ref].D_sat", sci, 1)
+    val("VGFloorDev", E3, "G.ecart_plancher.0", entier, transfo=lambda x: 100 * x)
+    val("VGAucNorm", E3, "G.auc_norme_max", nombre, 3)
+    val("VGAucMagikarp", E3, "G.auc_magikarp_max", nombre, 4)
+    val("VPCountReal", E3, "p3.[jetons:ref].complete.diff_moyenne", nombre, 3)
+    val("VPCountConst", E3, "p3.[jetons:ref].controle_constant.complete.diff_moyenne", nombre, 3)
+    val("VPCountWeight", E3, "p3.[jetons:ref].controle_constant.part_du_poids", pct, 1)
+
+    for nom, x, f, src in CONSTANTES:
+        put(nom, f(x), "constante : " + src)
+
+    L = ["% Produit par scripts/valeurs_article.py : ne pas modifier à la main.",
+         "% Une macro par nombre de l'article ; la ligne de commentaire au-dessus de chaque macro donne sa source.", ""]
+    for nom, texte, src in MACROS:
+        L += [f"% {src}", f"\\newcommand{{\\{nom}}}{{{texte}}}"]
+    SORTIE.parent.mkdir(exist_ok=True)
+    SORTIE.write_text("\n".join(L) + "\n")
+    print(f"{SORTIE.relative_to(RACINE)} : {len(MACROS)} macros")
+
+
+if __name__ == "__main__":
+    main()
