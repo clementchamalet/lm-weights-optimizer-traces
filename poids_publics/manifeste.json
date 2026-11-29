@@ -1,0 +1,893 @@
+{
+ "commit_preenregistrement": "0f8fa2b7dcc5e2b4679e71981ca016d81d92e7ec",
+ "checkpoints": [
+  {
+   "modele": "pythia-70m",
+   "depot": "EleutherAI/pythia-70m",
+   "revision": "step0",
+   "commit": "87c8ac0ba129db9b084502d341c6ca8dec0fa01f",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "17a077abfddb6c589091e292adfcc2ee82d39bfd839f5dd80aaaea42861aaf8e",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    512
+   ],
+   "dtype": "F32",
+   "plage": [
+    103031272,
+    206053864
+   ],
+   "sha256_octets_lus": "2ded0884d1afd2740a2c2e8c6f1521984f72d0b90e909bd01494407e994700b1",
+   "taille_entete": 8672,
+   "sha256_entete": "500bc419cc28c1060755ffce6611c6d1e1521bf4cdfadefc0c635dd4ecd404b4",
+   "representable_f16": true,
+   "octets_transferes": 103039944,
+   "date": "2026-11-29 19:17:56"
+  },
+  {
+   "modele": "pythia-70m",
+   "depot": "EleutherAI/pythia-70m",
+   "revision": "step1000",
+   "commit": "0fa739a8417c3c7d2a98ed3b283cacec67fd61df",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "09883f904c4a50de85c682cdfa0434aaf34e62392fe883e58410d12d39b1ee88",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    512
+   ],
+   "dtype": "F32",
+   "plage": [
+    103031272,
+    206053864
+   ],
+   "sha256_octets_lus": "810fbf3b00f76d933965a28309697c20ea168d81c1e9e5d85bc540ae15beca10",
+   "taille_entete": 8672,
+   "sha256_entete": "500bc419cc28c1060755ffce6611c6d1e1521bf4cdfadefc0c635dd4ecd404b4",
+   "representable_f16": true,
+   "octets_transferes": 103039944,
+   "date": "2026-11-29 19:18:05"
+  },
+  {
+   "modele": "pythia-70m",
+   "depot": "EleutherAI/pythia-70m",
+   "revision": "step2000",
+   "commit": "978373d6e469beb1131434e60a4c3cad051620a2",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "2797aae83a6f65521e58345929853ff176890161743afee9db3d030b72f7bb90",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    512
+   ],
+   "dtype": "F32",
+   "plage": [
+    103031272,
+    206053864
+   ],
+   "sha256_octets_lus": "590e7aa371f3c42de9ee93884ab52cc6ae9ad049872fbaf4358ffe0c5d9d72ca",
+   "taille_entete": 8672,
+   "sha256_entete": "500bc419cc28c1060755ffce6611c6d1e1521bf4cdfadefc0c635dd4ecd404b4",
+   "representable_f16": true,
+   "octets_transferes": 103039944,
+   "date": "2026-11-29 19:18:16"
+  },
+  {
+   "modele": "pythia-70m",
+   "depot": "EleutherAI/pythia-70m",
+   "revision": "step4000",
+   "commit": "904ea85340922718b8b68c56f9ee1fef30bb313a",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "b10ada55ab1e229e1d05dab06e9bb965da1c74d161b52843c73e4acba7945f67",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    512
+   ],
+   "dtype": "F32",
+   "plage": [
+    103031272,
+    206053864
+   ],
+   "sha256_octets_lus": "c810a9b35e95fc2f90626059d6296968c33bba395590bc7c886eef52689364db",
+   "taille_entete": 8672,
+   "sha256_entete": "500bc419cc28c1060755ffce6611c6d1e1521bf4cdfadefc0c635dd4ecd404b4",
+   "representable_f16": true,
+   "octets_transferes": 103039944,
+   "date": "2026-11-29 19:18:25"
+  },
+  {
+   "modele": "pythia-70m",
+   "depot": "EleutherAI/pythia-70m",
+   "revision": "step8000",
+   "commit": "f912434e6d0ecb727c8dbe3721de8749a29f92c1",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "388e90b4782d56d058ebc40a204ab7f6072044aa539116ab425874d9996c1c9e",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    512
+   ],
+   "dtype": "F32",
+   "plage": [
+    103031272,
+    206053864
+   ],
+   "sha256_octets_lus": "0f38ebd24de2b586ba757aa6bdd6f0e0b0b480fc00d5025258486ec9d3199f59",
+   "taille_entete": 8672,
+   "sha256_entete": "500bc419cc28c1060755ffce6611c6d1e1521bf4cdfadefc0c635dd4ecd404b4",
+   "representable_f16": true,
+   "octets_transferes": 103039944,
+   "date": "2026-11-29 19:18:33"
+  },
+  {
+   "modele": "pythia-70m",
+   "depot": "EleutherAI/pythia-70m",
+   "revision": "step16000",
+   "commit": "0f7e8c5cf8516bd66e2d994c9468806e182616ca",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "4a4ac1f3df9a08c7a62aaf054d2695a60c433f6237e0fdc18058c119fb61f689",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    512
+   ],
+   "dtype": "F32",
+   "plage": [
+    103031272,
+    206053864
+   ],
+   "sha256_octets_lus": "de0ba941246722f6e2b9bd076d5dbe854470c4d7478e555f5be7c689f3755272",
+   "taille_entete": 8672,
+   "sha256_entete": "500bc419cc28c1060755ffce6611c6d1e1521bf4cdfadefc0c635dd4ecd404b4",
+   "representable_f16": true,
+   "octets_transferes": 103039944,
+   "date": "2026-11-29 19:18:40"
+  },
+  {
+   "modele": "pythia-70m",
+   "depot": "EleutherAI/pythia-70m",
+   "revision": "step32000",
+   "commit": "9cfc9da903b5d222d871ad599891f113abb834e6",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "a0ef72a39b1a66d862f577bd1eeec50fa9fcc6ee2a7b460750597654fba10d14",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    512
+   ],
+   "dtype": "F32",
+   "plage": [
+    103031272,
+    206053864
+   ],
+   "sha256_octets_lus": "40cfd02272657e2aaba01c0dc3a2933785dd4ae9f07e26362e90b4423a3f7d6b",
+   "taille_entete": 8672,
+   "sha256_entete": "500bc419cc28c1060755ffce6611c6d1e1521bf4cdfadefc0c635dd4ecd404b4",
+   "representable_f16": true,
+   "octets_transferes": 103039944,
+   "date": "2026-11-29 19:18:46"
+  },
+  {
+   "modele": "pythia-70m",
+   "depot": "EleutherAI/pythia-70m",
+   "revision": "step64000",
+   "commit": "711835453cce260cc654b2db2ec0578693579b97",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "1f949b05258933218e36155e2e4460e2b1c668caf76b97eac36bac45bffd7bce",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    512
+   ],
+   "dtype": "F32",
+   "plage": [
+    103031272,
+    206053864
+   ],
+   "sha256_octets_lus": "689e1b93000cb182ac69fba428c3d47b603e7a584ca154db8e732b564d19899d",
+   "taille_entete": 8672,
+   "sha256_entete": "500bc419cc28c1060755ffce6611c6d1e1521bf4cdfadefc0c635dd4ecd404b4",
+   "representable_f16": true,
+   "octets_transferes": 103039944,
+   "date": "2026-11-29 19:18:54"
+  },
+  {
+   "modele": "pythia-70m",
+   "depot": "EleutherAI/pythia-70m",
+   "revision": "step143000",
+   "commit": "de3e4e2d6cbb3b1a51f90fe153ea51fcd8c7c852",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "737de0ce1e32a9559925b452921cdea0b12d3932133b6b0b70b61a351b9f6272",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    512
+   ],
+   "dtype": "F32",
+   "plage": [
+    103031272,
+    206053864
+   ],
+   "sha256_octets_lus": "ad5374e53dc57b9779607f15acd90126d75c6da9ee2530d8dca6450d5edc0f14",
+   "taille_entete": 8672,
+   "sha256_entete": "500bc419cc28c1060755ffce6611c6d1e1521bf4cdfadefc0c635dd4ecd404b4",
+   "representable_f16": true,
+   "octets_transferes": 103039944,
+   "date": "2026-11-29 19:19:01"
+  },
+  {
+   "modele": "pythia-160m",
+   "depot": "EleutherAI/pythia-160m",
+   "revision": "step0",
+   "commit": "0cf035e7d55e9b2fbec7f2db0c0c32670146b9b1",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "87c169cd152db340535d6f330af0e2eed7578484ef2d23dd44ca90cbcc215ba7",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    768
+   ],
+   "dtype": "F32",
+   "plage": [
+    154550840,
+    309084728
+   ],
+   "sha256_octets_lus": "73f431157f75ad1845d92e52072bbae037b173d17e7c8daf7b5bbad129bad683",
+   "taille_entete": 16944,
+   "sha256_entete": "4827ff25da755372d3220507c14c725ff44fb8b2e65547824e6af0f3a13ffc54",
+   "representable_f16": true,
+   "octets_transferes": 154567784,
+   "date": "2026-11-29 19:19:10"
+  },
+  {
+   "modele": "pythia-160m",
+   "depot": "EleutherAI/pythia-160m",
+   "revision": "step1000",
+   "commit": "f711eaa4e5158955f6fcdff84a2145158b739f77",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "a9af4ab58fe527ac0c4bdd43d1834c0a2d2e28ce9527957668353c700b01311a",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    768
+   ],
+   "dtype": "F32",
+   "plage": [
+    154550840,
+    309084728
+   ],
+   "sha256_octets_lus": "b82f61c3f16a15133307c51591736fbb68d82877e602698fa60b2f11d259bffd",
+   "taille_entete": 16944,
+   "sha256_entete": "4827ff25da755372d3220507c14c725ff44fb8b2e65547824e6af0f3a13ffc54",
+   "representable_f16": true,
+   "octets_transferes": 154567784,
+   "date": "2026-11-29 19:19:38"
+  },
+  {
+   "modele": "pythia-160m",
+   "depot": "EleutherAI/pythia-160m",
+   "revision": "step2000",
+   "commit": "a4817f95aaebbfddd0763a6a027f5be6bd2c9246",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "480015741efece1ba8b1463a997e4cc774c7266881f0eb9cde1cbd11b0d5cb07",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    768
+   ],
+   "dtype": "F32",
+   "plage": [
+    154550840,
+    309084728
+   ],
+   "sha256_octets_lus": "6ad7d9d938af458f078273c029d4d0cb20b6626ae4ac96d10fa282cb37a42257",
+   "taille_entete": 16944,
+   "sha256_entete": "4827ff25da755372d3220507c14c725ff44fb8b2e65547824e6af0f3a13ffc54",
+   "representable_f16": true,
+   "octets_transferes": 154567784,
+   "date": "2026-11-29 19:19:50"
+  },
+  {
+   "modele": "pythia-160m",
+   "depot": "EleutherAI/pythia-160m",
+   "revision": "step4000",
+   "commit": "b0f0e0245cd0942bcf9389f4145bc9c8cd2517fd",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "0857241c666f85302201b5775a7d2921b642c79596486af93b42f6ebd5e423bb",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    768
+   ],
+   "dtype": "F32",
+   "plage": [
+    154550840,
+    309084728
+   ],
+   "sha256_octets_lus": "64c492fe02d49d146536f574e4df6bbd0493c6c52fc01b0314d13acb6b6137d3",
+   "taille_entete": 16944,
+   "sha256_entete": "4827ff25da755372d3220507c14c725ff44fb8b2e65547824e6af0f3a13ffc54",
+   "representable_f16": true,
+   "octets_transferes": 154567784,
+   "date": "2026-11-29 19:20:14"
+  },
+  {
+   "modele": "pythia-160m",
+   "depot": "EleutherAI/pythia-160m",
+   "revision": "step8000",
+   "commit": "efd022a43b3330576e60ae82bf5d71619f404997",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "e4cafcb5b8253abc15de490693dc592b7b7e195c015c5e3c3522d7ad40fbff40",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    768
+   ],
+   "dtype": "F32",
+   "plage": [
+    154550840,
+    309084728
+   ],
+   "sha256_octets_lus": "e9068c4d22ef913ed4817c8cd225af8f3fe85c0f0074fbd46ffcf5b0369a625a",
+   "taille_entete": 16944,
+   "sha256_entete": "4827ff25da755372d3220507c14c725ff44fb8b2e65547824e6af0f3a13ffc54",
+   "representable_f16": true,
+   "octets_transferes": 154567784,
+   "date": "2026-11-29 19:20:28"
+  },
+  {
+   "modele": "pythia-160m",
+   "depot": "EleutherAI/pythia-160m",
+   "revision": "step16000",
+   "commit": "13af86250de4e88e9c788ba8d7fb5b0e8a4afb7a",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "b9cabaa6801bede34659808394d5b148bc5553eb47191b4c3385106afb34367c",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    768
+   ],
+   "dtype": "F32",
+   "plage": [
+    154550840,
+    309084728
+   ],
+   "sha256_octets_lus": "d2924490e41d98517718429a54e86d17a3e2392139c77741f005304f172d4c87",
+   "taille_entete": 16944,
+   "sha256_entete": "4827ff25da755372d3220507c14c725ff44fb8b2e65547824e6af0f3a13ffc54",
+   "representable_f16": true,
+   "octets_transferes": 154567784,
+   "date": "2026-11-29 19:20:39"
+  },
+  {
+   "modele": "pythia-160m",
+   "depot": "EleutherAI/pythia-160m",
+   "revision": "step32000",
+   "commit": "dfead30ed6021412baa93aac4dbb31f1ee82033d",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "837a7b56674b9563583343fb532f92704cc394da5970b19f8ac1a443aaeb6f0a",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    768
+   ],
+   "dtype": "F32",
+   "plage": [
+    154550840,
+    309084728
+   ],
+   "sha256_octets_lus": "5b7c9b220d89799a0107236960dc52a868526b2f37fd21dec6005cd37f438a6e",
+   "taille_entete": 16944,
+   "sha256_entete": "4827ff25da755372d3220507c14c725ff44fb8b2e65547824e6af0f3a13ffc54",
+   "representable_f16": true,
+   "octets_transferes": 154567784,
+   "date": "2026-11-29 19:20:53"
+  },
+  {
+   "modele": "pythia-160m",
+   "depot": "EleutherAI/pythia-160m",
+   "revision": "step64000",
+   "commit": "aac0de458f9106a48f9e58f4ad7ba03f86753932",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "0e054244779c34938b39db958396bf840c0ab22dac4fc172d6cd96d270ce5859",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    768
+   ],
+   "dtype": "F32",
+   "plage": [
+    154550840,
+    309084728
+   ],
+   "sha256_octets_lus": "802f547d583f94798f7b6082c201957395c83dfc577541913dbcb413c9cdbb01",
+   "taille_entete": 16944,
+   "sha256_entete": "4827ff25da755372d3220507c14c725ff44fb8b2e65547824e6af0f3a13ffc54",
+   "representable_f16": true,
+   "octets_transferes": 154567784,
+   "date": "2026-11-29 19:21:03"
+  },
+  {
+   "modele": "pythia-160m",
+   "depot": "EleutherAI/pythia-160m",
+   "revision": "step143000",
+   "commit": "b56d9bee36300031aeea723b73c4d62ac7fa71a2",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "d829d1a5cf66032491679d64c5b18e85b82d37833a99c346905668b8553084d5",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    768
+   ],
+   "dtype": "F32",
+   "plage": [
+    154550840,
+    309084728
+   ],
+   "sha256_octets_lus": "1a5ba9d8a90a817be40b09421cd9f5d38a6d67502eb570ff60f962badc1ffcae",
+   "taille_entete": 16944,
+   "sha256_entete": "4827ff25da755372d3220507c14c725ff44fb8b2e65547824e6af0f3a13ffc54",
+   "representable_f16": true,
+   "octets_transferes": 154567784,
+   "date": "2026-11-29 19:21:11"
+  },
+  {
+   "modele": "pythia-410m",
+   "depot": "EleutherAI/pythia-410m",
+   "revision": "step0",
+   "commit": "8bba10b3d3588a20deaaeacca9efc46a680ca91d",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "25c40c86d28f75cad7f98fca8a4ed4a75485423f14df85832226b4ded66c097d",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    1024
+   ],
+   "dtype": "F32",
+   "plage": [
+    206079344,
+    412124528
+   ],
+   "sha256_octets_lus": "898a2f26f5b6c1616ea052146762da224c2eaf2587eadb8a4b7ac1ce6e5fc004",
+   "taille_entete": 34152,
+   "sha256_entete": "4bd7de2ab556c1601925951c67ef54d346546da1ba89963d5c31fd0da0d6f657",
+   "representable_f16": true,
+   "octets_transferes": 206113496,
+   "date": "2026-11-29 19:21:27"
+  },
+  {
+   "modele": "pythia-410m",
+   "depot": "EleutherAI/pythia-410m",
+   "revision": "step1000",
+   "commit": "1091939841611a37efe2bdfdf2bfd4f7778b0b0c",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "6637e3a83ee3bb3f778c462daf3aa27435e8b12e4cb6ace631ddcb31e9110304",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    1024
+   ],
+   "dtype": "F32",
+   "plage": [
+    206079344,
+    412124528
+   ],
+   "sha256_octets_lus": "f619c28ca0915486df8380ec30bab129c6024baf7f01ed3ac777d35754485e05",
+   "taille_entete": 34152,
+   "sha256_entete": "4bd7de2ab556c1601925951c67ef54d346546da1ba89963d5c31fd0da0d6f657",
+   "representable_f16": true,
+   "octets_transferes": 206113496,
+   "date": "2026-11-29 19:21:50"
+  },
+  {
+   "modele": "pythia-410m",
+   "depot": "EleutherAI/pythia-410m",
+   "revision": "step2000",
+   "commit": "e7a3d8e06fe8cc3b169828c61bb8bc2bea4d705c",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "be6bd059dc6baa25977b0cf724a040cf3d60c9c6c444323a6726693573806c12",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    1024
+   ],
+   "dtype": "F32",
+   "plage": [
+    206079344,
+    412124528
+   ],
+   "sha256_octets_lus": "b1e82690d81c6f5d0f881287cae4a3d115e21c5ab6dc98c488a8cb5f4544ee8e",
+   "taille_entete": 34152,
+   "sha256_entete": "4bd7de2ab556c1601925951c67ef54d346546da1ba89963d5c31fd0da0d6f657",
+   "representable_f16": true,
+   "octets_transferes": 206113496,
+   "date": "2026-11-29 19:22:06"
+  },
+  {
+   "modele": "pythia-410m",
+   "depot": "EleutherAI/pythia-410m",
+   "revision": "step4000",
+   "commit": "bbae7110cd5c6718b1e655c87a455527760a4f6b",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "3b9d93d63fa30abb83503c33e02ff9671202f4da358a5ed47aa123b3427de91d",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    1024
+   ],
+   "dtype": "F32",
+   "plage": [
+    206079344,
+    412124528
+   ],
+   "sha256_octets_lus": "7bcc042bc69d695481d6fc44bbbcad1cdfa6f477ed3531f65a025b52174c175a",
+   "taille_entete": 34152,
+   "sha256_entete": "4bd7de2ab556c1601925951c67ef54d346546da1ba89963d5c31fd0da0d6f657",
+   "representable_f16": true,
+   "octets_transferes": 206113496,
+   "date": "2026-11-29 19:22:18"
+  },
+  {
+   "modele": "pythia-410m",
+   "depot": "EleutherAI/pythia-410m",
+   "revision": "step8000",
+   "commit": "8e89b393da981e212cfdf890de1fe7dbc2d8b6b9",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "25caac03aab488607cdd1fb7a92693d933558333186c71ff455984c0b41f0d02",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    1024
+   ],
+   "dtype": "F32",
+   "plage": [
+    206079344,
+    412124528
+   ],
+   "sha256_octets_lus": "1dc02bcabf30e801d3e2e189dd859fd0a3f47db69c41c596a0775446a7652cd4",
+   "taille_entete": 34152,
+   "sha256_entete": "4bd7de2ab556c1601925951c67ef54d346546da1ba89963d5c31fd0da0d6f657",
+   "representable_f16": true,
+   "octets_transferes": 206113496,
+   "date": "2026-11-29 19:22:31"
+  },
+  {
+   "modele": "pythia-410m",
+   "depot": "EleutherAI/pythia-410m",
+   "revision": "step16000",
+   "commit": "8446851c14ad5b18ec87ab6ecf9c1a068346293b",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "1d3b5176e12886e00546119571cba4c48ad3d66c920e632216431f33cd882bed",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    1024
+   ],
+   "dtype": "F32",
+   "plage": [
+    206079344,
+    412124528
+   ],
+   "sha256_octets_lus": "7b08389a6af79087c4d240f53a106df12dacd791eec1b55c78918f5b300bf1c8",
+   "taille_entete": 34152,
+   "sha256_entete": "4bd7de2ab556c1601925951c67ef54d346546da1ba89963d5c31fd0da0d6f657",
+   "representable_f16": true,
+   "octets_transferes": 206113496,
+   "date": "2026-11-29 19:22:44"
+  },
+  {
+   "modele": "pythia-410m",
+   "depot": "EleutherAI/pythia-410m",
+   "revision": "step32000",
+   "commit": "e96fca70a425a39753c9f54a2cf74421606a33ac",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "c30a2dd44723938b277e5e563b2277ed4b4118220c350be7dfa6094a8dc8e5b2",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    1024
+   ],
+   "dtype": "F32",
+   "plage": [
+    206079344,
+    412124528
+   ],
+   "sha256_octets_lus": "97c93696736c72056f45785f1dbb207ba5bbea91c65f83b5eb79cbaaf2d781d6",
+   "taille_entete": 34152,
+   "sha256_entete": "4bd7de2ab556c1601925951c67ef54d346546da1ba89963d5c31fd0da0d6f657",
+   "representable_f16": true,
+   "octets_transferes": 206113496,
+   "date": "2026-11-29 19:22:59"
+  },
+  {
+   "modele": "pythia-410m",
+   "depot": "EleutherAI/pythia-410m",
+   "revision": "step64000",
+   "commit": "37bf1f8c73edcdf706fa955c6fb4bf9927f88386",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "d5c2f8ba697b84dca4c35e77c8e26da3264e0f70b7a350134afd39804b90b8f4",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    1024
+   ],
+   "dtype": "F32",
+   "plage": [
+    206079344,
+    412124528
+   ],
+   "sha256_octets_lus": "ab0167b2471ef5b64e4866ade90b610e1b8569cb7c190a50e7476e507299fd01",
+   "taille_entete": 34152,
+   "sha256_entete": "4bd7de2ab556c1601925951c67ef54d346546da1ba89963d5c31fd0da0d6f657",
+   "representable_f16": true,
+   "octets_transferes": 206113496,
+   "date": "2026-11-29 19:23:13"
+  },
+  {
+   "modele": "pythia-410m",
+   "depot": "EleutherAI/pythia-410m",
+   "revision": "step143000",
+   "commit": "bba6a464f54bbf08fc174cfb351d9794d58af21d",
+   "fichier": "model.safetensors",
+   "sha256_fichier_lfs": "1c88b0bf18293fae0e09c1d978b14b1adb08cb6a83154463133982fe460fcea4",
+   "nom": "gpt_neox.embed_in.weight",
+   "forme": [
+    50304,
+    1024
+   ],
+   "dtype": "F32",
+   "plage": [
+    206079344,
+    412124528
+   ],
+   "sha256_octets_lus": "b68c58b9026ceae1178f779d9f3eb29a5ae8cc9cb1146c9714069f7d89b8e044",
+   "taille_entete": 34152,
+   "sha256_entete": "4bd7de2ab556c1601925951c67ef54d346546da1ba89963d5c31fd0da0d6f657",
+   "representable_f16": true,
+   "octets_transferes": 206113496,
+   "date": "2026-11-29 19:23:25"
+  },
+  {
+   "modele": "olmo2-1b-early",
+   "depot": "allenai/OLMo-2-0425-1B-early-training",
+   "revision": "stage1-step0-tokens0B",
+   "commit": "9f46fe81fa53e429771f051b36aa51c60f7e6c0f",
+   "fichier": "model-00001-of-00002.safetensors",
+   "sha256_fichier_lfs": "f19d1ad425d7988f24451a166fe8b76930f40185d0e093e87216c0db0b011917",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "F32",
+   "plage": [
+    19936,
+    822103520
+   ],
+   "sha256_octets_lus": "7118cd6c95068fdd445604b2a4fe372f02e1b925e3754587579c970fc3878f86",
+   "taille_entete": 19928,
+   "sha256_entete": "e2df14aef248bf2ccb38044de830e8131da6c6cea31e9b49b697cf9336a03304",
+   "representable_f16": false,
+   "octets_transferes": 822123448,
+   "date": "2026-11-29 19:24:16"
+  },
+  {
+   "modele": "olmo2-1b-early",
+   "depot": "allenai/OLMo-2-0425-1B-early-training",
+   "revision": "stage1-step1000-tokens3B",
+   "commit": "aeef9be8719cbdd31e3f89258e722360642afd2d",
+   "fichier": "model-00001-of-00002.safetensors",
+   "sha256_fichier_lfs": "e392eaf30a1034a7b89c98610587d43687c1891b609996ebfad033fef1c55fee",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "F32",
+   "plage": [
+    19936,
+    822103520
+   ],
+   "sha256_octets_lus": "372f41b240c0730c5224fc96af685611f78773ea6cb146215e805338b66dac4c",
+   "taille_entete": 19928,
+   "sha256_entete": "e2df14aef248bf2ccb38044de830e8131da6c6cea31e9b49b697cf9336a03304",
+   "representable_f16": false,
+   "octets_transferes": 822123448,
+   "date": "2026-11-29 19:25:02"
+  },
+  {
+   "modele": "olmo2-1b-early",
+   "depot": "allenai/OLMo-2-0425-1B-early-training",
+   "revision": "stage1-step2000-tokens5B",
+   "commit": "07a0254be1449bcc7f78d05602d835464abf43c6",
+   "fichier": "model-00001-of-00002.safetensors",
+   "sha256_fichier_lfs": "5ddbe9490c5f9046c3d05d4231f85e54c717629d18109b84f0f4c89224661730",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "F32",
+   "plage": [
+    19936,
+    822103520
+   ],
+   "sha256_octets_lus": "6ce6dfdc2693a5d50440bd82f69ca564dc4d7e103d940d77902a766b5841a60b",
+   "taille_entete": 19928,
+   "sha256_entete": "e2df14aef248bf2ccb38044de830e8131da6c6cea31e9b49b697cf9336a03304",
+   "representable_f16": false,
+   "octets_transferes": 822123448,
+   "date": "2026-11-29 19:25:46"
+  },
+  {
+   "modele": "olmo2-1b-early",
+   "depot": "allenai/OLMo-2-0425-1B-early-training",
+   "revision": "stage1-step3000-tokens7B",
+   "commit": "f920b121b27aabcea107aee84855afe1d8d28213",
+   "fichier": "model-00001-of-00002.safetensors",
+   "sha256_fichier_lfs": "62973668fa1a023ad5d72a0b937b5e67f7b8a8282a23cb0b3f64987c0e015203",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "F32",
+   "plage": [
+    19936,
+    822103520
+   ],
+   "sha256_octets_lus": "db2156b1321fe5405a2bf53c6e69dc802fceef9ee043dcedc7b9e8c3bd07cdd7",
+   "taille_entete": 19928,
+   "sha256_entete": "e2df14aef248bf2ccb38044de830e8131da6c6cea31e9b49b697cf9336a03304",
+   "representable_f16": false,
+   "octets_transferes": 822123448,
+   "date": "2026-11-29 19:26:39"
+  },
+  {
+   "modele": "olmo2-1b-early",
+   "depot": "allenai/OLMo-2-0425-1B-early-training",
+   "revision": "stage1-step4000-tokens9B",
+   "commit": "81d51162f02d246ca78cfea99cd1d03c8aef365d",
+   "fichier": "model-00001-of-00002.safetensors",
+   "sha256_fichier_lfs": "75f05e2948212643a701b2f208a61479730ca0d5e5c18b6270977c2f9a171fcf",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "F32",
+   "plage": [
+    19936,
+    822103520
+   ],
+   "sha256_octets_lus": "1be390fdc7b25672f380f4747f04cfe7ea0af371e834996566891e07a64589b5",
+   "taille_entete": 19928,
+   "sha256_entete": "e2df14aef248bf2ccb38044de830e8131da6c6cea31e9b49b697cf9336a03304",
+   "representable_f16": false,
+   "octets_transferes": 822123448,
+   "date": "2026-11-29 19:27:28"
+  },
+  {
+   "modele": "olmo2-1b-early",
+   "depot": "allenai/OLMo-2-0425-1B-early-training",
+   "revision": "stage1-step6000-tokens13B",
+   "commit": "50320382f4675522c45f44c731149cb0aee6a0b3",
+   "fichier": "model-00001-of-00002.safetensors",
+   "sha256_fichier_lfs": "5940d764051236a8e74595d2ee2c34a4ad620cc75210ce3b160dc1bb836ffbdf",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "F32",
+   "plage": [
+    19936,
+    822103520
+   ],
+   "sha256_octets_lus": "609dc334d88567f3e65383db57b67a83542a3586dae8681914771756c956c336",
+   "taille_entete": 19928,
+   "sha256_entete": "e2df14aef248bf2ccb38044de830e8131da6c6cea31e9b49b697cf9336a03304",
+   "representable_f16": false,
+   "octets_transferes": 822123448,
+   "date": "2026-11-29 19:28:21"
+  },
+  {
+   "modele": "olmo2-1b-early",
+   "depot": "allenai/OLMo-2-0425-1B-early-training",
+   "revision": "stage1-step9000-tokens19B",
+   "commit": "9e6c6b8012e191373e0f2ec211040466060d46be",
+   "fichier": "model-00001-of-00002.safetensors",
+   "sha256_fichier_lfs": "e8ce314e295e5e260e3427d19e180f8e15af4488dd8e5f313c33ddcd5a8c832b",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "F32",
+   "plage": [
+    19936,
+    822103520
+   ],
+   "sha256_octets_lus": "ef539c037130378ace04f1fd986179e65d6963a1a0a60342802b1ce2c0b678ec",
+   "taille_entete": 19928,
+   "sha256_entete": "e2df14aef248bf2ccb38044de830e8131da6c6cea31e9b49b697cf9336a03304",
+   "representable_f16": false,
+   "octets_transferes": 822123448,
+   "date": "2026-11-29 19:29:24"
+  },
+  {
+   "modele": "olmo2-1b-early",
+   "depot": "allenai/OLMo-2-0425-1B-early-training",
+   "revision": "stage1-step14000-tokens30B",
+   "commit": "4592263f91b72868b38724c4e963bb1fc2c3fb8d",
+   "fichier": "model-00001-of-00002.safetensors",
+   "sha256_fichier_lfs": "5d833b2c6be5acb5095890c17245bc60f8bc7207d559d7852a63ceff3fec781d",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "F32",
+   "plage": [
+    19936,
+    822103520
+   ],
+   "sha256_octets_lus": "7109d093d2e8b0dbfc184ac12c745833786ee0752eff3c5d0815515f7232580a",
+   "taille_entete": 19928,
+   "sha256_entete": "e2df14aef248bf2ccb38044de830e8131da6c6cea31e9b49b697cf9336a03304",
+   "representable_f16": false,
+   "octets_transferes": 822123448,
+   "date": "2026-11-29 19:30:16"
+  },
+  {
+   "modele": "olmo2-1b-early",
+   "depot": "allenai/OLMo-2-0425-1B-early-training",
+   "revision": "stage1-step22000-tokens47B",
+   "commit": "f1681e8aa3eaa9d7c0827db828113ea5b341e778",
+   "fichier": "model-00001-of-00002.safetensors",
+   "sha256_fichier_lfs": "8f5e910f6c1abf78f35d4a31e54c7adb1e5f206a259e1abd36dcd4367327480e",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "F32",
+   "plage": [
+    19936,
+    822103520
+   ],
+   "sha256_octets_lus": "6d14f1436a7943dbd483c10e75164509d16f57ffc90531957e57d0fe71da8d8d",
+   "taille_entete": 19928,
+   "sha256_entete": "e2df14aef248bf2ccb38044de830e8131da6c6cea31e9b49b697cf9336a03304",
+   "representable_f16": false,
+   "octets_transferes": 822123448,
+   "date": "2026-11-29 19:31:07"
+  },
+  {
+   "modele": "olmo2-1b-early",
+   "depot": "allenai/OLMo-2-0425-1B-early-training",
+   "revision": "stage1-step36000-tokens76B",
+   "commit": "ee51e33be3fbc16c42952725431ff4d3a1c71958",
+   "fichier": "model-00001-of-00002.safetensors",
+   "sha256_fichier_lfs": "1b71ffd27de433584ba8a63a6c670e9079efad940e7ce3f359d060b970d43af8",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "F32",
+   "plage": [
+    19936,
+    822103520
+   ],
+   "sha256_octets_lus": "45c6e29720fd029457cf6d44ec6dfa1b844c346663a0ab9da4e6ea389a207b17",
+   "taille_entete": 19928,
+   "sha256_entete": "e2df14aef248bf2ccb38044de830e8131da6c6cea31e9b49b697cf9336a03304",
+   "representable_f16": false,
+   "octets_transferes": 822123448,
+   "date": "2026-11-29 19:31:55"
+  }
+ ]
+}

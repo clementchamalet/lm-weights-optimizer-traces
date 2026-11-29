@@ -24,6 +24,7 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `preenregistrement-etape-4.md` | étape 4 : loi D·η² du front figée, prédictions par run, recettes H, W, V, issues, fixés avant les entraînements (produit par script, figé) |
 | `rapports/etape-4.md` | étape 4 : loi D·η² confirmée hors échantillon (H), le front suit tokens par pas × Σηₜ² sous palier puis chute (W), carte sous une autre forme de courbe (V) |
 | `preenregistrement-etape-5.md` | étape 5 : contraste de lot (L), plancher de Pythia, front d'OLMo 2 1B ; prédictions, domaine de fréquences, issues, fixés avant les entraînements et avant tout poids public (produit par script, figé) |
+| `rapports/etape-5.md` | étape 5 : lot (Σηₜ² seul rejetée, aucune grandeur retenue par la règle), plancher de Pythia (ρ à 0,3 % près, C3 tranchée), front d'OLMo 2 1B non testable (domaine trop étroit) |
 
 ## Refaire l'étape 3
 
@@ -55,9 +56,9 @@ uv run python verifications/revue_etape4.py            # revue de l'étape 4 (CP
 uv run python scripts/recherche_arxiv_g.py litterature/arxiv_2026-11-22_g.json   # recherche de nouveauté
 uv run python scripts/generer_plan_etape5.py           # configs/plan_etape5.yaml : recette L (lot de 8 × 256)
 RAYON_NUM_THREADS=4 uv run python scripts/frequences_olmo.py   # échantillon d'OLMo-mix-1124 (2,8 Go transférés), comptes seuls
-uv run python scripts/figer_etape5.py                  # prédictions, seuils, domaine : preenregistrement-etape-5.md (relit les fichiers figés)
+DATE_FIGE=2026-11-22 uv run python scripts/figer_etape5.py   # prédictions, seuils, domaine : preenregistrement-etape-5.md (relit les fichiers figés)
 caffeinate -i -s uv run python scripts/enchainer_etape5.py     # partie A : 6 runs (14 unités), contrôle de santé
-uv run python scripts/extraire_poids_publics.py        # parties B et C : tenseurs d'embedding par requêtes partielles, statistiques par ligne
+uv run python scripts/extraire_poids_publics.py        # parties B et C : tenseurs d'embedding par requêtes partielles, statistiques par ligne (poids_publics/, 12,4 Go transférés)
 uv run python scripts/analyser_etape5.py               # rapports/etape-5.md
 uv run python scripts/generer_carte.py                 # carte.md
 ```
@@ -122,6 +123,7 @@ calibrage/      mesures de débit et pilotes
 verifications/  passages enregistrés de la suite de tests
 frequences/     comptes unigrammes des trois ensembles
 litterature/    résultats bruts de la recherche arXiv
+poids_publics/  statistiques par ligne des embeddings de Pythia et d'OLMo 2 (normes, cosinus avec step0) et manifeste des fichiers lus
 ```
 
 Les poids finaux (`poids_final.pt`, 122 Mo par modèle) et le corpus restent hors de git.

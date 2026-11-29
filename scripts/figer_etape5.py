@@ -12,6 +12,7 @@ tokenizer et des comptes de tokens.
 from __future__ import annotations
 
 import json
+import os
 import math
 import re
 import time
@@ -76,7 +77,7 @@ def seuil_detection(rng: np.random.Generator) -> dict:
 
 
 def main() -> None:
-    V: dict = {"date": time.strftime("%Y-%m-%d")}
+    V: dict = {"date": os.environ.get("DATE_FIGE", time.strftime("%Y-%m-%d"))}   # DATE_FIGE=2026-11-22 pour relire les fichiers figés un autre jour (E53)
     LOI = json.loads((RACINE / "configs/front_etape4.json").read_text())
     loi = LOI["lois"]
     plan = yaml.safe_load((RACINE / "configs/plan_etape5.yaml").read_text())

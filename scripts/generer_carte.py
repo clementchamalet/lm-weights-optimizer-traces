@@ -3,7 +3,7 @@
 Usage : uv run python scripts/generer_carte.py
 Lit : rapports/etape-0-valeurs.json, rapports/etape-2-valeurs.json (dont la partie A et la revue de l'étape 2),
       rapports/etape-3-valeurs.json, rapports/etape-3-a-valeurs.json, verifications/revue-etape-3.json et
-      rapports/etape-4-valeurs.json s'ils existent.
+      rapports/etape-4-valeurs.json et rapports/etape-5-valeurs.json s'ils existent.
 Aucun chiffre n'est écrit à la main : tous viennent de ces fichiers.
 """
 import json
@@ -116,9 +116,19 @@ def main() -> None:
     if e4:
         L += e4["lignes_carte"]
 
-    L += ["", "Ce que la carte ne couvre pas : une seule taille de modèle et un seul jeu de données ; "
+    # étape 5 : lignes produites par scripts/analyser_etape5.py (une par partie, avec son erreur et sa portée)
+    e5 = lire("etape-5-valeurs.json")
+    if e5:
+        L += e5["lignes_carte"]
+
+    L += ["", "Ce que la carte ne couvre pas : "
+          + ("pour les entraînements contrôlés, " if e5 else "")
+          + "une seule taille de modèle et un seul jeu de données ; "
           + ("deux formes de courbe (cosinus, palier puis chute) ; " if e4 else "une seule forme de courbe de taux ; ")
-          + "ρ entre 0,25 et 4 ; la perte de comparaison est toujours étalonnée sur les mêmes données et la même architecture."]
+          + ("deux lots (16 × 256 et 8 × 256) ; " if e5 else "")
+          + "ρ entre 0,25 et 4 ; la perte de comparaison est toujours étalonnée sur les mêmes données et la même architecture."
+          + (" Modèles publics : le plancher sur une seule famille (Pythia, trois tailles) ; le front sur une seule trajectoire (OLMo 2 1B, "
+             "début d'entraînement), où il n'est pas testable." if e5 else "")]
     (RACINE / "carte.md").write_text("\n".join(L) + "\n")
     print("carte.md écrite :", len(L), "lignes")
 

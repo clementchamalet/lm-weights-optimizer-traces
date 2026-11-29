@@ -301,6 +301,82 @@ def partie_C(a, V, FIG, LOI):
     V["C"] = Cc
 
 
+def exploratoire_et_carte(V, FIG):
+    """Ajouté après les résultats (deviations.md, E53) : valeurs d'affichage, lectures exploratoires et lignes de carte.
+    Aucune règle, aucun seuil, aucune issue n'est calculé ici."""
+    A, B, Cc = V.get("A", {}), V.get("B", {}), V.get("C", {})
+    X = {}
+    if A.get("runs"):
+        # écart sans loi de L au front de E au même budget, moyenne par budget
+        X["L_moins_E_par_budget"] = {str(b): float(np.mean([v for r in A["runs"] if r["b"] == b for v in [A["contre_E_meme_budget"][r["nom"]]]]))
+                                     for b in sorted({r["b"] for r in A["runs"]})}
+        X["ecart_tokens_par_budget"] = {str(b): float(np.mean([r["ecart"]["tokens"][ST] for r in A["runs"] if r["b"] == b]))
+                                        for b in sorted({r["b"] for r in A["runs"]})}
+        X["depassement_seuil_tokens"] = A["hypotheses"]["tokens"][ST]["ic95"][1] - FIG["seuils"]["ecart_median_decade"]
+    if B.get("fait"):
+        X["B_rel_max_tous"] = max(abs(k["rel"]) for m in B["modeles"].values() for k in m["checkpoints"])
+        X["B_rel_fin"] = {n: m["checkpoints"][-1]["rel"] for n, m in B["modeles"].items()}
+        X["B_detectes"] = [min(k["n_detectes"] for m in B["modeles"].values() for k in m["checkpoints"]),
+                           max(k["n_detectes"] for m in B["modeles"].values() for k in m["checkpoints"])]
+        X["B_rel_poids_seuls_fin"] = [min(m["checkpoints"][-1]["rel_poids_seuls"] for m in B["modeles"].values()),
+                                      max(m["checkpoints"][-1]["rel_poids_seuls"] for m in B["modeles"].values())]
+        X["B_pentes"] = [min(m["pente"] for m in B["modeles"].values()), max(m["pente"] for m in B["modeles"].values())]
+        X["B_n_remplissage"] = len(FIG["B"]["remplissage"])
+        X["B_delta"] = FIG["B"]["delta_detection"]
+        X["B_n_checkpoints"] = sum(len(m["checkpoints"]) for m in B["modeles"].values())
+        X["B_rho_pub"] = [min(k["rho_pub"] for m in B["modeles"].values() for k in m["checkpoints"]),
+                          max(k["rho_pub"] for m in B["modeles"].values() for k in m["checkpoints"])]
+    if Cc.get("fait") and Cc.get("checkpoints"):
+        # niveau commun de s sur le domaine (médiane des médianes de classe) et rapport (e^{2s} − 1) / Σηₜ² :
+        # une marche aléatoire de pas a·ηₜ par coordonnée donne n² = n₀² + d·a²·Σηₜ², donc un rapport constant d·a² / n₀².
+        tt = C5.taux_olmo(max(k["pas"] for k in Cc["checkpoints"]))
+        cs = np.cumsum(tt ** 2)
+        pl = []
+        for k in Cc["checkpoints"]:
+            m = np.array(k["medianes"])
+            niv = float(np.median(m))
+            S2 = float(cs[k["pas"] - 1])
+            r = (math.exp(2 * niv) - 1) / S2
+            pl.append({"pas": k["pas"], "niveau": niv, "min": float(m.min()), "max": float(m.max()), "somme_carres": S2,
+                       "rapport": r, "pas_adam_sur_eta": math.sqrt(r * k["n0"] ** 2 / 2048)})
+        X["C_plateau"] = pl
+        apres = [p["rapport"] for p in pl if p["pas"] >= 2000]
+        X["C_plateau_resume"] = {"min": min(apres), "max": max(apres), "dispersion_rel": (max(apres) - min(apres)) / float(np.median(apres)),
+                                 "rapport_1000": pl[0]["rapport"], "facteur_somme": pl[-1]["somme_carres"] / next(p["somme_carres"] for p in pl if p["pas"] >= 2000), "a_min": min(p["pas_adam_sur_eta"] for p in pl if p["pas"] >= 2000),
+                                 "a_max": max(p["pas_adam_sur_eta"] for p in pl if p["pas"] >= 2000)}
+        X["C_jamais_vus"] = [Cc["checkpoints"][0]["n_jamais_vus"], Cc["checkpoints"][-1]["n_jamais_vus"]]
+        X["C_n_fronts_definis"] = sum(math.isfinite(k["front"][ST]) for k in Cc["checkpoints"])
+        X["C_n_remplissage"] = FIG["C"]["remplissage"][1] - FIG["C"]["remplissage"][0] + 1
+        X["C_domaine"] = FIG["C"]["domaine"]
+        X["C_chaine_cassee"] = bool(Cc["chaine"])
+        X["C_n_checkpoints"] = len(Cc["checkpoints"])
+        X["C_tokens_par_pas"] = C5.B_OLMO
+        X["C_tokens_echantillon"] = int(sum(v.sum() for v in np.load(RACINE / "frequences/olmo/comptes.npz").values()))
+        X["C_pas_dernier"] = Cc["checkpoints"][-1]["pas"]
+    V["X"] = X
+
+    def f2(x, spec=".2f"):
+        return format(x, spec).replace(".", ",").replace("-", "−")
+    lc = []
+    if A.get("runs"):
+        h = A["hypotheses"]
+        lc.append(f"| tokens par pas (lot) | front, lot divisé par deux à tokens égaux | L (8 × 256) | Σηₜ² seul : écart médian {f2(h['carres_seuls'][ST]['mediane'], '.3f')} décade, rejetée ; "
+                  f"tokens par pas × Σηₜ² : {f2(h['tokens'][ST]['mediane'], '.3f')} [{f2(h['tokens'][ST]['ic95'][0], '.3f')} ; {f2(h['tokens'][ST]['ic95'][1], '.3f')}], "
+                  f"au-dessus du seuil de 0,10 par la borne haute : {A['issue']} ; écart à 1× {f2(X['ecart_tokens_par_budget']['1'], '+.2f')}, à 4× {f2(X['ecart_tokens_par_budget']['4'], '+.2f')} ; "
+                  f"D̂ : {f2(A['estimateurs']['tokens']['mediane'])} (max {f2(A['estimateurs']['tokens']['max'])}). Réserve du lot gardée | 5 |")
+    if B.get("fait"):
+        lc.append(f"| ρ sur un modèle public | plancher des lignes jamais vues, version exacte (lignes alignées sur step0) | Pythia 70M, 160M, 410M ; λ et courbe publiés | "
+                  f"erreur relative au plus {f2(100 * X['B_rel_max_tous'], '.1f')} % sur {X['B_n_checkpoints']} checkpoints, ρ de {f2(X['B_rho_pub'][0])} à {f2(X['B_rho_pub'][1], '.1f')} : {B['issue']} ; "
+                  f"poids seuls : {f2(100 * X['B_rel_poids_seuls_fin'][0], '.0f')} à {f2(100 * X['B_rel_poids_seuls_fin'][1], '.0f')} % au dernier checkpoint (trop peu de lignes jamais vues), ne tient pas | 5 |")
+    if Cc.get("fait"):
+        pr = X.get("C_plateau_resume", {})
+        ck = Cc["checkpoints"]
+        lc.append(f"| D·⟨η²⟩ sur un modèle public | position du front | OLMo 2 1B, {len(ck)} checkpoints (pas {ck[0]['pas']} à {ck[-1]['pas']}) | non testable : {Cc['issue']} (aucun front x_f(0,25) dans le domaine fiable, "
+                  f"log₁₀ f de {f2(FIG['C']['domaine']['log10f_min'], '.2f')} à {f2(FIG['C']['domaine']['log10f_max'], '.2f')}) ; "
+                  f"exploratoire : s quasi plat sur le domaine, (e^{{2s}} − 1) / Σηₜ² constant à {f2(100 * pr.get('dispersion_rel', math.nan), '.0f')} % près du pas 2000 au pas {ck[-1]['pas']} | 5 |")
+    V["lignes_carte"] = lc
+
+
 def tableaux_et_figures(V, FIG, LOI, sorties):
     import matplotlib
     matplotlib.use("Agg")
@@ -371,8 +447,16 @@ def tableaux_et_figures(V, FIG, LOI, sorties):
             Lq = np.linspace(min(k["logQ"] for k in Cc["checkpoints"]) - 0.2, max(k["logQ"] for k in Cc["checkpoints"]) + 0.2, 200)
             ax[1].plot(Lq, [C4.predire(LOI["lois"][ST], q + Cc["c"]) for q in Lq], color="0.5", label="loi figée, décalée de c")
         ax[1].axhspan(FIG["C"]["domaine"]["centre_min"], FIG["C"]["domaine"]["centre_max"], color="0.9")
+        if not any(math.isfinite(k["front"][ST]) for k in Cc["checkpoints"]):
+            ax[1].set_xlim(min(k["logQ"] for k in Cc["checkpoints"]) - 0.2, max(k["logQ"] for k in Cc["checkpoints"]) + 0.2)
+            ax[1].text(0.5, 0.5, "aucun front x_f(0,25) défini\ndans le domaine fiable (gris)", transform=ax[1].transAxes, ha="center", va="center")
         ax[1].set_xlabel("log₁₀ Q(t)"); ax[1].set_ylabel("x_f(0,25)"); ax[1].legend(fontsize=8); fig.tight_layout()
         fig.savefig(sorties / "figures/etape-5-olmo.png", dpi=130); plt.close(fig)
+    if V.get("X", {}).get("C_plateau"):
+        L = ["| Pas | niveau de s (médiane des classes) | min / max sur les classes | Σηₜ² | (e^{2s} − 1) / Σηₜ² | pas d'Adam implicite / η |", "|---|---|---|---|---|---|"]
+        for p in V["X"]["C_plateau"]:
+            L.append(f"| {p['pas']} | {fmt(p['niveau'], '.3f')} | {fmt(p['min'], '.3f')} / {fmt(p['max'], '.3f')} | {fmt(p['somme_carres'], '.3e')} | {fmt(p['rapport'], '.0f')} | {fmt(p['pas_adam_sur_eta'], '.3f')} |")
+        T["C_exploratoire"] = "\n".join(L)
     return T
 
 
@@ -391,6 +475,7 @@ def main() -> None:
     partie_A(a, V, FIG, LOI, a.n_boot)
     partie_B(a, V, FIG)
     partie_C(a, V, FIG, LOI)
+    exploratoire_et_carte(V, FIG)
     T = tableaux_et_figures(V, FIG, LOI, sorties)
     V["tableaux"] = T
     (sorties / "etape-5-valeurs.json").write_text(json.dumps(V, indent=1, ensure_ascii=False, default=float))
@@ -406,7 +491,9 @@ def main() -> None:
                 v = v[int(p)] if isinstance(v, list) else (v[p] if p in v else v[int(p)])
             if isinstance(v, bool):
                 return "oui" if v else "non"
-            return fmt(v, ff.strip() or ".3g") if isinstance(v, (int, float)) else str(v)
+            if v is None:
+                return "—"
+            return fmt(v, ff.strip() or ".3g").replace("inf", "∞") if isinstance(v, (int, float)) else str(v)
         (sorties / "etape-5.md").write_text(re.sub(r"\{\{(.+?)\}\}", remplacer, gab.read_text()))
     print(json.dumps({"A": V["A"].get("issue"), "B": V["B"].get("issue"), "C": V["C"].get("issue"),
                       "chaine_A": V["A"].get("chaine_cassee"), "chaine_B": V["B"].get("chaine"), "chaine_C": V["C"].get("chaine")}, ensure_ascii=False, indent=1))
