@@ -109,7 +109,7 @@ AFFIRMATIONS = [
     ("§7", "Détection sur les poids (|s| < 0,15) : 5,4 et 20,3 lignes par ligne jamais vue ; erreurs 2,53 / 5,12 / 3,05 ; limite en partie de principe (revue, exploratoire) ; saturation vers 2,5·10⁸ tokens.", "rapports/etape-3.md §2.3, §4 ; revue-etape-3.md R2, R4",
      ["VTolDetect", "VDetE", "VDetF", "VCountWE", "VCountWF", "VCountWG", "VDsat"]),
     ("§7", "Liés (G) : pas de plancher (≥ 2 676 %), pas de front ; AUC de −|s| ≤ 0,003 ; Magikarp 0,9999 ; SIGNAL RÉSIDUEL.", "rapports/etape-3.md §1, §5, §6", ["VGFloorDev", "VGAucNorm", "VGAucMagikarp"]),
-    ("§7", "Aucune statistique repliée de norme ou de spectre ne bat une perte de la même famille de recettes ; l'estimateur de l'étape 1 qui la battait lisait une jauge. P3 comptage : poids ≈ 1,0 % ; contrôle constant −0,030 contre −0,035 (exploratoire). Le front ne bat la perte que hors de son étalonnage, comme le comptage par fenêtres sur V (0,19 contre 0,58) ; perte non comparable non testée.", "rapports/etape-1.md §1, §6 ; etape-2.md §5 ; etape-3.md §7 ; etape-4.md §6, §7 ; deviations.md E36 ; thèse §5 (P3)", ["VPCountWeight", "VPCountConst", "VPCountReal", "VCountWV", "VLossV"]),
+    ("§7", "Aucune statistique repliée de norme ou de spectre ne bat une perte de la même famille de recettes ; l'estimateur de l'étape 1 qui la battait lisait une jauge. P3 comptage : poids ≈ 1,0 % ; contrôle constant −0,030 contre −0,035 (exploratoire). Le front ne bat la perte que hors de son étalonnage, tandis que la perte figée battait le replié sur A, B, C ; sur V, le comptage par fenêtres fait mieux que cette perte (0,19 contre 0,58 ; médianes, comparaison non préenregistrée) ; perte non comparable non testée.", "rapports/etape-1.md §1, §6 ; etape-2.md §5 ; etape-3.md §7 ; etape-4.md §6, §7 ; deviations.md E36 ; thèse §5 (P3)", ["VPCountWeight", "VPCountConst", "VPCountReal", "VCountWV", "VLossV"]),
     # --- §8 travaux liés
     ("§8", "Liu et al. : 291 dépôts, 67 des 190 non liés, aucun des 101 liés ; OLMoE-1B-7B, −26,3 contre Σηₜλ ≈ 26–27 ; pas d'inversion.", "litterature.md D, E4, I",
      ["VLiuRepos", "VLiuUntied", "VLiuUntiedTotal", "VLiuTied", "VLiuLog", "VLiuSumLo", "VLiuSumHi"]),
@@ -127,7 +127,7 @@ AFFIRMATIONS = [
     ("Annexe A", "Critères de chaîne et de santé ; aucune chaîne cassée, aucune recette malsaine.", "rapports/etape-0.md §3 à etape-5.md §2 (tableaux des critères)", []),
     ("Annexe A", "Issues préenregistrées et libellés d'origine.", "rapports/etape-{0..5}.md §1", []),
     ("Annexe A", "Recettes : grille, A, B, C, E, F, G, H, W, V, L.", "configs/*.yaml ; configs/plan_etape*.yaml ; rapports §2–3",
-     ["VBatch", "VCtx", "VRhoLow", "VRhoMid", "VRhoHigh", "VRhoA", "VEtaF", "VEtaH", "VPlateau", "VBatchL", "VCtrlLam", "VCtrlRho"]),
+     ["VBatch", "VCtx", "VRhoLow", "VRhoMid", "VRhoHigh", "VRhoA", "VEtaF", "VEtaH", "VPlateau", "VBatchL", "VCtrlLam", "VCtrlRho", "VLamZero", "VRhoTwoX", "VRhoEightX"]),
     ("Annexe A", "Registre des écarts : 53 entrées.", "deviations.md", ["VNDeviations"]),
 ]
 

@@ -42,16 +42,32 @@ def interroger(ids: list[str]) -> dict[str, dict]:
 
 
 def norm(t: str) -> str:
+    t = re.sub(r"\\[\'\"`^~=.]", "", t)
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
     t = re.sub(r"\\[a-zA-Z]+|[{}$\\]", "", t)
     return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+
+
+def champs_bib(corps: str) -> list[tuple[str, str]]:
+    """Champs `nom = {valeur}` d'une entrée, accolades imbriquées à toute profondeur."""
+    out, i = [], 0
+    for m in re.finditer(r"(\w+)\s*=\s*\{", corps):
+        if m.start() < i:
+            continue
+        j, prof = m.end(), 1
+        while prof and j < len(corps):
+            prof += {"{": 1, "}": -1}.get(corps[j], 0)
+            j += 1
+        out.append((m.group(1), corps[m.end():j - 1]))
+        i = j
+    return out
 
 
 def entrees_bib() -> list[dict]:
     txt = BIB.read_text()
     out = []
     for m in re.finditer(r"@(\w+)\{([^,]+),(.*?)\n\}", txt, re.S):
-        champs = dict((k.lower(), " ".join(v.split())) for k, v in re.findall(r"(\w+)\s*=\s*\{((?:[^{}]|\{[^{}]*\})*)\}", m.group(3)))
+        champs = dict((k.lower(), " ".join(v.split())) for k, v in champs_bib(m.group(3)))
         out.append({"cle": m.group(2).strip(), "type": m.group(1), **champs})
     return out
 

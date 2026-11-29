@@ -136,6 +136,8 @@ def main() -> None:
     val("VEmbParamsM", E0, "parametres_vocabulaire", nombre, 1, transfo=lambda x: x / 1e6)
     val("VParamsGM", E3, "parametres.G", nombre, 1, transfo=lambda x: x / 1e6)
     val("VCtrlLam", E0, "controle.lam", nombre, 2)
+    val("VRhoTwoX", E0, "rho_2", nombre, 1)
+    val("VRhoEightX", E0, "rho_8", nombre, 0)
     val("VCtrlRho", E0, "controle.rho", nombre, 2)
     val("VVocab", C0, "modele.vocab", entier)
     val("VDim", C0, "modele.d", entier)

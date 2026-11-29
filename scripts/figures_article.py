@@ -97,7 +97,7 @@ def figure_jauge() -> None:
     axs[0].text(x0 + 0.35, y0 - 0.5 * math.log(2), r"$\gamma\times2$, $W_{Q,K,V}\div2$:" + "\nsame function", fontsize=6.5, va="center", color=ENCRE)
     axs[0].legend(loc="upper left", handletextpad=0.3)
     fig.tight_layout(w_pad=2.0)
-    fig.savefig(SORTIE / "jauge.pdf")
+    fig.savefig(SORTIE / "jauge.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
@@ -143,7 +143,7 @@ def figure_pythia() -> None:
     ax.legend(loc="lower left", handlelength=2.4, fontsize=6.3)
     titre(ax, "b", "the floor reads the schedule actually applied")
     fig.tight_layout(w_pad=2.0)
-    fig.savefig(SORTIE / "pythia.pdf")
+    fig.savefig(SORTIE / "pythia.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
@@ -190,10 +190,10 @@ def figure_front() -> None:
         pts.append(("Lsq", r["lq"]["carres_seuls"], r["x_f"]))
     spec = {"EF": (BLEU, "o", True, "E, F (cosine; calibration)"),
             "H": (BLEU, "D", True, r"H (cosine, $2\eta$; out of sample)"),
-            "W": (ORANGE, "s", True, r"W (plateau then drop), $Q=B\sum_t\eta_t^2$"),
+            "W": (ORANGE, "s", True, r"W (plateau then drop), $Q=B\,\Sigma_t\eta_t^2$"),
             "Wpic": (ORANGE, "s", False, r"W with $Q=\eta_{\mathrm{peak}}^2 D$"),
-            "L": (AQUA, "^", True, r"L (half batch), $Q=B\sum_t\eta_t^2$ (best fit, not retained)"),
-            "Lsq": (AQUA, "^", False, r"L with $Q=\sum_t\eta_t^2$ alone")}
+            "L": (AQUA, "^", True, r"L (half batch), $Q=B\,\Sigma_t\eta_t^2$ (best fit, not retained)"),
+            "Lsq": (AQUA, "^", False, r"L with $Q=\Sigma_t\eta_t^2$ alone")}
     for k, (c, m, plein, nom) in spec.items():
         x = [p[1] for p in pts if p[0] == k]
         y = [p[2] for p in pts if p[0] == k]
@@ -203,10 +203,10 @@ def figure_front() -> None:
             ax.scatter(x, y, s=15, marker=m, facecolor="none", edgecolor=c, lw=0.8, zorder=3, label=nom)
     ax.set_xlabel(r"$\log_{10} Q$, $Q$ in units of $D\,\eta_{\mathrm{peak}}^2$ on the cosine")
     ax.set_ylabel(r"front $x_f(s^\ast)$, $\log_{10} f$")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.30), ncol=2, fontsize=6.1, handletextpad=0.2, columnspacing=0.8)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.42, -0.27), ncol=2, fontsize=7, handletextpad=0.2, columnspacing=0.6, labelspacing=0.35)
     titre(ax, "b", r"front position against $Q$")
     fig.tight_layout(w_pad=1.6)
-    fig.savefig(SORTIE / "front.pdf")
+    fig.savefig(SORTIE / "front.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
@@ -242,7 +242,7 @@ def figure_olmo() -> None:
     ax.legend(loc="lower left", fontsize=6.3)
     titre(ax, "b", "exploratory: random-walk scaling of the level")
     fig.tight_layout(w_pad=2.0)
-    fig.savefig(SORTIE / "olmo.pdf")
+    fig.savefig(SORTIE / "olmo.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
