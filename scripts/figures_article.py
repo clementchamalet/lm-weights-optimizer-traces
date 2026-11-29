@@ -94,7 +94,7 @@ def figure_jauge() -> None:
     x0, y0 = math.log2(4), float(np.mean([math.log(json.loads((RUNS / f"b04_g{g}" / "stats.json").read_text())["q.frobenius"]) for g in range(3)]))
     axs[0].annotate("", xy=(x0 + 0.25, y0 - math.log(2)), xytext=(x0 + 0.25, y0),
                     arrowprops=dict(arrowstyle="->", color=ENCRE, lw=0.9))
-    axs[0].text(x0 + 0.35, y0 - 0.5 * math.log(2), r"$\gamma\times2$, $W_Q\div2$:" + "\nsame function", fontsize=6.5, va="center", color=ENCRE)
+    axs[0].text(x0 + 0.35, y0 - 0.5 * math.log(2), r"$\gamma\times2$, $W_{Q,K,V}\div2$:" + "\nsame function", fontsize=6.5, va="center", color=ENCRE)
     axs[0].legend(loc="upper left", handletextpad=0.3)
     fig.tight_layout(w_pad=2.0)
     fig.savefig(SORTIE / "jauge.pdf")
@@ -123,12 +123,12 @@ def figure_pythia() -> None:
         ax.scatter(rp[ok], ws[ok], s=16, marker=mk[m], facecolor="none", edgecolor=coul[m], lw=0.8, zorder=3)
     ax.scatter([], [], s=16, marker="o", facecolor="none", edgecolor=ENCRE2, lw=0.8, label="weights-only floor (positive values)")
     ax.set_xscale("log"), ax.set_yscale("log"), ax.set_xlim(lim), ax.set_ylim(lim)
-    ax.set_xlabel(r"$\rho = \lambda\sum_t\eta_t$ from the published recipe")
+    ax.set_xlabel(r"$\rho = \lambda\sum_t\eta_t$ (published configuration, coded schedule)")
     ax.set_ylabel(r"$\hat\rho$ read on the input embedding")
     ax.legend(loc="upper left", handletextpad=0.3, fontsize=6.3)
     titre(ax, "a", "never-seen rows decay as $e^{-\\rho}$")
     ax = axs[1]
-    formes = (("rel_c", "schedule as coded in gpt-neox (epoch)", BLEU, "-"),
+    formes = (("rel_c", "schedule as coded in gpt-neox at training time", BLEU, "-"),
               ("rel_a", r"usual cosine to $0.1\eta$, progress $t/T$", ORANGE, "--"),
               ("rel_b", r"usual cosine, progress $t/(T-T_{\mathrm{warmup}})$", AQUA, ":"))
     for cle, nom, c, ls in formes:
@@ -192,7 +192,7 @@ def figure_front() -> None:
             "H": (BLEU, "D", True, r"H (cosine, $2\eta$; out of sample)"),
             "W": (ORANGE, "s", True, r"W (plateau then drop), $Q=B\sum_t\eta_t^2$"),
             "Wpic": (ORANGE, "s", False, r"W with $Q=\eta_{\mathrm{peak}}^2 D$"),
-            "L": (AQUA, "^", True, r"L (half batch), $Q=B\sum_t\eta_t^2$"),
+            "L": (AQUA, "^", True, r"L (half batch), $Q=B\sum_t\eta_t^2$ (best fit, not retained)"),
             "Lsq": (AQUA, "^", False, r"L with $Q=\sum_t\eta_t^2$ alone")}
     for k, (c, m, plein, nom) in spec.items():
         x = [p[1] for p in pts if p[0] == k]
@@ -222,7 +222,7 @@ def figure_olmo() -> None:
         ax.plot(c["centres"], c["medianes"], color=col, lw=1.2)
         if c["pas"] >= 4000:
             ax.text(c["centres"][-1] + 0.06, c["medianes"][-1], f"{c['pas'] // 1000}k", fontsize=5.8, va="center", color=ENCRE2)
-    ax.text(ck[0]["centres"][-1] + 0.06, 0.02, f"{ck[0]['pas'] // 1000}k–{ck[2]['pas'] // 1000}k", fontsize=5.8, va="center", color=ENCRE2)
+    ax.text(ck[0]["centres"][-1] + 0.06, 0.02, f"{ck[0]['pas'] // 1000}k-{ck[2]['pas'] // 1000}k", fontsize=5.8, va="center", color=ENCRE2)
     ax.axhline(st, color=ENCRE2, lw=0.7, ls=":")
     ax.text(-6.95, st - 0.08, r"$s^\ast$", color=ENCRE2, fontsize=7)
     ax.set_xlim(-7.1, -2.3)

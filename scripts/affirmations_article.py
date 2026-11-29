@@ -93,7 +93,7 @@ AFFIRMATIONS = [
     ("§5", "P3 : le front bat la perte figée de l'étape 2 (étalonnée sur la grille) de −0,10 [−0,16 ; −0,04] (H) et −0,37 [−0,43 ; −0,31] (W) ; poids du front 96,5 % ; « complète » = « remplace ».", "rapports/etape-4.md §6 ; revue-etape-4.md R5 ; deviations.md E48",
      ["VPHGap", "VPHGapLo", "VPHGapHi", "VPWGap", "VPWGapLo", "VPWGapHi", "VFrontWeight"]),
     ("§5", "Bilan : D à 0,04–0,11 doublement à courbe et lot connus, sans weight decay sur les embeddings.", "rapports/etape-4.md §5 ; etape-5.md §3", ["VWInvCarres", "VHInv"]),
-    ("Figure 3", "Courbes d'état de E et F (graine 6) ; F à 4× recouvre E à 1× ; fronts contre Q avec la loi figée.", "runs/*/lignes_replie.npz ; rapports/etape-3-valeurs.json, etape-4-valeurs.json ; revue-etape-5.json ; configs/front_etape4.json", []),
+    ("Figure 3", "Courbes d'état de E et F (graine 6) ; F à 4× franchit s* où E à 1× le franchit, plateaux différents : seule la position du front coïncide ; fronts contre Q avec la loi figée.", "verifications/revue-etape-3.md R1 ; runs/*/lignes_replie.npz ; rapports/etape-3-valeurs.json, etape-4-valeurs.json ; revue-etape-5.json ; configs/front_etape4.json", []),
     # --- §6 OLMo 2
     ("§6", "OLMo 2 sans weight decay sur les embeddings ; checkpoints régénérés tous les 1 000 pas en début d'entraînement.", "litterature.md L10, L18 ; carte du modèle relue le 2026-11-29", []),
     ("§6", "74 lignes de remplissage identiques au bit près à step0 ; jamais vues 536 → 165 entre les pas 1 000 et 36 000.", "rapports/etape-5.md §5", ["VOlmoPad", "VOlmoNeverFirst", "VOlmoNeverLast", "VOlmoFirst", "VOlmoLast"]),

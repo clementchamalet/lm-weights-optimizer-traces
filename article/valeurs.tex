@@ -5,6 +5,12 @@
 \newcommand{\VParamsM}{30.5}
 % rapports/etape-0-valeurs.json : parametres_vocabulaire (transformé)
 \newcommand{\VEmbParamsM}{25.7}
+% rapports/etape-3-valeurs.json : parametres.G (transformé)
+\newcommand{\VParamsGM}{17.7}
+% rapports/etape-0-valeurs.json : controle.lam
+\newcommand{\VCtrlLam}{0.01}
+% rapports/etape-0-valeurs.json : controle.rho
+\newcommand{\VCtrlRho}{0.16}
 % configs/etape0.yaml : modele.vocab
 \newcommand{\VVocab}{50{,}257}
 % configs/etape0.yaml : modele.d
@@ -70,7 +76,7 @@
 % duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5)
 \newcommand{\VHoursTotal}{115}
 % deviations.md : plus grand numéro d'écart (**En.**)
-\newcommand{\VNDeviations}{53}
+\newcommand{\VNDeviations}{54}
 % rapports/etape-5-valeurs.json : seuils.survie_mediane
 \newcommand{\VSurvMed}{0.5}
 % rapports/etape-5-valeurs.json : seuils.survie_max
@@ -117,6 +123,10 @@
 \newcommand{\VAttFoldLoss}{\ensuremath{9.5\times10^{-7}}}
 % rapports/etape-2-a-valeurs.json : attaque.estimateurs.replie.multi.repli.max_abs
 \newcommand{\VAttFoldedMax}{\ensuremath{1.4\times10^{-9}}}
+% rapports/etape-2-a-valeurs.json : attaque.n_eval
+\newcommand{\VNEvalAtt}{512}
+% rapports/etape-2-a-valeurs.json : max de attaque.estimateurs.(replie|invariant).*.(repli|gains_x2|gains_x0.5).max_abs, inversion de la perte exclue
+\newcommand{\VAttFoldedAllMax}{\ensuremath{4.7\times10^{-9}}}
 % rapports/etape-2-a-valeurs.json : jeux.replie.est.multi.par_rotation.r4
 \newcommand{\VFoldReplayRfour}{1.03}
 % rapports/etape-2-valeurs.json : n_runs
@@ -163,6 +173,8 @@
 \newcommand{\VRhoWsMax}{15.5}
 % rapports/etape-3-a-valeurs.json : max de rho.par_recette.*.rel_max_exact
 \newcommand{\VRhoExactMaxRel}{1.5}
+% rapports/etape-3-a-valeurs.json : somme de rho.par_recette.*.n_rho_ge_1
+\newcommand{\VNModelsRhoGeOne}{68}
 % rapports/etape-3-a-valeurs.json : rho.par_recette.A.rel_max_rho_ge_1
 \newcommand{\VRhoWsA}{0.9}
 % rapports/etape-4-valeurs.json : V.rho.mediane
@@ -245,6 +257,12 @@
 \newcommand{\VWCarres}{0.013}
 % rapports/etape-4-valeurs.json : estimateurs.front_carres.W.mediane
 \newcommand{\VWInvCarres}{0.04}
+% rapports/etape-4-valeurs.json : estimateurs.front_carres.W.max
+\newcommand{\VWInvCarresMax}{0.21}
+% rapports/etape-4-valeurs.json : V.comptage.[fenetres:ref].V.mediane
+\newcommand{\VCountWV}{0.19}
+% rapports/etape-4-valeurs.json : estimateurs.perte.V.mediane
+\newcommand{\VLossV}{0.58}
 % rapports/etape-4-valeurs.json : estimateurs.front_pic.W.mediane
 \newcommand{\VWInvPic}{1.15}
 % verifications/revue-etape-4.json : W.facteur_effectif.0
@@ -277,6 +295,10 @@
 \newcommand{\VNRunsFive}{6}
 % rapports/etape-5-valeurs.json : A.hypotheses.carres_seuls.[0.25].mediane
 \newcommand{\VLSq}{0.32}
+% rapports/etape-5-valeurs.json : A.hypotheses.carres_seuls.[0.25].ic95.0
+\newcommand{\VLSqLo}{0.31}
+% rapports/etape-5-valeurs.json : A.hypotheses.carres_seuls.[0.25].ic95.1
+\newcommand{\VLSqHi}{0.36}
 % rapports/etape-5-valeurs.json : A.hypotheses.tokens.[0.25].mediane
 \newcommand{\VLTok}{0.034}
 % rapports/etape-5-valeurs.json : A.hypotheses.tokens.[0.25].ic95.0
@@ -357,6 +379,10 @@
 \newcommand{\VCountWinMin}{0.10}
 % rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : max sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane
 \newcommand{\VCountWinMax}{0.14}
+% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : min sur grille, A–G de comptage.[jetons:ref:oracle].*.mediane
+\newcommand{\VCountTokMin}{0.22}
+% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : max sur grille, A–G de comptage.[jetons:ref:oracle].*.mediane
+\newcommand{\VCountTokMax}{0.28}
 % rapports/etape-3-valeurs.json : comptage.[fenetres:ref].E.mediane
 \newcommand{\VCountWE}{2.53}
 % rapports/etape-3-valeurs.json : comptage.[fenetres:ref].F.mediane
@@ -383,6 +409,14 @@
 \newcommand{\VPCountWeight}{1.0}
 % constante : preenregistrements des étapes 1 à 5 : intervalles à 95 % par rééchantillonnage des groupes de graine
 \newcommand{\VCI}{95}
+% constante : preenregistrement-etape-3.md, section 7 : classe f·D·η² si IC(â) ⊂ [1,5 ; 2,5]
+\newcommand{\VClassALo}{1.5}
+% constante : preenregistrement-etape-3.md, section 7 : classe f·D·η² si IC(â) ⊂ [1,5 ; 2,5]
+\newcommand{\VClassAHi}{2.5}
+% constante : preenregistrement-etape-3.md, section 7 : IC(b̂) ⊂ [0,5 ; 1,5]
+\newcommand{\VClassBLo}{0.5}
+% constante : preenregistrement-etape-3.md, section 7 : IC(b̂) ⊂ [0,5 ; 1,5]
+\newcommand{\VClassBHi}{1.5}
 % constante : preenregistrement-etape-3.md, section 4 (A.1) : « ρ se lit » si l'erreur relative maximale est ≤ 5 % à ρ ≥ 1
 \newcommand{\VCritRho}{5}
 % constante : preenregistrement-etape-3.md, section 3 : détection |s| < 0,15 (src/odometre/stats.py, au_plancher)

@@ -6,7 +6,7 @@ Usage : uv run python scripts/verifier_article.py
 2. Chaque macro utilisée apparaît dans article/affirmations.md (sinon erreur) : toute valeur de l'article a sa source.
 3. Chiffres hors macros : le texte (préambule, commentaires, renvois, citations, chemins et code exclus) est parcouru,
    et chaque chiffre restant est listé avec son contexte, sauf ceux des formes autorisées ci-dessous, qui ne sont pas
-   des valeurs : numéros d'étapes, d'hypothèses (P1–P4) et d'écarts (E1–E53), noms de modèles (Pythia 70M,
+   des valeurs : numéros d'étapes, d'hypothèses (P1–P4) et d'écarts (E1–E54), noms de modèles (Pythia 70M,
    OLMo 2 1B…), libellés de budget (1×…16×), exposants et indices mathématiques, dates de recherche, graine d'un panneau
    de figure. La liste restante doit être vide ; sinon le script sort en erreur.
 """

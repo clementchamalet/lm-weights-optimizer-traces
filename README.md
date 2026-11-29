@@ -25,6 +25,8 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `rapports/etape-4.md` | étape 4 : loi D·η² confirmée hors échantillon (H), le front suit tokens par pas × Σηₜ² sous palier puis chute (W), carte sous une autre forme de courbe (V) |
 | `preenregistrement-etape-5.md` | étape 5 : contraste de lot (L), plancher de Pythia, front d'OLMo 2 1B ; prédictions, domaine de fréquences, issues, fixés avant les entraînements et avant tout poids public (produit par script, figé) |
 | `rapports/etape-5.md` | étape 5 : lot (Σηₜ² seul rejetée, aucune grandeur retenue par la règle), plancher de Pythia (ρ à 0,3 % près, C3 tranchée), front d'OLMo 2 1B non testable (domaine trop étroit) |
+| `verifications/revue-etape-5.md` | revérification de l'étape 5 : reproduction et cinq constats (exploratoire) |
+| `article/` | l'article (anglais) : `main.pdf`, sources LaTeX, valeurs et figures générées, `affirmations.md` (source de chaque affirmation), `relecture.md` (relecture) ; voir `article/README.md` |
 
 ## Refaire l'étape 3
 
@@ -64,6 +66,19 @@ uv run python scripts/generer_carte.py                 # carte.md
 ```
 
 Les corrections des rapports des étapes 3 et 4 (E47, E48) se régénèrent avec `--racine` pointant vers un dossier `runs/` qui contient les poids finaux.
+
+## Rédiger l'article
+
+```bash
+uv run python verifications/revue_etape5.py            # revue de l'étape 5 (CPU, 1 s)
+uv run python scripts/recherche_arxiv_h.py litterature/arxiv_2026-11-29_h.json   # recherche de nouveauté de la rédaction
+uv run python scripts/valeurs_article.py               # article/valeurs.tex : une macro par nombre
+uv run python scripts/figures_article.py               # article/figures/*.pdf
+uv run python scripts/affirmations_article.py          # article/affirmations.md
+uv run python scripts/verifier_references.py          # identifiants arXiv contre titres et premiers auteurs
+uv run python scripts/verifier_article.py              # macros définies et utilisées, aucun chiffre écrit à la main
+cd article && latexmk -C && latexmk -pdf main.tex      # article/main.pdf
+```
 
 ## Installation
 

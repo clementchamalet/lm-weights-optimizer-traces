@@ -104,6 +104,10 @@ C0, CW, CL = "configs/etape0.yaml", "configs/etape4_palier_sans_wd_emb.yaml", "c
 # Constantes fixées dans un préenregistrement ou lues dans un texte primaire, absentes des fichiers de valeurs.
 CONSTANTES = [
     ("VCI", 95, entier, "preenregistrements des étapes 1 à 5 : intervalles à 95 % par rééchantillonnage des groupes de graine"),
+    ("VClassALo", 1.5, lambda x: nombre(x, 1), "preenregistrement-etape-3.md, section 7 : classe f·D·η² si IC(â) ⊂ [1,5 ; 2,5]"),
+    ("VClassAHi", 2.5, lambda x: nombre(x, 1), "preenregistrement-etape-3.md, section 7 : classe f·D·η² si IC(â) ⊂ [1,5 ; 2,5]"),
+    ("VClassBLo", 0.5, lambda x: nombre(x, 1), "preenregistrement-etape-3.md, section 7 : IC(b̂) ⊂ [0,5 ; 1,5]"),
+    ("VClassBHi", 1.5, lambda x: nombre(x, 1), "preenregistrement-etape-3.md, section 7 : IC(b̂) ⊂ [0,5 ; 1,5]"),
     ("VCritRho", 5, entier, "preenregistrement-etape-3.md, section 4 (A.1) : « ρ se lit » si l'erreur relative maximale est ≤ 5 % à ρ ≥ 1"),
     ("VTolDetect", 0.15, nombre, "preenregistrement-etape-3.md, section 3 : détection |s| < 0,15 (src/odometre/stats.py, au_plancher)"),
     ("VClassWidth", 0.25, nombre, "preenregistrement-etape-3.md, section 3 : classes de 0,25 décade de log₁₀ f_ref"),
@@ -130,6 +134,9 @@ def main() -> None:
     # --- modèle, recette, budgets ----------------------------------------------------------------------------------
     val("VParamsM", E0, "parametres_M", nombre, 1)
     val("VEmbParamsM", E0, "parametres_vocabulaire", nombre, 1, transfo=lambda x: x / 1e6)
+    val("VParamsGM", E3, "parametres.G", nombre, 1, transfo=lambda x: x / 1e6)
+    val("VCtrlLam", E0, "controle.lam", nombre, 2)
+    val("VCtrlRho", E0, "controle.rho", nombre, 2)
     val("VVocab", C0, "modele.vocab", entier)
     val("VDim", C0, "modele.d", entier)
     val("VLayers", C0, "modele.couches", entier)
@@ -199,6 +206,10 @@ def main() -> None:
     val("VAttFoldMed", E2A, "attaque.estimateurs.brut.multi.repli.mediane_abs", nombre, 2)
     val("VAttFoldLoss", E2A, "attaque.perte.repli.ecart_fenetre_max", sci, 1)
     val("VAttFoldedMax", E2A, "attaque.estimateurs.replie.multi.repli.max_abs", sci, 1)
+    val("VNEvalAtt", E2A, "attaque.n_eval", entier)
+    est = get(E2A, "attaque.estimateurs")
+    m = max(v[k]["max_abs"] for jeu in ("replie", "invariant") for e, v in est[jeu].items() if e != "perte" for k in ("repli", "gains_x2", "gains_x0.5"))
+    put("VAttFoldedAllMax", sci(m, 1), f"{E2A} : max de attaque.estimateurs.(replie|invariant).*.(repli|gains_x2|gains_x0.5).max_abs, inversion de la perte exclue")
     val("VFoldReplayRfour", E2A, "jeux.replie.est.multi.par_rotation.r4", nombre, 2)
     val("VNRunsTwo", E2, "n_runs", entier)
     for R in "ABC":
@@ -220,6 +231,7 @@ def main() -> None:
     pr = get(E3A, "rho.par_recette")
     put("VRhoWsMax", pct(max(pr[R]["rel_max_rho_ge_1"] for R in pr), 1), f"{E3A} : max de rho.par_recette.*.rel_max_rho_ge_1")
     put("VRhoExactMaxRel", pct(max(pr[R]["rel_max_exact"] for R in pr), 1), f"{E3A} : max de rho.par_recette.*.rel_max_exact")
+    put("VNModelsRhoGeOne", entier(sum(pr[R]["n_rho_ge_1"] for R in pr)), f"{E3A} : somme de rho.par_recette.*.n_rho_ge_1")
     val("VRhoWsA", E3A, "rho.par_recette.A.rel_max_rho_ge_1", pct, 1)
     val("VRhoVMed", E4, "V.rho.mediane", pct, 1)
     val("VRhoVMax", E4, "V.rho.max", pct, 1)
@@ -272,6 +284,9 @@ def main() -> None:
     val("VWSomme", E4, "W.par_hyp.somme.mediane", nombre, 2)
     val("VWCarres", E4, "W.par_hyp.carres.mediane", nombre, 3)
     val("VWInvCarres", E4, "estimateurs.front_carres.W.mediane", nombre, 2)
+    val("VWInvCarresMax", E4, "estimateurs.front_carres.W.max", nombre, 2)
+    val("VCountWV", E4, "V.comptage.[fenetres:ref].V.mediane", nombre, 2)
+    val("VLossV", E4, "estimateurs.perte.V.mediane", nombre, 2)
     val("VWInvPic", E4, "estimateurs.front_pic.W.mediane", nombre, 2)
     val("VWFactor", R4, "W.facteur_effectif.0", nombre, 2)
     val("VWFactorLo", R4, "W.facteur_effectif.1", nombre, 2)
@@ -290,6 +305,8 @@ def main() -> None:
     # --- front : étape 5, lot ----------------------------------------------------------------------------------------
     val("VNRunsFive", E5, "A.n_runs", entier)
     val("VLSq", E5, "A.hypotheses.carres_seuls.[0.25].mediane", nombre, 2)
+    val("VLSqLo", E5, "A.hypotheses.carres_seuls.[0.25].ic95.0", nombre, 2)
+    val("VLSqHi", E5, "A.hypotheses.carres_seuls.[0.25].ic95.1", nombre, 2)
     val("VLTok", E5, "A.hypotheses.tokens.[0.25].mediane", nombre, 3)
     val("VLTokLo", E5, "A.hypotheses.tokens.[0.25].ic95.0", nombre, 3)
     val("VLTokHi", E5, "A.hypotheses.tokens.[0.25].ic95.1", nombre, 3)
@@ -350,6 +367,9 @@ def main() -> None:
     put("VCountExactMax", nombre(max(ex), 2), f"{E3A}, {E3} : max sur grille, A–G de comptage.[exact:train:oracle].*.mediane")
     put("VCountWinMin", nombre(min(fe), 2), f"{E3A}, {E3} : min sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane")
     put("VCountWinMax", nombre(max(fe), 2), f"{E3A}, {E3} : max sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane")
+    jt = [med("jetons:ref:oracle", R) for R in tous]
+    put("VCountTokMin", nombre(min(jt), 2), f"{E3A}, {E3} : min sur grille, A–G de comptage.[jetons:ref:oracle].*.mediane")
+    put("VCountTokMax", nombre(max(jt), 2), f"{E3A}, {E3} : max sur grille, A–G de comptage.[jetons:ref:oracle].*.mediane")
     for R in "EFG":
         val(f"VCountW{R}", E3, f"comptage.[fenetres:ref].{R}.mediane", nombre, 2)
     val("VDetE", R3, "resume_comptage.E.detectes_sur_jamais_vus", nombre, 1)

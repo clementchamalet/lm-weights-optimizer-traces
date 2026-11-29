@@ -3,11 +3,11 @@
 \section{Method and record}
 \label{app:method}
 
-\paragraph{Steps and preregistrations.} The work ran in six steps (0 to 5). Each step has a preregistration committed to git before any training of that step, and before any public weight was read for step~5: the statistics, estimators, thresholds, decision rules and the consequence of each outcome for the hypotheses. Steps~2 to~5 also froze calibrated estimators, combination weights, laws or predictions in files that later scripts re-read and refuse to overwrite. The hypotheses were stated in a research plan before step~0: P1, norm and spectral statistics read the recipe, not the duration; P2, never-seen rows give $\rho$ under embedding weight decay, rows superpose in $fD$ without it, and tied embeddings give neither; P3, a weights-based estimator is useful only if it beats or complements inverting a loss scaling law \citep{hoffmann2022chinchilla}; P4, a cheap manipulation moves the estimate. P1 and P2 were rewritten before the steps that tested the new versions, and the rewrites are logged as deviations.
+\paragraph{Steps and preregistrations.} The work ran in six steps (0 to 5). Each step has a preregistration committed to git before any training of that step, and before any public weight was read for step~5: the statistics, estimators, thresholds, decision rules and the consequence of each outcome for the hypotheses. Steps~2 to~5 also froze calibrated estimators, combination weights, laws or predictions in files that later scripts re-read; since step~3 (E41), regeneration scripts refuse to overwrite them. The hypotheses were stated in a research plan before step~0: P1, norm and spectral statistics read the recipe, not the duration; P2, never-seen rows give $\rho$ under embedding weight decay, rows superpose in $fD$ without it, and tied embeddings give neither; P3, a weights-based estimator is useful only if it beats or complements inverting a loss scaling law \citep{hoffmann2022chinchilla}; P4, renormalizing the embeddings and briefly fine-tuning moves the weights-based estimate at negligible quality cost. P1 and P2 were rewritten before the steps that tested the new versions, and the rewrites are logged as deviations.
 
-\paragraph{Measurement-chain criteria.} Each step checked, before any analysis, that the measurement chain was sound: never-seen rows equal $\prod_t(1-\eta_t\lambda)$ times their initial norm under embedding decay, or their initialization bit for bit without it; input token counts equal steps times batch times context; the logged $\rho$ equals $\lambda\sumeta$ of the plan and the logged rates equal the planned schedule; runs of a seed group share data order and initialization; the training code and recipes match the fingerprint recorded at preregistration, with a recorded passing test suite; every launch is traced with the state of the git tree. Health criteria for a recipe: final losses below the unigram entropy, strictly decreasing with budget, seed noise below the smallest gap between budgets, and finite. No chain was broken and no recipe was unhealthy.
+\paragraph{Measurement-chain criteria.} Each step checked, before any analysis, that the measurement chain was sound: never-seen rows equal $\prod_t(1-\eta_t\lambda)$ times their initial norm under embedding decay, or their initialization bit for bit without it; input token counts equal steps times batch times context; the logged $\rho$ equals $\lambda\sumeta$ of the plan and the logged rates equal the planned schedule; runs of a seed group share data order and initialization; the training code and recipes match the fingerprint recorded at preregistration, with a recorded passing test suite and every launch traced with the state of the git tree, from step~1 on (at step~0 the test pass was checked by hand, E10). Health criteria for a recipe: final losses below the unigram entropy, strictly decreasing with budget, seed noise below the smallest gap between budgets, and finite. No chain was broken and no recipe was unhealthy.
 
-\paragraph{Re-derivations.} After steps~1 to~5, a review script in \texttt{verifications/} recomputed every number of the step's report from raw files without importing the analysis code, checked the chronology of commits against the command history (steps~3 to~5), and reported findings. Findings made after the results are exploratory; where a review corrects a report, the review prevails, and the correction is logged as a deviation.
+\paragraph{Re-derivations.} After steps~1 to~5, a review script in \texttt{verifications/} recomputed the decisive numbers of the step's report from raw files without importing the step's analysis scripts (the reviews of steps~1 and~2 reuse the statistics library for Hill exponents and kurtosis), checked the chronology of commits against the command history (steps~3 to~5), and reported findings. Findings made after the results are exploratory; where a review corrects a report, the review prevails, and the correction is logged as a deviation.
 
 \paragraph{Preregistered outcomes.} Table~\ref{tab:outcomes} lists every preregistered outcome with its original label.
 
@@ -52,7 +52,7 @@ Step & Test & Outcome & Original label \\
 \toprule
 Recipe & Step & Budgets & Change from the base recipe \\
 \midrule
-grid & 0, 1 & \bud{1}--\bud{16} & $\lambda$ set per cell for $\rho\in\{\VRhoLow,\VRhoMid,\VRhoHigh\}$; three seeds per cell \\
+grid & 0, 1 & \bud{1}--\bud{16} & $\lambda$ set per cell for $\rho\in\{\VRhoLow,\VRhoMid,\VRhoHigh\}$; three seeds per cell; plus a same-seed duplicate and a control at $\lambda=\VCtrlLam$ ($\rho=\VCtrlRho$) \\
 A & 2 & \bud{1}--\bud{16} & $\rho=\VRhoA$; three seed groups \\
 B & 2 & \bud{1}--\bud{16} & peak learning rate \VEtaF, $\rho=\VRhoMid$ \\
 C & 2 & \bud{1}--\bud{16} & no WD on LayerNorm gains, $\rho=\VRhoMid$ \\
@@ -60,9 +60,9 @@ E & 3 & \bud{1}--\bud{16} & no WD on the input embedding \\
 F & 3 & \bud{1}--\bud{16} & as E, peak learning rate \VEtaF \\
 G & 3 & \bud{1}--\bud{16} & tied input and output embeddings, with WD \\
 H & 4 & \bud{1}--\bud{8} & as E, peak learning rate \VEtaH \\
-W & 4 & \bud{1}--\bud{16} & as E, plateau for \VPlateau\,\% of steps then linear drop to zero \\
+W & 4 & \bud{1}--\bud{16} & as E, warm-up, plateau until \VPlateau\,\% of steps, then linear drop to zero \\
 V & 4 & \bud{1}--\bud{16} & plateau then linear drop, with WD on embeddings, $\rho=\VRhoMid$ \\
-L & 5 & \bud{1}--\bud{4} & as E, batches of \VBatchL{} sequences and twice the steps (same tokens) \\
+L & 5 & \bud{1}--\bud{4} & as E, batches of \VBatchL{} sequences, twice the steps (same tokens), $\lambda$ of E halved \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -126,6 +126,7 @@ Recipes A to L have two seed groups except A. Seeds of a group are shared across
 \item[E51] Literature search before step 5; Pythia code and OLMo 2 configuration checked.
 \item[E52] After the step-5 results: public-weight statistics extracted twice after the first extraction was deleted, one run resumed after a system restart, transfer budget exceeded.
 \item[E53] Exploratory function added to the step-5 analysis; freeze date passed as a variable.
+\item[E54] Writing: recipe parameters and a short list of preregistered thresholds and literature figures, each with its source, added to the value script; Python environment of the main checkout used; Latin Modern fonts.
 \end{description}
 \end{small}
 

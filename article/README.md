@@ -5,7 +5,7 @@ Sources LaTeX de l'article (en anglais) et fichiers de contrôle. Aucun chiffre 
 | Fichier | Rôle | Produit par |
 |---|---|---|
 | `main.tex` | texte principal (9 pages au plus avant les références) | à la main |
-| `annexe.tex` | annexes : méthode, issues préenregistrées, recettes, écarts E1 à E53, reproductibilité | à la main |
+| `annexe.tex` | annexes : méthode, issues préenregistrées, recettes, écarts E1 à E54, reproductibilité | à la main |
 | `valeurs.tex` | une macro par nombre, avec en commentaire le fichier et la clé JSON | `scripts/valeurs_article.py` |
 | `figures/*.pdf` | les quatre figures | `scripts/figures_article.py` |
 | `references.bib` | bibliographie | à la main ; identifiants arXiv contrôlés par `scripts/verifier_references.py` |
@@ -34,4 +34,4 @@ cd article && latexmk -C && latexmk -pdf main.tex
 
 ## Règle sur les chiffres
 
-`scripts/verifier_article.py` liste tout chiffre du texte qui n'est pas une macro. Sont admis, parce qu'ils ne sont pas des valeurs : les numéros d'étapes, d'hypothèses (P1 à P4) et d'écarts (E1 à E53), les noms de modèles (Pythia 70M, OLMo 2 1B, GPT-2), les libellés de budget (1× à 16×), les exposants et indices mathématiques, la date de la dernière recherche de nouveauté et la graine d'un panneau de figure. Les constantes fixées par un préenregistrement ou lues dans la littérature, absentes des fichiers de valeurs, sont écrites une seule fois dans `scripts/valeurs_article.py` (liste `CONSTANTES`), chacune avec sa source.
+`scripts/verifier_article.py` liste tout chiffre du texte qui n'est pas une macro. Sont admis, parce qu'ils ne sont pas des valeurs : les numéros d'étapes, d'hypothèses (P1 à P4) et d'écarts (E1 à E54), les noms de modèles (Pythia 70M, OLMo 2 1B, GPT-2), les libellés de budget (1× à 16×), les exposants et indices mathématiques, la date de la dernière recherche de nouveauté et la graine d'un panneau de figure. Les constantes fixées par un préenregistrement ou lues dans la littérature, absentes des fichiers de valeurs, sont écrites une seule fois dans `scripts/valeurs_article.py` (liste `CONSTANTES`), chacune avec sa source.
