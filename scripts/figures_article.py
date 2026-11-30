@@ -1,9 +1,9 @@
-"""Régénère les quatre figures de l'article (article/figures/*.pdf) dans un style unique.
+"""Régénère les cinq figures de l'article (article/figures/*.pdf) dans un style unique.
 
 Usage : uv run python scripts/figures_article.py
 Lit : statistiques des runs (runs/*/stats.json, stats_replie.json, lignes_replie.npz, resultat.json), fréquences de
 référence (frequences/comptes_ref.npy), loi figée du front (configs/front_etape4.json), fichiers de valeurs des étapes 3
-à 5 et revues des étapes 4 et 5. Ne lit aucun poids final : tout vient des fichiers versionnés du dépôt.
+à 6, revues des étapes 4 à 6 et fichier figé de l'étape 6. Ne lit aucun poids final : tout vient des fichiers versionnés du dépôt.
 
 Couleurs : trois premières teintes de la palette catégorielle de référence (validée toutes paires) ; au-delà de trois
 séries, les séries se distinguent par la forme des marqueurs et des étiquettes. Rampe séquentielle bleue pour les
@@ -74,7 +74,7 @@ def figure_jauge() -> None:
     noms = {"r025": r"$\rho = 0.25$", "r1": r"$\rho = 1$", "r4": r"$\rho = 4$"}
     coul = {"r025": BLEU, "r1": ORANGE, "r4": AQUA}
     mk = {"r025": "o", "r1": "s", "r4": "^"}
-    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.25))
+    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.15))
     for ax, fichier, t in ((axs[0], "stats.json", r"raw $\|W_Q\|_F$: reads like a duration clock"),
                            (axs[1], "stats_replie.json", r"folded $\|W_Q\,\mathrm{diag}(\gamma)\|_F$: reads the recipe")):
         par = {}
@@ -104,45 +104,61 @@ def figure_jauge() -> None:
 # --- figure 2 : Pythia -----------------------------------------------------------------------------------------------
 
 def figure_pythia() -> None:
-    e5, r5 = lire("rapports/etape-5-valeurs.json"), lire("verifications/revue-etape-5.json")
+    e5, r5, e6 = lire("rapports/etape-5-valeurs.json"), lire("verifications/revue-etape-5.json"), lire("rapports/etape-6-valeurs.json")
     modeles = ("pythia-70m", "pythia-160m", "pythia-410m")
-    noms = {"pythia-70m": "70M", "pythia-160m": "160M", "pythia-410m": "410M"}
+    noms = {"pythia-70m": "Pythia 70M", "pythia-160m": "Pythia 160M", "pythia-410m": "Pythia 410M"}
     mk = {"pythia-70m": "o", "pythia-160m": "s", "pythia-410m": "^"}
     coul = {"pythia-70m": BLEU, "pythia-160m": ORANGE, "pythia-410m": AQUA}
-    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.35))
+    fig, axs = plt.subplots(1, 3, figsize=(LARGEUR, 2.2), gridspec_kw={"width_ratios": [1.05, 1, 1]})
     ax = axs[0]
-    lim = [0.007, 12]
+    lim = [0.005, 14]
     ax.plot(lim, lim, color=ENCRE2, lw=0.8, ls="--", zorder=1)
     for m in modeles:
         ck = e5["B"]["modeles"][m]["checkpoints"]
         rp = np.array([c["rho_pub"] for c in ck])
-        ax.scatter(rp, [c["rho_hat"] for c in ck], s=18, marker=mk[m], color=coul[m], edgecolor="white", lw=0.6, zorder=3,
-                   label=f"{noms[m]}, rows aligned with step0")
+        ax.scatter(rp, [c["rho_hat"] for c in ck], s=16, marker=mk[m], color=coul[m], edgecolor="white", lw=0.6, zorder=3, label=noms[m])
         ws = np.array([c["rho_poids_seuls"] for c in ck])
         ok = ws > 0
-        ax.scatter(rp[ok], ws[ok], s=16, marker=mk[m], facecolor="none", edgecolor=coul[m], lw=0.8, zorder=3)
-    ax.scatter([], [], s=16, marker="o", facecolor="none", edgecolor=ENCRE2, lw=0.8, label="weights-only floor (positive values)")
+        ax.scatter(rp[ok], ws[ok], s=14, marker=mk[m], facecolor="none", edgecolor=coul[m], lw=0.8, zorder=3)
+    ck = e6["B"]["checkpoints"]
+    rp = np.array([c["rho_pub"] for c in ck])
+    ax.scatter(rp, [c["rho_hat"] for c in ck], s=16, marker="D", color=ENCRE, edgecolor="white", lw=0.6, zorder=3, label="OLMo 7B (Apr. 2024)")
+    ws = np.array([c["rho_poids_seuls"] for c in ck])
+    ok = ws > 0
+    ax.scatter(rp[ok], ws[ok], s=14, marker="D", facecolor="none", edgecolor=ENCRE, lw=0.8, zorder=3)
+    ax.scatter([], [], s=14, marker="o", facecolor="none", edgecolor=ENCRE2, lw=0.8, label="weights only")
     ax.set_xscale("log"), ax.set_yscale("log"), ax.set_xlim(lim), ax.set_ylim(lim)
-    ax.set_xlabel(r"$\rho = \lambda\sum_t\eta_t$ (published configuration, coded schedule)")
-    ax.set_ylabel(r"$\hat\rho$ read on the input embedding")
-    ax.legend(loc="upper left", handletextpad=0.3, fontsize=6.3)
+    ax.set_xlabel(r"$\rho = \lambda\sum_t\eta_t$ (coded schedule)")
+    ax.set_ylabel(r"$\hat\rho$ from rows aligned with step0")
+    ax.legend(loc="upper left", handletextpad=0.2, fontsize=5.8, labelspacing=0.3)
     titre(ax, "a", "never-seen rows decay as $e^{-\\rho}$")
     ax = axs[1]
-    formes = (("rel_c", "schedule as coded in gpt-neox at training time", BLEU, "-"),
-              ("rel_a", r"usual cosine to $0.1\eta$, progress $t/T$", ORANGE, "--"),
-              ("rel_b", r"usual cosine, progress $t/(T-T_{\mathrm{warmup}})$", AQUA, ":"))
+    formes = (("rel_c", "as coded in gpt-neox", BLEU, "-"),
+              ("rel_a", r"usual cosine to $0.1\eta$, $t/T$", ORANGE, "--"),
+              ("rel_b", r"usual, $t/(T-T_{\mathrm{w}})$", AQUA, ":"))
     for cle, nom, c, ls in formes:
         for m in modeles:
             ck = r5["B"]["modeles"][m]["checkpoints"]
-            ax.plot([k["pas"] for k in ck], [100 * k[cle] for k in ck], color=c, ls=ls, lw=1.1, marker=mk[m], ms=3.2,
+            ax.plot([k["pas"] for k in ck], [100 * k[cle] for k in ck], color=c, ls=ls, lw=1.1, marker=mk[m], ms=3.0,
                     label=nom if m == modeles[0] else None)
     ax.axhline(0, color=ENCRE2, lw=0.6)
     ax.set_xscale("log")
     ax.set_xlabel("training step")
     ax.set_ylabel(r"relative error of $\hat\rho$ (%)")
-    ax.legend(loc="lower left", handlelength=2.4, fontsize=6.3)
-    titre(ax, "b", "the floor reads the schedule actually applied")
-    fig.tight_layout(w_pad=2.0)
+    ax.legend(loc="lower left", handlelength=2.2, fontsize=5.8)
+    titre(ax, "b", "Pythia: schedule as applied")
+    ax = axs[2]
+    ck = e6["B"]["checkpoints"]
+    for cle, nom, c, ls in (("rel", "as coded in OLMo", BLEU, "-"), ("rel_a", r"model card: warm-up from 0", ORANGE, "--"),
+                            ("rel_b", r"card, cosine on $t/t_{\max}$", AQUA, ":")):
+        ax.plot([k["pas"] for k in ck], [100 * k[cle] for k in ck], color=c, ls=ls, lw=1.1, marker="D", ms=2.8, label=nom)
+    ax.axhline(0, color=ENCRE2, lw=0.6)
+    ax.set_xscale("log")
+    ax.set_xlabel("training step")
+    ax.set_ylabel(r"relative error of $\hat\rho$ (%)")
+    ax.legend(loc="upper right", handlelength=2.2, fontsize=5.8)
+    titre(ax, "c", "OLMo 7B: the warm-up as coded")
+    fig.tight_layout(w_pad=1.0)
     fig.savefig(SORTIE / "pythia.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
@@ -155,7 +171,7 @@ def figure_front() -> None:
     st = 0.25
     c_ref = np.load(RACINE / "frequences" / "comptes_ref.npy")
     f_ref = c_ref / c_ref.sum()
-    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.9), gridspec_kw={"width_ratios": [1, 1.15]})
+    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.6), gridspec_kw={"width_ratios": [1, 1.15]})
     ax = axs[0]
     for rec, c, ls in (("E", BLEU, "-"), ("F", ORANGE, "--")):
         for b, a in ((1, 0.45), (4, 0.7), (16, 1.0)):
@@ -192,7 +208,7 @@ def figure_front() -> None:
             "H": (BLEU, "D", True, r"H (cosine, $2\eta$; out of sample)"),
             "W": (ORANGE, "s", True, r"W (plateau then drop), $Q=B\,\Sigma_t\eta_t^2$"),
             "Wpic": (ORANGE, "s", False, r"W with $Q=\eta_{\mathrm{peak}}^2 D$"),
-            "L": (AQUA, "^", True, r"L (half batch), $Q=B\,\Sigma_t\eta_t^2$ (best fit, not retained)"),
+            "L": (AQUA, "^", True, r"L (half batch), $Q=B\,\Sigma_t\eta_t^2$"),
             "Lsq": (AQUA, "^", False, r"L with $Q=\Sigma_t\eta_t^2$ alone")}
     for k, (c, m, plein, nom) in spec.items():
         x = [p[1] for p in pts if p[0] == k]
@@ -210,12 +226,67 @@ def figure_front() -> None:
     plt.close(fig)
 
 
-# --- figure 4 : OLMo 2 ----------------------------------------------------------------------------------------------
+# --- figure 4 : étape 6, les deux prédictions de la marche aléatoire et l'exposant du lot -------------------------------
+
+def figure_mecanisme() -> None:
+    e6, fige = lire("rapports/etape-6-valeurs.json"), lire("configs/etape6_fige.json")
+    loi = lire("configs/front_etape4.json")["lois"]["0.25"]
+    import etape4_commun as C4  # noqa: E402
+    pred = {p["nom"]: p for p in fige["A"]["runs"]}
+    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.2), gridspec_kw={"width_ratios": [1.15, 1]})
+    ax = axs[0]
+    L = np.array(loi["niveaux"])
+    xs = np.linspace(L[0] - 0.05, L[-1] + 0.05, 50)
+    ax.plot(xs, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="law frozen on E, F (step 4)")
+    spec = (("N", "coordonnee", BLEU, "o", True, r"N ($2d$): random walk, $Q$"),
+            ("N", "ligne", BLEU, "o", False, r"N: per-row step, $Q/2$"),
+            ("S", "marche", ORANGE, "s", True, r"S ($2\sigma_{\mathrm{init}}$): random walk, $Q/4$"),
+            ("S", "sans_sigma", ORANGE, "s", False, r"S: no $\sigma_{\mathrm{init}}$ effect, $Q$"))
+    for niv, h, c, m, plein, nom in spec:
+        rr = [r for r in e6["A"]["runs"] if r["niveau"] == niv]
+        x = [pred[r["nom"]]["logQ"][h] for r in rr]
+        y = [r["front"]["0.25"] for r in rr]
+        if plein:
+            ax.scatter(x, y, s=20, marker=m, color=c, edgecolor="white", lw=0.5, zorder=3, label=nom)
+        else:
+            ax.scatter(x, y, s=14, marker=m, facecolor="none", edgecolor=c, lw=0.8, zorder=3, label=nom)
+    ax.set_xlabel(r"$\log_{10} Q$ under each hypothesis ($D\,\eta_{\mathrm{peak}}^2$ units)")
+    ax.set_ylabel(r"front $x_f(s^\ast)$, $\log_{10} f$")
+    ax.legend(loc="upper right", fontsize=5.8, handletextpad=0.2, labelspacing=0.3)
+    titre(ax, "a", "width and initialization scale")
+    ax = axs[1]
+    bt = e6["A"]["beta"]
+    budgets = sorted({r["b"] for r in bt["runs"]})
+    teintes = {1: RAMPE[1], 2: RAMPE[3], 4: RAMPE[5], 8: RAMPE[8]}
+    for b in budgets:
+        rr = [r for r in bt["runs"] if r["b"] == b]
+        yE = np.mean([r["y"] for r in rr if r["recette"] == "E"])
+        ax.plot(sorted({math.log10(r["lot_tokens"]) for r in rr}),
+                [np.mean([r["y"] for r in rr if r["lot_tokens"] == B]) - yE for B in sorted({r["lot_tokens"] for r in rr})],
+                color=teintes[b], lw=0.9, zorder=2)
+        ax.scatter([math.log10(r["lot_tokens"]) for r in rr], [r["y"] - yE for r in rr], s=14, color=teintes[b], edgecolor="white", lw=0.4,
+                   zorder=3, label=f"{b}" + r"$\times$, $\hat\beta$ = " + f"{bt['par_budget'][str(b)]:.2f}")
+    xx = np.log10([2048, 8192])
+    ax.plot(xx, xx - math.log10(4096), color=ENCRE2, lw=0.8, ls="--", zorder=1)
+    ax.plot(xx, 0 * xx, color=ENCRE2, lw=0.8, ls=":", zorder=1)
+    ax.text(xx[1] - 0.02, 0.33, r"$\beta=1$", fontsize=6.5, color=ENCRE2, ha="right")
+    ax.text(xx[1] - 0.02, 0.02, r"$\beta=0$", fontsize=6.5, color=ENCRE2, ha="right", va="bottom")
+    ax.set_xticks(np.log10([2048, 4096, 8192]), ["L, 2048", "E, 4096", "K, 8192"])
+    ax.set_xlabel("recipe, tokens per step $B$")
+    ax.set_ylabel(r"$\log_{10}(\hat Q/\Sigma_t\eta_t^2)$ minus E")
+    ax.legend(loc="upper left", fontsize=5.8, handletextpad=0.2, labelspacing=0.3)
+    titre(ax, "b", r"batch exponent $\beta$, by budget")
+    fig.tight_layout(w_pad=1.6)
+    fig.savefig(SORTIE / "mecanisme.pdf", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
+# --- figure 5 : OLMo 2 ----------------------------------------------------------------------------------------------
 
 def figure_olmo() -> None:
     e5, r5 = lire("rapports/etape-5-valeurs.json"), lire("verifications/revue-etape-5.json")
     st = e5["seuils"]["s_etoile"]
-    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.3))
+    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.15))
     ax = axs[0]
     ck = e5["C"]["checkpoints"]
     for c, col in zip(ck, RAMPE):
@@ -252,6 +323,7 @@ def main() -> None:
     figure_jauge()
     figure_pythia()
     figure_front()
+    figure_mecanisme()
     figure_olmo()
     print("figures écrites :", ", ".join(sorted(p.name for p in SORTIE.glob("*.pdf"))))
 

@@ -1,8 +1,8 @@
 """Écrit article/valeurs.tex : une macro LaTeX par nombre de l'article, avec en commentaire le fichier et la clé d'où il vient.
 
 Usage : uv run python scripts/valeurs_article.py
-Lit : rapports/etape-{0..5}-valeurs.json (et les parties A), verifications/revue-etape-{1..5}.json, les recettes de configs/
-et configs/front_etape4.json. Les arrondis sont faits ici ; le texte de l'article n'écrit aucun chiffre à la main.
+Lit : rapports/etape-{0..6}-valeurs.json (et les parties A), verifications/revue-etape-{1..6}.json, les recettes de configs/,
+configs/front_etape4.json et configs/etape6_fige.json. Les arrondis sont faits ici ; le texte de l'article n'écrit aucun chiffre à la main.
 
 Trois sortes de valeurs :
 - résultats (rapports, revues) : lus dans les fichiers de valeurs ;
@@ -97,9 +97,10 @@ def val(nom: str, rel: str, cle: str, f=nombre, *a, transfo=None, **k) -> float:
 
 E0, E1, E2, E2A = "rapports/etape-0-valeurs.json", "rapports/etape-1-valeurs.json", "rapports/etape-2-valeurs.json", "rapports/etape-2-a-valeurs.json"
 E3, E3A, E4, E4A = "rapports/etape-3-valeurs.json", "rapports/etape-3-a-valeurs.json", "rapports/etape-4-valeurs.json", "rapports/etape-4-a-valeurs.json"
-E5 = "rapports/etape-5-valeurs.json"
-R1, R2, R3, R4, R5 = (f"verifications/revue-etape-{i}.json" for i in range(1, 6))
+E5, E6 = "rapports/etape-5-valeurs.json", "rapports/etape-6-valeurs.json"
+R1, R2, R3, R4, R5, R6 = (f"verifications/revue-etape-{i}.json" for i in range(1, 7))
 C0, CW, CL = "configs/etape0.yaml", "configs/etape4_palier_sans_wd_emb.yaml", "configs/etape5_lot8.yaml"
+CN, CS, CK, F6 = "configs/etape6_largeur.yaml", "configs/etape6_sigma.yaml", "configs/etape6_accumulation.yaml", "configs/etape6_fige.json"
 
 # Constantes fixées dans un préenregistrement ou lues dans un texte primaire, absentes des fichiers de valeurs.
 CONSTANTES = [
@@ -127,6 +128,7 @@ CONSTANTES = [
     ("VZooHypHi", 18.9, lambda x: nombre(x, 1), "litterature.md, C4 : Model Zoos, Tableau 3, R² 18,9 %"),
     ("VPLCoef", 1.084, lambda x: nombre(x, 3), "litterature.md, F : Power Lines, τ_opt = 1,084·TPP^−0,527"),
     ("VPLExp", 0.527, lambda x: nombre(x, 3), "litterature.md, F : Power Lines, τ_opt = 1,084·TPP^−0,527"),
+    ("VOlmoSevenWarm", 0.1, lambda x: nombre(x, 1), "preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)"),
 ]
 
 
@@ -173,10 +175,10 @@ def main() -> None:
     put("VTokensPerStepL", entier(get(CL, "budget.lot") * get(CL, "modele.ctx")), f"{CL} : budget.lot × modele.ctx")
 
     # volume total
-    runs = [get(E0, "n_runs"), get(E1, "n_runs_etape1"), get(E2, "n_runs"), get(E3, "n_runs"), get(E4, "n_runs"), get(E5, "A.n_runs")]
-    put("VNRunsTotal", entier(sum(runs)), "n_runs des étapes 0 (17), 1 (n_runs_etape1), 2, 3, 4 et 5 (A.n_runs)")
-    h = [get(E0, "duree_totale_h"), get(E1, "duree_etape1_h"), get(E2, "duree_h"), get(E3, "duree_h"), get(E4, "duree_h"), get(E5, "A.duree_h")]
-    put("VHoursTotal", entier(sum(h)), "duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5)")
+    runs = [get(E0, "n_runs"), get(E1, "n_runs_etape1"), get(E2, "n_runs"), get(E3, "n_runs"), get(E4, "n_runs"), get(E5, "A.n_runs"), get(E6, "A.n_runs")]
+    put("VNRunsTotal", entier(sum(runs)), "n_runs des étapes 0 (17), 1 (n_runs_etape1), 2, 3, 4, 5 et 6 (A.n_runs)")
+    h = [get(E0, "duree_totale_h"), get(E1, "duree_etape1_h"), get(E2, "duree_h"), get(E3, "duree_h"), get(E4, "duree_h"), get(E5, "A.duree_h"), get(E6, "A.duree_h")]
+    put("VHoursTotal", entier(sum(h)), "duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5, 6)")
     n_ecarts = max(int(m) for m in re.findall(r"^\*\*E(\d+)\.", (RACINE / "deviations.md").read_text(), re.M))
     put("VNDeviations", entier(n_ecarts), "deviations.md : plus grand numéro d'écart (**En.**)")
 
@@ -310,17 +312,69 @@ def main() -> None:
     val("VLSqLo", E5, "A.hypotheses.carres_seuls.[0.25].ic95.0", nombre, 2)
     val("VLSqHi", E5, "A.hypotheses.carres_seuls.[0.25].ic95.1", nombre, 2)
     val("VLTok", E5, "A.hypotheses.tokens.[0.25].mediane", nombre, 3)
-    val("VLTokLo", E5, "A.hypotheses.tokens.[0.25].ic95.0", nombre, 3)
     val("VLTokHi", E5, "A.hypotheses.tokens.[0.25].ic95.1", nombre, 3)
     val("VLExceed", E5, "X.depassement_seuil_tokens", nombre, 3)
     val("VLFacOne", R5, "A.facteur_par_budget.1", nombre, 2)
-    val("VLFacTwo", R5, "A.facteur_par_budget.2", nombre, 2)
     val("VLFacFour", R5, "A.facteur_par_budget.4", nombre, 2)
     fac = list(get(R5, "A.facteur_par_run").values())
-    val("VLNoiseEOne", R5, "A.bruit_E.1", nombre, 3)
     val("VLDhat", E5, "A.estimateurs.tokens.mediane", nombre, 2)
     val("VLDhatMax", E5, "A.estimateurs.tokens.max", nombre, 2)
     val("VLMinusEOne", E5, "X.L_moins_E_par_budget.1", nombre, 2)
+
+    # --- étape 6 : mécanisme du front (N, S), exposant du lot (K, L à 8×) ----------------------------------------------
+    val("VDimN", CN, "modele.d", entier)
+    val("VSigmaS", CS, "modele.sigma_init", nombre, 2)
+    val("VBatchK", CK, "budget.lot", entier)
+    val("VMicroK", CK, "budget.micro_lots", entier)
+    put("VTokensPerStepK", entier(get(CK, "budget.lot") * get(CK, "modele.ctx")), f"{CK} : budget.lot × modele.ctx")
+    hyp = "A.regles.{}.hypotheses.{}.[0.25]"
+    val("VNDev", E6, hyp.format("N", "coordonnee") + ".mediane", nombre, 3)
+    val("VNDevLo", E6, hyp.format("N", "coordonnee") + ".ic95.0", nombre, 3)
+    val("VNDevHi", E6, hyp.format("N", "coordonnee") + ".ic95.1", nombre, 3)
+    val("VNLine", E6, hyp.format("N", "ligne") + ".mediane", nombre, 2)
+    val("VNOne", E6, "X.ecart_par_budget.N_1", nombre, 2)
+    val("VSDev", E6, hyp.format("S", "marche") + ".mediane", nombre, 3)
+    val("VSDevLo", E6, hyp.format("S", "marche") + ".ic95.0", nombre, 3)
+    val("VSDevHi", E6, hyp.format("S", "marche") + ".ic95.1", nombre, 3)
+    val("VSDevMax", E6, hyp.format("S", "marche") + ".max", nombre, 3)
+    val("VSNoSigma", E6, hyp.format("S", "sans_sigma") + ".mediane", nombre, 2)
+    val("VNDhat", E6, "A.estimateurs.N.coordonnee.mediane", nombre, 2)
+    val("VSDhat", E6, "A.estimateurs.S.marche.mediane", nombre, 2)
+    val("VBeta", E6, "A.beta.beta", nombre, 2)
+    val("VBetaLo", E6, "A.beta.ic95.0", nombre, 2)
+    val("VBetaHi", E6, "A.beta.ic95.1", nombre, 2)
+    val("VBetaOneX", E6, "A.beta.par_budget.1", nombre, 2)
+    val("VBetaEightX", E6, "A.beta.par_budget.8", nombre, 2)
+    val("VBetaN", E6, "A.beta.n", entier)
+    val("VBetaTolLo", F6, "seuils.beta_tokens.0", nombre, 2)
+    val("VBetaTolHi", F6, "seuils.beta_tokens.1", nombre, 2)
+    val("VKTok", E6, hyp.format("K", "tokens") + ".mediane", nombre, 2)
+    val("VLEightTok", E6, hyp.format("L", "tokens") + ".mediane", nombre, 3)
+    val("VKDhat", E6, "A.estimateurs.K.tokens.mediane", nombre, 2)
+    val("VKDhatMax", E6, "A.estimateurs.K.tokens.max", nombre, 2)
+    me = get(R6, "A.moins_E")
+    put("VGapEightMax", nombre(max(abs(me["K_8"]), abs(me["L_8"])), 2), f"{R6} : max(|A.moins_E.K_8|, |A.moins_E.L_8|)")
+    val("VKMinusEOne", R6, "A.moins_E.K_1", nombre, 2, signe_plus=True)
+    val("VPresLOne", E6, "X.presence_front.L_1", nombre, 4)
+    val("VPresETwo", E6, "X.presence_front.E_2", nombre, 4)
+    val("VFacETwo", E6, "X.facteur_Q_tokens.E_2", nombre, 2)
+    assert abs(get(E6, "X.facteur_Q_tokens.L_1") - get(R5, "A.facteur_par_budget.1")) < 1e-9   # VLFacOne réutilisé pour L à 1×
+
+    # --- étape 6 : OLMo 7B April 2024 ------------------------------------------------------------------------------
+    val("VOlmoSevenErr", E6, "B.rel_max", pct, 3)
+    put("VOlmoSevenNckpt", entier(len(get(E6, "B.checkpoints"))), f"{E6} : nombre de B.checkpoints")
+    val("VOlmoSevenLastStep", E6, "B.checkpoints.-1.pas", entier)
+    val("VOlmoSevenRhoMin", E6, "X.B_rho.0", nombre, 3)
+    val("VOlmoSevenRhoMax", E6, "X.B_rho.1", nombre, 1)
+    val("VOlmoSevenSlope", E6, "B.pente", nombre, 5)
+    val("VOlmoSevenUsual", E6, "X.B_rel_a_1000", pct, 0)
+    val("VOlmoSevenWs", E6, "X.B_poids_seuls_fin", pct, 0)
+    val("VOlmoSevenDetFirst", E6, "X.B_detectes.0", entier)
+    val("VOlmoSevenDetLast", E6, "X.B_detectes.1", entier)
+    val("VOlmoSevenPadErr", R6, "B.rel_max_remplissage", pct, 3)
+    val("VOlmoSevenDelta", F6, "B.delta_detection", sci, 1)
+    val("VOlmoSevenLam", F6, "B.lambda", nombre, 1)
+    put("VOlmoSevenPad", entier(len(get(F6, "B.remplissage"))), f"{F6} : nombre de B.remplissage")
 
     # --- OLMo 2 -----------------------------------------------------------------------------------------------------
     val("VOlmoNckpt", E5, "X.C_n_checkpoints", entier)
@@ -369,9 +423,6 @@ def main() -> None:
     put("VCountExactMax", nombre(max(ex), 2), f"{E3A}, {E3} : max sur grille, A–G de comptage.[exact:train:oracle].*.mediane")
     put("VCountWinMin", nombre(min(fe), 2), f"{E3A}, {E3} : min sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane")
     put("VCountWinMax", nombre(max(fe), 2), f"{E3A}, {E3} : max sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane")
-    jt = [med("jetons:ref:oracle", R) for R in tous]
-    put("VCountTokMin", nombre(min(jt), 2), f"{E3A}, {E3} : min sur grille, A–G de comptage.[jetons:ref:oracle].*.mediane")
-    put("VCountTokMax", nombre(max(jt), 2), f"{E3A}, {E3} : max sur grille, A–G de comptage.[jetons:ref:oracle].*.mediane")
     for R in "EFG":
         val(f"VCountW{R}", E3, f"comptage.[fenetres:ref].{R}.mediane", nombre, 2)
     val("VDetE", R3, "resume_comptage.E.detectes_sur_jamais_vus", nombre, 1)

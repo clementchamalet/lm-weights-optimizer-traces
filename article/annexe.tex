@@ -28,6 +28,10 @@ Step & Test & Outcome & Original label \\
 5 & batch factor (L) & neither & AUCUNE DES DEUX \\
 5 & Pythia floor & Pythia's floor keeps $\rho$ & LE PLANCHER DE PYTHIA GARDE $\rho$ \\
 5 & OLMo 2 front & domain too narrow & DOMAINE TROP ÉTROIT \\
+6 & width (N) & per-coordinate step retained (random walk) & PAS PAR COORDONNÉE RETENU \\
+6 & initialization scale (S) & random walk ($Q/\sigma_{\mathrm{init}}^2$) retained & MARCHE ALÉATOIRE (Q / $\sigma_{\mathrm{init}}^2$) RETENUE \\
+6 & batch exponent $\beta$ (L, E, K) & tokens per step $\times\sumetasq$ retained & TOKENS PAR PAS × $\Sigma\eta_t^2$ RETENUE \\
+6 & OLMo 7B floor & OLMo 0424's floor keeps $\rho$ & LE PLANCHER D'OLMo 0424 GARDE $\rho$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -52,24 +56,27 @@ G & 3 & \bud{1}--\bud{16} & tied input and output embeddings, with WD \\
 H & 4 & \bud{1}--\bud{8} & as E, peak learning rate \VEtaH \\
 W & 4 & \bud{1}--\bud{16} & as E, warm-up, plateau until \VPlateau\,\% of steps, then linear drop to zero \\
 V & 4 & \bud{1}--\bud{16} & plateau then linear drop, with WD on embeddings, $\rho=\VRhoMid$ \\
-L & 5 & \bud{1}--\bud{4} & as E, batches of \VBatchL{} sequences, twice the steps (same tokens), $\lambda$ of E halved \\
+L & 5, 6 & \bud{1}--\bud{8} & as E, batches of \VBatchL{} sequences, twice the steps (same tokens), $\lambda$ of E halved; \bud{8} at step~6 \\
+N & 6 & \bud{1}--\bud{4} & as E, width \VDimN{} (same depth and heads) \\
+S & 6 & \bud{1}--\bud{4} & as E, $\sigma_{\mathrm{init}}=\VSigmaS$ for every matrix \\
+K & 6 & \bud{1}--\bud{8} & as E, batches of \VBatchK{} sequences accumulated over \VMicroK{} micro-batches, half the steps (same tokens), $\lambda$ of E doubled \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\paragraph{Steps and preregistrations.} The work ran in six steps (0 to 5). Each step has a preregistration committed to git before any training of that step, and before any public weight was read for step~5: the statistics, estimators, thresholds, decision rules and the consequence of each outcome for the hypotheses. Steps~2 to~5 also froze calibrated estimators, combination weights, laws or predictions in files that later scripts re-read; since step~3 (E41), regeneration scripts refuse to overwrite them. The hypotheses were stated in a research plan before step~0: P1, norm and spectral statistics read the recipe, not the duration; P2, never-seen rows give $\rho$ under embedding weight decay, rows superpose in $fD$ without it, and tied embeddings give neither; P3, a weights-based estimator is useful only if it beats or complements inverting a loss scaling law \citep{hoffmann2022chinchilla}; P4, renormalizing the embeddings and briefly fine-tuning moves the weights-based estimate at negligible quality cost. P1 and P2 were rewritten before the steps that tested the new versions, and the rewrites are logged as deviations.
+\paragraph{Steps and preregistrations.} The work ran in seven steps (0 to 6). Each step has a preregistration committed to git before any training of that step, and before any public weight was read for steps~5 and~6: the statistics, estimators, thresholds, decision rules and the consequence of each outcome for the hypotheses. Steps~2 to~6 also froze calibrated estimators, combination weights, laws or predictions in files that later scripts re-read; since step~3 (E41), regeneration scripts refuse to overwrite them. The hypotheses were stated in a research plan before step~0: P1, norm and spectral statistics read the recipe, not the duration; P2, never-seen rows give $\rho$ under embedding weight decay, rows superpose in $fD$ without it, and tied embeddings give neither; P3, a weights-based estimator is useful only if it beats or complements inverting a loss scaling law \citep{hoffmann2022chinchilla}; P4, renormalizing the embeddings and briefly fine-tuning moves the weights-based estimate at negligible quality cost. P1 and P2 were rewritten before the steps that tested the new versions, and the rewrites are logged as deviations.
 
-\paragraph{Measurement-chain criteria.} Each step checked, before any analysis, that the measurement chain was sound: never-seen rows equal $\prod_t(1-\eta_t\lambda)$ times their initial norm under embedding decay, or their initialization bit for bit without it; input token counts equal steps times batch times context; the logged $\rho$ equals $\lambda\sumeta$ of the plan and the logged rates equal the planned schedule; runs of a seed group share data order and initialization; the training code and recipes match the fingerprint recorded at preregistration, with a recorded passing test suite and every launch traced with the state of the git tree, from step~1 on (at step~0 the test pass was checked by hand, E10). Health criteria for a recipe: final losses below the unigram entropy, strictly decreasing with budget, seed noise below the smallest gap between budgets, and finite. No chain was broken and no recipe was unhealthy.
+\paragraph{Measurement-chain criteria.} Each step checked, before any analysis, that the measurement chain was sound: never-seen rows equal $\prod_t(1-\eta_t\lambda)$ times their initial norm under embedding decay, or their initialization bit for bit without it; input token counts equal steps times batch times context; the logged $\rho$ equals $\lambda\sumeta$ of the plan and the logged rates equal the planned schedule; runs of a seed group share data order and initialization; the training code and recipes match the fingerprint recorded at preregistration, with a recorded passing test suite and every launch traced with the state of the git tree, from step~1 on (at step~0 the test pass was checked by hand, E10). At step~6, the exposure counts of the accumulated batches were recomputed from the order of the data windows, and every run had to import the code of its own commit. Health criteria for a recipe: final losses below the unigram entropy, strictly decreasing with budget, seed noise below the smallest gap between budgets, and finite. No chain was broken and no recipe was unhealthy.
 
-\paragraph{Re-derivations.} After steps~1 to~5, a review script in \texttt{verifications/} recomputed the decisive numbers of the step's report from raw files without importing the step's analysis scripts (the reviews of steps~1 and~2 reuse functions of the statistics library: floor, front and kurtosis for step~1, Hill exponent and kurtosis for step~2), checked the chronology of commits against the command history (steps~3 to~5), and reported findings. Findings made after the results are exploratory; where a review corrects a report, the review prevails, and the correction is logged as a deviation.
+\paragraph{Re-derivations.} After steps~1 to~6, a review script in \texttt{verifications/} recomputed the decisive numbers of the step's report from raw files without importing the step's analysis scripts (the reviews of steps~1 and~2 reuse functions of the statistics library: floor, front and kurtosis for step~1, Hill exponent and kurtosis for step~2), checked the chronology of commits against the command history (steps~3 to~6), and reported findings. Findings made after the results are exploratory; where a review corrects a report, the review prevails, and the correction is logged as a deviation.
 
 \paragraph{Preregistered outcomes.} Table~\ref{tab:outcomes} above lists every preregistered outcome with its original label.
 
 \paragraph{Recipes.} Table~\ref{tab:recipes} above lists the controlled recipes. All share the model, corpus and optimizer of Section~\ref{sec:framework}.
 
-Recipes A to L have two seed groups except A. Seeds of a group are shared across recipes of the same step, so that recipes differ only by the factor they change.
+Every recipe after the grid has two seed groups, except A, which has three. Seeds of a group are shared across recipes of the same step, so that recipes differ only by the factor they change.
 
-\paragraph{Literature and novelty searches.} Every reference was checked in its primary text, and every arXiv identifier against its title (\texttt{scripts/verifier\_references.py}). Novelty searches on the arXiv API and the web were run before steps~0 to~5 and before writing (scripts \texttt{scripts/recherche\_arxiv\_*.py}, raw results in \texttt{litterature/}); none found a work that estimates the training tokens or duration of a finished language model from its weights.
+\paragraph{Literature and novelty searches.} Every reference was checked in its primary text, and every arXiv identifier against its title (\texttt{scripts/verifier\_references.py}). Novelty searches on the arXiv API and the web were run before steps~0 to~6 and before writing (scripts \texttt{scripts/recherche\_arxiv\_*.py}, raw results in \texttt{litterature/}); none found a work that estimates the training tokens or duration of a finished language model from its weights.
 
 \paragraph{Deviations.} The register \texttt{deviations.md} logs \VNDeviations{} deviations from the plan, the instructions or the preregistrations, each with what was planned, what was done and why. In one line each:
 \begin{small}
@@ -128,6 +135,11 @@ Recipes A to L have two seed groups except A. Seeds of a group are shared across
 \item[E52] After the step-5 results: public-weight statistics extracted twice after the first extraction was deleted, one run resumed after a system restart, transfer budget exceeded.
 \item[E53] Exploratory function added to the step-5 analysis; freeze date passed as a variable.
 \item[E54] Writing: recipe parameters and a short list of preregistered thresholds and literature figures, each with its source, added to the value script; Python environment of the main checkout used; official TMLR style files, with an empty local stand-in for an unused package.
+\item[E55] Step-3 report: a median relative error of $\hat\rho$ quoted over all $\rho$ instead of $\rho\ge\VRhoMid$, corrected (the article quoted only maxima).
+\item[E56] Reviews of steps~1 to~3 runnable from a worktree; reviews restricted to the models of their own step.
+\item[E57] Gradient accumulation added to the training code before step~6, with known-answer tests (existing recipes bit-identical).
+\item[E58] Step-6 preregistration choices (recipe names and seeds, fixed-effects estimator of $\beta$, OLMo 7B April 2024 as the only candidate meeting the four conditions, float32 detection threshold).
+\item[E59] Step-6 incidents (machine sleep during one run, resumed in memory; public-weight extraction completed by an untracked wrapper with smaller range requests); analysis and review scripts written during training and committed after it; exploratory additions after the results, one explanation found not to hold.
 \end{description}
 \end{small}
 
@@ -139,7 +151,7 @@ Everything in this article is regenerated from the repository. Python and its de
 \begin{small}
 \begin{verbatim}
 uv sync && uv run pytest                         # environment and known-answer tests
-uv run python verifications/revue_etape5.py      # reviews: revue_etape1.py ... revue_etape5.py
+uv run python verifications/revue_etape6.py      # reviews: revue_etape1.py ... revue_etape6.py
 uv run python scripts/generer_carte.py           # carte.md, the map
 uv run python scripts/valeurs_article.py         # article/valeurs.tex, one macro per number
 uv run python scripts/figures_article.py         # article/figures/*.pdf
@@ -149,4 +161,4 @@ cd article && latexmk -pdf main.tex
 \end{verbatim}
 \end{small}
 
-The repository \texttt{README.md} gives, for each step, the commands that retrain the models and rerun the analysis; per-run statistics, logs and exposure counts are versioned, so every analysis and figure reruns without training. What cannot be regenerated from the repository alone: the final weights of our runs, kept outside version control and needed only to recompute statistics; the corpus, which must be downloaded and tokenized again; and the public weights. For those, the embedding tensors were read by range requests from Hugging Face, and \texttt{poids\_publics/manifeste.json} records each revision, commit and hash; the per-row statistics derived from them are versioned in \texttt{poids\_publics/}, so the step-5 analysis reruns without downloading. Training on the MPS backend is not bit-reproducible: two runs with the same seed see the same data but end with slightly different weights.
+The repository \texttt{README.md} gives, for each step, the commands that retrain the models and rerun the analysis; per-run statistics, logs and exposure counts are versioned, so every analysis and figure reruns without training. What cannot be regenerated from the repository alone: the final weights of our runs, kept outside version control and needed only to recompute statistics; the corpus, which must be downloaded and tokenized again; and the public weights. For those, the embedding tensors were read by range requests from Hugging Face, and the manifests in \texttt{poids\_publics/} record each revision, commit and hash; the per-row statistics derived from them are versioned there, so the analyses of steps~5 and~6 rerun without downloading. Training on the MPS backend is not bit-reproducible: two runs with the same seed see the same data but end with slightly different weights.

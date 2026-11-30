@@ -6,8 +6,8 @@ Usage : uv run python scripts/verifier_article.py
 2. Chaque macro utilisée apparaît dans article/affirmations.md (sinon erreur) : toute valeur de l'article a sa source.
 3. Chiffres hors macros : le texte (préambule, commentaires, renvois, citations, chemins et code exclus) est parcouru,
    et chaque chiffre restant est listé avec son contexte, sauf ceux des formes autorisées ci-dessous, qui ne sont pas
-   des valeurs : numéros d'étapes, d'hypothèses (P1–P4) et d'écarts (E1–E54), noms de modèles (Pythia 70M,
-   OLMo 2 1B…), libellés de budget (1×…16×), exposants et indices mathématiques, dates de recherche, graine d'un panneau
+   des valeurs : numéros d'étapes, d'hypothèses (P1–P4) et d'écarts (E1–E59), noms de modèles (Pythia 70M,
+   OLMo 2 1B, OLMo 7B April 2024…), libellés de budget (1×…16×), exposants et indices mathématiques, dates de recherche, graine d'un panneau
    de figure. La liste restante doit être vide ; sinon le script sort en erreur.
 """
 from __future__ import annotations
@@ -26,6 +26,7 @@ AUTORISES = [
     r"Article~51\(2\)", r"\d{1,2} November 2026", r"seed~\d", r"\\bud\{\d+\}", r"\\\{1,2,4,8,16\\\}",
     r"\\log_\{?(?:2|10)\}?", r"\^\{?-?\d\}?", r"_\{?\d\}?", r"\^\{2s\}", r"e\^\{2s\}-1", r"\(1-", r"1/\(", r"\\ll1",
     r"b/4", r"\\gamma=1", r"\\Sigma\\eta_t\^2", r"step0", r"0425", r"[Tt]able~", r"k=2",
+    r"OLMo[~ ]?7B(?:[~ ]April 2024)?", r"OLMo 0424", r"\\beta=[01]\b", r"\\times2\b", r"Q/[24]\b",
 ]
 
 

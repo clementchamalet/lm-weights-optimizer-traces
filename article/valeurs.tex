@@ -75,12 +75,12 @@
 \newcommand{\VBatchL}{8}
 % configs/etape5_lot8.yaml : budget.lot × modele.ctx
 \newcommand{\VTokensPerStepL}{2{,}048}
-% n_runs des étapes 0 (17), 1 (n_runs_etape1), 2, 3, 4 et 5 (A.n_runs)
-\newcommand{\VNRunsTotal}{152}
-% duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5)
-\newcommand{\VHoursTotal}{115}
+% n_runs des étapes 0 (17), 1 (n_runs_etape1), 2, 3, 4, 5 et 6 (A.n_runs)
+\newcommand{\VNRunsTotal}{174}
+% duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5, 6)
+\newcommand{\VHoursTotal}{127}
 % deviations.md : plus grand numéro d'écart (**En.**)
-\newcommand{\VNDeviations}{54}
+\newcommand{\VNDeviations}{59}
 % rapports/etape-5-valeurs.json : seuils.survie_mediane
 \newcommand{\VSurvMed}{0.5}
 % rapports/etape-5-valeurs.json : seuils.survie_max
@@ -305,26 +305,116 @@
 \newcommand{\VLSqHi}{0.36}
 % rapports/etape-5-valeurs.json : A.hypotheses.tokens.[0.25].mediane
 \newcommand{\VLTok}{0.034}
-% rapports/etape-5-valeurs.json : A.hypotheses.tokens.[0.25].ic95.0
-\newcommand{\VLTokLo}{0.015}
 % rapports/etape-5-valeurs.json : A.hypotheses.tokens.[0.25].ic95.1
 \newcommand{\VLTokHi}{0.106}
 % rapports/etape-5-valeurs.json : X.depassement_seuil_tokens
 \newcommand{\VLExceed}{0.006}
 % verifications/revue-etape-5.json : A.facteur_par_budget.1
 \newcommand{\VLFacOne}{1.20}
-% verifications/revue-etape-5.json : A.facteur_par_budget.2
-\newcommand{\VLFacTwo}{1.07}
 % verifications/revue-etape-5.json : A.facteur_par_budget.4
 \newcommand{\VLFacFour}{1.03}
-% verifications/revue-etape-5.json : A.bruit_E.1
-\newcommand{\VLNoiseEOne}{0.001}
 % rapports/etape-5-valeurs.json : A.estimateurs.tokens.mediane
 \newcommand{\VLDhat}{0.10}
 % rapports/etape-5-valeurs.json : A.estimateurs.tokens.max
 \newcommand{\VLDhatMax}{0.27}
 % rapports/etape-5-valeurs.json : X.L_moins_E_par_budget.1
 \newcommand{\VLMinusEOne}{\ensuremath{-0.10}}
+% configs/etape6_largeur.yaml : modele.d
+\newcommand{\VDimN}{512}
+% configs/etape6_sigma.yaml : modele.sigma_init
+\newcommand{\VSigmaS}{0.04}
+% configs/etape6_accumulation.yaml : budget.lot
+\newcommand{\VBatchK}{32}
+% configs/etape6_accumulation.yaml : budget.micro_lots
+\newcommand{\VMicroK}{2}
+% configs/etape6_accumulation.yaml : budget.lot × modele.ctx
+\newcommand{\VTokensPerStepK}{8{,}192}
+% rapports/etape-6-valeurs.json : A.regles.N.hypotheses.coordonnee.[0.25].mediane
+\newcommand{\VNDev}{0.047}
+% rapports/etape-6-valeurs.json : A.regles.N.hypotheses.coordonnee.[0.25].ic95.0
+\newcommand{\VNDevLo}{0.034}
+% rapports/etape-6-valeurs.json : A.regles.N.hypotheses.coordonnee.[0.25].ic95.1
+\newcommand{\VNDevHi}{0.096}
+% rapports/etape-6-valeurs.json : A.regles.N.hypotheses.ligne.[0.25].mediane
+\newcommand{\VNLine}{0.37}
+% rapports/etape-6-valeurs.json : X.ecart_par_budget.N_1
+\newcommand{\VNOne}{0.10}
+% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.marche.[0.25].mediane
+\newcommand{\VSDev}{0.004}
+% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.marche.[0.25].ic95.0
+\newcommand{\VSDevLo}{0.002}
+% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.marche.[0.25].ic95.1
+\newcommand{\VSDevHi}{0.010}
+% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.marche.[0.25].max
+\newcommand{\VSDevMax}{0.014}
+% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.sans_sigma.[0.25].mediane
+\newcommand{\VSNoSigma}{0.89}
+% rapports/etape-6-valeurs.json : A.estimateurs.N.coordonnee.mediane
+\newcommand{\VNDhat}{0.12}
+% rapports/etape-6-valeurs.json : A.estimateurs.S.marche.mediane
+\newcommand{\VSDhat}{0.01}
+% rapports/etape-6-valeurs.json : A.beta.beta
+\newcommand{\VBeta}{0.78}
+% rapports/etape-6-valeurs.json : A.beta.ic95.0
+\newcommand{\VBetaLo}{0.77}
+% rapports/etape-6-valeurs.json : A.beta.ic95.1
+\newcommand{\VBetaHi}{0.79}
+% rapports/etape-6-valeurs.json : A.beta.par_budget.1
+\newcommand{\VBetaOneX}{0.58}
+% rapports/etape-6-valeurs.json : A.beta.par_budget.8
+\newcommand{\VBetaEightX}{0.96}
+% rapports/etape-6-valeurs.json : A.beta.n
+\newcommand{\VBetaN}{24}
+% configs/etape6_fige.json : seuils.beta_tokens.0
+\newcommand{\VBetaTolLo}{0.75}
+% configs/etape6_fige.json : seuils.beta_tokens.1
+\newcommand{\VBetaTolHi}{1.25}
+% rapports/etape-6-valeurs.json : A.regles.K.hypotheses.tokens.[0.25].mediane
+\newcommand{\VKTok}{0.13}
+% rapports/etape-6-valeurs.json : A.regles.L.hypotheses.tokens.[0.25].mediane
+\newcommand{\VLEightTok}{0.012}
+% rapports/etape-6-valeurs.json : A.estimateurs.K.tokens.mediane
+\newcommand{\VKDhat}{0.35}
+% rapports/etape-6-valeurs.json : A.estimateurs.K.tokens.max
+\newcommand{\VKDhatMax}{0.59}
+% verifications/revue-etape-6.json : max(|A.moins_E.K_8|, |A.moins_E.L_8|)
+\newcommand{\VGapEightMax}{0.03}
+% verifications/revue-etape-6.json : A.moins_E.K_1
+\newcommand{\VKMinusEOne}{\ensuremath{+0.27}}
+% rapports/etape-6-valeurs.json : X.presence_front.L_1
+\newcommand{\VPresLOne}{0.0055}
+% rapports/etape-6-valeurs.json : X.presence_front.E_2
+\newcommand{\VPresETwo}{0.0057}
+% rapports/etape-6-valeurs.json : X.facteur_Q_tokens.E_2
+\newcommand{\VFacETwo}{0.96}
+% rapports/etape-6-valeurs.json : B.rel_max
+\newcommand{\VOlmoSevenErr}{0.045}
+% rapports/etape-6-valeurs.json : nombre de B.checkpoints
+\newcommand{\VOlmoSevenNckpt}{10}
+% rapports/etape-6-valeurs.json : B.checkpoints.-1.pas
+\newcommand{\VOlmoSevenLastStep}{400{,}000}
+% rapports/etape-6-valeurs.json : X.B_rho.0
+\newcommand{\VOlmoSevenRhoMin}{0.008}
+% rapports/etape-6-valeurs.json : X.B_rho.1
+\newcommand{\VOlmoSevenRhoMax}{9.6}
+% rapports/etape-6-valeurs.json : B.pente
+\newcommand{\VOlmoSevenSlope}{1.00000}
+% rapports/etape-6-valeurs.json : X.B_rel_a_1000
+\newcommand{\VOlmoSevenUsual}{40}
+% rapports/etape-6-valeurs.json : X.B_poids_seuls_fin
+\newcommand{\VOlmoSevenWs}{\ensuremath{-68}}
+% rapports/etape-6-valeurs.json : X.B_detectes.0
+\newcommand{\VOlmoSevenDetFirst}{229}
+% rapports/etape-6-valeurs.json : X.B_detectes.1
+\newcommand{\VOlmoSevenDetLast}{71}
+% verifications/revue-etape-6.json : B.rel_max_remplissage
+\newcommand{\VOlmoSevenPadErr}{0.045}
+% configs/etape6_fige.json : B.delta_detection
+\newcommand{\VOlmoSevenDelta}{\ensuremath{3.1\times10^{-8}}}
+% configs/etape6_fige.json : B.lambda
+\newcommand{\VOlmoSevenLam}{0.1}
+% configs/etape6_fige.json : nombre de B.remplissage
+\newcommand{\VOlmoSevenPad}{24}
 % rapports/etape-5-valeurs.json : X.C_n_checkpoints
 \newcommand{\VOlmoNckpt}{9}
 % rapports/etape-5-valeurs.json : C.checkpoints.0.pas
@@ -383,10 +473,6 @@
 \newcommand{\VCountWinMin}{0.10}
 % rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : max sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane
 \newcommand{\VCountWinMax}{0.14}
-% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : min sur grille, A–G de comptage.[jetons:ref:oracle].*.mediane
-\newcommand{\VCountTokMin}{0.22}
-% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : max sur grille, A–G de comptage.[jetons:ref:oracle].*.mediane
-\newcommand{\VCountTokMax}{0.28}
 % rapports/etape-3-valeurs.json : comptage.[fenetres:ref].E.mediane
 \newcommand{\VCountWE}{2.53}
 % rapports/etape-3-valeurs.json : comptage.[fenetres:ref].F.mediane
@@ -459,3 +545,5 @@
 \newcommand{\VPLCoef}{1.084}
 % constante : litterature.md, F : Power Lines, τ_opt = 1,084·TPP^−0,527
 \newcommand{\VPLExp}{0.527}
+% constante : preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)
+\newcommand{\VOlmoSevenWarm}{0.1}

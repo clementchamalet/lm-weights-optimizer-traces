@@ -347,6 +347,42 @@
    "premier_auteur_bib": "Han, Jonghyun",
    "auteur_ok": true,
    "date_arxiv": "2026-10-07"
+  },
+  {
+   "cle": "groeneveld2024olmo",
+   "eprint": "2402.00838",
+   "trouve": true,
+   "titre_arxiv": "OLMo: Accelerating the Science of Language Models",
+   "titre_bib": "{OLMo}: Accelerating the Science of Language Models",
+   "titre_ok": true,
+   "premier_auteur_arxiv": "Dirk Groeneveld",
+   "premier_auteur_bib": "Groeneveld, Dirk",
+   "auteur_ok": true,
+   "date_arxiv": "2024-02-01"
+  },
+  {
+   "cle": "jaiswal2026tide",
+   "eprint": "2605.06216",
+   "trouve": true,
+   "titre_arxiv": "TIDE: Every Layer Knows the Token Beneath the Context",
+   "titre_bib": "{TIDE}: Every Layer Knows the Token Beneath the Context",
+   "titre_ok": true,
+   "premier_auteur_arxiv": "Ajay Jaiswal",
+   "premier_auteur_bib": "Jaiswal, Ajay",
+   "auteur_ok": true,
+   "date_arxiv": "2026-05-07"
+  },
+  {
+   "cle": "stollenwerk2025coupled",
+   "eprint": "2502.08441",
+   "trouve": true,
+   "titre_arxiv": "Better Embeddings with Coupled Adam",
+   "titre_bib": "Better Embeddings with Coupled {Adam}",
+   "titre_ok": true,
+   "premier_auteur_arxiv": "Felix Stollenwerk",
+   "premier_auteur_bib": "Stollenwerk, Felix",
+   "auteur_ok": true,
+   "date_arxiv": "2025-02-12"
   }
  ],
  "entrees_sans_arxiv": [
@@ -385,6 +421,12 @@
    "type": "misc",
    "title": "{OLMo-2-0425-1B-early-training}: model card",
    "url": "https://huggingface.co/allenai/OLMo-2-0425-1B-early-training"
+  },
+  {
+   "cle": "olmo0424card",
+   "type": "misc",
+   "title": "{OLMo-7B-0424-hf}: model card",
+   "url": "https://huggingface.co/allenai/OLMo-7B-0424-hf"
   }
  ]
 }
