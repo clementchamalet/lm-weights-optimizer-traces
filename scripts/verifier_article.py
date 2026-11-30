@@ -27,6 +27,7 @@ AUTORISES = [
     r"Article~51\(2\)", r"\d{1,2} November 2026", r"seed~\d", r"\\bud\{\d+\}", r"\\\{1,2,4,8,16\\\}",
     r"\\log_\{?(?:2|10)\}?", r"\^\{?-?\d\}?", r"_\{?\d\}?", r"\^\{2s\}", r"e\^\{2s\}-1", r"\(1-", r"1/\(", r"\\ll1",
     r"b/4", r"\\gamma=1", r"\\Sigma\\eta_t\^2", r"step0", r"0425", r"[Tt]able~", r"k=2",
+    r"\bc=2\b",
     r"OLMo[~ ]?7B(?:[~ ]April 2024)?", r"OLMo 0424", r"\\beta=[01]\b", r"\\times2\b", r"Q/[24]\b",
 ]
 

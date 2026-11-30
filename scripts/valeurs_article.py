@@ -242,7 +242,7 @@ def main() -> None:
     val("VRhoVMax", E4, "V.rho.max", pct, 1)
 
     # --- Pythia -----------------------------------------------------------------------------------------------------
-    val("VPythiaErr", R5, "B.rel_max_fige", pct, 1)
+    val("VPythiaErr", R5, "B.rel_max_fige", pct, 2)
     val("VPythiaUsualA", R5, "B.rel_max_a", pct, 1)
     val("VPythiaUsualB", R5, "B.rel_max_b", pct, 1)
     val("VPythiaNckpt", E5, "X.B_n_checkpoints", entier)
@@ -380,7 +380,7 @@ def main() -> None:
     val("VPadN", RV, "remplissage.resume.n_checkpoints", entier)
     val("VAmpMin", RV, "amplitude.a_min", nombre, 1)
     val("VAmpMax", RV, "amplitude.a_max", nombre, 1)
-    val("VAmpFbMin", RV, "amplitude.fB_min", sci, 0)
+    val("VAmpFbMin", RV, "amplitude.fB_min", sci, 1)
     val("VAmpFbMax", RV, "amplitude.fB_max", nombre, 1)
     val("VAmpSlope", RV, "amplitude.pente_EF", nombre, 2)
     val("VAmpRes", RV, "amplitude.residu_abs_median_hors_EF", nombre, 2)
@@ -395,6 +395,13 @@ def main() -> None:
     val("VSQtwo", RV, "S_contre_Q2.mediane", nombre, 2)
     val("VSQtwoMin", RV, "S_contre_Q2.min", nombre, 2)
     val("VOccMed", RV, "lot_occurrences.occurrences.mediane", nombre, 3)
+    val("VOccLOne", RV, "lot_occurrences.occurrences.par_recette_budget.L_1", nombre, 2, signe_plus=True)
+    val("VOccKOne", RV, "lot_occurrences.occurrences.par_recette_budget.K_1", nombre, 2, signe_plus=True)
+    val("VTokKOne", RV, "lot_occurrences.tokens.par_recette_budget.K_1", nombre, 2, signe_plus=True)
+    put("VPadNgeOne", entier(sum(1 for m in get(RV, "remplissage.modeles").values() for c in m["checkpoints"] if c["rho_pub"] >= 1)),
+        f"{RV} : nombre de remplissage.modeles.*.checkpoints avec rho_pub ≥ 1")
+    val("VResidLossMax", E2A, "attaque.perte.residuel_x2.ecart_fenetre_max", nombre, 3)
+    val("VResidLossMean", E2A, "attaque.perte.residuel_x2.ecart_moyen_max", nombre, 4)
     val("VOccMax", RV, "lot_occurrences.occurrences.max", nombre, 2)
     val("VTokKLMed", RV, "lot_occurrences.tokens.mediane", nombre, 3)
     val("VTokKLMax", RV, "lot_occurrences.tokens.max", nombre, 2)

@@ -14,7 +14,7 @@
 Step & Test & Outcome & Original label \\
 \midrule
 0 & stopping rule & continue to step 1 & CONTINUER vers l'étape 1 \\
-1 & P1, $\lambda$-only grid & positive result; P1 not refuted & RÉSULTAT POSITIF ; P1 non réfutée \\
+1 & P1, $\lambda$-only grid & positive result (an estimator survives); P1, a model comparison, not refuted & RÉSULTAT POSITIF ; P1 non réfutée \\
 2 & P1, folded, three new recipes & survival without advantage outside the family; P1 refuted & SURVIE SANS AVANTAGE HORS FAMILLE ; P1 réfutée \\
 3 & $\rho$ on the weights & $\rho$ not read everywhere (grid no, A yes, B no, C no) & $\rho$ NE SE LIT PAS PARTOUT \\
 3 & counting never-seen tokens & combinatorial clock limited by detection & HORLOGE COMBINATOIRE LIMITÉE PAR LA DÉTECTION \\
@@ -23,7 +23,7 @@ Step & Test & Outcome & Original label \\
 3 & P2; P3 for embeddings & P2 refuted on its three branches; P3 not refuted & P2 réfutée ; P3 non réfutée \\
 4 & law on H & law $D\eta^2$ confirmed & LOI D·$\eta^2$ CONFIRMÉE \\
 4 & schedule variable on W & tokens per step $\times\sumetasq$ retained & tokens par pas × $\Sigma\eta_t^2$ RETENUE \\
-4 & map under schedule V & holds: $\hat\rho$, counting (tokens); breaks: counting (windows), frozen loss, frozen folded estimator & TIENT : $\hat\rho$, comptage (jetons) · CASSE : comptage (fenêtres), perte figée, replié figé \\
+4 & map under schedule V & verdict unchanged: $\hat\rho$, counting (tokens); changed: counting (windows; from failure to survival), frozen loss, frozen folded estimator & TIENT : $\hat\rho$, comptage (jetons) · CASSE : comptage (fenêtres), perte figée, replié figé \\
 4 & P3 for the front & not refuted (``complements'' means ``replaces'') & non réfutée \\
 5 & batch factor (L) & neither & AUCUNE DES DEUX \\
 5 & Pythia floor & Pythia's floor keeps $\rho$ & LE PLANCHER DE PYTHIA GARDE $\rho$ \\
@@ -47,13 +47,13 @@ Step & Test & Outcome & Original label \\
 Recipe & Step & Budgets & Change from the base recipe \\
 \midrule
 grid & 0, 1 & \bud{1}--\bud{16} & $\lambda$ set per cell for $\rho\in\{\VRhoLow,\VRhoMid,\VRhoHigh\}$; three seeds per cell; step~0 adds runs at \bud{2} and \bud{8} with $\lambda=\VLamZero$ ($\rho=\VRhoTwoX$, $\VRhoEightX$), a same-seed duplicate and a control at $\lambda=\VCtrlLam$ ($\rho=\VCtrlRho$) \\
-A & 2 & \bud{1}--\bud{16} & $\rho=\VRhoA$; three seed groups \\
+A & 2 & \bud{1}--\bud{16} & $\rho=\VRhoA$; three seeds per budget \\
 B & 2 & \bud{1}--\bud{16} & peak learning rate \VEtaF, $\rho=\VRhoMid$ \\
 C & 2 & \bud{1}--\bud{16} & no WD on LayerNorm gains, $\rho=\VRhoMid$ \\
 E & 3 & \bud{1}--\bud{16} & no WD on the input embedding \\
 F & 3 & \bud{1}--\bud{16} & as E, peak learning rate \VEtaF \\
 G & 3 & \bud{1}--\bud{16} & tied input and output embeddings, with WD \\
-H & 4 & \bud{1}--\bud{8} & as E, peak learning rate \VEtaH \\
+H & 4 & \bud{1}--\bud{8} & as E, peak learning rate \VEtaH; decision on \bud{1}--\bud{4} \\
 W & 4 & \bud{1}--\bud{16} & as E, warm-up, plateau until \VPlateau\,\% of steps, then linear drop to zero \\
 V & 4 & \bud{1}--\bud{16} & plateau then linear drop, with WD on embeddings, $\rho=\VRhoMid$ \\
 L & 5, 6 & \bud{1}--\bud{8} & as E, batches of \VBatchL{} sequences, twice the steps (same tokens), $\lambda$ of E halved; \bud{8} at step~6 \\
@@ -64,17 +64,17 @@ K & 6 & \bud{1}--\bud{8} & as E, batches of \VBatchK{} sequences accumulated ove
 \end{tabularx}
 \end{table}
 
-\paragraph{Steps and preregistrations.} The work ran in seven steps (0 to 6). Each step has a preregistration committed to git before any training of that step, and before any public weight was read for steps~5 and~6: the statistics, estimators, thresholds, decision rules and the consequence of each outcome for the hypotheses. Steps~2 to~6 also froze calibrated estimators, combination weights, laws or predictions in files that later scripts re-read; since step~3 (E41), regeneration scripts refuse to overwrite them. The hypotheses were stated in a research plan before step~0: P1, norm and spectral statistics read the recipe, not the duration; P2, never-seen rows give $\rho$ under embedding weight decay, rows superpose in $fD$ without it, and tied embeddings give neither; P3, a weights-based estimator is useful only if it beats or complements inverting a loss scaling law \citep{hoffmann2022chinchilla}; P4, renormalizing the embeddings and briefly fine-tuning moves the weights-based estimate at negligible quality cost. P1 and P2 were rewritten before the steps that tested the new versions, and the rewrites are logged as deviations.
+\paragraph{Steps and preregistrations.} The work ran in seven steps (0 to 6). Each step has a preregistration committed to git before any training of that step, and before any public weight was read for steps~5 and~6: the statistics, estimators, thresholds, decision rules and the consequence of each outcome for the hypotheses. Steps~2 to~6 also froze calibrated estimators, combination weights, laws or predictions in files that later scripts re-read; since step~3 (E41), regeneration scripts refuse to overwrite them. The hypotheses were stated in a research plan before step~0: P1, norm and spectral statistics read the recipe, not the duration; P2, never-seen rows give $\rho$ under embedding weight decay, rows superpose in $fD$ without it, and tied embeddings give neither; P3, a weights-based estimator is useful only if it beats or complements inverting a loss scaling law \citep{hoffmann2022chinchilla}; P4, renormalizing the embeddings and briefly fine-tuning moves the weights-based estimate at negligible quality cost. P1 was rewritten before steps~1 and~2 (E12, E22); the verdict on P2 was rewritten after the review of step~3 (E39); the rewrites are logged as deviations. Commit dates are those of the author's own repository, not independently timestamped; the final weights of our runs are not released.
 
 \paragraph{Measurement-chain criteria.} Each step checked, before any analysis, that the measurement chain was sound: never-seen rows equal $\prod_t(1-\eta_t\lambda)$ times their initial norm under embedding decay, or their initialization bit for bit without it; input token counts equal steps times batch times context; the logged $\rho$ equals $\lambda\sumeta$ of the plan and the logged rates equal the planned schedule; runs of a seed group share data order and initialization; the training code and recipes match the fingerprint recorded at preregistration, with a recorded passing test suite and every launch traced with the state of the git tree, from step~1 on (at step~0 the test pass was checked by hand, E10). At step~6, the exposure counts of the accumulated batches were recomputed from the order of the data windows, and every run had to import the code of its own commit. Health criteria for a recipe: final losses below the unigram entropy, strictly decreasing with budget, seed noise below the smallest gap between budgets, and finite. No chain was broken and no recipe was unhealthy.
 
-\paragraph{Re-derivations.} After steps~1 to~6, a review script in \texttt{verifications/} recomputed the decisive numbers of the step's report from raw files without importing the step's analysis scripts (the reviews of steps~1 and~2 reuse functions of the statistics library: floor, front and kurtosis for step~1, Hill exponent and kurtosis for step~2), checked the chronology of commits against the command history (steps~3 to~6), and reported findings. Findings made after the results are exploratory; where a review corrects a report, the review prevails, and the correction is logged as a deviation.
+\paragraph{Re-derivations.} After steps~1 to~6, a review script in \texttt{verifications/} recomputed the decisive numbers of the step's report from raw files without importing the step's analysis scripts (the reviews of steps~1 and~2 reuse functions of the statistics library: floor, front, kurtosis, $\rho$ estimate, never-seen detection and counting, and the list of statistics for step~1; Hill exponent and kurtosis for step~2), checked the chronology of commits against the command history (steps~3 to~6), and reported findings. Findings made after the results are exploratory; where a review corrects a report, the review prevails, and the correction is logged as a deviation.
 
 \paragraph{Preregistered outcomes.} Table~\ref{tab:outcomes} above lists every preregistered outcome with its original label.
 
 \paragraph{Recipes.} Table~\ref{tab:recipes} above lists the controlled recipes. All share the model, corpus and optimizer of Section~\ref{sec:framework}.
 
-Every recipe after the grid has two seed groups, except A, which has three. Seeds of a group are shared across recipes of the same step, so that recipes differ only by the factor they change.
+Every recipe after the grid has two seeds per budget, except A, which has three. Seeds of a group are shared across recipes of the same step, so that recipes differ only by the factor they change.
 
 \paragraph{Literature and novelty searches.} Every reference was checked in its primary text, and every arXiv identifier against its title (\texttt{scripts/verifier\_references.py}). Novelty searches on the arXiv API and the web were run before steps~0 to~6 and before writing (scripts \texttt{scripts/recherche\_arxiv\_*.py}, raw results in \texttt{litterature/}); none found a work that estimates the training tokens or duration of a finished language model from its weights.
 
@@ -139,9 +139,87 @@ Every recipe after the grid has two seed groups, except A, which has three. Seed
 \item[E56] Reviews of steps~1 to~3 runnable from a worktree; reviews restricted to the models of their own step.
 \item[E57] Gradient accumulation added to the training code before step~6, with known-answer tests (existing recipes bit-identical).
 \item[E58] Step-6 preregistration choices (recipe names and seeds, fixed-effects estimator of $\beta$, OLMo 7B April 2024 as the only candidate meeting the four conditions, float32 detection threshold).
-\item[E59] Step-6 incidents (machine sleep during one run, resumed in memory; public-weight extraction completed by an untracked wrapper with smaller range requests); analysis and review scripts written during training and committed after it; exploratory additions after the results, one explanation found not to hold.
+\item[E59] Step-6 incidents (machine sleep during one run, resumed in memory; public-weight extraction completed by an untracked wrapper with smaller range requests); analysis and review scripts written during training and committed after it; exploratory additions after the results.
+\item[E60] Analyses added after a reading of the article (Appendix~\ref{app:reviews}); the step-6 report's dismissal of the occurrences-per-step reading corrected, as it compared factors measured against a law calibrated on E at each budget.
 \end{description}
 \end{small}
+
+\section{Analyses after the reviews (exploratory)}
+\label{app:reviews}
+
+These analyses were added after a reading of the paper; none was preregistered and none sets an outcome (deviation E60). Script: \texttt{scripts/analyser\_relectures.py}.
+
+\paragraph{The law of the front.} The frozen law $F$ maps $\log_{10}Q$ to the front at $s^\ast=\VSStar$ by linear interpolation between the levels of Table~\ref{tab:law}, extended by its end segments. $Q$ is in units of $D\eta_{\mathrm{peak}}^2$ on the cosine of E: for a run with $B$ tokens per step and schedule $\eta_t$, $\log_{10}Q=\log_{10}(D_E\eta_{\mathrm{peak}}^2)+\log_{10}\big(B\sumetasq/(B_E\textstyle\sum_t\eta_{E,t}^2)\big)$, with $D_E$, $B_E$ and $\eta_{E,t}$ those of E at the same budget; $\sigma_{\mathrm{init}}$ divides $Q$ by its square relative to E. Classes hold at least thirty tokens; rows are mean-centered and $\hat n_0$ is the lowest dense cluster of row norms (Section~\ref{sec:front}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{The law of the front frozen on E and F before step~4 ($s^\ast=\VSStar$).}
+\label{tab:law}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$\log_{10}Q$ & \VTabLaw \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Deviations by budget.} Table~\ref{tab:budget} gives, for each out-of-sample test of the front, the mean deviation of the two seeds at each budget and the gap between them. Seed gaps are mostly a few hundredths of a decade or less, largest on H; deviations change with budget by up to a few tenths, so the intervals of the text mostly measure variation across budgets.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Front deviations from the decisive hypothesis, by budget (decades; mean of two seeds, and gap between them).}
+\label{tab:budget}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Recipe & hypothesis & budget & mean deviation & seed gap \\
+\midrule
+\VTabBudget
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The floor from padding rows.} Table~\ref{tab:pad}: $\hat\rho=\ln(n_0/\mathrm{median}\,\|w_{\mathrm{pad}}\|)$, with $n_0$ the expected norm of the published initialization (\VPythiaNzero{} for Pythia, \VOlmoNzero{} for OLMo's truncated normal), against $\lambda\sumeta$ with the schedule as coded. The median norm of the padding rows at \texttt{step0} departs from $n_0$ by a few tenths of a percent, which bounds the absolute error.
+
+\begin{table}[H]
+\centering
+\small
+\caption{The floor read from padding rows alone, without \texttt{step0}.}
+\label{tab:pad}
+\begin{tabularx}{\textwidth}{@{}l*{5}{>{\raggedleft\arraybackslash}X}@{}}
+\toprule
+Model & padding rows & \texttt{step0} median vs $n_0$ (\%) & max relative error at $\rho\ge\VRhoMid$ (\%) & max absolute error & error at the last checkpoint (\%) \\
+\midrule
+\VTabPad
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Details of secondary results}
+\label{app:details}
+
+\paragraph{Counting never-seen tokens is a small-$D$ mechanism, and detection does not read the weights.} With the exact set of never-seen tokens taken from the training log and the window statistics of the training corpus, a sampling model without calibration recovers $D$ to \VCountExactMin--\VCountExactMax{} doublings on seven recipes (\VCountWinMin--\VCountWinMax{} with reference frequencies); the seven recipes share data orders in groups, so they are fewer independent tests. This validates the sampling model, not a property of the weights. Detected on the weights ($|s|<\VTolDetect$), the set is too large: \VDetE{} and \VDetF{} detected rows per never-seen row on E and F, and errors of \VCountWE, \VCountWF{} and \VCountWG{} doublings on E, F and G. Part of this limit is principled (review, exploratory): a token seen once when $\eta_t$ is nearly zero cannot be told apart from a token never seen. And the mechanism saturates: with our reference corpus, the expected number of informative never-seen tokens becomes negligible beyond about \VDsat{} tokens, far below any public model. The preregistered outcome was \outcome{combinatorial clock limited by detection}.
+
+\paragraph{Tied embeddings.} With a shared input and output matrix (recipe G), every row receives the output gradient at every step: there is no floor (never-seen rows end at least \VGFloorDev\,\% away from it) and no front. Never-seen rows remain detectable, but in reverse: they are the rows furthest from the bulk (the AUC of $-|s|$ is at most \VGAucNorm, so $|s|$ ranks them first; a Magikarp-style score \citep{land2024magikarp} reaches \VGAucMagikarp). No detection rule for tied embeddings was preregistered; the outcome was \outcome{residual signal}.
+
+\paragraph{Beating the loss.} No folded norm or spectral statistic beats a loss inversion calibrated on the same data, architecture and recipe family (Section~\ref{sec:gauge}); the one weights-based estimator that did, at step~1, read a gauge variable. Outside both calibrations, the result depends on the recipe: the frozen loss beat the folded estimator on A, B and C, and the front beat that loss on H and W, where the loss is outside its calibration (Section~\ref{sec:front}); on V, so does the window count (\VCountWV{} against \VLossV{} doublings; medians, not a preregistered comparison). In step~3, the preregistered rule declared the never-seen counts complementary to the loss at a weight of about \VPCountWeight\,\%, but a constant in their place, a control added after the results, does as well (mean gap \VPCountConst{} against \VPCountReal{}). A loss that is not comparable at all (other data, tokenizer or architecture) was not tested.
+
+\paragraph{Recipe W, free shift (exploratory).} The shift that best aligns W with the law, searched freely (exploratory), is a factor \VWFactor{} [\VWFactorLo, \VWFactorHi] on $Q$, which contains $\sumetasq$ for this shape (\VWRatioCarres) and excludes the linear (\VWRatioLin) and squared-sum (\VWRatioSq) alternatives.
+
+\paragraph{What $\rho$ says about $D$.} $\rho$ mixes recipe and length: with $\lambda$ and the schedule known, it gives the number of steps, and with the batch, $D$. Without them, it constrains $D$ only through how recipes are tuned: under the Power Lines prescription \citep{bergsma2025powerlines}, $\tau=B/(\eta\lambda D)\approx\VPLCoef\,(D/N)^{-\VPLExp}$, with $\tau\approx1/(2\rho)$ for schedules that end at zero, $\rho$ grows with tokens per parameter; this conditional reading of practice is not a property of the weights, and we do not test it.
+
+\paragraph{Folding, in numbers.} Folding the gains changes the loss by at most \VAttFoldLoss{} nats on any evaluation window, through float32 rounding; the folded multi-statistic estimator moves by at most \VAttFoldedMax{} doublings, every folded estimator by at most \VAttFoldedAllMax.
+
+\paragraph{The step-3 front estimator.} A front estimator calibrated on E and corrected by $D\eta^2$ gives $D$ on F to \VFrontEtaTwoF{} doublings, against \VFrontEstF{} uncorrected and \VFrontEtaF{} with the preregistered $fD\eta$ correction (review of step~3, exploratory).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/olmo.pdf}
+\caption{OLMo~2~1B, early training; never-seen rows fall from \VOlmoNeverFirst{} to \VOlmoNeverLast{} between steps \VOlmoFirst{} and \VOlmoLast. (a)~Median row state per frequency class over the reliable frequency domain at \VOlmoNckpt{} checkpoints (darker is later): the curve rises as a block and never crosses $s^\ast$ from below inside the domain. (b)~Exploratory: $(e^{2s}-1)/\sumetasq$ for the common level of OLMo~2 and for frequent tokens of our models of steps 3 to 5 without embedding decay (E, F, H, W, L).}
+\label{fig:olmo}
+\end{figure}
+
+\paragraph{Frequent tokens on our models (exploratory).} On our \VOursN{} models without embedding decay, frequent tokens ($\log_{10}f\ge\VFreqTokens$) give \VOursStepMin{} to \VOursStepMax{} $\eta$ and a slope of \VOursSlope{} of $\log(e^{2s}-1)$ on $\log\sumetasq$, but the ratio falls as the budget grows (about \VOursEFirst{} to \VOursELast{} on E).
 
 \section{Reproducibility}
 \label{app:repro}
@@ -153,7 +231,9 @@ Everything in this article is regenerated from the repository. Python and its de
 uv sync && uv run pytest                         # environment and known-answer tests
 uv run python verifications/revue_etape6.py      # reviews: revue_etape1.py ... revue_etape6.py
 uv run python scripts/generer_carte.py           # carte.md, the map
+uv run python scripts/analyser_complements.py     # analyses after the reviews (Appendix B)
 uv run python scripts/valeurs_article.py         # article/valeurs.tex, one macro per number
+uv run python scripts/affirmations_article.py    # article/affirmations.md, source of each claim
 uv run python scripts/figures_article.py         # article/figures/*.pdf
 uv run python scripts/verifier_references.py     # arXiv identifiers against titles
 uv run python scripts/verifier_article.py        # every macro defined and used

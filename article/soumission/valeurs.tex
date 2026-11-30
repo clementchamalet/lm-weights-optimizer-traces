@@ -80,7 +80,7 @@
 % duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5, 6)
 \newcommand{\VHoursTotal}{127}
 % deviations.md : plus grand numéro d'écart (**En.**)
-\newcommand{\VNDeviations}{59}
+\newcommand{\VNDeviations}{60}
 % rapports/etape-5-valeurs.json : seuils.survie_mediane
 \newcommand{\VSurvMed}{0.5}
 % rapports/etape-5-valeurs.json : seuils.survie_max
@@ -186,7 +186,7 @@
 % rapports/etape-4-valeurs.json : V.rho.max
 \newcommand{\VRhoVMax}{3.0}
 % verifications/revue-etape-5.json : B.rel_max_fige
-\newcommand{\VPythiaErr}{0.3}
+\newcommand{\VPythiaErr}{0.31}
 % verifications/revue-etape-5.json : B.rel_max_a
 \newcommand{\VPythiaUsualA}{6.6}
 % verifications/revue-etape-5.json : B.rel_max_b
@@ -381,12 +381,6 @@
 \newcommand{\VGapEightMax}{0.03}
 % verifications/revue-etape-6.json : A.moins_E.K_1
 \newcommand{\VKMinusEOne}{\ensuremath{+0.27}}
-% rapports/etape-6-valeurs.json : X.presence_front.L_1
-\newcommand{\VPresLOne}{0.0055}
-% rapports/etape-6-valeurs.json : X.presence_front.E_2
-\newcommand{\VPresETwo}{0.0057}
-% rapports/etape-6-valeurs.json : X.facteur_Q_tokens.E_2
-\newcommand{\VFacETwo}{0.96}
 % rapports/etape-6-valeurs.json : B.rel_max
 \newcommand{\VOlmoSevenErr}{0.045}
 % rapports/etape-6-valeurs.json : nombre de B.checkpoints
@@ -415,6 +409,88 @@
 \newcommand{\VOlmoSevenLam}{0.1}
 % configs/etape6_fige.json : nombre de B.remplissage
 \newcommand{\VOlmoSevenPad}{24}
+% rapports/complements-valeurs.json : remplissage.resume.rel_max_rho_ge_1
+\newcommand{\VPadErr}{0.32}
+% rapports/complements-valeurs.json : remplissage.resume.abs_max
+\newcommand{\VPadAbs}{0.006}
+% rapports/complements-valeurs.json : remplissage.resume.n_checkpoints
+\newcommand{\VPadN}{34}
+% rapports/complements-valeurs.json : amplitude.a_min
+\newcommand{\VAmpMin}{1.8}
+% rapports/complements-valeurs.json : amplitude.a_max
+\newcommand{\VAmpMax}{5.8}
+% rapports/complements-valeurs.json : amplitude.fB_min
+\newcommand{\VAmpFbMin}{\ensuremath{1.6\times10^{-4}}}
+% rapports/complements-valeurs.json : amplitude.fB_max
+\newcommand{\VAmpFbMax}{0.2}
+% rapports/complements-valeurs.json : amplitude.pente_EF
+\newcommand{\VAmpSlope}{\ensuremath{-0.15}}
+% rapports/complements-valeurs.json : amplitude.residu_abs_median_hors_EF
+\newcommand{\VAmpRes}{0.02}
+% rapports/complements-valeurs.json : amplitude.residu_abs_max_hors_EF
+\newcommand{\VAmpResMax}{0.09}
+% rapports/complements-valeurs.json : nombre de amplitude.runs
+\newcommand{\VAmpNRuns}{66}
+% rapports/complements-valeurs.json : amplitude.a_moyen.L_1
+\newcommand{\VAmpLOne}{3.96}
+% rapports/complements-valeurs.json : amplitude.a_moyen.E_2
+\newcommand{\VAmpETwo}{3.89}
+% rapports/complements-valeurs.json : beta.moyenne_1_4
+\newcommand{\VBetaOneFour}{0.73}
+% rapports/complements-valeurs.json : beta.ic_budgets_boot.0
+\newcommand{\VBetaBudLo}{0.64}
+% rapports/complements-valeurs.json : beta.ic_budgets_boot.1
+\newcommand{\VBetaBudHi}{0.91}
+% rapports/complements-valeurs.json : beta.n_runs_connus_avant_preenregistrement
+\newcommand{\VBetaKnown}{14}
+% rapports/complements-valeurs.json : S_contre_Q2.mediane
+\newcommand{\VSQtwo}{0.48}
+% rapports/complements-valeurs.json : S_contre_Q2.min
+\newcommand{\VSQtwoMin}{0.41}
+% rapports/complements-valeurs.json : lot_occurrences.occurrences.mediane
+\newcommand{\VOccMed}{0.046}
+% rapports/complements-valeurs.json : lot_occurrences.occurrences.par_recette_budget.L_1
+\newcommand{\VOccLOne}{\ensuremath{+0.01}}
+% rapports/complements-valeurs.json : lot_occurrences.occurrences.par_recette_budget.K_1
+\newcommand{\VOccKOne}{\ensuremath{+0.10}}
+% rapports/complements-valeurs.json : lot_occurrences.tokens.par_recette_budget.K_1
+\newcommand{\VTokKOne}{\ensuremath{+0.27}}
+% rapports/complements-valeurs.json : nombre de remplissage.modeles.*.checkpoints avec rho_pub ≥ 1
+\newcommand{\VPadNgeOne}{13}
+% rapports/etape-2-a-valeurs.json : attaque.perte.residuel_x2.ecart_fenetre_max
+\newcommand{\VResidLossMax}{0.012}
+% rapports/etape-2-a-valeurs.json : attaque.perte.residuel_x2.ecart_moyen_max
+\newcommand{\VResidLossMean}{0.0011}
+% rapports/complements-valeurs.json : lot_occurrences.occurrences.max
+\newcommand{\VOccMax}{0.11}
+% rapports/complements-valeurs.json : lot_occurrences.tokens.mediane
+\newcommand{\VTokKLMed}{0.069}
+% rapports/complements-valeurs.json : lot_occurrences.tokens.max
+\newcommand{\VTokKLMax}{0.28}
+% configs/etape5_fige.json : B.norme_init_attendue
+\newcommand{\VPythiaNzero}{0.6325}
+% configs/etape6_fige.json : B.norme_init_attendue
+\newcommand{\VOlmoNzero}{0.9866}
+% rapports/complements-valeurs.json : remplissage.modeles (écart de la médiane à step0, erreur relative max à ρ ≥ 1, erreur absolue max, erreur au dernier checkpoint)
+\newcommand{\VTabPad}{Pythia 70M & 27 & \ensuremath{-0.51} & 0.18 & 0.0052 & \ensuremath{+0.04} \\ Pythia 160M & 27 & \ensuremath{-0.60} & 0.20 & 0.0061 & \ensuremath{+0.11} \\ Pythia 410M & 27 & \ensuremath{-0.24} & 0.08 & 0.0024 & \ensuremath{+0.08} \\ OLMo 7B April 2024 & 24 & \ensuremath{-0.61} & 0.32 & 0.0063 & \ensuremath{+0.07} \\}
+% rapports/complements-valeurs.json : par_budget (écart moyen et écart entre graines, hypothèse décisive)
+\newcommand{\VTabBudget}{H & $B\sumetasq$ & \bud{1} & \ensuremath{-0.040} & 0.002 \\ H & $B\sumetasq$ & \bud{2} & \ensuremath{+0.007} & 0.040 \\ H & $B\sumetasq$ & \bud{4} & \ensuremath{+0.024} & 0.058 \\ H & $B\sumetasq$ & \bud{8} & \ensuremath{-0.004} & 0.125 \\ W & $B\sumetasq$ & \bud{1} & \ensuremath{+0.026} & 0.009 \\ W & $B\sumetasq$ & \bud{2} & \ensuremath{+0.019} & 0.031 \\ W & $B\sumetasq$ & \bud{4} & \ensuremath{+0.013} & 0.026 \\ W & $B\sumetasq$ & \bud{8} & \ensuremath{-0.038} & 0.077 \\ W & $B\sumetasq$ & \bud{16} & 0.000 & 0.006 \\ L (step 5) & $B\sumetasq$ & \bud{1} & \ensuremath{-0.106} & 0.012 \\ L (step 5) & $B\sumetasq$ & \bud{2} & \ensuremath{-0.034} & 0.009 \\ L (step 5) & $B\sumetasq$ & \bud{4} & \ensuremath{-0.015} & 0.005 \\ N & random walk & \bud{1} & \ensuremath{+0.096} & 0.002 \\ N & random walk & \bud{2} & \ensuremath{+0.047} & 0.001 \\ N & random walk & \bud{4} & \ensuremath{+0.034} & 0.001 \\ S & random walk & \bud{1} & \ensuremath{+0.004} & 0.020 \\ S & random walk & \bud{2} & \ensuremath{+0.003} & 0.001 \\ S & random walk & \bud{4} & \ensuremath{-0.001} & 0.006 \\ K & $B\sumetasq$ & \bud{1} & \ensuremath{+0.272} & 0.018 \\ K & $B\sumetasq$ & \bud{2} & \ensuremath{+0.151} & 0.007 \\ K & $B\sumetasq$ & \bud{4} & \ensuremath{+0.110} & 0.021 \\ K & $B\sumetasq$ & \bud{8} & \ensuremath{+0.029} & 0.021 \\ L (step 6) & $B\sumetasq$ & \bud{8} & \ensuremath{-0.004} & 0.024 \\}
+% configs/front_etape4.json : lois.[0.25].niveaux et moyennes (loi figée F)
+\newcommand{\VTabLaw}{0.612 & 0.913 & 1.214 & 1.515 & 1.816 & 2.118 & 2.419 \\ $x_f(s^\ast)$ & \ensuremath{-4.299} & \ensuremath{-4.987} & \ensuremath{-5.461} & \ensuremath{-5.874} & \ensuremath{-6.231} & \ensuremath{-6.604} & \ensuremath{-6.969}}
+% min des médianes d'erreur sur D par le front : W 0.036, H 0.107, N 0.115, S 0.008, L 0.095, K 0.349
+\newcommand{\VDhatMin}{0.01}
+% max des mêmes médianes (W, H, N, S, L, K)
+\newcommand{\VDhatMax}{0.35}
+% min des écarts médians des tests hors échantillon retenus : H 0.0328, W 0.0129, N 0.0475, S 0.0038
+\newcommand{\VFrontDevMin}{0.004}
+% max des mêmes écarts (H, W, N, S)
+\newcommand{\VFrontDevMax}{0.047}
+% rapports/etape-5-valeurs.json : 10^X.C_domaine.log10f_min × X.C_tokens_par_pas
+\newcommand{\VOlmoFbMin}{0.21}
+% rapports/etape-5-valeurs.json : 100·exp(−ρ) au dernier checkpoint, min sur les trois tailles
+\newcommand{\VPythiaFloorPctMin}{0.06}
+% rapports/etape-5-valeurs.json : 100·exp(−ρ) au dernier checkpoint, max sur les trois tailles
+\newcommand{\VPythiaFloorPctMax}{11}
 % rapports/etape-5-valeurs.json : X.C_n_checkpoints
 \newcommand{\VOlmoNckpt}{9}
 % rapports/etape-5-valeurs.json : C.checkpoints.0.pas

@@ -47,7 +47,7 @@ Step & Test & Outcome & Original label \\
 Recipe & Step & Budgets & Change from the base recipe \\
 \midrule
 grid & 0, 1 & \bud{1}--\bud{16} & $\lambda$ set per cell for $\rho\in\{\VRhoLow,\VRhoMid,\VRhoHigh\}$; three seeds per cell; step~0 adds runs at \bud{2} and \bud{8} with $\lambda=\VLamZero$ ($\rho=\VRhoTwoX$, $\VRhoEightX$), a same-seed duplicate and a control at $\lambda=\VCtrlLam$ ($\rho=\VCtrlRho$) \\
-A & 2 & \bud{1}--\bud{16} & $\rho=\VRhoA$; three seed groups \\
+A & 2 & \bud{1}--\bud{16} & $\rho=\VRhoA$; three seeds per budget \\
 B & 2 & \bud{1}--\bud{16} & peak learning rate \VEtaF, $\rho=\VRhoMid$ \\
 C & 2 & \bud{1}--\bud{16} & no WD on LayerNorm gains, $\rho=\VRhoMid$ \\
 E & 3 & \bud{1}--\bud{16} & no WD on the input embedding \\
@@ -64,17 +64,17 @@ K & 6 & \bud{1}--\bud{8} & as E, batches of \VBatchK{} sequences accumulated ove
 \end{tabularx}
 \end{table}
 
-\paragraph{Steps and preregistrations.} The work ran in seven steps (0 to 6). Each step has a preregistration committed to git before any training of that step, and before any public weight was read for steps~5 and~6: the statistics, estimators, thresholds, decision rules and the consequence of each outcome for the hypotheses. Steps~2 to~6 also froze calibrated estimators, combination weights, laws or predictions in files that later scripts re-read; since step~3 (E41), regeneration scripts refuse to overwrite them. The hypotheses were stated in a research plan before step~0: P1, norm and spectral statistics read the recipe, not the duration; P2, never-seen rows give $\rho$ under embedding weight decay, rows superpose in $fD$ without it, and tied embeddings give neither; P3, a weights-based estimator is useful only if it beats or complements inverting a loss scaling law \citep{hoffmann2022chinchilla}; P4, renormalizing the embeddings and briefly fine-tuning moves the weights-based estimate at negligible quality cost. P1 and P2 were rewritten before the steps that tested the new versions, and the rewrites are logged as deviations.
+\paragraph{Steps and preregistrations.} The work ran in seven steps (0 to 6). Each step has a preregistration committed to git before any training of that step, and before any public weight was read for steps~5 and~6: the statistics, estimators, thresholds, decision rules and the consequence of each outcome for the hypotheses. Steps~2 to~6 also froze calibrated estimators, combination weights, laws or predictions in files that later scripts re-read; since step~3 (E41), regeneration scripts refuse to overwrite them. The hypotheses were stated in a research plan before step~0: P1, norm and spectral statistics read the recipe, not the duration; P2, never-seen rows give $\rho$ under embedding weight decay, rows superpose in $fD$ without it, and tied embeddings give neither; P3, a weights-based estimator is useful only if it beats or complements inverting a loss scaling law \citep{hoffmann2022chinchilla}; P4, renormalizing the embeddings and briefly fine-tuning moves the weights-based estimate at negligible quality cost. P1 was rewritten before steps~1 and~2 (E12, E22); the verdict on P2 was rewritten after the review of step~3 (E39); the rewrites are logged as deviations. Commit dates are those of the author's own repository, not independently timestamped; the final weights of our runs are not released.
 
 \paragraph{Measurement-chain criteria.} Each step checked, before any analysis, that the measurement chain was sound: never-seen rows equal $\prod_t(1-\eta_t\lambda)$ times their initial norm under embedding decay, or their initialization bit for bit without it; input token counts equal steps times batch times context; the logged $\rho$ equals $\lambda\sumeta$ of the plan and the logged rates equal the planned schedule; runs of a seed group share data order and initialization; the training code and recipes match the fingerprint recorded at preregistration, with a recorded passing test suite and every launch traced with the state of the git tree, from step~1 on (at step~0 the test pass was checked by hand, E10). At step~6, the exposure counts of the accumulated batches were recomputed from the order of the data windows, and every run had to import the code of its own commit. Health criteria for a recipe: final losses below the unigram entropy, strictly decreasing with budget, seed noise below the smallest gap between budgets, and finite. No chain was broken and no recipe was unhealthy.
 
-\paragraph{Re-derivations.} After steps~1 to~6, a review script in \texttt{verifications/} recomputed the decisive numbers of the step's report from raw files without importing the step's analysis scripts (the reviews of steps~1 and~2 reuse functions of the statistics library: floor, front and kurtosis for step~1, Hill exponent and kurtosis for step~2), checked the chronology of commits against the command history (steps~3 to~6), and reported findings. Findings made after the results are exploratory; where a review corrects a report, the review prevails, and the correction is logged as a deviation.
+\paragraph{Re-derivations.} After steps~1 to~6, a review script in \texttt{verifications/} recomputed the decisive numbers of the step's report from raw files without importing the step's analysis scripts (the reviews of steps~1 and~2 reuse functions of the statistics library: floor, front, kurtosis, $\rho$ estimate, never-seen detection and counting, and the list of statistics for step~1; Hill exponent and kurtosis for step~2), checked the chronology of commits against the command history (steps~3 to~6), and reported findings. Findings made after the results are exploratory; where a review corrects a report, the review prevails, and the correction is logged as a deviation.
 
 \paragraph{Preregistered outcomes.} Table~\ref{tab:outcomes} above lists every preregistered outcome with its original label.
 
 \paragraph{Recipes.} Table~\ref{tab:recipes} above lists the controlled recipes. All share the model, corpus and optimizer of Section~\ref{sec:framework}.
 
-Every recipe after the grid has two seed groups, except A, which has three. Seeds of a group are shared across recipes of the same step, so that recipes differ only by the factor they change.
+Every recipe after the grid has two seeds per budget, except A, which has three. Seeds of a group are shared across recipes of the same step, so that recipes differ only by the factor they change.
 
 \paragraph{Literature and novelty searches.} Every reference was checked in its primary text, and every arXiv identifier against its title (\texttt{scripts/verifier\_references.py}). Novelty searches on the arXiv API and the web were run before steps~0 to~6 and before writing (scripts \texttt{scripts/recherche\_arxiv\_*.py}, raw results in \texttt{litterature/}); none found a work that estimates the training tokens or duration of a finished language model from its weights.
 
@@ -139,7 +139,8 @@ Every recipe after the grid has two seed groups, except A, which has three. Seed
 \item[E56] Reviews of steps~1 to~3 runnable from a worktree; reviews restricted to the models of their own step.
 \item[E57] Gradient accumulation added to the training code before step~6, with known-answer tests (existing recipes bit-identical).
 \item[E58] Step-6 preregistration choices (recipe names and seeds, fixed-effects estimator of $\beta$, OLMo 7B April 2024 as the only candidate meeting the four conditions, float32 detection threshold).
-\item[E59] Step-6 incidents (machine sleep during one run, resumed in memory; public-weight extraction completed by an untracked wrapper with smaller range requests); analysis and review scripts written during training and committed after it; exploratory additions after the results, one explanation found not to hold.
+\item[E59] Step-6 incidents (machine sleep during one run, resumed in memory; public-weight extraction completed by an untracked wrapper with smaller range requests); analysis and review scripts written during training and committed after it; exploratory additions after the results.
+\item[E60] Analyses added after a reading of the article (Appendix~\ref{app:reviews}); the step-6 report's dismissal of the occurrences-per-step reading corrected, as it compared factors measured against a law calibrated on E at each budget.
 \end{description}
 \end{small}
 
@@ -162,7 +163,7 @@ $\log_{10}Q$ & \VTabLaw \\
 \end{tabular}
 \end{table}
 
-\paragraph{Deviations by budget.} Table~\ref{tab:budget} gives, for each out-of-sample test of the front, the mean deviation of the two seeds at each budget and the gap between them. Seed gaps are mostly a few thousandths of a decade; deviations change with budget by up to a few tenths, so the intervals of the text mostly measure variation across budgets.
+\paragraph{Deviations by budget.} Table~\ref{tab:budget} gives, for each out-of-sample test of the front, the mean deviation of the two seeds at each budget and the gap between them. Seed gaps are mostly a few hundredths of a decade or less, largest on H; deviations change with budget by up to a few tenths, so the intervals of the text mostly measure variation across budgets.
 
 \begin{table}[H]
 \centering
@@ -214,7 +215,7 @@ Model & padding rows & \texttt{step0} median vs $n_0$ (\%) & max relative error 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/olmo.pdf}
-\caption{OLMo~2~1B, early training. (a)~Median row state per frequency class over the reliable frequency domain at \VOlmoNckpt{} checkpoints (darker is later): the curve rises as a block and never crosses $s^\ast$ from below inside the domain. (b)~Exploratory: $(e^{2s}-1)/\sumetasq$ for the common level of OLMo~2 and for frequent tokens of our models of steps 3 to 5 without embedding decay (E, F, H, W, L).}
+\caption{OLMo~2~1B, early training; never-seen rows fall from \VOlmoNeverFirst{} to \VOlmoNeverLast{} between steps \VOlmoFirst{} and \VOlmoLast. (a)~Median row state per frequency class over the reliable frequency domain at \VOlmoNckpt{} checkpoints (darker is later): the curve rises as a block and never crosses $s^\ast$ from below inside the domain. (b)~Exploratory: $(e^{2s}-1)/\sumetasq$ for the common level of OLMo~2 and for frequent tokens of our models of steps 3 to 5 without embedding decay (E, F, H, W, L).}
 \label{fig:olmo}
 \end{figure}
 
@@ -230,7 +231,9 @@ Everything in this article is regenerated from the repository. Python and its de
 uv sync && uv run pytest                         # environment and known-answer tests
 uv run python verifications/revue_etape6.py      # reviews: revue_etape1.py ... revue_etape6.py
 uv run python scripts/generer_carte.py           # carte.md, the map
+uv run python scripts/analyser_complements.py     # analyses after the reviews (Appendix B)
 uv run python scripts/valeurs_article.py         # article/valeurs.tex, one macro per number
+uv run python scripts/affirmations_article.py    # article/affirmations.md, source of each claim
 uv run python scripts/figures_article.py         # article/figures/*.pdf
 uv run python scripts/verifier_references.py     # arXiv identifiers against titles
 uv run python scripts/verifier_article.py        # every macro defined and used

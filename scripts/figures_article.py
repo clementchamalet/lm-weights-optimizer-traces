@@ -252,7 +252,7 @@ def figure_mecanisme() -> None:
             ax.scatter(x, y, s=14, marker=m, facecolor="none", edgecolor=c, lw=0.8, zorder=3, label=nom)
     ax.set_xlabel(r"$\log_{10} Q$ under each hypothesis")
     ax.set_ylabel(r"front $x_f(s^\ast)$, $\log_{10} f$")
-    ax.legend(loc="upper right", fontsize=5.0, handletextpad=0.2, labelspacing=0.25)
+    ax.legend(loc="lower left", fontsize=5.0, handletextpad=0.2, labelspacing=0.25)
     titre(ax, "a", r"width, $\sigma_{\mathrm{init}}$")
     ax = axs[1]
     bt = e6["A"]["beta"]
