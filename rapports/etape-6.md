@@ -1,6 +1,6 @@
 # Étape 6 — rapport
 
-Analyse du 2026-11-30. Tous les chiffres de ce document sont injectés par `scripts/analyser_etape6.py` à partir des fichiers bruts de `runs/{N,S,K,L,E}_*`, des statistiques par ligne de l'embedding d'OLMo 7B April 2024 (`poids_publics/olmo7b-0424/`, `scripts/extraire_poids_etape6.py`) et des fichiers figés (`configs/etape6_fige.json`, `configs/front_etape4.json`, `configs/plan_etape6.yaml`) ; le texte est dans `rapports/etape-6.gabarit.md`. Tableaux complets : [etape-6-tableaux.md](etape-6-tableaux.md) et [etape-6-a-tableaux.md](etape-6-a-tableaux.md). Règles appliquées : `preenregistrement-etape-6.md`. Vérification indépendante : `verifications/revue-etape-6.md`.
+Analyse du 2026-12-01. Tous les chiffres de ce document sont injectés par `scripts/analyser_etape6.py` à partir des fichiers bruts de `runs/{N,S,K,L,E}_*`, des statistiques par ligne de l'embedding d'OLMo 7B April 2024 (`poids_publics/olmo7b-0424/`, `scripts/extraire_poids_etape6.py`) et des fichiers figés (`configs/etape6_fige.json`, `configs/front_etape4.json`, `configs/plan_etape6.yaml`) ; le texte est dans `rapports/etape-6.gabarit.md`. Tableaux complets : [etape-6-tableaux.md](etape-6-tableaux.md) et [etape-6-a-tableaux.md](etape-6-a-tableaux.md). Règles appliquées : `preenregistrement-etape-6.md`. Vérification indépendante : `verifications/revue-etape-6.md`.
 
 ## 1. Issues
 
@@ -122,7 +122,7 @@ Détection des lignes jamais vues : 1 − cos(w_t, w_0) ≤ δ = 3,07·10⁻⁸ 
 
 Rien de cette section n'était préenregistré ; elle ne fixe aucune issue (`deviations.md`, E59).
 
-**Ce qui n'explique pas l'écart du lot.** Première lecture envisagée après les résultats : quand un token revient avant qu'Adam ait oublié sa dernière occurrence (environ 1 / (1 − β₂) = 20 pas), les deux occurrences partagent leur normalisation et la ligne bouge moins qu'avec deux occurrences isolées ; un grand lot rapproche les occurrences. Cette lecture prédit que le facteur sur Q dépend du nombre moyen d'occurrences par pas d'un token du front, f·B. Elle ne tient pas :
+**Le lot par les occurrences par pas** (section corrigée le 1er décembre 2026, `deviations.md`, E60). Une première version de cette section écartait la lecture suivante : quand un token revient souvent, Adam le déplace moins par occurrence, et un grand lot rend les occurrences plus fréquentes. Elle comparait les facteurs sur Q de L à 1× et de E à 2×, qui ont presque le même f·B (0,0055 et 0,0057) mais des facteurs de 1,20 et 0,96. Cette comparaison ne testait pas l'hypothèse : le facteur sur Q est mesuré par rapport à la loi F, étalonnée sur E à chaque budget. Mesurée en amplitude implicite au front, la lecture tient sur les huit recettes (`rapports/complements.md`, section 2) ; elle reste exploratoire.
 
 | Recette | B (tokens par pas) | budget | pas | f·B au front (occurrences par pas) | facteur sur Q (tokens par pas × Σηₜ²) |
 |---|---|---|---|---|---|
@@ -139,7 +139,7 @@ Rien de cette section n'était préenregistré ; elle ne fixe aucune issue (`dev
 | E | 4096 | 8× | 8000 | 0,0010 | 1,002 |
 | K | 8192 | 8× | 4000 | 0,0022 | 0,948 |
 
-L à 1× et E à 2× ont presque le même f·B (0,0055 et 0,0057) et des facteurs de 1,20 et 0,96 ; le facteur ne dépend pas non plus du seul nombre de pas (L à 1×, E à 2× et K à 4× ont 2 000 pas et des facteurs de 1,20, 0,96 et 0,81). Ce qui ordonne les écarts est le lot relatif à E à budget égal, et ce qui les referme est le budget. N, qui a le lot et les pas de E, montre aussi un écart au budget 1× qui se referme ensuite ; S n'en montre pas. La cause de cet écart de petit budget n'est pas établie ici.
+N, qui a le lot et les pas de E, montre aussi un écart au budget 1× qui se referme ensuite ; S n'en montre pas.
 
 ## 7. Limites
 

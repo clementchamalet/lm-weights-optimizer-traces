@@ -20,6 +20,7 @@ RACINE = Path(__file__).resolve().parent.parent
 ART = RACINE / "article"
 
 AUTORISES = [
+    r"1/\(1-\\beta_1\)", r"e\^\{2s\^\\ast\}-1", r"1-\\beta\b",
     r"OLMoE-1B-7B", r"\\eta/2", r"e\^\{2s\}-1", r"_\{t-1\}", r"1/c\b", r"1-\\cos", r"1/\(2", r"\(\d to \d\)", r"^\d &", r"& \d &", r"& \d, \d &",
     r"[Ss]teps?[~ -]?\d(?:[~ ]?(?:to|and)[~ ]?\d)?", r"[Ss]teps~\d", r"\b1B\b", r"l'étape \d", r"\bP[1-4]\b", r"\bE\d{1,2}\b",
     r"\b(?:70M|160M|410M)\b", r"OLMo~?2~?1B", r"OLMo~2", r"OLMo 2", r"OLMoE-1B-7B", r"GPT-2", r"float(?:16|32)",
@@ -39,7 +40,7 @@ def nettoyer(txt: str) -> str:
                 "bibliographystyle", "url", "begin", "end"):
         txt = re.sub(r"\\" + cmd + r"(?:\[[^\]]*\])?\{[^{}]*\}", " ", txt)
     txt = re.sub(r"\\item\[E\d+\]", " ", txt)
-    txt = re.sub(r"@\{\}|p\{[0-9.]+cm\}|\\arraystretch\}\{[0-9.]+\}|\\setlength\{[^}]*\}\{[^}]*\}", " ", txt)
+    txt = re.sub(r"\*\{\d\}\{|@\{\}|p\{[0-9.]+cm\}|\\arraystretch\}\{[0-9.]+\}|\\setlength\{[^}]*\}\{[^}]*\}", " ", txt)
     txt = re.sub(r"\\V[A-Za-z]+", " ", txt)
     return txt
 

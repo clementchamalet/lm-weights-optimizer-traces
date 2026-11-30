@@ -88,7 +88,7 @@ def figure_jauge() -> None:
             ax.scatter(x, y, s=16, marker=mk[niv], color=coul[niv], edgecolor="white", linewidth=0.6, zorder=3, label=noms[niv])
         ax.set_xticks(range(5), [r"1$\times$", r"2$\times$", r"4$\times$", r"8$\times$", r"16$\times$"])
         ax.set_xlabel("budget $D$ (doublings)")
-        ax.set_ylabel(r"ln of mean Frobenius norm of $W_Q$")
+        ax.set_ylabel(r"ln of mean $\|W_Q\|_F$" if fichier == "stats.json" else r"ln of mean $\|W_Q\,\mathrm{diag}(\gamma)\|_F$")
         titre(ax, "ab"[axs.tolist().index(ax)], t)
     # la reparamétrisation exacte γ × 2, W_Q ÷ 2 : même fonction, ln‖W_Q‖ − ln 2
     x0, y0 = math.log2(4), float(np.mean([math.log(json.loads((RUNS / f"b04_g{g}" / "stats.json").read_text())["q.frobenius"]) for g in range(3)]))
@@ -171,7 +171,7 @@ def figure_front() -> None:
     st = 0.25
     c_ref = np.load(RACINE / "frequences" / "comptes_ref.npy")
     f_ref = c_ref / c_ref.sum()
-    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.6), gridspec_kw={"width_ratios": [1, 1.15]})
+    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.7), gridspec_kw={"width_ratios": [1, 1.15]})
     ax = axs[0]
     for rec, c, ls in (("E", BLEU, "-"), ("F", ORANGE, "--")):
         for b, a in ((1, 0.45), (4, 0.7), (16, 1.0)):
@@ -219,7 +219,7 @@ def figure_front() -> None:
             ax.scatter(x, y, s=15, marker=m, facecolor="none", edgecolor=c, lw=0.8, zorder=3, label=nom)
     ax.set_xlabel(r"$\log_{10} Q$, $Q$ in units of $D\,\eta_{\mathrm{peak}}^2$ on the cosine")
     ax.set_ylabel(r"front $x_f(s^\ast)$, $\log_{10} f$")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.42, -0.27), ncol=2, fontsize=7, handletextpad=0.2, columnspacing=0.6, labelspacing=0.35)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.42, -0.33), ncol=2, fontsize=6.3, handletextpad=0.2, columnspacing=0.6, labelspacing=0.3)
     titre(ax, "b", r"front position against $Q$")
     fig.tight_layout(w_pad=1.6)
     fig.savefig(SORTIE / "front.pdf", metadata={"CreationDate": None, "ModDate": None})
@@ -233,7 +233,7 @@ def figure_mecanisme() -> None:
     loi = lire("configs/front_etape4.json")["lois"]["0.25"]
     import etape4_commun as C4  # noqa: E402
     pred = {p["nom"]: p for p in fige["A"]["runs"]}
-    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.2), gridspec_kw={"width_ratios": [1.15, 1]})
+    fig, axs = plt.subplots(1, 3, figsize=(LARGEUR, 2.25), gridspec_kw={"width_ratios": [1.1, 1, 1]})
     ax = axs[0]
     L = np.array(loi["niveaux"])
     xs = np.linspace(L[0] - 0.05, L[-1] + 0.05, 50)
@@ -250,10 +250,10 @@ def figure_mecanisme() -> None:
             ax.scatter(x, y, s=20, marker=m, color=c, edgecolor="white", lw=0.5, zorder=3, label=nom)
         else:
             ax.scatter(x, y, s=14, marker=m, facecolor="none", edgecolor=c, lw=0.8, zorder=3, label=nom)
-    ax.set_xlabel(r"$\log_{10} Q$ under each hypothesis ($D\,\eta_{\mathrm{peak}}^2$ units)")
+    ax.set_xlabel(r"$\log_{10} Q$ under each hypothesis")
     ax.set_ylabel(r"front $x_f(s^\ast)$, $\log_{10} f$")
-    ax.legend(loc="upper right", fontsize=5.8, handletextpad=0.2, labelspacing=0.3)
-    titre(ax, "a", "width and initialization scale")
+    ax.legend(loc="upper right", fontsize=5.0, handletextpad=0.2, labelspacing=0.25)
+    titre(ax, "a", r"width, $\sigma_{\mathrm{init}}$")
     ax = axs[1]
     bt = e6["A"]["beta"]
     budgets = sorted({r["b"] for r in bt["runs"]})
@@ -271,12 +271,27 @@ def figure_mecanisme() -> None:
     ax.plot(xx, 0 * xx, color=ENCRE2, lw=0.8, ls=":", zorder=1)
     ax.text(xx[1] - 0.02, 0.33, r"$\beta=1$", fontsize=6.5, color=ENCRE2, ha="right")
     ax.text(xx[1] - 0.02, 0.02, r"$\beta=0$", fontsize=6.5, color=ENCRE2, ha="right", va="bottom")
-    ax.set_xticks(np.log10([2048, 4096, 8192]), ["L, 2048", "E, 4096", "K, 8192"])
+    ax.set_xticks(np.log10([2048, 4096, 8192]), ["L\n2048", "E\n4096", "K\n8192"])
     ax.set_xlabel("recipe, tokens per step $B$")
     ax.set_ylabel(r"$\log_{10}(\hat Q/\Sigma_t\eta_t^2)$ minus E")
-    ax.legend(loc="upper left", fontsize=5.8, handletextpad=0.2, labelspacing=0.3)
-    titre(ax, "b", r"batch exponent $\beta$, by budget")
-    fig.tight_layout(w_pad=1.6)
+    ax.legend(loc="upper left", fontsize=5.0, handletextpad=0.2, labelspacing=0.25)
+    titre(ax, "b", r"batch exponent $\beta$")
+    ax = axs[2]
+    rv = lire("rapports/complements-valeurs.json")["amplitude"]
+    styles = {"E": (BLEU, "o"), "F": (BLEU, "v"), "H": (BLEU, "D"), "W": (ORANGE, "s"), "L": (AQUA, "^"), "K": (AQUA, "v"), "N": (ENCRE, "o"), "S": (ORANGE, "D")}
+    for rec, (c, m) in styles.items():
+        rr = [r for r in rv["runs"] if r["recette"] == rec]
+        ax.scatter([r["fB"] for r in rr], [r["a"] for r in rr], s=11, marker=m, color=c, edgecolor="white", lw=0.4, zorder=3, label=rec)
+    xx = np.array([rv["fB_min"] * 0.8, rv["fB_max"] * 1.2])
+    ax.plot(xx, 10 ** (rv["constante_EF"] + rv["pente_EF"] * np.log10(xx)), color=ENCRE2, lw=0.8, zorder=1)
+    ax.set_xscale("log"), ax.set_yscale("log")
+    ax.set_yticks([2, 3, 4, 5], ["2", "3", "4", "5"])
+    ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xlabel(r"occurrences per step $fB$ at the front")
+    ax.set_ylabel(r"implied amplitude $a$")
+    ax.legend(loc="lower left", fontsize=5.0, ncol=2, handletextpad=0.1, columnspacing=0.4, labelspacing=0.2)
+    titre(ax, "c", "exploratory: one curve")
+    fig.tight_layout(w_pad=1.0)
     fig.savefig(SORTIE / "mecanisme.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 

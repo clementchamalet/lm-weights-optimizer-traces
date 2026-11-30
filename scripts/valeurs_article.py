@@ -100,6 +100,7 @@ E3, E3A, E4, E4A = "rapports/etape-3-valeurs.json", "rapports/etape-3-a-valeurs.
 E5, E6 = "rapports/etape-5-valeurs.json", "rapports/etape-6-valeurs.json"
 R1, R2, R3, R4, R5, R6 = (f"verifications/revue-etape-{i}.json" for i in range(1, 7))
 C0, CW, CL = "configs/etape0.yaml", "configs/etape4_palier_sans_wd_emb.yaml", "configs/etape5_lot8.yaml"
+RV = "rapports/complements-valeurs.json"
 CN, CS, CK, F6 = "configs/etape6_largeur.yaml", "configs/etape6_sigma.yaml", "configs/etape6_accumulation.yaml", "configs/etape6_fige.json"
 
 # Constantes fixées dans un préenregistrement ou lues dans un texte primaire, absentes des fichiers de valeurs.
@@ -355,9 +356,6 @@ def main() -> None:
     me = get(R6, "A.moins_E")
     put("VGapEightMax", nombre(max(abs(me["K_8"]), abs(me["L_8"])), 2), f"{R6} : max(|A.moins_E.K_8|, |A.moins_E.L_8|)")
     val("VKMinusEOne", R6, "A.moins_E.K_1", nombre, 2, signe_plus=True)
-    val("VPresLOne", E6, "X.presence_front.L_1", nombre, 4)
-    val("VPresETwo", E6, "X.presence_front.E_2", nombre, 4)
-    val("VFacETwo", E6, "X.facteur_Q_tokens.E_2", nombre, 2)
     assert abs(get(E6, "X.facteur_Q_tokens.L_1") - get(R5, "A.facteur_par_budget.1")) < 1e-9   # VLFacOne réutilisé pour L à 1×
 
     # --- étape 6 : OLMo 7B April 2024 ------------------------------------------------------------------------------
@@ -375,6 +373,63 @@ def main() -> None:
     val("VOlmoSevenDelta", F6, "B.delta_detection", sci, 1)
     val("VOlmoSevenLam", F6, "B.lambda", nombre, 1)
     put("VOlmoSevenPad", entier(len(get(F6, "B.remplissage"))), f"{F6} : nombre de B.remplissage")
+
+    # --- analyses exploratoires demandées par les relectures (scripts/analyser_complements.py ; deviations.md, E60) ----
+    val("VPadErr", RV, "remplissage.resume.rel_max_rho_ge_1", pct, 2)
+    val("VPadAbs", RV, "remplissage.resume.abs_max", nombre, 3)
+    val("VPadN", RV, "remplissage.resume.n_checkpoints", entier)
+    val("VAmpMin", RV, "amplitude.a_min", nombre, 1)
+    val("VAmpMax", RV, "amplitude.a_max", nombre, 1)
+    val("VAmpFbMin", RV, "amplitude.fB_min", sci, 0)
+    val("VAmpFbMax", RV, "amplitude.fB_max", nombre, 1)
+    val("VAmpSlope", RV, "amplitude.pente_EF", nombre, 2)
+    val("VAmpRes", RV, "amplitude.residu_abs_median_hors_EF", nombre, 2)
+    val("VAmpResMax", RV, "amplitude.residu_abs_max_hors_EF", nombre, 2)
+    put("VAmpNRuns", entier(len(get(RV, "amplitude.runs"))), f"{RV} : nombre de amplitude.runs")
+    val("VAmpLOne", RV, "amplitude.a_moyen.L_1", nombre, 2)
+    val("VAmpETwo", RV, "amplitude.a_moyen.E_2", nombre, 2)
+    val("VBetaOneFour", RV, "beta.moyenne_1_4", nombre, 2)
+    val("VBetaBudLo", RV, "beta.ic_budgets_boot.0", nombre, 2)
+    val("VBetaBudHi", RV, "beta.ic_budgets_boot.1", nombre, 2)
+    val("VBetaKnown", RV, "beta.n_runs_connus_avant_preenregistrement", entier)
+    val("VSQtwo", RV, "S_contre_Q2.mediane", nombre, 2)
+    val("VSQtwoMin", RV, "S_contre_Q2.min", nombre, 2)
+    val("VOccMed", RV, "lot_occurrences.occurrences.mediane", nombre, 3)
+    val("VOccMax", RV, "lot_occurrences.occurrences.max", nombre, 2)
+    val("VTokKLMed", RV, "lot_occurrences.tokens.mediane", nombre, 3)
+    val("VTokKLMax", RV, "lot_occurrences.tokens.max", nombre, 2)
+    val("VPythiaNzero", "configs/etape5_fige.json", "B.norme_init_attendue", nombre, 4)
+    val("VOlmoNzero", F6, "B.norme_init_attendue", nombre, 4)
+    noms_m = {"pythia-70m": "Pythia 70M", "pythia-160m": "Pythia 160M", "pythia-410m": "Pythia 410M", "olmo7b-0424": "OLMo 7B April 2024"}
+    lp = []
+    for m, v in get(RV, "remplissage.modeles").items():
+        lp.append(f"{noms_m[m]} & {v['n_remplissage']} & {nombre(100 * v['ecart_step0'], 2, signe_plus=True)} & {nombre(100 * v['rel_max_rho_ge_1'], 2)} & "
+                  f"{nombre(v['abs_max'], 4)} & {nombre(100 * v['rel_fin'], 2, signe_plus=True)} \\\\")
+    put("VTabPad", " ".join(lp), f"{RV} : remplissage.modeles (écart de la médiane à step0, erreur relative max à ρ ≥ 1, erreur absolue max, erreur au dernier checkpoint)")
+    pb = get(RV, "par_budget")
+    lignes = []
+    noms_h = {"carres": r"$B\sumetasq$", "tokens": r"$B\sumetasq$", "coordonnee": "random walk", "marche": "random walk"}
+    for k, v in pb.items():
+        rec = {"L5": "L (step 5)", "L8": "L (step 6)"}.get(v["recette"], v["recette"])
+        eg = "--" if not math.isfinite(v["ecart_graines"]) else nombre(v["ecart_graines"], 3)
+        lignes.append(f"{rec} & {noms_h[v['hypothese']]} & \\bud{{{v['b']}}} & {nombre(v['moyenne'], 3, signe_plus=True)} & {eg} \\\\")
+    put("VTabBudget", " ".join(lignes), f"{RV} : par_budget (écart moyen et écart entre graines, hypothèse décisive)")
+    loi = get("configs/front_etape4.json", "lois.[0.25]")
+    put("VTabLaw", " & ".join(nombre(x, 3) for x in loi["niveaux"]) + " \\\\ $x_f(s^\\ast)$ & " + " & ".join(nombre(x, 3) for x in loi["moyennes"]),
+        "configs/front_etape4.json : lois.[0.25].niveaux et moyennes (loi figée F)")
+    # plages de l'article
+    dh = {"W": get(E4, "estimateurs.front_carres.W.mediane"), "H": get(E4, "estimateurs.front_pic.H.mediane"), "N": get(E6, "A.estimateurs.N.coordonnee.mediane"),
+          "S": get(E6, "A.estimateurs.S.marche.mediane"), "L": get(E5, "A.estimateurs.tokens.mediane"), "K": get(E6, "A.estimateurs.K.tokens.mediane")}
+    put("VDhatMin", nombre(min(dh.values()), 2), f"min des médianes d'erreur sur D par le front : {', '.join(f'{k} {v:.3f}' for k, v in dh.items())}")
+    put("VDhatMax", nombre(max(dh.values()), 2), "max des mêmes médianes (W, H, N, S, L, K)")
+    fd = {"H": get(E4, "H.decision.mediane"), "W": get(E4, "W.par_hyp.carres.mediane"), "N": get(E6, hyp.format("N", "coordonnee") + ".mediane"),
+          "S": get(E6, hyp.format("S", "marche") + ".mediane")}
+    put("VFrontDevMin", nombre(min(fd.values()), 3), f"min des écarts médians des tests hors échantillon retenus : {', '.join(f'{k} {v:.4f}' for k, v in fd.items())}")
+    put("VFrontDevMax", nombre(max(fd.values()), 3), "max des mêmes écarts (H, W, N, S)")
+    put("VOlmoFbMin", nombre(10 ** get(E5, "X.C_domaine.log10f_min") * get(E5, "X.C_tokens_par_pas"), 2), f"{E5} : 10^X.C_domaine.log10f_min × X.C_tokens_par_pas")
+    rf = {m: mods[m]["checkpoints"][-1]["rho_pub"] for m in mods}
+    put("VPythiaFloorPctMin", nombre(100 * math.exp(-max(rf.values())), 2), f"{E5} : 100·exp(−ρ) au dernier checkpoint, min sur les trois tailles")
+    put("VPythiaFloorPctMax", entier(100 * math.exp(-min(rf.values()))), f"{E5} : 100·exp(−ρ) au dernier checkpoint, max sur les trois tailles")
 
     # --- OLMo 2 -----------------------------------------------------------------------------------------------------
     val("VOlmoNckpt", E5, "X.C_n_checkpoints", entier)

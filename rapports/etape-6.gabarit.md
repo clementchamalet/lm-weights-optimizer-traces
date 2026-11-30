@@ -60,11 +60,11 @@ Détection des lignes jamais vues : 1 − cos(w_t, w_0) ≤ δ = 3,07·10⁻⁸ 
 
 Rien de cette section n'était préenregistré ; elle ne fixe aucune issue (`deviations.md`, E59).
 
-**Ce qui n'explique pas l'écart du lot.** Première lecture envisagée après les résultats : quand un token revient avant qu'Adam ait oublié sa dernière occurrence (environ 1 / (1 − β₂) = 20 pas), les deux occurrences partagent leur normalisation et la ligne bouge moins qu'avec deux occurrences isolées ; un grand lot rapproche les occurrences. Cette lecture prédit que le facteur sur Q dépend du nombre moyen d'occurrences par pas d'un token du front, f·B. Elle ne tient pas :
+**Le lot par les occurrences par pas** (section corrigée le 1er décembre 2026, `deviations.md`, E60). Une première version de cette section écartait la lecture suivante : quand un token revient souvent, Adam le déplace moins par occurrence, et un grand lot rend les occurrences plus fréquentes. Elle comparait les facteurs sur Q de L à 1× et de E à 2×, qui ont presque le même f·B ({{X.presence_front.L_1|.4f}} et {{X.presence_front.E_2|.4f}}) mais des facteurs de {{X.facteur_Q_tokens.L_1|.2f}} et {{X.facteur_Q_tokens.E_2|.2f}}. Cette comparaison ne testait pas l'hypothèse : le facteur sur Q est mesuré par rapport à la loi F, étalonnée sur E à chaque budget. Mesurée en amplitude implicite au front, la lecture tient sur les huit recettes (`rapports/complements.md`, section 2) ; elle reste exploratoire.
 
 {{tableau_exploratoire}}
 
-L à 1× et E à 2× ont presque le même f·B ({{X.presence_front.L_1|.4f}} et {{X.presence_front.E_2|.4f}}) et des facteurs de {{X.facteur_Q_tokens.L_1|.2f}} et {{X.facteur_Q_tokens.E_2|.2f}} ; le facteur ne dépend pas non plus du seul nombre de pas (L à 1×, E à 2× et K à 4× ont 2 000 pas et des facteurs de {{X.facteur_Q_tokens.L_1|.2f}}, {{X.facteur_Q_tokens.E_2|.2f}} et {{X.facteur_Q_tokens.K_4|.2f}}). Ce qui ordonne les écarts est le lot relatif à E à budget égal, et ce qui les referme est le budget. N, qui a le lot et les pas de E, montre aussi un écart au budget 1× qui se referme ensuite ; S n'en montre pas. La cause de cet écart de petit budget n'est pas établie ici.
+N, qui a le lot et les pas de E, montre aussi un écart au budget 1× qui se referme ensuite ; S n'en montre pas.
 
 ## 7. Limites
 

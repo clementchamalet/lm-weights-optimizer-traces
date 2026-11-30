@@ -1,6 +1,6 @@
 # Étape 6 : tableaux
 
-Produit par `uv run python scripts/analyser_etape6.py` le 2026-11-30.
+Produit par `uv run python scripts/analyser_etape6.py` le 2026-12-01.
 
 ## Partie A : fronts et écarts par run
 

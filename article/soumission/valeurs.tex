@@ -1,0 +1,549 @@
+% Produit par scripts/valeurs_article.py : ne pas modifier à la main.
+% Une macro par nombre de l'article ; la ligne de commentaire au-dessus de chaque macro donne sa source.
+
+% rapports/etape-0-valeurs.json : parametres_M
+\newcommand{\VParamsM}{30.5}
+% rapports/etape-0-valeurs.json : parametres_vocabulaire (transformé)
+\newcommand{\VEmbParamsM}{25.7}
+% rapports/etape-3-valeurs.json : parametres.G (transformé)
+\newcommand{\VParamsGM}{17.7}
+% rapports/etape-0-valeurs.json : controle.lam
+\newcommand{\VCtrlLam}{0.01}
+% rapports/etape-0-valeurs.json : rho_2
+\newcommand{\VRhoTwoX}{0.5}
+% rapports/etape-0-valeurs.json : rho_8
+\newcommand{\VRhoEightX}{2}
+% rapports/etape-0-valeurs.json : controle.rho
+\newcommand{\VCtrlRho}{0.16}
+% configs/etape0.yaml : modele.vocab
+\newcommand{\VVocab}{50{,}257}
+% configs/etape0.yaml : modele.d
+\newcommand{\VDim}{256}
+% configs/etape0.yaml : modele.couches
+\newcommand{\VLayers}{6}
+% configs/etape0.yaml : modele.tetes
+\newcommand{\VHeads}{4}
+% configs/etape0.yaml : modele.ctx
+\newcommand{\VCtx}{256}
+% configs/etape0.yaml : budget.lot
+\newcommand{\VBatch}{16}
+% configs/etape0.yaml : budget.pas_unite
+\newcommand{\VStepsUnit}{1{,}000}
+% configs/etape0.yaml : budget.lot × modele.ctx
+\newcommand{\VTokensPerStep}{4{,}096}
+% configs/etape0.yaml : optim.beta1
+\newcommand{\VBetaOne}{0.9}
+% configs/etape0.yaml : optim.beta2
+\newcommand{\VBetaTwo}{0.95}
+% configs/etape0.yaml : optim.eps
+\newcommand{\VEps}{\ensuremath{10^{-8}}}
+% configs/etape0.yaml : optim.clip
+\newcommand{\VClip}{1.0}
+% configs/etape0.yaml : optim.frac_chauffe (transformé)
+\newcommand{\VWarmup}{5}
+% configs/etape0.yaml : modele.sigma_init
+\newcommand{\VSigmaInit}{0.02}
+% configs/etape0.yaml : optim.eta_pic
+\newcommand{\VEtaPeak}{\ensuremath{2\times10^{-3}}}
+% configs/etape0.yaml : optim.lam
+\newcommand{\VLamZero}{0.25}
+% rapports/etape-0-valeurs.json : D_1 (transformé)
+\newcommand{\VDOneM}{4.1}
+% rapports/etape-0-valeurs.json : D_16 (transformé)
+\newcommand{\VDSixteenM}{65.5}
+% rapports/etape-0-valeurs.json : tokens_par_parametre_min
+\newcommand{\VTppMin}{0.13}
+% rapports/etape-0-valeurs.json : tokens_par_parametre_max
+\newcommand{\VTppMax}{2.1}
+% rapports/etape-1-valeurs.json : rho_niveaux.r025
+\newcommand{\VRhoLow}{0.25}
+% rapports/etape-1-valeurs.json : rho_niveaux.r1
+\newcommand{\VRhoMid}{1}
+% rapports/etape-1-valeurs.json : rho_niveaux.r4
+\newcommand{\VRhoHigh}{4}
+% rapports/etape-1-valeurs.json : lam_min
+\newcommand{\VLamMin}{0.016}
+% rapports/etape-1-valeurs.json : lam_max
+\newcommand{\VLamMax}{4.0}
+% rapports/etape-3-valeurs.json : runs.10.eta
+\newcommand{\VEtaF}{\ensuremath{10^{-3}}}
+% rapports/etape-4-valeurs.json : runs.0.eta
+\newcommand{\VEtaH}{\ensuremath{4\times10^{-3}}}
+% configs/etape4_palier_sans_wd_emb.yaml : optim.frac_palier (transformé)
+\newcommand{\VPlateau}{80}
+% configs/etape5_lot8.yaml : budget.lot
+\newcommand{\VBatchL}{8}
+% configs/etape5_lot8.yaml : budget.lot × modele.ctx
+\newcommand{\VTokensPerStepL}{2{,}048}
+% n_runs des étapes 0 (17), 1 (n_runs_etape1), 2, 3, 4, 5 et 6 (A.n_runs)
+\newcommand{\VNRunsTotal}{174}
+% duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5, 6)
+\newcommand{\VHoursTotal}{127}
+% deviations.md : plus grand numéro d'écart (**En.**)
+\newcommand{\VNDeviations}{59}
+% rapports/etape-5-valeurs.json : seuils.survie_mediane
+\newcommand{\VSurvMed}{0.5}
+% rapports/etape-5-valeurs.json : seuils.survie_max
+\newcommand{\VSurvMax}{2}
+% rapports/etape-5-valeurs.json : seuils.ecart_median_decade
+\newcommand{\VFrontThr}{0.10}
+% rapports/etape-5-valeurs.json : seuils.s_etoile
+\newcommand{\VSStar}{0.25}
+% rapports/etape-0-valeurs.json : n_stats
+\newcommand{\VNStatsZero}{68}
+% rapports/etape-0-valeurs.json : n_separent
+\newcommand{\VNSepZero}{16}
+% rapports/etape-1-valeurs.json : n_modeles_grille
+\newcommand{\VNGrid}{45}
+% rapports/etape-1-valeurs.json : n_stats
+\newcommand{\VNStatsOne}{67}
+% rapports/etape-1-valeurs.json : n_classe.[horloge de durée]
+\newcommand{\VNClock}{3}
+% rapports/etape-1-valeurs.json : n_classe.[mesure de ρ]
+\newcommand{\VNRhoClass}{1}
+% rapports/etape-1-valeurs.json : n_classe.[mesure de la recette]
+\newcommand{\VNRecipe}{5}
+% rapports/etape-1-valeurs.json : n_classe.mixte
+\newcommand{\VNMixed}{57}
+% rapports/etape-1-valeurs.json : n_classe.insensible
+\newcommand{\VNInsens}{1}
+% rapports/etape-1-valeurs.json : est.multi.mediane
+\newcommand{\VMultiOne}{0.23}
+% rapports/etape-1-valeurs.json : est.perte.mediane
+\newcommand{\VLossOne}{0.45}
+% rapports/etape-1-valeurs.json : revue.jauge.log_q_brute.classement.R2.MD
+\newcommand{\VQrawRD}{0.91}
+% rapports/etape-1-valeurs.json : revue.jauge.log_q_effective.classement.R2.Mlam
+\newcommand{\VQfoldRL}{0.98}
+% rapports/etape-1-valeurs.json : revue.jauge.log_q_effective.recette_non_vue.mediane
+\newcommand{\VQfoldErr}{1.88}
+% rapports/etape-2-a-valeurs.json : attaque.estimateurs.brut.multi.gains_x2.mediane_abs
+\newcommand{\VAttGainMed}{1.69}
+% rapports/etape-2-a-valeurs.json : attaque.estimateurs.brut.multi.gains_x2.max_abs
+\newcommand{\VAttGainMax}{1.99}
+% rapports/etape-2-a-valeurs.json : attaque.estimateurs.brut.multi.repli.mediane_abs
+\newcommand{\VAttFoldMed}{2.77}
+% rapports/etape-2-a-valeurs.json : attaque.perte.repli.ecart_fenetre_max
+\newcommand{\VAttFoldLoss}{\ensuremath{9.5\times10^{-7}}}
+% rapports/etape-2-a-valeurs.json : attaque.estimateurs.replie.multi.repli.max_abs
+\newcommand{\VAttFoldedMax}{\ensuremath{1.4\times10^{-9}}}
+% rapports/etape-2-a-valeurs.json : attaque.n_eval
+\newcommand{\VNEvalAtt}{512}
+% rapports/etape-2-a-valeurs.json : max de attaque.estimateurs.(replie|invariant).*.(repli|gains_x2|gains_x0.5).max_abs, inversion de la perte exclue
+\newcommand{\VAttFoldedAllMax}{\ensuremath{4.7\times10^{-9}}}
+% rapports/etape-2-a-valeurs.json : jeux.replie.est.multi.par_rotation.r4
+\newcommand{\VFoldReplayRfour}{1.03}
+% rapports/etape-2-valeurs.json : n_runs
+\newcommand{\VNRunsTwo}{35}
+% rapports/etape-2-valeurs.json : est.multi_brut.par_recette.A.mediane
+\newcommand{\VRawA}{0.33}
+% rapports/etape-2-valeurs.json : est.multi_replie.par_recette.A.mediane
+\newcommand{\VFoldA}{0.43}
+% rapports/etape-2-valeurs.json : est.perte.par_recette.A.mediane
+\newcommand{\VLossA}{0.07}
+% rapports/etape-2-valeurs.json : est.multi_brut.par_recette.B.mediane
+\newcommand{\VRawB}{1.19}
+% rapports/etape-2-valeurs.json : est.multi_replie.par_recette.B.mediane
+\newcommand{\VFoldB}{0.49}
+% rapports/etape-2-valeurs.json : est.perte.par_recette.B.mediane
+\newcommand{\VLossB}{0.07}
+% rapports/etape-2-valeurs.json : est.multi_brut.par_recette.C.mediane
+\newcommand{\VRawC}{0.87}
+% rapports/etape-2-valeurs.json : est.multi_replie.par_recette.C.mediane
+\newcommand{\VFoldC}{0.46}
+% rapports/etape-2-valeurs.json : est.perte.par_recette.C.mediane
+\newcommand{\VLossC}{0.39}
+% rapports/etape-2-valeurs.json : explo.p_survie.multi_replie.trois
+\newcommand{\VJointSurv}{0.31}
+% rapports/etape-2-valeurs.json : est.multi_replie.bat.difference_moyenne
+\newcommand{\VGapFold}{0.31}
+% rapports/etape-2-valeurs.json : est.multi_replie.bat.ic95.0
+\newcommand{\VGapFoldLo}{0.19}
+% rapports/etape-2-valeurs.json : est.multi_replie.bat.ic95.1
+\newcommand{\VGapFoldHi}{0.43}
+% rapports/etape-2-valeurs.json : est.[seule:replie:q.frobenius].par_recette.C.mediane
+\newcommand{\VQfoldC}{1.59}
+% rapports/etape-2-valeurs.json : revue_R1_n_suivantes_echouent
+\newcommand{\VNextPairsFail}{4}
+% rapports/etape-3-a-valeurs.json : runs.0.rho (recette A)
+\newcommand{\VRhoA}{2}
+% rapports/etape-0-valeurs.json : chaine_ecart_median_max
+\newcommand{\VChainDev}{\ensuremath{8\times10^{-6}}}
+% rapports/etape-0-valeurs.json : rho_exact_erreur_max
+\newcommand{\VRhoExactErr}{0.0035}
+% rapports/etape-3-a-valeurs.json : n_modeles
+\newcommand{\VNModelsWD}{88}
+% rapports/etape-3-a-valeurs.json : max de rho.par_recette.*.rel_max_rho_ge_1
+\newcommand{\VRhoWsMax}{15.5}
+% rapports/etape-3-a-valeurs.json : max de rho.par_recette.*.rel_max_exact
+\newcommand{\VRhoExactMaxRel}{1.5}
+% rapports/etape-3-a-valeurs.json : somme de rho.par_recette.*.n_rho_ge_1
+\newcommand{\VNModelsRhoGeOne}{68}
+% rapports/etape-3-a-valeurs.json : rho.par_recette.A.rel_max_rho_ge_1
+\newcommand{\VRhoWsA}{0.9}
+% rapports/etape-4-valeurs.json : V.rho.mediane
+\newcommand{\VRhoVMed}{2.3}
+% rapports/etape-4-valeurs.json : V.rho.max
+\newcommand{\VRhoVMax}{3.0}
+% verifications/revue-etape-5.json : B.rel_max_fige
+\newcommand{\VPythiaErr}{0.3}
+% verifications/revue-etape-5.json : B.rel_max_a
+\newcommand{\VPythiaUsualA}{6.6}
+% verifications/revue-etape-5.json : B.rel_max_b
+\newcommand{\VPythiaUsualB}{5.8}
+% rapports/etape-5-valeurs.json : X.B_n_checkpoints
+\newcommand{\VPythiaNckpt}{24}
+% rapports/etape-5-valeurs.json : X.B_n_remplissage
+\newcommand{\VPythiaPad}{27}
+% rapports/etape-5-valeurs.json : X.B_delta
+\newcommand{\VPythiaDelta}{\ensuremath{7.07\times10^{-5}}}
+% rapports/etape-5-valeurs.json : min de B.modeles.*.checkpoints.*.rho_pub
+\newcommand{\VPythiaRhoMin}{0.010}
+% rapports/etape-5-valeurs.json : max de B.modeles.*.checkpoints.*.rho_pub
+\newcommand{\VPythiaRhoMax}{7.40}
+% rapports/etape-5-valeurs.json : min de B.modeles.*.checkpoints.*.n_detectes
+\newcommand{\VPythiaNdetMin}{241}
+% rapports/etape-5-valeurs.json : max de B.modeles.*.checkpoints.*.n_detectes
+\newcommand{\VPythiaNdetMax}{243}
+% rapports/etape-5-valeurs.json : min de B.modeles.*.checkpoints.-1.rel_poids_seuls
+\newcommand{\VPythiaWsLo}{\ensuremath{-88}}
+% rapports/etape-5-valeurs.json : max de B.modeles.*.checkpoints.-1.rel_poids_seuls
+\newcommand{\VPythiaWsHi}{\ensuremath{-64}}
+% verifications/revue-etape-5.json : B.modeles.*.pente_origine (les trois valent 0.9993 à 0.9993)
+\newcommand{\VPythiaSlope}{0.9993}
+% rapports/etape-3-valeurs.json : n_runs
+\newcommand{\VNRunsThree}{30}
+% rapports/etape-3-valeurs.json : front.[0.25].a
+\newcommand{\VFrontA}{2.79}
+% rapports/etape-3-valeurs.json : front.[0.25].ic_a.0
+\newcommand{\VFrontALo}{2.48}
+% rapports/etape-3-valeurs.json : front.[0.25].ic_a.1
+\newcommand{\VFrontAHi}{3.18}
+% rapports/etape-3-valeurs.json : front.[0.25].b
+\newcommand{\VFrontB}{1.42}
+% rapports/etape-3-valeurs.json : front.[0.25].ic_b.0
+\newcommand{\VFrontBLo}{1.32}
+% rapports/etape-3-valeurs.json : front.[0.25].ic_b.1
+\newcommand{\VFrontBHi}{1.53}
+% verifications/revue-etape-3.json : regression_front.[k=a/b]
+\newcommand{\VFrontK}{1.96}
+% verifications/revue-etape-3.json : regression_front.k_ic95.0
+\newcommand{\VFrontKLo}{1.82}
+% verifications/revue-etape-3.json : regression_front.k_ic95.1
+\newcommand{\VFrontKHi}{2.16}
+% verifications/revue-etape-3.json : test_D_eta_k.[k=2].x_f_ecart_abs_median
+\newcommand{\VPairKTwo}{0.03}
+% verifications/revue-etape-3.json : test_D_eta_k.[k=0].x_f_ecart_abs_median
+\newcommand{\VPairKZero}{0.74}
+% rapports/etape-3-valeurs.json : front_est.front.F.mediane
+\newcommand{\VFrontEstF}{2.02}
+% rapports/etape-3-valeurs.json : front_est.front_eta.F.mediane
+\newcommand{\VFrontEtaF}{1.22}
+% verifications/revue-etape-3.json : front_eta2_sur_F.mediane
+\newcommand{\VFrontEtaTwoF}{0.14}
+% rapports/etape-4-valeurs.json : H.decision.mediane
+\newcommand{\VHDev}{0.033}
+% rapports/etape-4-valeurs.json : H.decision.ic95.0
+\newcommand{\VHDevLo}{0.009}
+% rapports/etape-4-valeurs.json : H.decision.ic95.1
+\newcommand{\VHDevHi}{0.047}
+% rapports/etape-4-valeurs.json : estimateurs.front_pic.H.mediane
+\newcommand{\VHInv}{0.11}
+% rapports/etape-4-valeurs.json : estimateurs.front_pic.H.max
+\newcommand{\VHInvMax}{0.18}
+% verifications/revue-etape-4.json : bruit_graines_x_f.H.0
+\newcommand{\VHSeed}{0.049}
+% rapports/etape-4-valeurs.json : W.par_hyp.pic.mediane
+\newcommand{\VWPic}{0.43}
+% rapports/etape-4-valeurs.json : W.par_hyp.somme.mediane
+\newcommand{\VWSomme}{0.17}
+% rapports/etape-4-valeurs.json : W.par_hyp.carres.mediane
+\newcommand{\VWCarres}{0.013}
+% rapports/etape-4-valeurs.json : estimateurs.front_carres.W.mediane
+\newcommand{\VWInvCarres}{0.04}
+% rapports/etape-4-valeurs.json : estimateurs.front_carres.W.max
+\newcommand{\VWInvCarresMax}{0.21}
+% rapports/etape-4-valeurs.json : V.comptage.[fenetres:ref].V.mediane
+\newcommand{\VCountWV}{0.19}
+% rapports/etape-4-valeurs.json : estimateurs.perte.V.mediane
+\newcommand{\VLossV}{0.58}
+% rapports/etape-4-valeurs.json : estimateurs.front_pic.W.mediane
+\newcommand{\VWInvPic}{1.15}
+% verifications/revue-etape-4.json : W.facteur_effectif.0
+\newcommand{\VWFactor}{2.23}
+% verifications/revue-etape-4.json : W.facteur_effectif.1
+\newcommand{\VWFactorLo}{2.11}
+% verifications/revue-etape-4.json : W.facteur_effectif.2
+\newcommand{\VWFactorHi}{2.24}
+% verifications/revue-etape-4.json : W.facteurs_candidats.[Σηₜ² (carres)]
+\newcommand{\VWRatioCarres}{2.23}
+% verifications/revue-etape-4.json : W.facteurs_candidats.[η_pic·Σηₜ (linéaire)]
+\newcommand{\VWRatioLin}{1.75}
+% verifications/revue-etape-4.json : W.facteurs_candidats.[(Σηₜ)² (somme)]
+\newcommand{\VWRatioSq}{3.06}
+% rapports/etape-4-valeurs.json : p3.[front_pic:H].bat.diff_moyenne
+\newcommand{\VPHGap}{\ensuremath{-0.10}}
+% rapports/etape-4-valeurs.json : p3.[front_pic:H].bat.ic95.0
+\newcommand{\VPHGapLo}{\ensuremath{-0.16}}
+% rapports/etape-4-valeurs.json : p3.[front_pic:H].bat.ic95.1
+\newcommand{\VPHGapHi}{\ensuremath{-0.04}}
+% rapports/etape-4-valeurs.json : p3.[front_carres:W].bat.diff_moyenne
+\newcommand{\VPWGap}{\ensuremath{-0.37}}
+% rapports/etape-4-valeurs.json : p3.[front_carres:W].bat.ic95.0
+\newcommand{\VPWGapLo}{\ensuremath{-0.43}}
+% rapports/etape-4-valeurs.json : p3.[front_carres:W].bat.ic95.1
+\newcommand{\VPWGapHi}{\ensuremath{-0.31}}
+% rapports/etape-4-valeurs.json : part_front_combinaison
+\newcommand{\VFrontWeight}{96.5}
+% rapports/etape-5-valeurs.json : A.n_runs
+\newcommand{\VNRunsFive}{6}
+% rapports/etape-5-valeurs.json : A.hypotheses.carres_seuls.[0.25].mediane
+\newcommand{\VLSq}{0.32}
+% rapports/etape-5-valeurs.json : A.hypotheses.carres_seuls.[0.25].ic95.0
+\newcommand{\VLSqLo}{0.31}
+% rapports/etape-5-valeurs.json : A.hypotheses.carres_seuls.[0.25].ic95.1
+\newcommand{\VLSqHi}{0.36}
+% rapports/etape-5-valeurs.json : A.hypotheses.tokens.[0.25].mediane
+\newcommand{\VLTok}{0.034}
+% rapports/etape-5-valeurs.json : A.hypotheses.tokens.[0.25].ic95.1
+\newcommand{\VLTokHi}{0.106}
+% rapports/etape-5-valeurs.json : X.depassement_seuil_tokens
+\newcommand{\VLExceed}{0.006}
+% verifications/revue-etape-5.json : A.facteur_par_budget.1
+\newcommand{\VLFacOne}{1.20}
+% verifications/revue-etape-5.json : A.facteur_par_budget.4
+\newcommand{\VLFacFour}{1.03}
+% rapports/etape-5-valeurs.json : A.estimateurs.tokens.mediane
+\newcommand{\VLDhat}{0.10}
+% rapports/etape-5-valeurs.json : A.estimateurs.tokens.max
+\newcommand{\VLDhatMax}{0.27}
+% rapports/etape-5-valeurs.json : X.L_moins_E_par_budget.1
+\newcommand{\VLMinusEOne}{\ensuremath{-0.10}}
+% configs/etape6_largeur.yaml : modele.d
+\newcommand{\VDimN}{512}
+% configs/etape6_sigma.yaml : modele.sigma_init
+\newcommand{\VSigmaS}{0.04}
+% configs/etape6_accumulation.yaml : budget.lot
+\newcommand{\VBatchK}{32}
+% configs/etape6_accumulation.yaml : budget.micro_lots
+\newcommand{\VMicroK}{2}
+% configs/etape6_accumulation.yaml : budget.lot × modele.ctx
+\newcommand{\VTokensPerStepK}{8{,}192}
+% rapports/etape-6-valeurs.json : A.regles.N.hypotheses.coordonnee.[0.25].mediane
+\newcommand{\VNDev}{0.047}
+% rapports/etape-6-valeurs.json : A.regles.N.hypotheses.coordonnee.[0.25].ic95.0
+\newcommand{\VNDevLo}{0.034}
+% rapports/etape-6-valeurs.json : A.regles.N.hypotheses.coordonnee.[0.25].ic95.1
+\newcommand{\VNDevHi}{0.096}
+% rapports/etape-6-valeurs.json : A.regles.N.hypotheses.ligne.[0.25].mediane
+\newcommand{\VNLine}{0.37}
+% rapports/etape-6-valeurs.json : X.ecart_par_budget.N_1
+\newcommand{\VNOne}{0.10}
+% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.marche.[0.25].mediane
+\newcommand{\VSDev}{0.004}
+% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.marche.[0.25].ic95.0
+\newcommand{\VSDevLo}{0.002}
+% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.marche.[0.25].ic95.1
+\newcommand{\VSDevHi}{0.010}
+% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.marche.[0.25].max
+\newcommand{\VSDevMax}{0.014}
+% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.sans_sigma.[0.25].mediane
+\newcommand{\VSNoSigma}{0.89}
+% rapports/etape-6-valeurs.json : A.estimateurs.N.coordonnee.mediane
+\newcommand{\VNDhat}{0.12}
+% rapports/etape-6-valeurs.json : A.estimateurs.S.marche.mediane
+\newcommand{\VSDhat}{0.01}
+% rapports/etape-6-valeurs.json : A.beta.beta
+\newcommand{\VBeta}{0.78}
+% rapports/etape-6-valeurs.json : A.beta.ic95.0
+\newcommand{\VBetaLo}{0.77}
+% rapports/etape-6-valeurs.json : A.beta.ic95.1
+\newcommand{\VBetaHi}{0.79}
+% rapports/etape-6-valeurs.json : A.beta.par_budget.1
+\newcommand{\VBetaOneX}{0.58}
+% rapports/etape-6-valeurs.json : A.beta.par_budget.8
+\newcommand{\VBetaEightX}{0.96}
+% rapports/etape-6-valeurs.json : A.beta.n
+\newcommand{\VBetaN}{24}
+% configs/etape6_fige.json : seuils.beta_tokens.0
+\newcommand{\VBetaTolLo}{0.75}
+% configs/etape6_fige.json : seuils.beta_tokens.1
+\newcommand{\VBetaTolHi}{1.25}
+% rapports/etape-6-valeurs.json : A.regles.K.hypotheses.tokens.[0.25].mediane
+\newcommand{\VKTok}{0.13}
+% rapports/etape-6-valeurs.json : A.regles.L.hypotheses.tokens.[0.25].mediane
+\newcommand{\VLEightTok}{0.012}
+% rapports/etape-6-valeurs.json : A.estimateurs.K.tokens.mediane
+\newcommand{\VKDhat}{0.35}
+% rapports/etape-6-valeurs.json : A.estimateurs.K.tokens.max
+\newcommand{\VKDhatMax}{0.59}
+% verifications/revue-etape-6.json : max(|A.moins_E.K_8|, |A.moins_E.L_8|)
+\newcommand{\VGapEightMax}{0.03}
+% verifications/revue-etape-6.json : A.moins_E.K_1
+\newcommand{\VKMinusEOne}{\ensuremath{+0.27}}
+% rapports/etape-6-valeurs.json : X.presence_front.L_1
+\newcommand{\VPresLOne}{0.0055}
+% rapports/etape-6-valeurs.json : X.presence_front.E_2
+\newcommand{\VPresETwo}{0.0057}
+% rapports/etape-6-valeurs.json : X.facteur_Q_tokens.E_2
+\newcommand{\VFacETwo}{0.96}
+% rapports/etape-6-valeurs.json : B.rel_max
+\newcommand{\VOlmoSevenErr}{0.045}
+% rapports/etape-6-valeurs.json : nombre de B.checkpoints
+\newcommand{\VOlmoSevenNckpt}{10}
+% rapports/etape-6-valeurs.json : B.checkpoints.-1.pas
+\newcommand{\VOlmoSevenLastStep}{400{,}000}
+% rapports/etape-6-valeurs.json : X.B_rho.0
+\newcommand{\VOlmoSevenRhoMin}{0.008}
+% rapports/etape-6-valeurs.json : X.B_rho.1
+\newcommand{\VOlmoSevenRhoMax}{9.6}
+% rapports/etape-6-valeurs.json : B.pente
+\newcommand{\VOlmoSevenSlope}{1.00000}
+% rapports/etape-6-valeurs.json : X.B_rel_a_1000
+\newcommand{\VOlmoSevenUsual}{40}
+% rapports/etape-6-valeurs.json : X.B_poids_seuls_fin
+\newcommand{\VOlmoSevenWs}{\ensuremath{-68}}
+% rapports/etape-6-valeurs.json : X.B_detectes.0
+\newcommand{\VOlmoSevenDetFirst}{229}
+% rapports/etape-6-valeurs.json : X.B_detectes.1
+\newcommand{\VOlmoSevenDetLast}{71}
+% verifications/revue-etape-6.json : B.rel_max_remplissage
+\newcommand{\VOlmoSevenPadErr}{0.045}
+% configs/etape6_fige.json : B.delta_detection
+\newcommand{\VOlmoSevenDelta}{\ensuremath{3.1\times10^{-8}}}
+% configs/etape6_fige.json : B.lambda
+\newcommand{\VOlmoSevenLam}{0.1}
+% configs/etape6_fige.json : nombre de B.remplissage
+\newcommand{\VOlmoSevenPad}{24}
+% rapports/etape-5-valeurs.json : X.C_n_checkpoints
+\newcommand{\VOlmoNckpt}{9}
+% rapports/etape-5-valeurs.json : C.checkpoints.0.pas
+\newcommand{\VOlmoFirst}{1{,}000}
+% rapports/etape-5-valeurs.json : X.C_pas_dernier
+\newcommand{\VOlmoLast}{36{,}000}
+% rapports/etape-5-valeurs.json : X.C_tokens_par_pas (transformé)
+\newcommand{\VOlmoTokStepM}{2.1}
+% rapports/etape-5-valeurs.json : X.C_n_remplissage
+\newcommand{\VOlmoPad}{74}
+% rapports/etape-5-valeurs.json : C.checkpoints.0.n_jamais_vus
+\newcommand{\VOlmoNeverFirst}{536}
+% rapports/etape-5-valeurs.json : C.checkpoints.8.n_jamais_vus
+\newcommand{\VOlmoNeverLast}{165}
+% rapports/etape-5-valeurs.json : X.C_tokens_echantillon
+\newcommand{\VOlmoSample}{\ensuremath{1.56\times10^{9}}}
+% rapports/etape-5-valeurs.json : X.C_domaine.log10f_min
+\newcommand{\VOlmoDomMin}{\ensuremath{-7.00}}
+% rapports/etape-5-valeurs.json : X.C_domaine.log10f_max
+\newcommand{\VOlmoDomMax}{\ensuremath{-2.75}}
+% rapports/etape-5-valeurs.json : dernier C.checkpoints.*.pas où toutes les medianes < seuils.s_etoile
+\newcommand{\VOlmoBelowUntil}{4{,}000}
+% rapports/etape-5-valeurs.json : premier C.checkpoints.*.pas où toutes les medianes > seuils.s_etoile
+\newcommand{\VOlmoAboveFrom}{6{,}000}
+% rapports/etape-5-valeurs.json : X.C_plateau_resume.dispersion_rel
+\newcommand{\VOlmoSpread}{9}
+% rapports/etape-5-valeurs.json : X.C_plateau_resume.min
+\newcommand{\VOlmoRatioMin}{2{,}033}
+% rapports/etape-5-valeurs.json : X.C_plateau_resume.max
+\newcommand{\VOlmoRatioMax}{2{,}224}
+% rapports/etape-5-valeurs.json : X.C_plateau_resume.facteur_somme
+\newcommand{\VOlmoSumFactor}{200}
+% rapports/etape-5-valeurs.json : X.C_plateau_resume.a_min
+\newcommand{\VOlmoStepMin}{0.89}
+% rapports/etape-5-valeurs.json : X.C_plateau_resume.a_max
+\newcommand{\VOlmoStepMax}{0.93}
+% rapports/etape-5-valeurs.json : X.C_plateau.1.pas
+\newcommand{\VOlmoPlateauFrom}{2{,}000}
+% verifications/revue-etape-5.json : exploratoire_nos_modeles.n
+\newcommand{\VOursN}{44}
+% verifications/revue-etape-5.json : exploratoire_nos_modeles.pas_implicite_min
+\newcommand{\VOursStepMin}{0.93}
+% verifications/revue-etape-5.json : exploratoire_nos_modeles.pas_implicite_max
+\newcommand{\VOursStepMax}{1.25}
+% verifications/revue-etape-5.json : exploratoire_nos_modeles.pente_log_niveau_contre_log_somme
+\newcommand{\VOursSlope}{0.96}
+% verifications/revue-etape-5.json : moyenne de exploratoire_nos_modeles.runs.*.rapport, E au plus petit D (arrondie à la centaine)
+\newcommand{\VOursEFirst}{2{,}900}
+% verifications/revue-etape-5.json : moyenne de exploratoire_nos_modeles.runs.*.rapport, E au plus grand D (arrondie à la centaine)
+\newcommand{\VOursELast}{1{,}800}
+% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : min sur grille, A–G de comptage.[exact:train:oracle].*.mediane
+\newcommand{\VCountExactMin}{0.02}
+% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : max sur grille, A–G de comptage.[exact:train:oracle].*.mediane
+\newcommand{\VCountExactMax}{0.04}
+% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : min sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane
+\newcommand{\VCountWinMin}{0.10}
+% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : max sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane
+\newcommand{\VCountWinMax}{0.14}
+% rapports/etape-3-valeurs.json : comptage.[fenetres:ref].E.mediane
+\newcommand{\VCountWE}{2.53}
+% rapports/etape-3-valeurs.json : comptage.[fenetres:ref].F.mediane
+\newcommand{\VCountWF}{5.12}
+% rapports/etape-3-valeurs.json : comptage.[fenetres:ref].G.mediane
+\newcommand{\VCountWG}{3.05}
+% verifications/revue-etape-3.json : resume_comptage.E.detectes_sur_jamais_vus
+\newcommand{\VDetE}{5.4}
+% verifications/revue-etape-3.json : resume_comptage.F.detectes_sur_jamais_vus
+\newcommand{\VDetF}{20.3}
+% rapports/etape-3-a-valeurs.json : grand_D.[jetons:ref].D_sat
+\newcommand{\VDsat}{\ensuremath{2.5\times10^{8}}}
+% rapports/etape-3-valeurs.json : G.ecart_plancher.0 (transformé)
+\newcommand{\VGFloorDev}{2{,}676}
+% rapports/etape-3-valeurs.json : G.auc_norme_max
+\newcommand{\VGAucNorm}{0.003}
+% rapports/etape-3-valeurs.json : G.auc_magikarp_max
+\newcommand{\VGAucMagikarp}{0.9999}
+% rapports/etape-3-valeurs.json : p3.[jetons:ref].complete.diff_moyenne
+\newcommand{\VPCountReal}{\ensuremath{-0.035}}
+% rapports/etape-3-valeurs.json : p3.[jetons:ref].controle_constant.complete.diff_moyenne
+\newcommand{\VPCountConst}{\ensuremath{-0.030}}
+% rapports/etape-3-valeurs.json : p3.[jetons:ref].controle_constant.part_du_poids
+\newcommand{\VPCountWeight}{1.0}
+% constante : preenregistrements des étapes 1 à 5 : intervalles à 95 % par rééchantillonnage des groupes de graine
+\newcommand{\VCI}{95}
+% constante : preenregistrement-etape-3.md, section 7 : classe f·D·η² si IC(â) ⊂ [1,5 ; 2,5]
+\newcommand{\VClassALo}{1.5}
+% constante : preenregistrement-etape-3.md, section 7 : classe f·D·η² si IC(â) ⊂ [1,5 ; 2,5]
+\newcommand{\VClassAHi}{2.5}
+% constante : preenregistrement-etape-3.md, section 7 : IC(b̂) ⊂ [0,5 ; 1,5]
+\newcommand{\VClassBLo}{0.5}
+% constante : preenregistrement-etape-3.md, section 7 : IC(b̂) ⊂ [0,5 ; 1,5]
+\newcommand{\VClassBHi}{1.5}
+% constante : preenregistrement-etape-3.md, section 4 (A.1) : « ρ se lit » si l'erreur relative maximale est ≤ 5 % à ρ ≥ 1
+\newcommand{\VCritRho}{5}
+% constante : preenregistrement-etape-3.md, section 3 : détection |s| < 0,15 (src/odometre/stats.py, au_plancher)
+\newcommand{\VTolDetect}{0.15}
+% constante : preenregistrement-etape-3.md, section 3 : classes de 0,25 décade de log₁₀ f_ref
+\newcommand{\VClassWidth}{0.25}
+% constante : verifications/revue_etape5.py (R4) : tokens fréquents, log₁₀ f ≥ −4
+\newcommand{\VFreqTokens}{\ensuremath{-4}}
+% constante : litterature.md, L12 : pythia-160m.yml, weight-decay 0.1
+\newcommand{\VPythiaLam}{0.1}
+% constante : litterature.md, section I et E50 : plancher de la courbe à 0,1·η (code d'époque de gpt-neox)
+\newcommand{\VPythiaFloor}{0.1}
+% constante : litterature.md, E4 et I : Liu et al., §2.1, 67 des 190 checkpoints non liés
+\newcommand{\VLiuUntied}{67}
+% constante : litterature.md, E4 et I : Liu et al., §2.1
+\newcommand{\VLiuUntiedTotal}{190}
+% constante : litterature.md, E4 et I : Liu et al., §2.1, aucun des 101 liés
+\newcommand{\VLiuTied}{101}
+% constante : litterature.md, D et I : Liu et al., 291 dépôts
+\newcommand{\VLiuRepos}{291}
+% constante : litterature.md, E4 et I : Liu et al., §2.2, décroissance de −26,3 en logarithme
+\newcommand{\VLiuLog}{26.3}
+% constante : litterature.md, E4 et I : Liu et al., Σηₜλ ≈ 26–27
+\newcommand{\VLiuSumLo}{26}
+% constante : litterature.md, E4 et I : Liu et al., Σηₜλ ≈ 26–27
+\newcommand{\VLiuSumHi}{27}
+% constante : litterature.md, C4 : Model Zoos, Tableau 3, R² 97,8 %
+\newcommand{\VZooFixedLo}{97.8}
+% constante : litterature.md, C4 : Model Zoos, Tableau 3, R² 99,9 %
+\newcommand{\VZooFixedHi}{99.9}
+% constante : litterature.md, C4 : Model Zoos, Tableau 3, R² 14,3 %
+\newcommand{\VZooHypLo}{14.3}
+% constante : litterature.md, C4 : Model Zoos, Tableau 3, R² 18,9 %
+\newcommand{\VZooHypHi}{18.9}
+% constante : litterature.md, F : Power Lines, τ_opt = 1,084·TPP^−0,527
+\newcommand{\VPLCoef}{1.084}
+% constante : litterature.md, F : Power Lines, τ_opt = 1,084·TPP^−0,527
+\newcommand{\VPLExp}{0.527}
+% constante : preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)
+\newcommand{\VOlmoSevenWarm}{0.1}
