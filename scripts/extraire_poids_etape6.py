@@ -1,6 +1,7 @@
 """Étape 6, partie B : statistiques par ligne de l'embedding d'entrée d'OLMo 7B April 2024 (allenai/OLMo-7B-0424-hf).
 
 Usage : uv run python scripts/extraire_poids_etape6.py [--sortie data/etape6/olmo7b-0424] [--essai DOSSIER]
+         [--morceau-mo 8] [--essais 30]
 Lit les checkpoints, leurs commits et la clé du tenseur dans configs/etape6_fige.json (figé par scripts/figer_etape6.py).
 Refuse de tourner si preenregistrement-etape-6.md n'est pas commité et identique au commit (aucun poids public n'est
 ouvert avant le préenregistrement) ; --essai lit des fichiers locaux <révision>.safetensors (tests) et lève cette garde.
@@ -12,6 +13,9 @@ tenseur. Le tenseur n'est jamais écrit sur le disque ; celui de step0 reste en 
 égalité au bit près avec step0) et <sortie>/manifeste.json (révision, commit, fichier, empreinte LFS, plage lue, empreinte
 SHA-256 des octets lus, forme, type, octets transférés ; à step0, la plus grande valeur absolue, pour le critère de la
 normale tronquée). Limite : 15 Go transférés, vérifiée avant chaque tenseur ; espace disque vérifié avant chaque tenseur.
+Requêtes partielles de 8 Mo et 30 essais par requête (au lieu de 64 Mo et 5 essais à l'étape 5) : réglages de l'extraction
+réelle, faite d'abord sur un partage de connexion instable (deviations.md, E59) ; ils ne changent ni les octets lus ni les
+sorties.
 """
 from __future__ import annotations
 
@@ -67,6 +71,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sortie", default=str(RACINE / "data/etape6/olmo7b-0424"))
     ap.add_argument("--essai", default=None, help="dossier de fichiers safetensors locaux <révision>.safetensors (tests)")
+    ap.add_argument("--morceau-mo", type=int, default=8, help="taille des requêtes partielles, en Mo (2^20 octets)")
+    ap.add_argument("--essais", type=int, default=30, help="essais par requête partielle")
     a = ap.parse_args()
     commit_prereg = "essai" if a.essai else garde_preenregistrement()
     B = json.loads((RACINE / "configs/etape6_fige.json").read_text())["B"]
@@ -92,8 +98,8 @@ def main() -> None:
             if info["sha"] != c["commit"]:
                 raise SystemExit(f"ARRÊT : {rev} pointe vers {info['sha']}, le préenregistrement donne {c['commit']}")
             fichier, oid = localiser(B["depot"], c["commit"], B["cle"])
-            lect = C5.LecteurHTTP(f"https://huggingface.co/{B['depot']}/resolve/{c['commit']}/{fichier}")
-        E, trace = C5.tenseur(lect, B["cle"])
+            lect = C5.LecteurHTTP(f"https://huggingface.co/{B['depot']}/resolve/{c['commit']}/{fichier}", essais=a.essais)
+        E, trace = C5.tenseur(lect, B["cle"], morceau=a.morceau_mo * 2 ** 20)
         E = np.array(E, dtype=np.float32)
         extra = {}
         if c["pas"] == 0:

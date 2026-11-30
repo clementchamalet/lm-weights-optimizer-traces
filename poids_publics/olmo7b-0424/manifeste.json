@@ -1,0 +1,250 @@
+{
+ "commit_preenregistrement": "8c0561edd6ace643cea741126f030c19aad3a1a6",
+ "depot": "allenai/OLMo-7B-0424-hf",
+ "checkpoints": [
+  {
+   "revision": "step0-tokens0B",
+   "pas": 0,
+   "commit": "bc3510f25005c93dd1e7aa2c1a57fbf1401b78ee",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "48d1740d510d5f07dac0791f7e097aafdcdb6674dfd46a94faaa9e55c2d021d3",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "9394149d8755a5400684c3e6012c2959263ff5e24a5c707ca9b578ae822883fc",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "valeur_max_abs": 0.04687437415122986,
+   "trois_sigma": 0.046875,
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:03:32"
+  },
+  {
+   "revision": "step1000-tokens4B",
+   "pas": 1000,
+   "commit": "a2a514275cb69a5f9b3dd51e0a4e92df88a12dfb",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "9bb8f5781a23eccda689cf400bd1adca283c2edcd29660931e450f30aa8f9023",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "d4a5025db0b1c49d2d6a51854e9f337e689fbbecab150bbfcb4f64dd7d925abf",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:05:29"
+  },
+  {
+   "revision": "step2000-tokens8B",
+   "pas": 2000,
+   "commit": "97f15c45f97f772dc33880a7e3cad74b6a3f0f62",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "6e0867fad83b439c66653dd93e218069da4c0be8dc01d7338dccd09a3670b2e2",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "05ba8b11d1553af40b310c34cc9df93724dc82e22b20a46a7fde9b5264cc57b5",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:07:19"
+  },
+  {
+   "revision": "step4000-tokens16B",
+   "pas": 4000,
+   "commit": "1031240123d9d79ddef0e47e5747e8572703af8e",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "0b218bdd9f8f06928f94ad24fabe5094fa7d4477a07a156e357993d9bc41f67d",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "a8024ff1744101ddaf32f06051ee90a6270547c509faf0b2e16b50252f13ac1f",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:09:11"
+  },
+  {
+   "revision": "step8000-tokens33B",
+   "pas": 8000,
+   "commit": "cf87d385213798ac5af5d8ccbdc7d1eca547db33",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "f55f86de0daccab5010615b4596c7a48c18505d0e9cdc4785a95c13633a13505",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "0ebcaea8cf754751691cebed70a7cd58d0be3d91a48ba9b3f5934c1e931c0bcb",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:11:25"
+  },
+  {
+   "revision": "step16000-tokens67B",
+   "pas": 16000,
+   "commit": "273ab87ce837af61d26d948c8f24520d684b7f30",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "3c9d79c23be26e177edbacb73cf9a26db2bc8512128db29e1c0e8577b6a3238a",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "ec66f0e04a99bbc3401f36c9a4e69571b7ca635cff50a0f84ad41c9a7a73716b",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:13:42"
+  },
+  {
+   "revision": "step32000-tokens134B",
+   "pas": 32000,
+   "commit": "d90463228a50952fcaaef7f81cc47e90a7e56f8d",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "712099405fcb859fb824b8536fd38606398b951d135f76dcff1339aa9e577fda",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "8fd451549d1f6e9a11c38fb09dd7cf01edde6b7461423218f6b24114f7d0d12e",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:15:43"
+  },
+  {
+   "revision": "step64000-tokens268B",
+   "pas": 64000,
+   "commit": "5179975efc97efe65154f4314ad6026514d105ea",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "e8fedca58282d42064a0da9603bb5917f91a9ae271719f095476bd72b0addbf6",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "b3810e1a03d6fd09404756e9e74eb58ef21601523daeea567ca7dd6e2f7fd270",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:17:37"
+  },
+  {
+   "revision": "step128000-tokens536B",
+   "pas": 128000,
+   "commit": "db864c64e1ba33bdbc87a12def333871aa2710b9",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "bbd481a8b5d83bbbd7125347b224d1ee3dcc5bb7fc616a67df427412c7fefba5",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "66d27312b6656ffddd65295adb4cccc0cc8a5c6935d5f4ae25dcca0feee1cde0",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:19:27"
+  },
+  {
+   "revision": "step256000-tokens1073B",
+   "pas": 256000,
+   "commit": "36167ef153148891932d46d629768b4cbe567149",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "d61223586f6b57277575895b1227aa4f697162d984961d6cb0057b5e608dafe5",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "f0cb70b8c3daa2cc5bd6d6160dd226f2f7b902f3f5ea6f764e813503136fc7d1",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:21:27"
+  },
+  {
+   "revision": "step400000-tokens1677B",
+   "pas": 400000,
+   "commit": "17c202a2bf756408139e339482b0df630dca9029",
+   "fichier": "model-00001-of-00006.safetensors",
+   "sha256_fichier_lfs": "fb41ba1f43eb64f0521cc804f49b29e6de385769f637f9e604d202b2c45ef57a",
+   "nom": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "plage": [
+    4272,
+    824185008
+   ],
+   "sha256_octets_lus": "057d2481e885491e71847ab8b6960fcb160c3019a535c54b475af74f0cea31b1",
+   "taille_entete": 4264,
+   "sha256_entete": "b970f21fbea80bf4834dd1b3bb7775afda9f9ffcced0328995f335fd6c4e4472",
+   "octets_transferes": 824189272,
+   "date": "2026-11-30 09:23:22"
+  }
+ ]
+}

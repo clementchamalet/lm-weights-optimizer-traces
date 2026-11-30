@@ -1,0 +1,40 @@
+[
+  {
+    "date": "2026-11-30 12:17:29",
+    "commit": "d540a26b5d7c2006eda23b27160433be9d397b1f",
+    "branche": "etape-6-revision-article-f4a0da",
+    "arbre_propre": false,
+    "arbre_propre_hors_sorties_de_runs": true,
+    "suivis_modifies": [],
+    "non_suivis": [
+      "runs/K_b01_g12/",
+      "runs/K_b02_g12/",
+      "runs/K_b04_g12/",
+      "runs/K_b08_g12/",
+      "runs/N_b01_g12/",
+      "runs/N_b02_g12/",
+      "runs/N_b04_g12/",
+      "runs/S_b01_g12/",
+      "runs/S_b02_g12/",
+      "runs/S_b04_g12/"
+    ],
+    "empreintes": {
+      "src": "60882774e695349f4cc26240265feb87e2686930",
+      "configs/etape0.yaml": "953128a176e5988eb4d577c07f9b9a25bf3b9da1",
+      "uv.lock": "29efc35589dd2b2144f3fa832aeb144e1c578d82",
+      "pyproject.toml": "fae52281d14da02d4b948b436cc441ee02b17f68",
+      "configs/etape2_sans_wd_gains.yaml": "91e52ce051cf5f33cdd42d953abd97992d8a75d9",
+      "configs/etape3_sans_wd_emb.yaml": "b0131d23b81c5939e9808722416d34a01662f196",
+      "configs/etape3_lies.yaml": "773884efc7ab0f2a84542f5fec39ad6793ad25ee",
+      "configs/etape4_palier_sans_wd_emb.yaml": "890645c2da68dc9e48d373660a27acb53e489ff3",
+      "configs/etape4_palier.yaml": "07bc3a76f61ec8e3a93c7ce50819cfe2ce2ddae0",
+      "configs/etape5_lot8.yaml": "18ea140a29a2f023eade3da4b798042da8612240",
+      "configs/etape6_largeur.yaml": "f34dc113222b764baed3a73db013b67728058438",
+      "configs/etape6_sigma.yaml": "e0cd1e6a56ca5b8f7b8346461bed9e91a6997984",
+      "configs/etape6_accumulation.yaml": "90b717acc04e80d71bf5df609555ee80c9e632d6"
+    },
+    "enregistrement_tests": "verifications/tests/2026-11-30_001058_8c0561e.json",
+    "commit_des_tests": "8c0561edd6ace643cea741126f030c19aad3a1a6",
+    "reprise": false
+  }
+]

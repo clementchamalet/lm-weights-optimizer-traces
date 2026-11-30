@@ -27,6 +27,8 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `rapports/etape-5.md` | étape 5 : lot (Σηₜ² seul rejetée, aucune grandeur retenue par la règle), plancher de Pythia (ρ à 0,3 % près, C3 tranchée), front d'OLMo 2 1B non testable (domaine trop étroit) |
 | `verifications/revue-etape-5.md` | revérification de l'étape 5 : reproduction et cinq constats (exploratoire) |
 | `preenregistrement-etape-6.md` | étape 6 : largeur (N), échelle d'initialisation (S), lot par accumulation (K, L à 8×), plancher d'OLMo 7B April 2024 ; prédictions, règle sur β, issues, fixés avant les entraînements et avant tout poids public (produit par script, figé) |
+| `rapports/etape-6.md` | étape 6 : largeur et σ_init (les deux prédictions de la marche aléatoire retenues), lot (β̂ = 0,78, tokens par pas × Σηₜ² retenue dans la tolérance), plancher d'OLMo 7B April 2024 (ρ à 0,05 % près) |
+| `verifications/revue-etape-6.md` | revérification de l'étape 6 : reproduction et cinq constats |
 | `article/` | l'article (anglais) : `main.pdf`, sources LaTeX, valeurs et figures générées, `affirmations.md` (source de chaque affirmation), `relecture.md` (relecture) ; voir `article/README.md` |
 
 ## Refaire l'étape 3
@@ -80,7 +82,8 @@ $PY scripts/recherche_arxiv_i.py litterature/arxiv_2026-11-29_i.json   # recherc
 $PY scripts/generer_plan_etape6.py                     # configs/plan_etape6.yaml : recettes N, S, K et L à 8×
 DATE_FIGE=2026-11-30 $PY scripts/figer_etape6.py       # prédictions, β, partie B : preenregistrement-etape-6.md (relit les fichiers figés)
 caffeinate -i -s $PY scripts/enchainer_etape6.py       # partie A : 22 runs (74 unités), contrôles de santé
-$PY scripts/extraire_poids_etape6.py                   # partie B : embedding d'OLMo 7B April 2024 par requêtes partielles (9,1 Go transférés)
+$PY scripts/extraire_poids_etape6.py                   # partie B : embedding d'OLMo 7B April 2024 par requêtes partielles (9,1 Go transférés), dans data/etape6/olmo7b-0424
+cp data/etape6/olmo7b-0424/* poids_publics/olmo7b-0424/   # statistiques par ligne versionnées
 $PY scripts/analyser_etape6.py                         # rapports/etape-6.md
 $PY verifications/revue_etape6.py                      # revérification de l'étape 6
 $PY scripts/generer_carte.py                           # carte.md

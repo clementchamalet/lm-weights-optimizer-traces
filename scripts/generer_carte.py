@@ -3,7 +3,7 @@
 Usage : uv run python scripts/generer_carte.py
 Lit : rapports/etape-0-valeurs.json, rapports/etape-2-valeurs.json (dont la partie A et la revue de l'étape 2),
       rapports/etape-3-valeurs.json, rapports/etape-3-a-valeurs.json, verifications/revue-etape-3.json et
-      rapports/etape-4-valeurs.json et rapports/etape-5-valeurs.json s'ils existent.
+      rapports/etape-4-valeurs.json, rapports/etape-5-valeurs.json et rapports/etape-6-valeurs.json s'ils existent.
 Aucun chiffre n'est écrit à la main : tous viennent de ces fichiers.
 """
 import json
@@ -121,13 +121,23 @@ def main() -> None:
     if e5:
         L += e5["lignes_carte"]
 
+    # étape 6 : lignes produites par scripts/analyser_etape6.py
+    e6 = lire("etape-6-valeurs.json")
+    if e6 and e6.get("lignes_carte"):
+        L += e6["lignes_carte"]
+    else:
+        e6 = None
+
     L += ["", "Ce que la carte ne couvre pas : "
           + ("pour les entraînements contrôlés, " if e5 else "")
-          + "une seule taille de modèle et un seul jeu de données ; "
+          + ("deux largeurs (d = 256 et 512) d'une même profondeur, deux échelles d'initialisation et un seul jeu de données ; " if e6
+             else "une seule taille de modèle et un seul jeu de données ; ")
           + ("deux formes de courbe (cosinus, palier puis chute) ; " if e4 else "une seule forme de courbe de taux ; ")
-          + ("deux lots (16 × 256 et 8 × 256) ; " if e5 else "")
+          + ("trois lots (8, 16 et 32 × 256), tous petits devant ceux des modèles publics ; " if e6 else "deux lots (16 × 256 et 8 × 256) ; " if e5 else "")
           + "ρ entre 0,25 et 4 ; la perte de comparaison est toujours étalonnée sur les mêmes données et la même architecture."
-          + (" Modèles publics : le plancher sur une seule famille (Pythia, trois tailles) ; le front sur une seule trajectoire (OLMo 2 1B, "
+          + (" Modèles publics : le plancher sur deux familles et deux codes (Pythia, trois tailles ; OLMo 7B April 2024) ; le front sur une seule "
+             "trajectoire (OLMo 2 1B, début d'entraînement), où il n'est pas testable." if e6 else
+             " Modèles publics : le plancher sur une seule famille (Pythia, trois tailles) ; le front sur une seule trajectoire (OLMo 2 1B, "
              "début d'entraînement), où il n'est pas testable." if e5 else "")]
     (RACINE / "carte.md").write_text("\n".join(L) + "\n")
     print("carte.md écrite :", len(L), "lignes")
