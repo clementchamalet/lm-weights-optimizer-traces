@@ -271,7 +271,7 @@ def figure_mecanisme() -> None:
     xl = np.log10([2048, 8192])
     for b in budgets:
         yb = ad["beta_predit"]["par_budget"][str(b)] * (xl - math.log10(4096))
-        ax.plot(xl, yb, color=teintes[b], lw=0.6, ls=(0, (1, 1.5)), zorder=1)
+        ax.plot(xl, yb, color=teintes[b], lw=0.6, ls="-.", zorder=1)
         ax.scatter(xl, yb, s=16, marker="x", color=teintes[b], lw=0.8, zorder=4)
     ax.plot(xx, xx - math.log10(4096), color=ENCRE2, lw=0.8, ls="--", zorder=1)
     ax.plot(xx, 0 * xx, color=ENCRE2, lw=0.8, ls=":", zorder=1)
@@ -289,7 +289,7 @@ def figure_mecanisme() -> None:
         ax.scatter([r["p"] for r in rr], [r["g"] for r in rr], s=5, marker=m, color=c, edgecolor="none", alpha=0.55, zorder=2, label=rec)
     ax.plot(ad["g"]["p"], ad["g"]["g"], color=ENCRE, lw=1.0, zorder=3)
     ax.set_xscale("log"), ax.set_yscale("log")
-    ax.set_xlim(8e-4, 1.1), ax.set_ylim(0.012, 2.2)
+    ax.set_xlim(1.5e-4, 1.3), ax.set_ylim(0.015, 2.2)
     ax.set_xlabel(r"fraction $p$ of steps with the token present")
     ax.set_ylabel(r"growth per step present, $/A^2$")
     ax.legend(loc="lower left", fontsize=5.0, ncol=2, handletextpad=0.1, columnspacing=0.4, labelspacing=0.2, markerscale=1.6)

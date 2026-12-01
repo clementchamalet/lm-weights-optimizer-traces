@@ -68,8 +68,8 @@ def facteur_g(p: float, b1: float, b2: float, n_coord: int, n_imp: int, graine: 
         G = rng.geometric(p, n_coord) if p < 1 else np.ones(n_coord, int)
         if k:
             x += u * (1 - r ** G) / (1 - r)
-            m *= b1 ** G
-            v *= b2 ** G
+            m *= b1 ** (G - 1)       # G − 1 pas sans gradient ; le pas touché applique le dernier facteur β
+            v *= b2 ** (G - 1)
         gr = rng.standard_normal(n_coord)
         m = b1 * m + (1 - b1) * gr
         v = b2 * v + (1 - b2) * gr * gr
@@ -106,10 +106,12 @@ def impulsion(R, A: float) -> dict:
     sel = (h >= 1) & (h <= hmax)
     c = float((y[sel] * h[sel]).sum() / (h[sel] ** 2).sum())
     c_pred = A ** 2 * float((R["t"] ** 2).mean()) / R["cfg"]["modele"]["sigma_init"] ** 2
+    o = R["occ"].astype(float)
+    c_occ = float((y[sel] * o[sel]).sum() / (o[sel] ** 2).sum())
     jv = R["h"] == 0
     biais = C.etat(R["ne"])[1] / float(np.median(R["ne"][jv])) - 1 if jv.sum() > 20 else None
     return {"hmax": hmax, "n_lignes": int(sel.sum()), "pente": c, "pente_predite": c_pred, "rapport": c / c_pred,
-            "biais_n0_jamais_vues": biais,
+            "rapport_par_occurrence": c_occ / c_pred, "biais_n0_jamais_vues": biais,
             "occurrences_par_pas_present": float(R["occ"][sel].sum() / R["h"][sel].sum())}
 
 
@@ -221,10 +223,17 @@ def main():
         lD = np.log10([runs[n]["b"] for n in nn])
         pentes[rec] = {"n": len(nn), "mesuree": float(np.polyfit(lD, [mes[n] for n in nn], 1)[0]),
                        "predite": float(np.polyfit(lD, [pred[n] for n in nn], 1)[0])}
-    abl = {}
+    abl, pv_all = {}, {}
     for variante in ("sans_recouvrement", "occurrences"):
-        pv, _ = fronts_predits(variante, graines[:1])
+        pv, _ = fronts_predits(variante, graines)
+        pv_all[variante] = pv
         abl[variante] = {"ecarts": ecarts(pv, mes, runs), "beta": beta(pv, runs, loi, plan)}
+    communs = [n for n in runs if all(math.isfinite(x) for x in (mes[n], pred[n], pv_all["occurrences"][n]))]
+
+    def resume_ecarts(pv):
+        e = np.array([pv[n] - mes[n] for n in communs])
+        return {"mediane": float(np.median(e)), "abs_mediane": float(np.median(np.abs(e))), "abs_max": float(np.abs(e).max())}
+    abl["comparaison_memes_runs"] = {"n": len(communs), "presence": resume_ecarts(pred), "occurrences": resume_ecarts(pv_all["occurrences"])}
 
     V = {"date": time.strftime("%Y-%m-%d"), "beta1": b1, "beta2": b2, "eps": eps, "A": A,
          "g": {"p": P.tolist(), "g": G, "coordonnees": a.coordonnees, "impulsions": a.impulsions},
@@ -233,6 +242,9 @@ def main():
                        "q90": float(np.quantile(rap, 0.9)), "min": float(rap.min()), "max": float(rap.max()),
                        "par_recette": {rec: float(np.median([v["rapport"] for n, v in imp.items() if runs[n]["recette"] == rec]))
                                        for rec in RECETTES},
+                       "rapport_par_occurrence_mediane": float(np.median([v["rapport_par_occurrence"] for v in imp.values()])),
+                       "par_budget": {str(b): float(np.median([v["rapport"] for n, v in imp.items() if runs[n]["b"] == b]))
+                                      for b in sorted({R["b"] for R in runs.values()})},
                        "occurrences_par_pas_present_mediane": float(np.median([v["occurrences_par_pas_present"] for v in imp.values()])),
                        "biais_n0_min": min(v["biais_n0_jamais_vues"] for v in imp.values() if v["biais_n0_jamais_vues"] is not None),
                        "biais_n0_max": max(v["biais_n0_jamais_vues"] for v in imp.values() if v["biais_n0_jamais_vues"] is not None)},
@@ -240,7 +252,7 @@ def main():
          "beta_mesure": beta(mes, runs, loi, plan), "beta_predit": beta(pred, runs, loi, plan),
          "beta_predit_tirages": betas_tirages,
          "beta_predit_min": min(b["beta"] for b in betas_tirages), "beta_predit_max": max(b["beta"] for b in betas_tirages),
-         "pentes_front_D": pentes, "pentes_ecart_max": max(abs(v["predite"] - v["mesuree"]) for v in pentes.values()), "ablations": abl,
+         "pentes_front_D": pentes, "pentes_ecart_max_EHW": max(abs(pentes[k]["predite"] - pentes[k]["mesuree"]) for k in ("E", "H", "W")), "ablations": abl,
          "reference_quart": {"beta": beta(mes_q4, runs, loi, plan)},
          "courbe_g_mesuree": courbe_g_mesuree(runs, A), "duree_s": time.time() - t0}
     cg = V["courbe_g_mesuree"]
@@ -277,7 +289,9 @@ def rapport(V):
          f"rapport mesuré / prédit {f(V['impulsion']['mediane'])} en médiane (déciles {f(V['impulsion']['q10'])} à "
          f"{f(V['impulsion']['q90'])} ; extrêmes {f(V['impulsion']['min'])} à {f(V['impulsion']['max'])}). Par recette : "
          + ", ".join(f"{k} {f(v)}" for k, v in V["impulsion"]["par_recette"].items()) +
-         f". Occurrences par pas de présence : {f(V['impulsion']['occurrences_par_pas_present_mediane'], 2)} en médiane. "
+         ". Par budget : " + ", ".join(f"{k}× {f(v)}" for k, v in V["impulsion"]["par_budget"].items()) +
+         f" (les lignes retenues vont jusqu'à 0,002·T pas de présence, donc à plus de pas aux grands budgets). Compté par "
+         f"occurrence, le même rapport vaut {f(V['impulsion']['rapport_par_occurrence_mediane'])} en médiane. Occurrences par pas de présence : {f(V['impulsion']['occurrences_par_pas_present_mediane'], 2)} en médiane. "
          f"n̂₀ (estimé sur les poids) dépasse la norme médiane des lignes jamais vues de {f(100 * V['impulsion']['biais_n0_min'], 1)} "
          f"à {f(100 * V['impulsion']['biais_n0_max'], 1)} % selon les runs : la croissance est donc mesurée contre la norme "
          "initiale enregistrée de chaque ligne.",
@@ -294,18 +308,27 @@ def rapport(V):
          + ", ".join(f"{k}× {f(v)}" for k, v in V["ablations"]["sans_recouvrement"]["beta"]["par_budget"].items())
          + f"), écart de front au plus {f(V['ablations']['sans_recouvrement']['ecarts']['abs_max'])} ; en occurrences au lieu "
          f"de pas de présence, β = {f(V['ablations']['occurrences']['beta']['beta'])}, écart médian "
-         f"{f(V['ablations']['occurrences']['ecarts']['mediane'])}, au plus {f(V['ablations']['occurrences']['ecarts']['abs_max'])}.",
+         f"{f(V['ablations']['occurrences']['ecarts']['mediane'])}, au plus {f(V['ablations']['occurrences']['ecarts']['abs_max'])}. "
+         f"Sur les {V['ablations']['comparaison_memes_runs']['n']} mêmes runs, écart médian (valeur absolue médiane, maximum) : "
+         f"pas de présence {f(V['ablations']['comparaison_memes_runs']['presence']['mediane'])} "
+         f"({f(V['ablations']['comparaison_memes_runs']['presence']['abs_mediane'])}, {f(V['ablations']['comparaison_memes_runs']['presence']['abs_max'])}), "
+         f"occurrences {f(V['ablations']['comparaison_memes_runs']['occurrences']['mediane'])} "
+         f"({f(V['ablations']['comparaison_memes_runs']['occurrences']['abs_mediane'])}, {f(V['ablations']['comparaison_memes_runs']['occurrences']['abs_max'])}).",
          f"   Courbe g mesurée / simulée (classes de p de tous les runs) : {f(V['courbe_g_rapport']['p_sous_1_pc'], 2)} en médiane "
          f"pour p < 0,01, {f(V['courbe_g_rapport']['p_des_30_pc'], 2)} pour p ≥ 0,3 (au plus {f(V['courbe_g_rapport']['p_des_30_pc_max'], 2)}).",
          f"6. **Référence au quart** : β mesuré {f(V['reference_quart']['beta']['beta'])} ; par budget, écart à la référence "
          f"entière d'au plus {f(V['reference_quart']['ecart_par_budget_max'])}.", "",
          "## Lecture", "",
-         "Le déplacement d'une ligne rare est celui d'une marche aléatoire dont le pas est l'impulsion d'Adam, comptée par pas "
-         "de présence et non par occurrence. Le recouvrement des impulsions, sensible pour les tokens présents tous les "
-         "quelques dizaines de pas, réduit la croissance là où se trouvent les fronts des petits budgets : c'est lui qui fait "
-         "β < 1 aux petits budgets, puisque sans lui la prédiction donne β ≈ 1 partout. Le modèle place les fronts un peu "
-         "trop tard, le plus pour F et S, dont les impulsions sont les plus petites et les fronts demandent le plus de pas "
-         "de présence : cohérent avec une petite composante cohérente du gradient, absente du modèle.", ""]
+         "Ligne par ligne, la croissance d'une ligne rare est celle d'une marche aléatoire dont le pas est l'impulsion "
+         "d'Adam, comptée par pas de présence (rapport proche de 1) plutôt que par occurrence (rapport nettement sous 1). "
+         "Le recouvrement des impulsions, sensible pour les tokens présents tous les quelques dizaines de pas, réduit la "
+         "croissance là où se trouvent les fronts des petits budgets : c'est lui qui fait β < 1 aux petits budgets, puisque "
+         "sans lui la prédiction donne β ≈ 1 partout ; l'unité de comptage ne change pas β. Le rapport ligne par ligne monte "
+         "avec le budget, à mesure que les lignes retenues comptent plus de pas de présence, et le modèle place les fronts "
+         "derrière les fronts mesurés : une petite composante cohérente du gradient, absente d'une marche aléatoire, ferait "
+         "les deux. Compter les occurrences gonfle la prédiction d'un facteur proche du groupement des occurrences, ce qui "
+         "compense en partie ce retard : sur les fronts, les occurrences font mieux en médiane, alors que la croissance "
+         "ligne par ligne désigne les pas de présence.", ""]
     (RACINE / "rapports/adam.md").write_text("\n".join(L))
 
 
