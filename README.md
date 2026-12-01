@@ -30,6 +30,7 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `rapports/etape-6.md` | étape 6 : largeur et σ_init (les deux prédictions de la marche aléatoire retenues), lot (β̂ = 0,78, tokens par pas × Σηₜ² retenue dans la tolérance), plancher d'OLMo 7B April 2024 (ρ à 0,05 % près) |
 | `verifications/revue-etape-6.md` | revérification de l'étape 6 : reproduction et cinq constats |
 | `rapports/complements.md` | analyses exploratoires demandées par les relectures de l'article : plancher par les lignes de remplissage, amplitude par occurrence, β par budget (E60) |
+| `rapports/adam.md` | le mécanisme du front, sans paramètre ajusté : une impulsion d'Adam par pas de présence, fronts et β prédits, ablations (exploratoire, E61) |
 | `article/` | l'article (anglais) : `main.pdf`, sources LaTeX, valeurs et figures générées, `affirmations.md` (source de chaque affirmation), `reponse-relectures.md`, livrables de soumission (`soumission/`, `arxiv.tar.gz`, `resume.txt`) ; voir `article/README.md` |
 
 ## Refaire l'étape 3
@@ -89,6 +90,7 @@ $PY scripts/analyser_etape6.py                         # rapports/etape-6.md
 $PY verifications/revue_etape6.py                      # revérification de l'étape 6
 $PY scripts/generer_carte.py                           # carte.md
 $PY scripts/analyser_complements.py                     # analyses exploratoires demandées par les relectures (E60)
+$PY scripts/analyser_adam.py                           # mécanisme du front : impulsions d'Adam, sans paramètre ajusté (E61)
 ```
 
 ## Rédiger l'article

@@ -256,6 +256,7 @@ def figure_mecanisme() -> None:
     titre(ax, "a", r"width, $\sigma_{\mathrm{init}}$")
     ax = axs[1]
     bt = e6["A"]["beta"]
+    ad = lire("rapports/adam-valeurs.json")
     budgets = sorted({r["b"] for r in bt["runs"]})
     teintes = {1: RAMPE[1], 2: RAMPE[3], 4: RAMPE[5], 8: RAMPE[8]}
     for b in budgets:
@@ -265,8 +266,13 @@ def figure_mecanisme() -> None:
                 [np.mean([r["y"] for r in rr if r["lot_tokens"] == B]) - yE for B in sorted({r["lot_tokens"] for r in rr})],
                 color=teintes[b], lw=0.9, zorder=2)
         ax.scatter([math.log10(r["lot_tokens"]) for r in rr], [r["y"] - yE for r in rr], s=14, color=teintes[b], edgecolor="white", lw=0.4,
-                   zorder=3, label=f"{b}" + r"$\times$, $\hat\beta$ = " + f"{bt['par_budget'][str(b)]:.2f}")
+                   zorder=3, label=f"{b}" + r"$\times$: " + f"{bt['par_budget'][str(b)]:.2f}" + r" (Adam " + f"{ad['beta_predit']['par_budget'][str(b)]:.2f})")
     xx = np.log10([2048, 8192])
+    xl = np.log10([2048, 8192])
+    for b in budgets:
+        yb = ad["beta_predit"]["par_budget"][str(b)] * (xl - math.log10(4096))
+        ax.plot(xl, yb, color=teintes[b], lw=0.6, ls=(0, (1, 1.5)), zorder=1)
+        ax.scatter(xl, yb, s=16, marker="x", color=teintes[b], lw=0.8, zorder=4)
     ax.plot(xx, xx - math.log10(4096), color=ENCRE2, lw=0.8, ls="--", zorder=1)
     ax.plot(xx, 0 * xx, color=ENCRE2, lw=0.8, ls=":", zorder=1)
     ax.text(xx[1] - 0.02, 0.33, r"$\beta=1$", fontsize=6.5, color=ENCRE2, ha="right")
@@ -277,20 +283,17 @@ def figure_mecanisme() -> None:
     ax.legend(loc="upper left", fontsize=5.0, handletextpad=0.2, labelspacing=0.25)
     titre(ax, "b", r"batch exponent $\beta$")
     ax = axs[2]
-    rv = lire("rapports/complements-valeurs.json")["amplitude"]
     styles = {"E": (BLEU, "o"), "F": (BLEU, "v"), "H": (BLEU, "D"), "W": (ORANGE, "s"), "L": (AQUA, "^"), "K": (AQUA, "v"), "N": (ENCRE, "o"), "S": (ORANGE, "D")}
     for rec, (c, m) in styles.items():
-        rr = [r for r in rv["runs"] if r["recette"] == rec]
-        ax.scatter([r["fB"] for r in rr], [r["a"] for r in rr], s=11, marker=m, color=c, edgecolor="white", lw=0.4, zorder=3, label=rec)
-    xx = np.array([rv["fB_min"] * 0.8, rv["fB_max"] * 1.2])
-    ax.plot(xx, 10 ** (rv["constante_EF"] + rv["pente_EF"] * np.log10(xx)), color=ENCRE2, lw=0.8, zorder=1)
+        rr = [r for r in ad["courbe_g_mesuree"] if r["recette"] == rec]
+        ax.scatter([r["p"] for r in rr], [r["g"] for r in rr], s=5, marker=m, color=c, edgecolor="none", alpha=0.55, zorder=2, label=rec)
+    ax.plot(ad["g"]["p"], ad["g"]["g"], color=ENCRE, lw=1.0, zorder=3)
     ax.set_xscale("log"), ax.set_yscale("log")
-    ax.set_yticks([2, 3, 4, 5], ["2", "3", "4", "5"])
-    ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax.set_xlabel(r"occurrences per step $fB$ at the front")
-    ax.set_ylabel(r"implied amplitude $a$")
-    ax.legend(loc="lower left", fontsize=5.0, ncol=2, handletextpad=0.1, columnspacing=0.4, labelspacing=0.2)
-    titre(ax, "c", "exploratory: one curve")
+    ax.set_xlim(8e-4, 1.1), ax.set_ylim(0.012, 2.2)
+    ax.set_xlabel(r"fraction $p$ of steps with the token present")
+    ax.set_ylabel(r"growth per step present, $/A^2$")
+    ax.legend(loc="lower left", fontsize=5.0, ncol=2, handletextpad=0.1, columnspacing=0.4, labelspacing=0.2, markerscale=1.6)
+    titre(ax, "c", "exploratory: Adam's impulses")
     fig.tight_layout(w_pad=1.0)
     fig.savefig(SORTIE / "mecanisme.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)

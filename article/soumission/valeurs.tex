@@ -80,7 +80,7 @@
 % duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5, 6)
 \newcommand{\VHoursTotal}{127}
 % deviations.md : plus grand numéro d'écart (**En.**)
-\newcommand{\VNDeviations}{60}
+\newcommand{\VNDeviations}{61}
 % rapports/etape-5-valeurs.json : seuils.survie_mediane
 \newcommand{\VSurvMed}{0.5}
 % rapports/etape-5-valeurs.json : seuils.survie_max
@@ -415,26 +415,6 @@
 \newcommand{\VPadAbs}{0.006}
 % rapports/complements-valeurs.json : remplissage.resume.n_checkpoints
 \newcommand{\VPadN}{34}
-% rapports/complements-valeurs.json : amplitude.a_min
-\newcommand{\VAmpMin}{1.8}
-% rapports/complements-valeurs.json : amplitude.a_max
-\newcommand{\VAmpMax}{5.8}
-% rapports/complements-valeurs.json : amplitude.fB_min
-\newcommand{\VAmpFbMin}{\ensuremath{1.6\times10^{-4}}}
-% rapports/complements-valeurs.json : amplitude.fB_max
-\newcommand{\VAmpFbMax}{0.2}
-% rapports/complements-valeurs.json : amplitude.pente_EF
-\newcommand{\VAmpSlope}{\ensuremath{-0.15}}
-% rapports/complements-valeurs.json : amplitude.residu_abs_median_hors_EF
-\newcommand{\VAmpRes}{0.02}
-% rapports/complements-valeurs.json : amplitude.residu_abs_max_hors_EF
-\newcommand{\VAmpResMax}{0.09}
-% rapports/complements-valeurs.json : nombre de amplitude.runs
-\newcommand{\VAmpNRuns}{66}
-% rapports/complements-valeurs.json : amplitude.a_moyen.L_1
-\newcommand{\VAmpLOne}{3.96}
-% rapports/complements-valeurs.json : amplitude.a_moyen.E_2
-\newcommand{\VAmpETwo}{3.89}
 % rapports/complements-valeurs.json : beta.moyenne_1_4
 \newcommand{\VBetaOneFour}{0.73}
 % rapports/complements-valeurs.json : beta.ic_budgets_boot.0
@@ -447,26 +427,64 @@
 \newcommand{\VSQtwo}{0.48}
 % rapports/complements-valeurs.json : S_contre_Q2.min
 \newcommand{\VSQtwoMin}{0.41}
-% rapports/complements-valeurs.json : lot_occurrences.occurrences.mediane
-\newcommand{\VOccMed}{0.046}
-% rapports/complements-valeurs.json : lot_occurrences.occurrences.par_recette_budget.L_1
-\newcommand{\VOccLOne}{\ensuremath{+0.01}}
-% rapports/complements-valeurs.json : lot_occurrences.occurrences.par_recette_budget.K_1
-\newcommand{\VOccKOne}{\ensuremath{+0.10}}
-% rapports/complements-valeurs.json : lot_occurrences.tokens.par_recette_budget.K_1
-\newcommand{\VTokKOne}{\ensuremath{+0.27}}
 % rapports/complements-valeurs.json : nombre de remplissage.modeles.*.checkpoints avec rho_pub ≥ 1
 \newcommand{\VPadNgeOne}{13}
 % rapports/etape-2-a-valeurs.json : attaque.perte.residuel_x2.ecart_fenetre_max
 \newcommand{\VResidLossMax}{0.012}
 % rapports/etape-2-a-valeurs.json : attaque.perte.residuel_x2.ecart_moyen_max
 \newcommand{\VResidLossMean}{0.0011}
-% rapports/complements-valeurs.json : lot_occurrences.occurrences.max
-\newcommand{\VOccMax}{0.11}
-% rapports/complements-valeurs.json : lot_occurrences.tokens.mediane
-\newcommand{\VTokKLMed}{0.069}
-% rapports/complements-valeurs.json : lot_occurrences.tokens.max
-\newcommand{\VTokKLMax}{0.28}
+% rapports/adam-valeurs.json : A
+\newcommand{\VAdamA}{5.84}
+% rapports/adam-valeurs.json : g.g.10
+\newcommand{\VAdamGThree}{0.96}
+% rapports/adam-valeurs.json : g.g.15
+\newcommand{\VAdamGTwo}{0.72}
+% rapports/adam-valeurs.json : impulsion.mediane
+\newcommand{\VImpMed}{1.07}
+% rapports/adam-valeurs.json : impulsion.q10
+\newcommand{\VImpLo}{0.97}
+% rapports/adam-valeurs.json : impulsion.q90
+\newcommand{\VImpHi}{1.26}
+% rapports/adam-valeurs.json : impulsion.n_runs
+\newcommand{\VImpNRuns}{66}
+% rapports/adam-valeurs.json : fronts.ecarts.mediane
+\newcommand{\VMechFrontMed}{0.09}
+% rapports/adam-valeurs.json : fronts.ecarts.abs_max
+\newcommand{\VMechFrontMax}{0.21}
+% rapports/adam-valeurs.json : fronts.ecarts.n
+\newcommand{\VMechNFront}{62}
+% rapports/adam-valeurs.json : fronts.ecarts.par_recette.F.mediane
+\newcommand{\VMechFrontF}{0.17}
+% rapports/adam-valeurs.json : fronts.ecarts.par_recette.S.mediane
+\newcommand{\VMechFrontS}{0.16}
+% rapports/adam-valeurs.json : beta_predit.beta
+\newcommand{\VMechBeta}{0.77}
+% rapports/adam-valeurs.json : beta_predit.par_budget.1
+\newcommand{\VMechBetaOne}{0.51}
+% rapports/adam-valeurs.json : beta_predit.par_budget.2
+\newcommand{\VMechBetaTwo}{0.76}
+% rapports/adam-valeurs.json : beta_predit.par_budget.4
+\newcommand{\VMechBetaFour}{0.86}
+% rapports/adam-valeurs.json : beta_predit.par_budget.8
+\newcommand{\VMechBetaEight}{0.95}
+% rapports/etape-6-valeurs.json : A.beta.par_budget.2
+\newcommand{\VBetaTwoX}{0.77}
+% rapports/etape-6-valeurs.json : A.beta.par_budget.4
+\newcommand{\VBetaFourX}{0.82}
+% rapports/adam-valeurs.json : pentes_ecart_max
+\newcommand{\VMechSlopeGap}{0.04}
+% rapports/adam-valeurs.json : ablations.sans_recouvrement.beta.beta
+\newcommand{\VAblBeta}{1.00}
+% rapports/adam-valeurs.json : ablations.occurrences.beta.beta
+\newcommand{\VAblOccBeta}{0.77}
+% rapports/adam-valeurs.json : ablations.occurrences.ecarts.abs_max
+\newcommand{\VAblOccMax}{1.0}
+% rapports/adam-valeurs.json : impulsion.biais_n0_max
+\newcommand{\VNzeroBiasMax}{19}
+% rapports/adam-valeurs.json : courbe_g_rapport.p_des_30_pc
+\newcommand{\VGHighRatio}{1.8}
+% rapports/adam-valeurs.json : reference_quart.ecart_par_budget_max
+\newcommand{\VRefQuarterGap}{0.04}
 % configs/etape5_fige.json : B.norme_init_attendue
 \newcommand{\VPythiaNzero}{0.6325}
 % configs/etape6_fige.json : B.norme_init_attendue
