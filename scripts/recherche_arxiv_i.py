@@ -1,7 +1,7 @@
 """Recherche de nouveauté de l'étape 6 (29 novembre 2026), API arXiv, tri par date.
 
 Usage : uv run python scripts/recherche_arxiv_i.py litterature/arxiv_2026-11-29_i.json
-Trois sujets (consigne de l'étape 6, « Littérature ») :
+Trois sujets (plan de l'étape 6, « Littérature ») :
   1. estimer la durée, les tokens ou le calcul d'entraînement d'un modèle à partir de ses poids ;
   2. dynamique des embeddings rares sous Adam : marche aléatoire, dépendance à l'échelle d'initialisation et à la largeur ;
   3. plancher des embeddings jamais vus (lignes inutilisées, décroissance par le weight decay).

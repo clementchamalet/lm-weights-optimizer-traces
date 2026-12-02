@@ -43,7 +43,7 @@ Entraînement cumulé de l'étape : {{duree_etape1_h|.2f}} h (limite {{limite_h|
 
 {{tableau_criteres}}
 
-- **Code.** Les runs ont été lancés aux commits {{liste_commits_des_runs}}. L'empreinte git de `src/`, de la recette et de `uv.lock` y est celle du commit `7d38e3f` de l'étape 0.
+- **Code.** Les runs ont été lancés aux commits {{liste_commits_des_runs}}. L'empreinte git de `src/`, de la recette et de `uv.lock` y est celle du commit `08b0b76` de l'étape 0.
 - **Tests.** {{tests.n_reussis_pour_ce_code}} passage(s) de la suite enregistré(s) pour ce code avant les entraînements : « {{tests.resume}} », au commit `{{tests.commit}}`, le {{tests.date}}. La suite ne modifie aucun fichier suivi : {{tests.ne_modifient_aucun_fichier_suivi}}.
 - **Arbre git au lancement.** {{n_lancements}} lancements tracés. Lancements avec un fichier suivi modifié ou un fichier non suivi hors sorties de runs : {{n_lancements_arbre_non_propre}} ({{liste_lancements_arbre_non_propre}}).
 

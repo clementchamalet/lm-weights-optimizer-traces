@@ -41,7 +41,7 @@ def en_texte(tex: str, mac: dict[str, str]) -> str:
         t = re.sub(r"\\(V[A-Za-z]+)(\{\})?", lambda m: mac[m.group(1)], t)
     rep = [(r"\\ensuremath\{(.*?)\}", r"\1"), (r"\{,\}", ","), (r"\\times10\^\{(-?\d+)\}", r"×10^\1"), (r"10\^\{(-?\d+)\}", r"10^\1"),
            (r"\\sumetasq", "Σ_t η_t²"), (r"\\sumeta", "Σ_t η_t"), (r"\\langle", "⟨"), (r"\\rangle", "⟩"),
-           (r"e\^\{-\\rho\}", "e^(−ρ)"), (r"\\sigma_\{\\mathrm\{init\}\}\^2", "σ_init²"), (r"\\sigma_\{\\mathrm\{init\}\}", "σ_init"),
+           (r"e\^\{-\\rho\}", "e^(−ρ)"), (r"\\sinit\^2", "σ_init²"), (r"\\sinit", "σ_init"), (r"\\rec\{(.*?)\}", r"\1"), (r"\\sigma_\{\\mathrm\{init\}\}\^2", "σ_init²"), (r"\\sigma_\{\\mathrm\{init\}\}", "σ_init"),
            (r"\\eta\^2", "η²"), (r"\\rho", "ρ"), (r"\\lambda", "λ"), (r"\\eta", "η"), (r"\\sigma", "σ"), (r"\\beta", "β"),
            (r"\\textsc\{(.*?)\}", r"\1"), (r"\\emph\{(.*?)\}", r"\1"), (r"\\textit\{(.*?)\}", r"\1"), (r"\\mathrm\{(.*?)\}", r"\1"),
            (r"\\,\\%", "%"), (r"\\%", "%"), (r"\\,", " "), (r"~", " "), (r"---", "—"), (r"--", "–"), (r"\$", ""), (r"\^2", "²"),

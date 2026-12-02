@@ -277,7 +277,7 @@ Conséquences fixées d'avance :
 - la réserve du lot est levée de 2 048 à 8 192 tokens par pas ; D se lit à courbe et lot connus ; le passage aux lots des modèles publics reste une extrapolation, dite comme telle ; s'y ajoute, d'après la lecture du rapport, que la proportionnalité au lot n'est qu'approchée aux petits budgets ;
 - ρ par le plancher vaut sur deux familles et deux codes (gpt-neox, OLMo).
 
-Révision de l'article ensuite (consigne de l'étape 6, partie C).
+Révision de l'article ensuite (plan de l'étape 6, partie C).
 
 ## 8. Données et calcul
 

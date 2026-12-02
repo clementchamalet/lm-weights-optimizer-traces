@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-11-18 23:56:08",
-    "commit": "fe47f6ba5a6e9275e25bf02dafcc226e100ed240",
+    "commit": "313d7bf6aaf04715afb3de5a3f567cfeb92727bf",
     "branche": "etape-2-verifications-994a59",
     "arbre_propre": false,
     "arbre_propre_hors_sorties_de_runs": true,
@@ -19,8 +19,8 @@
       "pyproject.toml": "fae52281d14da02d4b948b436cc441ee02b17f68",
       "configs/etape2_sans_wd_gains.yaml": "91e52ce051cf5f33cdd42d953abd97992d8a75d9"
     },
-    "enregistrement_tests": "verifications/tests/2026-11-18_231639_51941b8.json",
-    "commit_des_tests": "51941b84b8164126d5a9e0298864449f08031b20",
+    "enregistrement_tests": "verifications/tests/2026-11-18_231639_57839b0.json",
+    "commit_des_tests": "57839b00ff3b98728cba025669fd7f3d8ed1f24c",
     "reprise": false
   }
 ]

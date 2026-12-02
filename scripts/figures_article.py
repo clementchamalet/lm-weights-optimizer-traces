@@ -33,6 +33,9 @@ BLEU, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
 ENCRE, ENCRE2, GRILLE = "#0b0b0b", "#52514e", "#e4e3df"
 RAMPE = ["#9ec5f4", "#86b6ef", "#6da7ec", "#5598e7", "#3987e5", "#2a78d6", "#256abf", "#1c5cab", "#104281"]
 LARGEUR = 6.5
+# noms des recettes dans l'article (les dossiers de runs/ gardent les lettres)
+NOM = {"E": "base", "F": "lr/2", "H": r"lr$\times$2", "W": "WSD", "L": "batch/2", "K": r"batch$\times$2",
+       "N": r"width$\times$2", "S": r"init$\times$2", "A": "wd-$\\rho$2", "G": "tied"}
 
 
 def style() -> None:
@@ -56,7 +59,52 @@ def titre(ax, lettre: str, texte: str) -> None:
     ax.set_title(f"({lettre}) {texte}", loc="left", color=ENCRE)
 
 
-# --- figure 1 : la jauge ---------------------------------------------------------------------------------------------
+# --- figure 1 : les deux traces --------------------------------------------------------------------------------------
+
+def figure_traces() -> None:
+    """État des lignes s = ln(n/n_init) contre la fréquence de référence : A (ρ = 2, weight decay sur l'embedding) et E
+    (sans), à 1×, 4× et 16×. Les lignes jamais vues (journal d'exposition) sont à gauche, hors de l'axe des fréquences."""
+    c_ref = np.load(RACINE / "frequences" / "comptes_ref.npy")
+    f_ref = c_ref / c_ref.sum()
+    x_nv = -8.75
+    teintes = {1: RAMPE[1], 4: RAMPE[5], 16: RAMPE[8]}
+    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.35), sharey=False)
+    for ax, (rec, g, t) in zip(axs, (("A", 3, r"with WD on the embedding ($\rho=2$): a floor at $-\rho$"),
+                                     ("E", 6, "without: a front that moves to rarer tokens"))):
+        for b in (1, 4, 16):
+            d = RUNS / f"{rec}_b{b:02d}_g{g}"
+            n = np.load(d / "lignes.npz")["normes_emb"]
+            s = np.log(n / np.load(d / "normes_init.npy"))
+            nv = np.load(d / "expositions.npz")["entree"] == 0
+            cen, med, _ = C3.courbe(s, f_ref)
+            ax.plot(cen, med, color=teintes[b], lw=1.3, label=f"{b}" + r"$\times$ budget", zorder=3)
+            ax.scatter(np.full(nv.sum(), x_nv) + np.random.default_rng(b).uniform(-0.18, 0.18, nv.sum()), s[nv], s=1.5,
+                       color=teintes[b], alpha=0.5, edgecolor="none", zorder=2, rasterized=True)
+            if rec == "E":
+                xf = C3.front(cen, med, 0.25)
+                ax.plot([xf], [0.25], marker="v", color=teintes[b], ms=5, zorder=4)
+        ax.axvline(-8.3, color=GRILLE, lw=0.8)
+        ax.set_xticks([x_nv, -8, -6, -4, -2], ["never\nseen", "$-8$", "$-6$", "$-4$", "$-2$"])
+        ax.set_xlim(-9.1, -1.8)
+        ax.set_xlabel(r"$\log_{10}$ reference frequency of the token")
+        if rec == "A":
+            ax.axhline(-2, color=ENCRE2, lw=0.8, ls="--", zorder=1)
+            ax.text(-5.9, -2.12, r"floor at $-\rho$, at every budget", fontsize=6.5, color=ENCRE2, va="top")
+            ax.set_ylabel(r"row state $\ln(n_v/n_{v,\mathrm{init}})$")
+            ax.set_ylim(-2.45, 1.6)
+            ax.legend(loc="upper left", handlelength=1.5, fontsize=6.3)
+        else:
+            ax.axhline(0.25, color=ENCRE2, lw=0.7, ls=":", zorder=1)
+            ax.text(-2.0, 0.3, r"$s^\ast$", color=ENCRE2, fontsize=7, ha="right", va="bottom")
+            ax.text(-5.0, 0.04, r"$\blacktriangledown$ front: where the curve crosses $s^\ast$", fontsize=6.3, color=ENCRE2)
+            ax.set_ylim(-0.35, 2.2)
+        titre(ax, "ab"[rec == "E"], t)
+    fig.tight_layout(w_pad=1.6)
+    fig.savefig(SORTIE / "traces.pdf", metadata={"CreationDate": None, "ModDate": None}, dpi=300)
+    plt.close(fig)
+
+
+# --- figure de la jauge ----------------------------------------------------------------------------------------------
 
 def grille_etape1() -> list[tuple[str, str, int]]:
     """Les 45 modèles de la grille de l'étape 1 : (dossier, niveau, budget). La diagonale λ = 0,25 vient de l'étape 0."""
@@ -178,19 +226,20 @@ def figure_front() -> None:
             normes = np.load(RUNS / f"{rec}_b{b:02d}_g6" / "lignes_replie.npz")["normes_emb"]
             s, _ = C3.etat(normes)
             cen, med, _ = C3.courbe(s, f_ref)
-            ax.plot(cen, med, color=c, ls=ls, lw=1.1, alpha=a, label=f"{rec}, {b}" + r"$\times$")
+            ax.plot(cen, med, color=c, ls=ls, lw=1.1, alpha=a, label=f"{NOM[rec]}, {b}" + r"$\times$")
     ax.axhline(st, color=ENCRE2, lw=0.7, ls=":")
     ax.text(-2.2, st + 0.04, r"$s^\ast$", color=ENCRE2, fontsize=7)
     ax.set_xlabel(r"$\log_{10}$ reference frequency $f$")
     ax.set_ylabel(r"median row state $s=\ln(n_v/\hat n_0)$")
     ax.set_xlim(-8, -2)
+    ax.set_ylim(-0.25, 2.75)
     ax.legend(loc="upper left", ncol=2, columnspacing=0.8, handlelength=1.8, fontsize=6.3)
-    titre(ax, "a", r"state curves, E ($\eta$) and F ($\eta/2$)")
+    titre(ax, "a", r"state curves, base and lr/2")
     ax = axs[1]
     L = np.array(loi["niveaux"])
     xs = np.linspace(L[0] - 0.3, 3.0, 50)
     import etape4_commun as C4  # noqa: E402
-    ax.plot(xs, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="law frozen on E, F")
+    ax.plot(xs, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="law frozen on base, lr/2")
     pts = []
     for r in e3["runs"]:
         if r["recette"] in ("E", "F"):
@@ -204,12 +253,12 @@ def figure_front() -> None:
     for nom, r in r5["A"]["runs"].items():
         pts.append(("L", r["lq"]["tokens"], r["x_f"]))
         pts.append(("Lsq", r["lq"]["carres_seuls"], r["x_f"]))
-    spec = {"EF": (BLEU, "o", True, "E, F (cosine; calibration)"),
-            "H": (BLEU, "D", True, r"H (cosine, $2\eta$; out of sample)"),
-            "W": (ORANGE, "s", True, r"W (plateau then drop), $Q=B\,\Sigma_t\eta_t^2$"),
-            "Wpic": (ORANGE, "s", False, r"W with $Q=\eta_{\mathrm{peak}}^2 D$"),
-            "L": (AQUA, "^", True, r"L (half batch), $Q=B\,\Sigma_t\eta_t^2$"),
-            "Lsq": (AQUA, "^", False, r"L with $Q=\Sigma_t\eta_t^2$ alone")}
+    spec = {"EF": (BLEU, "o", True, "base, lr/2 (calibration)"),
+            "H": (BLEU, "D", True, r"lr$\times$2 (out of sample)"),
+            "W": (ORANGE, "s", True, r"WSD, $Q=B\,\Sigma_t\eta_t^2$"),
+            "Wpic": (ORANGE, "s", False, r"WSD with $Q=\eta_{\mathrm{peak}}^2 D$"),
+            "L": (AQUA, "^", True, r"batch/2, $Q=B\,\Sigma_t\eta_t^2$"),
+            "Lsq": (AQUA, "^", False, r"batch/2 with $Q=\Sigma_t\eta_t^2$ alone")}
     for k, (c, m, plein, nom) in spec.items():
         x = [p[1] for p in pts if p[0] == k]
         y = [p[2] for p in pts if p[0] == k]
@@ -237,11 +286,11 @@ def figure_mecanisme() -> None:
     ax = axs[0]
     L = np.array(loi["niveaux"])
     xs = np.linspace(L[0] - 0.05, L[-1] + 0.05, 50)
-    ax.plot(xs, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="law frozen on E, F (step 4)")
-    spec = (("N", "coordonnee", BLEU, "o", True, r"N ($2d$): random walk, $Q$"),
-            ("N", "ligne", BLEU, "o", False, r"N: per-row step, $Q/2$"),
-            ("S", "marche", ORANGE, "s", True, r"S ($2\sigma_{\mathrm{init}}$): random walk, $Q/4$"),
-            ("S", "sans_sigma", ORANGE, "s", False, r"S: no $\sigma_{\mathrm{init}}$ effect, $Q$"))
+    ax.plot(xs, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="law frozen on base, lr/2")
+    spec = (("N", "coordonnee", BLEU, "o", True, r"width$\times$2: random walk, $Q$"),
+            ("N", "ligne", BLEU, "o", False, r"width$\times$2: per-row step, $Q/2$"),
+            ("S", "marche", ORANGE, "s", True, r"init$\times$2: random walk, $Q/4$"),
+            ("S", "sans_sigma", ORANGE, "s", False, r"init$\times$2: no $\sigma_{\mathrm{init}}$ effect, $Q$"))
     for niv, h, c, m, plein, nom in spec:
         rr = [r for r in e6["A"]["runs"] if r["niveau"] == niv]
         x = [pred[r["nom"]]["logQ"][h] for r in rr]
@@ -252,6 +301,7 @@ def figure_mecanisme() -> None:
             ax.scatter(x, y, s=14, marker=m, facecolor="none", edgecolor=c, lw=0.8, zorder=3, label=nom)
     ax.set_xlabel(r"$\log_{10} Q$ under each hypothesis")
     ax.set_ylabel(r"front $x_f(s^\ast)$, $\log_{10} f$")
+    ax.set_ylim(-8.6, -4.0)
     ax.legend(loc="lower left", fontsize=5.0, handletextpad=0.2, labelspacing=0.25)
     titre(ax, "a", r"width, $\sigma_{\mathrm{init}}$")
     ax = axs[1]
@@ -277,23 +327,23 @@ def figure_mecanisme() -> None:
     ax.plot(xx, 0 * xx, color=ENCRE2, lw=0.8, ls=":", zorder=1)
     ax.text(xx[1] - 0.02, 0.33, r"$\beta=1$", fontsize=6.5, color=ENCRE2, ha="right")
     ax.text(xx[1] - 0.02, 0.02, r"$\beta=0$", fontsize=6.5, color=ENCRE2, ha="right", va="bottom")
-    ax.set_xticks(np.log10([2048, 4096, 8192]), ["L\n2048", "E\n4096", "K\n8192"])
-    ax.set_xlabel("recipe, tokens per step $B$")
-    ax.set_ylabel(r"$\log_{10}(\hat Q/\Sigma_t\eta_t^2)$ minus E")
+    ax.set_xticks(np.log10([2048, 4096, 8192]), ["batch/2\n2048", "base\n4096", r"batch$\times$2" + "\n8192"])
+    ax.set_xlabel("tokens per step $B$")
+    ax.set_ylabel(r"$\log_{10}(\hat Q/\Sigma_t\eta_t^2)$ minus base")
     ax.legend(loc="upper left", fontsize=5.0, handletextpad=0.2, labelspacing=0.25)
     titre(ax, "b", r"batch exponent $\beta$")
     ax = axs[2]
     styles = {"E": (BLEU, "o"), "F": (BLEU, "v"), "H": (BLEU, "D"), "W": (ORANGE, "s"), "L": (AQUA, "^"), "K": (AQUA, "v"), "N": (ENCRE, "o"), "S": (ORANGE, "D")}
     for rec, (c, m) in styles.items():
         rr = [r for r in ad["courbe_g_mesuree"] if r["recette"] == rec]
-        ax.scatter([r["p"] for r in rr], [r["g"] for r in rr], s=5, marker=m, color=c, edgecolor="none", alpha=0.55, zorder=2, label=rec)
+        ax.scatter([r["p"] for r in rr], [r["g"] for r in rr], s=5, marker=m, color=c, edgecolor="none", alpha=0.55, zorder=2, label=NOM[rec])
     ax.plot(ad["g"]["p"], ad["g"]["g"], color=ENCRE, lw=1.0, zorder=3)
     ax.set_xscale("log"), ax.set_yscale("log")
     ax.set_xlim(1.5e-4, 1.3), ax.set_ylim(0.015, 2.2)
     ax.set_xlabel(r"fraction $p$ of steps with the token present")
     ax.set_ylabel(r"growth per step present, $/A^2$")
     ax.legend(loc="lower left", fontsize=5.0, ncol=2, handletextpad=0.1, columnspacing=0.4, labelspacing=0.2, markerscale=1.6)
-    titre(ax, "c", "exploratory: Adam's impulses")
+    titre(ax, "c", "post hoc: Adam's impulses")
     fig.tight_layout(w_pad=1.0)
     fig.savefig(SORTIE / "mecanisme.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
@@ -329,7 +379,7 @@ def figure_olmo() -> None:
     ax.set_xlabel(r"$\sum_t \eta_t^2$")
     ax.set_ylabel(r"$(e^{2s}-1)/\sum_t\eta_t^2$")
     ax.legend(loc="lower left", fontsize=6.3)
-    titre(ax, "b", "exploratory: random-walk scaling of the level")
+    titre(ax, "b", "post hoc: random-walk scaling of the level")
     fig.tight_layout(w_pad=2.0)
     fig.savefig(SORTIE / "olmo.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
@@ -338,6 +388,7 @@ def figure_olmo() -> None:
 def main() -> None:
     SORTIE.mkdir(parents=True, exist_ok=True)
     style()
+    figure_traces()
     figure_jauge()
     figure_pythia()
     figure_front()

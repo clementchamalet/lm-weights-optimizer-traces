@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-11-20 11:29:24",
-    "commit": "53f399bf5b97d6e3793f5295b2c87ab987f537b7",
+    "commit": "1e0734df1f2a7bb4e61fe9ae551b975eef85dc3d",
     "branche": "etape-3-decision-4096f9",
     "arbre_propre": true,
     "arbre_propre_hors_sorties_de_runs": true,
@@ -16,8 +16,8 @@
       "configs/etape3_sans_wd_emb.yaml": "b0131d23b81c5939e9808722416d34a01662f196",
       "configs/etape3_lies.yaml": "773884efc7ab0f2a84542f5fec39ad6793ad25ee"
     },
-    "enregistrement_tests": "verifications/tests/2026-11-20_111007_65f6cf0.json",
-    "commit_des_tests": "65f6cf02dd099fc3d87c7d03dbda07995c389e99",
+    "enregistrement_tests": "verifications/tests/2026-11-20_111007_cd63ecc.json",
+    "commit_des_tests": "cd63ecc9d324805d51e394bbed5eb4258d8e67c5",
     "reprise": false
   }
 ]

@@ -56,10 +56,10 @@ Perte d'évaluation, moyenne ± écart-type entre graines, en nats par token. En
 | 2. comptes d'entrée = pas × lot × contexte | non | — |
 | 3. ρ journalisé = λ·Σηₜ du plan | non | — |
 | 4. appariement dans les groupes de graine ; η, λ, wd_emb, lie du plan | non | — |
-| 5. code identique à 7d38e3f, recettes de l'étape 3 à leur empreinte, tests enregistrés | non | — |
+| 5. code identique à 08b0b76, recettes de l'étape 3 à leur empreinte, tests enregistrés | non | — |
 | 6. trace de lancement | non | — |
 
-- Commits des runs : `53f399b`, `e2c8e17`. Lancements avec un fichier suivi modifié ou un fichier non suivi hors sorties de runs : aucun. Runs repris : aucun.
+- Commits des runs : `1e0734d`, `bac4890`. Lancements avec un fichier suivi modifié ou un fichier non suivi hors sorties de runs : aucun. Runs repris : aucun.
 
 | Recette | S1 : perte maximale (entropie unigramme 7,488) | S2 | S3 : écart-type max / plus petit écart | S4 | Sain |
 |---|---|---|---|---|---|
@@ -193,7 +193,7 @@ Contrôle exploratoire, ajouté après les résultats (`deviations.md`, E36) : m
 
 Détail dans `deviations.md`.
 
-- **E35** : l'attente du secteur sous 40 % de batterie a été retirée du lanceur pendant la partie B ; les runs portent deux commits (`53f399b`, `e2c8e17`), qui ne diffèrent que par `scripts/lancer.py`. Le critère 5 de la chaîne (code d'entraînement et recettes à leur empreinte) tient sur les 30 runs.
+- **E35** : l'attente du secteur sous 40 % de batterie a été retirée du lanceur pendant la partie B ; les runs portent deux commits (`1e0734d`, `bac4890`), qui ne diffèrent que par `scripts/lancer.py`. Le critère 5 de la chaîne (code d'entraînement et recettes à leur empreinte) tient sur les 30 runs.
 - **E36** : contrôle de la combinaison de P3 par un estimateur constant, ajouté après les résultats. Exploratoire, il ne change pas le verdict préenregistré mais en limite la portée (section 7).
 - Aucune autre règle n'a été changée après les résultats : seuils, classes, estimateurs décisifs, poids de la combinaison et ensembles de décision sont ceux du préenregistrement.
 

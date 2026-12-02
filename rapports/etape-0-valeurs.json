@@ -402,9 +402,9 @@
  ],
  "decision": "CONTINUER vers l'étape 1",
  "commits_des_runs": [
-  "7d38e3f9263c36cdda8585fcf2721f99d8309984"
+  "08b0b76c532a2114b942d703de260436496b0417"
  ],
- "commit_court": "7d38e3f",
+ "commit_court": "08b0b76",
  "n_runs": 17,
  "graines_min": 3,
  "ddl": 10,

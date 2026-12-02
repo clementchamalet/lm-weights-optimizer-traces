@@ -37,7 +37,7 @@ from sante_etape1 import entropie_unigramme, sante
 RACINE = C.RACINE
 RECETTES = ("E", "F", "G")
 SIX = ("grille", "A", "B", "C", "E", "F")
-COMMIT_ETAPE0 = "7d38e3f"
+COMMIT_ETAPE0 = "08b0b76"
 RECETTES_ETAPE3 = ("configs/etape3_sans_wd_emb.yaml", "configs/etape3_lies.yaml")
 DECISIFS = ("jetons:ref", "fenetres:ref")
 VARIANTES_POIDS = ("jetons:ref", "fenetres:ref", "jetons:train", "exact:train", "jetons:ref_q4", "jetons:ref_q16")
@@ -179,7 +179,7 @@ def main() -> None:
     lib = {1: "1. E, F : lignes jamais vues = initialisation au bit près ; normes initiales reconstruites (E, F, G)",
            2: "2. comptes d'entrée = pas × lot × contexte", 3: "3. ρ journalisé = λ·Σηₜ du plan",
            4: "4. appariement dans les groupes de graine ; η, λ, wd_emb, lie du plan",
-           5: "5. code identique à 7d38e3f, recettes de l'étape 3 à leur empreinte, tests enregistrés", 6: "6. trace de lancement"}
+           5: "5. code identique à 08b0b76, recettes de l'étape 3 à leur empreinte, tests enregistrés", 6: "6. trace de lancement"}
     V["tableau_criteres"] = "\n".join(["| Critère | Cassé | Runs en cause |", "|---|---|---|"]
                                       + [f"| {lib[i]} | {'oui' if V['criteres'][i] else 'non'} | {', '.join(V['criteres'][i]) or '—'} |" for i in lib])
     V["max_ecart_lignes_centrees"] = max((r["ecart_lignes_centrees"] for r in runs), default=math.nan)

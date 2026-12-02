@@ -69,7 +69,7 @@ def controle(nom: str, S: dict, recettes: tuple, echelles: list[int], complet: b
         ok = all(S[r]["echelles_completes"] == echelles and S[r]["S1_sous_entropie_unigramme"] and S[r]["S2_decroissance_stricte"]
                  and S[r]["S4_aucune_perte_non_finie"] for r in recettes)
     if not ok:
-        log(f"{nom} ÉCHOUÉ : arrêt (préenregistrement de l'étape 4, section 5) ; la décision revient à l'auteur")
+        log(f"{nom} ÉCHOUÉ : arrêt (préenregistrement de l'étape 4, section 5) ; reprise sur décision manuelle")
         sys.exit(10)
 
 

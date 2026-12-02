@@ -9,7 +9,7 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `thèse de recherche.md` | question, hypothèses P1 à P4, méthode, critères d'arrêt |
 | `litterature.md` | registre des vérifications de sources et recherche de nouveauté datée |
 | `preenregistrement.md` | étape 0 : configuration, statistiques, analyse, seuils, fixés avant les entraînements |
-| `deviations.md` | écarts à la thèse, aux consignes et au préenregistrement |
+| `deviations.md` | écarts à la thèse, au plan de travail et aux préenregistrements |
 | `rapports/etape-0.md` | résultats de l'étape 0 et décision du critère d'arrêt |
 | `preenregistrement-etape-1.md` | étape 1 : grille budget × ρ, critères de santé, analyse, définitions et décision, fixés avant les entraînements |
 | `rapports/etape-1.md` | résultats de l'étape 1 : ce que chaque statistique lit, estimation de D à recette non vue |
@@ -29,9 +29,9 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `preenregistrement-etape-6.md` | étape 6 : largeur (N), échelle d'initialisation (S), lot par accumulation (K, L à 8×), plancher d'OLMo 7B April 2024 ; prédictions, règle sur β, issues, fixés avant les entraînements et avant tout poids public (produit par script, figé) |
 | `rapports/etape-6.md` | étape 6 : largeur et σ_init (les deux prédictions de la marche aléatoire retenues), lot (β̂ = 0,78, tokens par pas × Σηₜ² retenue dans la tolérance), plancher d'OLMo 7B April 2024 (ρ à 0,05 % près) |
 | `verifications/revue-etape-6.md` | revérification de l'étape 6 : reproduction et cinq constats |
-| `rapports/complements.md` | analyses exploratoires demandées par les relectures de l'article : plancher par les lignes de remplissage, amplitude par occurrence, β par budget (E60) |
+| `rapports/complements.md` | analyses complémentaires de l'article, exploratoires : plancher par les lignes de remplissage, amplitude par occurrence, β par budget (E60) |
 | `rapports/adam.md` | le mécanisme du front, sans paramètre ajusté : une impulsion d'Adam par pas de présence, fronts et β prédits, ablations (exploratoire, E61) |
-| `article/` | l'article (anglais) : `main.pdf`, sources LaTeX, valeurs et figures générées, `affirmations.md` (source de chaque affirmation), `reponse-relectures.md`, livrables de soumission (`soumission/`, `arxiv.tar.gz`, `resume.txt`) ; voir `article/README.md` |
+| `article/` | l'article (anglais) : `main.pdf`, sources LaTeX, valeurs et figures générées, `affirmations.md` (source de chaque affirmation), livrables de soumission (`soumission/`, `arxiv.tar.gz`, `resume.txt`) ; voir `article/README.md` |
 
 ## Refaire l'étape 3
 
@@ -89,7 +89,7 @@ cp data/etape6/olmo7b-0424/* poids_publics/olmo7b-0424/   # statistiques par lig
 $PY scripts/analyser_etape6.py                         # rapports/etape-6.md
 $PY verifications/revue_etape6.py                      # revérification de l'étape 6
 $PY scripts/generer_carte.py                           # carte.md
-$PY scripts/analyser_complements.py                     # analyses exploratoires demandées par les relectures (E60)
+$PY scripts/analyser_complements.py                     # analyses complémentaires, exploratoires (E60)
 $PY scripts/analyser_adam.py                           # mécanisme du front : impulsions d'Adam, sans paramètre ajusté (E61)
 ```
 

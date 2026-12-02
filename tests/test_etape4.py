@@ -1,4 +1,4 @@
-"""Étape 4 : courbe palier puis chute. Le cosinus est inchangé au bit près par rapport au code de 7d38e3f ; Σηₜ de la
+"""Étape 4 : courbe palier puis chute. Le cosinus est inchangé au bit près par rapport au code de 08b0b76 ; Σηₜ de la
 courbe palier égale sa forme fermée ; une ligne sans gradient décroît exactement en Π(1 − ηₜλ) sous la courbe palier."""
 import math
 import subprocess
@@ -17,18 +17,18 @@ RACINE = Path(__file__).resolve().parent.parent
 BUDGETS = (1, 2, 4, 8, 16)
 
 
-def courbe_7d38e3f() -> types.ModuleType:
-    """Le module courbe.py tel qu'au commit 7d38e3f (code des étapes 0 à 3)."""
-    src = subprocess.run(["git", "show", "7d38e3f:src/odometre/courbe.py"], cwd=RACINE, capture_output=True, text=True, check=True).stdout
-    m = types.ModuleType("courbe_7d38e3f")
-    exec(compile(src, "courbe_7d38e3f", "exec"), m.__dict__)
+def courbe_08b0b76() -> types.ModuleType:
+    """Le module courbe.py tel qu'au commit 08b0b76 (code des étapes 0 à 3)."""
+    src = subprocess.run(["git", "show", "08b0b76:src/odometre/courbe.py"], cwd=RACINE, capture_output=True, text=True, check=True).stdout
+    m = types.ModuleType("courbe_08b0b76")
+    exec(compile(src, "courbe_08b0b76", "exec"), m.__dict__)
     return m
 
 
 @pytest.mark.parametrize("b", BUDGETS)
 @pytest.mark.parametrize("eta", [1e-3, 2e-3, 3e-3, 4e-3])
 def test_cosinus_identique_au_bit_pres(b, eta):
-    ancien = courbe_7d38e3f()
+    ancien = courbe_08b0b76()
     cfg = yaml.safe_load((RACINE / "configs/etape0.yaml").read_text())
     pas = cfg["budget"]["pas_unite"] * b
     chauffe = max(1, round(cfg["optim"]["frac_chauffe"] * pas))

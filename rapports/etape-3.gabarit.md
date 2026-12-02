@@ -127,7 +127,7 @@ Contrôle exploratoire, ajouté après les résultats (`deviations.md`, E36) : m
 
 Détail dans `deviations.md`.
 
-- **E35** : l'attente du secteur sous 40 % de batterie a été retirée du lanceur pendant la partie B ; les runs portent deux commits (`53f399b`, `e2c8e17`), qui ne diffèrent que par `scripts/lancer.py`. Le critère 5 de la chaîne (code d'entraînement et recettes à leur empreinte) tient sur les 30 runs.
+- **E35** : l'attente du secteur sous 40 % de batterie a été retirée du lanceur pendant la partie B ; les runs portent deux commits (`1e0734d`, `bac4890`), qui ne diffèrent que par `scripts/lancer.py`. Le critère 5 de la chaîne (code d'entraînement et recettes à leur empreinte) tient sur les 30 runs.
 - **E36** : contrôle de la combinaison de P3 par un estimateur constant, ajouté après les résultats. Exploratoire, il ne change pas le verdict préenregistré mais en limite la portée (section 7).
 - Aucune autre règle n'a été changée après les résultats : seuils, classes, estimateurs décisifs, poids de la combinaison et ensembles de décision sont ceux du préenregistrement.
 

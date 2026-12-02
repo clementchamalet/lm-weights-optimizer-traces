@@ -6,7 +6,7 @@ Usage : uv run python scripts/verifier_article.py
 2. Chaque macro utilisée apparaît dans article/affirmations.md (sinon erreur) : toute valeur de l'article a sa source.
 3. Chiffres hors macros : le texte (préambule, commentaires, renvois, citations, chemins et code exclus) est parcouru,
    et chaque chiffre restant est listé avec son contexte, sauf ceux des formes autorisées ci-dessous, qui ne sont pas
-   des valeurs : numéros d'étapes, d'hypothèses (P1–P4) et d'écarts (E1–E59), noms de modèles (Pythia 70M,
+   des valeurs : numéros d'expériences et d'hypothèses (P1–P4), noms de modèles (Pythia 70M,
    OLMo 2 1B, OLMo 7B April 2024…), libellés de budget (1×…16×), exposants et indices mathématiques, dates de recherche, graine d'un panneau
    de figure. La liste restante doit être vide ; sinon le script sort en erreur.
 """
@@ -28,7 +28,7 @@ AUTORISES = [
     r"Article~51\(2\)", r"\d{1,2} November 2026", r"seed~\d", r"\\bud\{\d+\}", r"\\\{1,2,4,8,16\\\}",
     r"\\log_\{?(?:2|10)\}?", r"\^\{?-?\d\}?", r"_\{?\d\}?", r"\^\{2s\}", r"e\^\{2s\}-1", r"\(1-", r"1/\(", r"\\ll1",
     r"b/4", r"\\gamma=1", r"\\Sigma\\eta_t\^2", r"step0", r"0425", r"[Tt]able~", r"k=2",
-    r"\bc=2\b",
+    r"\bc=2\b", r"e\^\{2s_v\}-1", r"10\^\{\\delta\}", r"2\^\{\\,\|\\log_2", r"\\ge 1\b", r"2\^\{(?:\\,)?\|", r"2\^\{ \}", r"s_v\}-1", r"[Ee]xperiments?~\d",
     r"OLMo[~ ]?7B(?:[~ ]April 2024)?", r"OLMo 0424", r"\\beta=[01]\b", r"\\times2\b", r"Q/[24]\b",
 ]
 
@@ -38,7 +38,7 @@ def nettoyer(txt: str) -> str:
     if r"\begin{document}" in txt:
         txt = txt.split(r"\begin{document}", 1)[1]
     txt = re.sub(r"\\begin\{verbatim\}.*?\\end\{verbatim\}", " ", txt, flags=re.S)
-    for cmd in ("cite", "citet", "citep", "ref", "label", "input", "includegraphics", "texttt", "bibliography",
+    for cmd in ("cite", "citet", "citep", "ref", "eqref", "rec", "label", "input", "includegraphics", "texttt", "bibliography",
                 "bibliographystyle", "url", "begin", "end"):
         txt = re.sub(r"\\" + cmd + r"(?:\[[^\]]*\])?\{[^{}]*\}", " ", txt)
     txt = re.sub(r"\\item\[E\d+\]", " ", txt)

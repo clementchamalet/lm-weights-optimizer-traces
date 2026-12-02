@@ -385,7 +385,7 @@
    "detail": "expositions et normes initiales identiques dans chaque groupe ; paramètres conformes"
   },
   {
-   "critere": "5. code identique à 7d38e3f, recette C à son empreinte, tests enregistrés",
+   "critere": "5. code identique à 08b0b76, recette C à son empreinte, tests enregistrés",
    "casse": false,
    "detail": "empreintes git et enregistrement de tests vérifiés"
   },
@@ -399,8 +399,8 @@
  "runs_repris": "aucun",
  "lancements_arbre_non_propre": "aucun",
  "n_lancements": 35,
- "commits": "`fe47f6b`",
- "tableau_criteres": "| Critère | Cassé | Mesure |\n|---|---|---|\n| 1. lignes jamais vues contre Π(1 − ηλ) | non | écart médian relatif max 5,7e-06 |\n| 2. comptes d'entrée = pas × lot × contexte | non | vérifié sur tous les runs |\n| 3. ρ journalisé = ρ cible de la recette | non | écart relatif max 0,0e+00 |\n| 4. appariement dans les groupes de graine ; η, λ, wd_gains du plan | non | expositions et normes initiales identiques dans chaque groupe ; paramètres conformes |\n| 5. code identique à 7d38e3f, recette C à son empreinte, tests enregistrés | non | empreintes git et enregistrement de tests vérifiés |\n| 6. trace de lancement présente | non | 35 lancements tracés |",
+ "commits": "`313d7bf`",
+ "tableau_criteres": "| Critère | Cassé | Mesure |\n|---|---|---|\n| 1. lignes jamais vues contre Π(1 − ηλ) | non | écart médian relatif max 5,7e-06 |\n| 2. comptes d'entrée = pas × lot × contexte | non | vérifié sur tous les runs |\n| 3. ρ journalisé = ρ cible de la recette | non | écart relatif max 0,0e+00 |\n| 4. appariement dans les groupes de graine ; η, λ, wd_gains du plan | non | expositions et normes initiales identiques dans chaque groupe ; paramètres conformes |\n| 5. code identique à 08b0b76, recette C à son empreinte, tests enregistrés | non | empreintes git et enregistrement de tests vérifiés |\n| 6. trace de lancement présente | non | 35 lancements tracés |",
  "sante": {
   "A": {
    "echelles_completes": [

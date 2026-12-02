@@ -18,7 +18,7 @@
  "duree_h": 19.317875535184413,
  "min_par_unite": 7.526445013708214,
  "parametres": 30519040,
- "commit_preenregistrement": "fb561da",
+ "commit_preenregistrement": "6cd37b0",
  "criteres": {
   "1": [],
   "2": [],
@@ -28,7 +28,7 @@
   "6": []
  },
  "chaine_cassee": false,
- "commits": "`9fed840`",
+ "commits": "`992fd29`",
  "lancements_sales": "aucun",
  "runs_repris": "aucun",
  "tableau_criteres": "| Critère | Cassé | Runs en cause |\n|---|---|---|\n| 1. H, W : lignes jamais vues = initialisation au bit près ; V : plancher = Π(1 − ηₜλ) à 10⁻³ ; normes initiales reconstruites | non | — |\n| 2. comptes d'entrée = pas × lot × contexte | non | — |\n| 3. ρ journalisé = λ·Σηₜ du plan ; taux journalisés = courbe exacte de la recette | non | — |\n| 4. appariement dans les groupes de graine ; η, λ, wd_emb, forme du plan | non | — |\n| 5. code et recettes à l'empreinte du préenregistrement de l'étape 4, tests enregistrés | non | — |\n| 6. trace de lancement | non | — |",

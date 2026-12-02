@@ -153,7 +153,7 @@ R["chronologie"]["fin_du_dernier_run_au_plus_tot"] = max(fins) if fins else None
 if lanc:
     commits = [l.split(" ", 1) for l in git("log", "--all", "--format=%h %cd", "--date=format-local:%Y-%m-%d %H:%M:%S").splitlines()]
     R["chronologie"]["commits_pendant_les_runs"] = sorted(h for h, d in commits if min(lanc)[0] <= d <= max(fins))
-tests = json.loads((RACINE / "verifications/tests/2026-11-30_001058_8c0561e.json").read_text())
+tests = json.loads((RACINE / "verifications/tests/2026-11-30_001058_a3c22b4.json").read_text())
 R["chronologie"]["tests"] = {"reussi": tests["reussi"], "resume": tests["resume"], "commit": tests["commit"][:7],
                             "contient_test_etape6": subprocess.run(["git", "cat-file", "-e", f"{tests['commit']}:tests/test_etape6.py"], cwd=RACINE).returncode == 0}
 

@@ -17,7 +17,7 @@ Règle appliquée : préenregistrement, section 6. Elle demande au moins une sta
 
 ## 2. Ce qui a été entraîné
 
-17 modèles finis de 30519040 paramètres, chacun avec sa propre courbe (échauffement puis cosinus jusqu'à zéro), en passage unique sur OpenWebText. Recette : embeddings d'entrée non liés, η_pic = 0,002, λ = 0,25 sur tous les tenseurs. Configuration complète : `preenregistrement.md`, section 2. Code au commit `7d38e3f` pour tous les runs.
+17 modèles finis de 30519040 paramètres, chacun avec sa propre courbe (échauffement puis cosinus jusqu'à zéro), en passage unique sur OpenWebText. Recette : embeddings d'entrée non liés, η_pic = 0,002, λ = 0,25 sur tous les tenseurs. Configuration complète : `preenregistrement.md`, section 2. Code au commit `08b0b76` pour tous les runs.
 
 | Budget | Pas | D (tokens) | ρ | Modèles | Perte d'évaluation (nats/token) | Écart-type entre graines |
 |---|---|---|---|---|---|---|

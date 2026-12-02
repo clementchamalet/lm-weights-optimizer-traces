@@ -54,11 +54,11 @@ Entraînement cumulé de l'étape : 28,36 h (limite 40 h), débit moyen 8665 tok
 | 2. comptes d'entrée = pas × lot × contexte | non | vérifié sur tous les runs |
 | 3. ρ journalisé = ρ cible du niveau | non | écart relatif max 0,0e+00 |
 | 4. appariement : mêmes expositions et même initialisation que le modèle de l'étape 0 | non | comptes d'exposition et normes initiales identiques |
-| 5. code d'entraînement identique à 7d38e3f, testé, versions identiques | non | empreintes git de src, de la recette et des dépendances ; enregistrement de tests réussi |
+| 5. code d'entraînement identique à 08b0b76, testé, versions identiques | non | empreintes git de src, de la recette et des dépendances ; enregistrement de tests réussi |
 | 6. trace de lancement présente | non | 37 lancements tracés |
 
-- **Code.** Les runs ont été lancés aux commits `7a35381`, `7bde2e5`, `e5e7ffe`, `338bfdd`, `d69dde2`, `f80e47c`, `f586655`, `9f934ba`, `7c06969`, `cd6898f`, `bab332e`. L'empreinte git de `src/`, de la recette et de `uv.lock` y est celle du commit `7d38e3f` de l'étape 0.
-- **Tests.** 1 passage(s) de la suite enregistré(s) pour ce code avant les entraînements : « 27 passed in 26.58s », au commit `37d4366`, le 2026-11-15 13:18:52. La suite ne modifie aucun fichier suivi : oui.
+- **Code.** Les runs ont été lancés aux commits `c9cad8f`, `80d3b0d`, `4188712`, `260f6eb`, `195ce8c`, `3d766c8`, `2682e77`, `36f4385`, `e0f068e`, `aa059ce`, `093c5c9`. L'empreinte git de `src/`, de la recette et de `uv.lock` y est celle du commit `08b0b76` de l'étape 0.
+- **Tests.** 1 passage(s) de la suite enregistré(s) pour ce code avant les entraînements : « 27 passed in 26.58s », au commit `1299748`, le 2026-11-15 13:18:52. La suite ne modifie aucun fichier suivi : oui.
 - **Arbre git au lancement.** 37 lancements tracés. Lancements avec un fichier suivi modifié ou un fichier non suivi hors sorties de runs : 0 (aucun).
 
 Santé des niveaux (préenregistrement, section 3), sur les échelles complètes :

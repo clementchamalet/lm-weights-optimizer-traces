@@ -50,7 +50,7 @@ def main() -> None:
     cles = ("moyennes", "S1_sous_entropie_unigramme", "S2_decroissance_stricte", "S3_bruit_sous_ecart", "S4_aucune_perte_non_finie", "sain")
     log("contrôle (recette L, échelles 10 et 11) : " + json.dumps({k: S["L"].get(k) for k in cles}, ensure_ascii=False))
     if not (S["L"]["sain"] and S["L"]["echelles_completes"] == [10, 11]):
-        log("contrôle ÉCHOUÉ : arrêt (préenregistrement de l'étape 5, section 3) ; la décision revient à l'auteur")
+        log("contrôle ÉCHOUÉ : arrêt (préenregistrement de l'étape 5, section 3) ; reprise sur décision manuelle")
         sys.exit(10)
     log("enchaînement terminé")
 

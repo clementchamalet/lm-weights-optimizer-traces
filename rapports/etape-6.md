@@ -22,7 +22,7 @@ Aucune chaîne de mesure n'est cassée (A : non ; B : non). Les quatre recettes 
 
 ## 2. Partie A : ce qui a été entraîné
 
-22 runs sur 22 prévus. Entraînement cumulé : 12,09 h (garde-fou 15 h). Par recette : N 16,8 min par unité (4061 tokens/s), S 7,5 (9101), K 7,9 (8596), L à 8× 9,2 (7435). Commit des runs : `d540a26` (préenregistrement : `8c0561e`). Lancements avec un fichier suivi modifié : aucun. Runs repris à leur dernier checkpoint : aucun. La machine a hiberné pendant N_b04_g12 (batterie vide) ; le processus a repris en mémoire au réveil, sans redémarrage (`deviations.md`, E59).
+22 runs sur 22 prévus. Entraînement cumulé : 12,09 h (garde-fou 15 h). Par recette : N 16,8 min par unité (4061 tokens/s), S 7,5 (9101), K 7,9 (8596), L à 8× 9,2 (7435). Commit des runs : `8b8aaac` (préenregistrement : `a3c22b4`). Lancements avec un fichier suivi modifié : aucun. Runs repris à leur dernier checkpoint : aucun. La machine a hiberné pendant N_b04_g12 (batterie vide) ; le processus a repris en mémoire au réveil, sans redémarrage (`deviations.md`, E59).
 
 | Critère | Cassé | Runs en cause |
 |---|---|---|

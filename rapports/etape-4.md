@@ -38,7 +38,7 @@ Perte d'évaluation, moyenne ± écart-type entre graines, en nats par token.
 | 5. code et recettes à l'empreinte du préenregistrement de l'étape 4, tests enregistrés | non | — |
 | 6. trace de lancement | non | — |
 
-- Commits des runs : `9fed840`. Lancements avec un fichier suivi modifié ou un fichier non suivi hors sorties de runs : aucun. Runs repris : aucun. Écart maximal du plancher de V à Π(1 − ηₜλ) : 2,06e-04.
+- Commits des runs : `992fd29`. Lancements avec un fichier suivi modifié ou un fichier non suivi hors sorties de runs : aucun. Runs repris : aucun. Écart maximal du plancher de V à Π(1 − ηₜλ) : 2,06e-04.
 
 | Recette | S1 : perte maximale (entropie unigramme 7,488) | S2 | S3 : écart-type max / plus petit écart | S4 | Sain |
 |---|---|---|---|---|---|

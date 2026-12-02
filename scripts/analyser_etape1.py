@@ -32,7 +32,7 @@ from odometre import stats
 from sante_etape1 import cellules, entropie_unigramme, sante
 
 RACINE = Path(__file__).resolve().parent.parent
-COMMIT_ETAPE0 = "7d38e3f"
+COMMIT_ETAPE0 = "08b0b76"
 BUDGETS = (1, 2, 4, 8, 16)
 EN_LOG = ("frobenius", "spectrale", "rang_stable", "rang_effectif")
 EMB = ("emb.rho_poids", "emb.fraction_plancher", "emb.log10_front_ref", "emb.log2_D_comptage")

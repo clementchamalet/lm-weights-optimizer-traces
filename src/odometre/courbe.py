@@ -1,7 +1,7 @@
 """Courbe de taux d'apprentissage : échauffement linéaire, puis cosinus jusqu'à zéro (défaut) ou palier puis chute.
 
 Formes (clé de recette `optim.forme`, `cosinus` si absente) :
-- `cosinus` : η_pic·(1 + cos(π·p))/2, p = (t − chauffe)/(pas − chauffe). Code identique à celui du commit 7d38e3f.
+- `cosinus` : η_pic·(1 + cos(π·p))/2, p = (t − chauffe)/(pas − chauffe). Code identique à celui du commit 08b0b76.
 - `palier` : η_pic jusqu'au pas `fin_palier` exclu, puis décroissance linéaire η_pic·(pas − t)/(pas − fin_palier),
   qui atteindrait zéro au pas `pas` (étape 4, `deviations.md`, E43).
 """

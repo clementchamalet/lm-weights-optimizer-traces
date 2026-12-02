@@ -14,7 +14,7 @@ L'étape 1 teste P1 dans sa version réécrite (`thèse de recherche.md`, sectio
 
 ### 2.1 Ce qui ne change pas
 
-Modèle, optimiseur, courbe de taux, données, lot, évaluation : ceux de l'étape 0 (`preenregistrement.md`, section 2 ; `configs/etape0.yaml`). η_pic = 2·10⁻³. Weight decay sur tous les tenseurs, gains de LayerNorm compris. Le code d'entraînement (`src/odometre`) est celui du commit `7d38e3f` qui a produit les modèles de l'étape 0 : l'analyse vérifie que son empreinte git est identique au commit de chaque run.
+Modèle, optimiseur, courbe de taux, données, lot, évaluation : ceux de l'étape 0 (`preenregistrement.md`, section 2 ; `configs/etape0.yaml`). η_pic = 2·10⁻³. Weight decay sur tous les tenseurs, gains de LayerNorm compris. Le code d'entraînement (`src/odometre`) est celui du commit `08b0b76` qui a produit les modèles de l'étape 0 : l'analyse vérifie que son empreinte git est identique au commit de chaque run.
 
 ### 2.2 La grille
 
@@ -194,7 +194,7 @@ Aucun résultat n'est interprété avant correction si, pour un run de l'étape 
 2. la somme des comptes d'entrée diffère de pas × lot × contexte ;
 3. le ρ journalisé s'écarte du ρ cible du niveau de plus de 10⁻⁹ en valeur relative ;
 4. les comptes d'exposition ou les normes initiales diffèrent de ceux du modèle de l'étape 0 de même budget et de même échelle (l'appariement serait faux) ;
-5. le code d'entraînement du commit du run diffère de celui du commit `7d38e3f`, ou aucun passage réussi de la suite de tests n'est enregistré pour ce code (`verifications/tests/`) ;
+5. le code d'entraînement du commit du run diffère de celui du commit `08b0b76`, ou aucun passage réussi de la suite de tests n'est enregistré pour ce code (`verifications/tests/`) ;
 6. le run n'a pas de trace de lancement (`runs/<nom>/lancement.json`).
 
 Une perte non finie n'est pas un critère de chaîne cassée ici : elle relève de S4 (section 3).

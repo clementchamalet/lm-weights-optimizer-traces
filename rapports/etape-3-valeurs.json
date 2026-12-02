@@ -6305,7 +6305,7 @@
   "F": 30519040,
   "G": 17653248
  },
- "commit_preenregistrement": "15c7c43",
+ "commit_preenregistrement": "572a432",
  "criteres": {
   "1": [],
   "2": [],
@@ -6315,10 +6315,10 @@
   "6": []
  },
  "chaine_cassee": false,
- "commits": "`53f399b`, `e2c8e17`",
+ "commits": "`1e0734d`, `bac4890`",
  "lancements_sales": "aucun",
  "runs_repris": "aucun",
- "tableau_criteres": "| Critère | Cassé | Runs en cause |\n|---|---|---|\n| 1. E, F : lignes jamais vues = initialisation au bit près ; normes initiales reconstruites (E, F, G) | non | — |\n| 2. comptes d'entrée = pas × lot × contexte | non | — |\n| 3. ρ journalisé = λ·Σηₜ du plan | non | — |\n| 4. appariement dans les groupes de graine ; η, λ, wd_emb, lie du plan | non | — |\n| 5. code identique à 7d38e3f, recettes de l'étape 3 à leur empreinte, tests enregistrés | non | — |\n| 6. trace de lancement | non | — |",
+ "tableau_criteres": "| Critère | Cassé | Runs en cause |\n|---|---|---|\n| 1. E, F : lignes jamais vues = initialisation au bit près ; normes initiales reconstruites (E, F, G) | non | — |\n| 2. comptes d'entrée = pas × lot × contexte | non | — |\n| 3. ρ journalisé = λ·Σηₜ du plan | non | — |\n| 4. appariement dans les groupes de graine ; η, λ, wd_emb, lie du plan | non | — |\n| 5. code identique à 08b0b76, recettes de l'étape 3 à leur empreinte, tests enregistrés | non | — |\n| 6. trace de lancement | non | — |",
  "max_ecart_lignes_centrees": 0.0,
  "sante": {
   "E": {

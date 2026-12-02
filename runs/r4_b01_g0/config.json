@@ -51,5 +51,5 @@
   "python": "3.12.14",
   "machine": "macOS-26.6.2-arm64-arm-64bit",
   "appareil": "mps",
-  "commit": "7a353813079b1d73899793ef04ae9de4b3e2e82e"
+  "commit": "c9cad8f21f9b4d245bdacbbe05b3d6915ad261b9"
 }

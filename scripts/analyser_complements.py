@@ -1,4 +1,4 @@
-"""Analyses exploratoires demandées par les relectures de l'article (étape 6, partie C ; deviations.md, E60).
+"""Analyses complémentaires de l'article, exploratoires (étape 6 ; deviations.md, E60).
 
 Usage : uv run python scripts/analyser_complements.py [--n_boot 10000]
 Lit : poids_publics/{pythia-*,olmo7b-0424}/ (statistiques par ligne), configs/etape5_fige.json, configs/etape6_fige.json,
@@ -191,7 +191,7 @@ def main() -> None:
          "lot_occurrences": lot_par_occurrences(f_ref, loi)}
     (RACINE / "rapports/complements-valeurs.json").write_text(json.dumps(V, indent=1, ensure_ascii=False, default=float))
     R, A, Bt, S2, PB, LO = V["remplissage"], V["amplitude"], V["beta"], V["S_contre_Q2"], V["par_budget"], V["lot_occurrences"]
-    L = ["# Analyses exploratoires demandées par les relectures", "",
+    L = ["# Analyses complémentaires (exploratoires)", "",
          f"Produit par `uv run python scripts/analyser_complements.py` le {V['date']}. Rien de ce document n'était préenregistré "
          "et rien n'y fixe une issue (`deviations.md`, E60) ; valeurs complètes dans `rapports/complements-valeurs.json`.", "",
          "## 1. Le plancher par les seules lignes de remplissage, sans `step0`", "",

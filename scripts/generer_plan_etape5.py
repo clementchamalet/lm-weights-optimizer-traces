@@ -3,7 +3,7 @@
 Usage : uv run python scripts/generer_plan_etape5.py
     L   cosinus, η_pic = 2·10⁻³, embeddings non liés sans weight decay, lot de 8 × 256 (2 000 pas par unité),
         budgets 1×, 2×, 4×                                                     configs/etape5_lot8.yaml
-λ de L : celui de E à budget égal divisé par deux (Σηₜ double avec le nombre de pas ; consigne de l'étape 5). Le ρ des
+λ de L : celui de E à budget égal divisé par deux (Σηₜ double avec le nombre de pas ; plan de l'étape 5). Le ρ des
 autres paramètres reste celui de E à 10⁻⁴ près (écrit dans le plan).
 Graines jamais utilisées : 10000 + budget et 11000 + budget (échelles 10 et 11), vérifiées contre tous les plans et tous
 les runs existants (runs/ et calibrage/).

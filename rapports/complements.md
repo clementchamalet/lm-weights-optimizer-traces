@@ -1,4 +1,4 @@
-# Analyses exploratoires demandées par les relectures
+# Analyses complémentaires (exploratoires)
 
 Produit par `uv run python scripts/analyser_complements.py` le 2026-12-01. Rien de ce document n'était préenregistré et rien n'y fixe une issue (`deviations.md`, E60) ; valeurs complètes dans `rapports/complements-valeurs.json`.
 

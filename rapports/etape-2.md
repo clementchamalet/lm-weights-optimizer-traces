@@ -108,10 +108,10 @@ Perte d'évaluation, moyenne ± écart-type entre graines, en nats par token. En
 | 2. comptes d'entrée = pas × lot × contexte | non | vérifié sur tous les runs |
 | 3. ρ journalisé = ρ cible de la recette | non | écart relatif max 0,0e+00 |
 | 4. appariement dans les groupes de graine ; η, λ, wd_gains du plan | non | expositions et normes initiales identiques dans chaque groupe ; paramètres conformes |
-| 5. code identique à 7d38e3f, recette C à son empreinte, tests enregistrés | non | empreintes git et enregistrement de tests vérifiés |
+| 5. code identique à 08b0b76, recette C à son empreinte, tests enregistrés | non | empreintes git et enregistrement de tests vérifiés |
 | 6. trace de lancement présente | non | 35 lancements tracés |
 
-- Commits des runs : `fe47f6b`. Lancements avec un fichier suivi modifié ou un fichier non suivi hors sorties de runs : aucun.
+- Commits des runs : `313d7bf`. Lancements avec un fichier suivi modifié ou un fichier non suivi hors sorties de runs : aucun.
 
 | Recette | S1 : perte maximale (entropie unigramme 7,488) | S2 : décroissance stricte | S3 : écart-type max / plus petit écart | S4 : pertes finies | Sain |
 |---|---|---|---|---|---|
@@ -275,7 +275,7 @@ Probabilité de survie par rééchantillonnage des groupes de graine (budget, é
 Détail dans `deviations.md`.
 
 - **Avant l'entraînement** : E20 à E26 (ordre des étapes, corrections des rapports des étapes 0 et 1 et de la thèse, P1 réécrite, choix de la partie A, outillage).
-- **Pendant l'entraînement** : aucun. 35 runs sur 35, sans interruption ni reprise, tous lancés depuis le commit `fe47f6b`, sans fichier suivi modifié. Durée cumulée de 26,9 h, sous le garde-fou de 40 h. Le débit par run a varié de 7757 à 9756 tokens/s, plus bas pendant la journée du 19 novembre ; macOS n'a enregistré aucun bridage thermique, et la cause n'a pas été vérifiée.
+- **Pendant l'entraînement** : aucun. 35 runs sur 35, sans interruption ni reprise, tous lancés depuis le commit `313d7bf`, sans fichier suivi modifié. Durée cumulée de 26,9 h, sous le garde-fou de 40 h. Le débit par run a varié de 7757 à 9756 tokens/s, plus bas pendant la journée du 19 novembre ; macOS n'a enregistré aucun bridage thermique, et la cause n'a pas été vérifiée.
 - **Après les résultats (E27).** Le script d'analyse a été exécuté tel que commité avant l'entraînement ; il a donné l'issue et tous les tableaux. Ont été ajoutés ensuite : les textes d'interprétation (prévus, à écrire après les résultats), la probabilité de survie conjointe de la section 5 (exploratoire), le débit minimal et maximal par run, et la lecture des clés entières (budgets) dans le gabarit ; aucune valeur de la décision n'a changé. Dans la thèse, le verdict de P1 et l'issue de l'étape 2 ont été reportés, et les renvois à la section des issues du préenregistrement corrigés (section 9, et non 6).
 
 ## 9. Régénérer ce rapport

@@ -5,7 +5,7 @@ Usage : RAYON_NUM_THREADS=4 uv run python scripts/frequences_olmo.py [--plan-seu
         frequences/olmo/manifeste.json (fichiers lus, plages, octets, empreintes, documents, tokens).
 Ne garde que les comptes : chaque fichier est téléchargé dans un dossier temporaire, lu, puis supprimé.
 
-Échantillon (≤ 3 Go transférés, consigne de l'étape 5), tiré par une graine fixe (20261122) à la révision
+Échantillon (≤ 3 Go transférés, plan de l'étape 5), tiré par une graine fixe (20261122) à la révision
 99ee6aaace88779d1ef099d36251b91101c1679b du jeu `allenai/olmo-mix-1124` :
 - dclm : des fichiers entiers (.jsonl.zstd, environ 200 Mo), chacun dans un sous-dossier tiré au hasard parmi les 100 ;
   on ajoute des fichiers tant que le total reste ≤ 2,35 Go ;

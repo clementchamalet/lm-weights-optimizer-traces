@@ -352,7 +352,7 @@
    "detail": "comptes d'exposition et normes initiales identiques"
   },
   {
-   "critere": "5. code d'entraînement identique à 7d38e3f, testé, versions identiques",
+   "critere": "5. code d'entraînement identique à 08b0b76, testé, versions identiques",
    "casse": false,
    "detail": "empreintes git de src, de la recette et des dépendances ; enregistrement de tests réussi"
   },
@@ -374,24 +374,24 @@
  ],
  "liste_runs_repris": "r025_b02_g0",
  "commits_des_runs": [
-  "7a35381",
-  "7bde2e5",
-  "e5e7ffe",
-  "338bfdd",
-  "d69dde2",
-  "f80e47c",
-  "f586655",
-  "9f934ba",
-  "7c06969",
-  "cd6898f",
-  "bab332e"
+  "c9cad8f",
+  "80d3b0d",
+  "4188712",
+  "260f6eb",
+  "195ce8c",
+  "3d766c8",
+  "2682e77",
+  "36f4385",
+  "e0f068e",
+  "aa059ce",
+  "093c5c9"
  ],
- "liste_commits_des_runs": "`7a35381`, `7bde2e5`, `e5e7ffe`, `338bfdd`, `d69dde2`, `f80e47c`, `f586655`, `9f934ba`, `7c06969`, `cd6898f`, `bab332e`",
+ "liste_commits_des_runs": "`c9cad8f`, `80d3b0d`, `4188712`, `260f6eb`, `195ce8c`, `3d766c8`, `2682e77`, `36f4385`, `e0f068e`, `aa059ce`, `093c5c9`",
  "tests": {
   "n_enregistrements": 1,
   "n_reussis_pour_ce_code": 1,
   "resume": "27 passed in 26.58s",
-  "commit": "37d4366",
+  "commit": "1299748",
   "date": "2026-11-15 13:18:52",
   "ne_modifient_aucun_fichier_suivi": true,
   "non_determinisme_ecart_relatif_norme": 7.541092782048509e-05
@@ -1104,7 +1104,7 @@
  "liste_normes_horloges": "aucune",
  "exploratoire_seul_survit": false,
  "tableau_grille": "| Niveau | ρ | | 1× | 2× | 4× | 8× | 16× |\n|---|---|---|---|---|---|---|---|\n| r025 | 0,2505 | λ | 0,25 | 0,1251 | 0,06259 | 0,0313 | 0,01565 |\n| | | perte | 6,045 ± 0,006 | 5,699 ± 0,032 | 5,370 ± 0,007 | 5,087 ± 0,005 | 4,858 ± 0,013 |\n| r1 | 1,0005 | λ | 0,9985 | 0,4998 | 0,25 | 0,125 | 0,06252 |\n| | | perte | 6,126 ± 0,003 | 5,770 ± 0,003 | 5,406 ± 0,022 | 5,077 ± 0,008 | 4,830 ± 0,014 |\n| r4 | 4,0005 | λ | 3,993 | 1,998 | 0,9996 | 0,4999 | 0,25 |\n| | | perte | 6,539 ± 0,005 | 6,144 ± 0,007 | 5,708 ± 0,008 | 5,277 ± 0,004 | 4,912 ± 0,009 |",
- "tableau_criteres": "| Critère | Cassé | Mesure |\n|---|---|---|\n| 1. lignes jamais vues contre Π(1 − ηλ) | non | écart médian relatif max 5,7e-06 |\n| 2. comptes d'entrée = pas × lot × contexte | non | vérifié sur tous les runs |\n| 3. ρ journalisé = ρ cible du niveau | non | écart relatif max 0,0e+00 |\n| 4. appariement : mêmes expositions et même initialisation que le modèle de l'étape 0 | non | comptes d'exposition et normes initiales identiques |\n| 5. code d'entraînement identique à 7d38e3f, testé, versions identiques | non | empreintes git de src, de la recette et des dépendances ; enregistrement de tests réussi |\n| 6. trace de lancement présente | non | 37 lancements tracés |",
+ "tableau_criteres": "| Critère | Cassé | Mesure |\n|---|---|---|\n| 1. lignes jamais vues contre Π(1 − ηλ) | non | écart médian relatif max 5,7e-06 |\n| 2. comptes d'entrée = pas × lot × contexte | non | vérifié sur tous les runs |\n| 3. ρ journalisé = ρ cible du niveau | non | écart relatif max 0,0e+00 |\n| 4. appariement : mêmes expositions et même initialisation que le modèle de l'étape 0 | non | comptes d'exposition et normes initiales identiques |\n| 5. code d'entraînement identique à 08b0b76, testé, versions identiques | non | empreintes git de src, de la recette et des dépendances ; enregistrement de tests réussi |\n| 6. trace de lancement présente | non | 37 lancements tracés |",
  "tableau_sante": "| Niveau | ρ | S1 : perte maximale (entropie unigramme 7,488) | S2 : décroissance stricte | S3 : écart-type max / plus petit écart | S4 : pertes finies | Sain |\n|---|---|---|---|---|---|---|\n| r025 | 0,2505 | 6,051 | oui | 0,032 / 0,229 | oui | oui |\n| r1 | 1,0005 | 6,129 | oui | 0,022 / 0,246 | oui | oui |\n| r4 | 4,0005 | 6,544 | oui | 0,009 / 0,365 | oui | oui |",
  "tableau_classes": "| Classe | Statistiques | dont pures | dont normes |\n|---|---|---|---|\n| Horloge de durée | 3 | 2 | 1 |\n| Mesure de ρ | 1 | 0 | 0 |\n| Mesure de la recette | 5 | 0 | 5 |\n| Mixte | 57 | — | 12 |\n| Insensible | 1 | — | 0 |",
  "tableau_lectures": "| Statistique | Classe | E constante | E D | E ρ | E λ | E deux var. | R² D | R² ρ | R² λ | R² deux var. | Hors grille : E D | E ρ | E λ | E deux var. | Confirmé hors grille |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| kurtosis en excès, matrice de sortie | horloge de durée (pure) | 2,84 | 1,2 | 3,12 | 3,09 | 1,22 | 0,939 | -0,232 | -0,208 | 0,932 | 0,915 | 2,9 | 2,6 | 1,35 | oui |\n| α par KS, MLP 1 | horloge de durée (pure) | 4,01 | 1,57 | 4,37 | 4,84 | 1,98 | 0,903 | -0,199 | -0,485 | 0,808 | 0,656 | 3,31 | 2,75 | 1,69 | oui |\n| norme de Frobenius, Q | horloge de durée (dominante) | 9,13 | 2,94 | 10,2 | 11 | 4,22 | 0,907 | -0,243 | -0,463 | 0,796 | 0,78 | 6,25 | 5,78 | 0,764 | oui |\n| ρ̂ lu sur le plancher (poids seuls) | mesure de ρ (dominante) | 439 | 627 | 3,73 | 507 | 3,17 | -1,041 | 1,000 | -0,336 | 1,000 | 238 | 91,1 | 239 | 42 | oui |\n| norme de Frobenius, positions | mesure de la recette (dominante) | 14,5 | 16 | 10,4 | 4,27 | 2,66 | -0,223 | 0,488 | 0,917 | 0,971 | 6,93 | 6,92 | 2,72 | 2,72 | oui |\n| norme spectrale, positions | mesure de la recette (dominante) | 20,3 | 21,4 | 15,3 | 6,37 | 3,74 | -0,120 | 0,430 | 0,903 | 0,968 | 10,7 | 7,69 | 6,42 | 2,9 | oui |\n| norme spectrale, MLP 1 | mesure de la recette (dominante) | 33 | 30,2 | 29,2 | 9,44 | 5,99 | 0,162 | 0,218 | 0,919 | 0,968 | 12,7 | 19,4 | 7,15 | 1,56 | oui |\n| norme de Frobenius, MLP 2 | mesure de la recette (dominante) | 75,5 | 76,2 | 59,7 | 23,3 | 6,77 | -0,020 | 0,374 | 0,905 | 0,992 | 33,9 | 38,6 | 9,49 | 1,83 | oui |\n| norme spectrale, embeddings d'entrée | mixte | 44 | 56,7 | 21,5 | 25,1 | 2,19 | -0,659 | 0,762 | 0,675 | 0,998 | 23,2 | 12,1 | 14,7 | 1,72 | — |\n| norme spectrale, MLP 2 | mixte | 28,8 | 33,1 | 19,1 | 9,35 | 2,12 | -0,318 | 0,560 | 0,896 | 0,996 | 13,7 | 11,6 | 3,94 | 0,885 | — |\n| front de maturation (log₁₀ de la fréquence de référence) | mixte | 35,5 | 39,5 | 24,8 | 56,3 | 3,18 | -0,236 | 0,511 | -1,516 | 0,993 | 14,9 | 12,8 | 26,8 | 3,96 | — |\n| log₂ de D̂ par comptage du plancher | mixte | 38,1 | 26 | 37,3 | 58,1 | 3,56 | 0,535 | 0,044 | -1,324 | 0,992 | 13,4 | 25,3 | 34,4 | 2,93 | — |\n| *perte d'évaluation (repère)* | mixte | 46,5 | 18,6 | 50,1 | 40,2 | 3,69 | 0,840 | -0,160 | 0,253 | 0,994 | 8 | 33,6 | 24,9 | 3,15 | — |",

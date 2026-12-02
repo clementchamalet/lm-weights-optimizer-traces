@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-30 00:10:58",
-  "commit": "8c0561edd6ace643cea741126f030c19aad3a1a6",
-  "branche": "etape-6-revision-article-f4a0da",
+  "date": "2026-11-22 22:05:40",
+  "commit": "7c5a597f2186470eb8dbadf0a92603e6d1aca993",
+  "branche": "etape-5-consignes-d5ab26",
   "arbre_au_lancement": {
     "suivis_modifies": [],
     "non_suivis": [],
     "propre": true
   },
   "empreintes": {
-    "src": "60882774e695349f4cc26240265feb87e2686930",
+    "src": "b6086bdba3619ebfd5ae6c076403db7a878dce76",
     "configs/etape0.yaml": "953128a176e5988eb4d577c07f9b9a25bf3b9da1",
     "uv.lock": "29efc35589dd2b2144f3fa832aeb144e1c578d82",
     "pyproject.toml": "fae52281d14da02d4b948b436cc441ee02b17f68",
@@ -17,20 +17,17 @@
     "configs/etape3_lies.yaml": "773884efc7ab0f2a84542f5fec39ad6793ad25ee",
     "configs/etape4_palier_sans_wd_emb.yaml": "890645c2da68dc9e48d373660a27acb53e489ff3",
     "configs/etape4_palier.yaml": "07bc3a76f61ec8e3a93c7ce50819cfe2ce2ddae0",
-    "configs/etape5_lot8.yaml": "18ea140a29a2f023eade3da4b798042da8612240",
-    "configs/etape6_largeur.yaml": "f34dc113222b764baed3a73db013b67728058438",
-    "configs/etape6_sigma.yaml": "e0cd1e6a56ca5b8f7b8346461bed9e91a6997984",
-    "configs/etape6_accumulation.yaml": "90b717acc04e80d71bf5df609555ee80c9e632d6"
+    "configs/etape5_lot8.yaml": "18ea140a29a2f023eade3da4b798042da8612240"
   },
-  "empreinte_tests": "f31aac915aa31f2a0f733da4272d36bd1e41d36e",
+  "empreinte_tests": "39b08abb7646d8d4a84ccca1e24f441ca36ea2ca",
   "code_entrainement_modifie_hors_commit": false,
   "commande": "python -m pytest -p no:cacheprovider  (options de pyproject.toml : -q)",
   "code_retour": 0,
-  "resume": "110 passed in 21.13s",
+  "resume": "98 passed in 20.52s",
   "comptes": {
-    "passed": 110
+    "passed": 98
   },
-  "duree_s": 21.7,
+  "duree_s": 21.2,
   "tests_ne_modifient_aucun_fichier_suivi": true,
   "torch": "2.15.0",
   "mps_disponible": true,
@@ -38,22 +35,22 @@
     "torch": "2.15.0",
     "pas": 300,
     "meme_graine": {
-      "ecart_max_abs_poids": 7.212162017822266e-06,
-      "ecart_relatif_norme": 6.377232784871012e-05,
-      "ecart_perte_eval": 3.725290298461914e-09,
+      "ecart_max_abs_poids": 1.341104507446289e-06,
+      "ecart_relatif_norme": 7.318442840187345e-06,
+      "ecart_perte_eval": 0.0,
       "bit_a_bit": false
     },
     "graines_differentes": {
       "ecart_max_abs_poids": 0.5424315929412842,
-      "ecart_relatif_norme": 1.5927119255065918,
-      "ecart_perte_eval": 0.0019342489540576935,
+      "ecart_relatif_norme": 1.5927152633666992,
+      "ecart_perte_eval": 0.001934204250574112,
       "bit_a_bit": false
     }
   },
   "sortie_fin": [
-    "........................................................................ [ 65%]",
-    "......................................                                   [100%]",
-    "110 passed in 21.13s"
+    "........................................................................ [ 73%]",
+    "..........................                                               [100%]",
+    "98 passed in 20.52s"
   ],
   "reussi": true
 }

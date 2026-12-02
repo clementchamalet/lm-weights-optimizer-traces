@@ -18,7 +18,7 @@ Aucune chaîne de mesure n'est cassée (A : non ; B : non ; C : non). La recette
 
 ## 2. Partie A : ce qui a été entraîné
 
-6 runs sur 6 prévus. Entraînement cumulé : 1,95 h (garde-fou 6 h), 8,37 min par unité, 8154 tokens/s en moyenne. Commit des runs : `9d94b70`. Lancements avec un fichier suivi modifié : aucun. Runs repris à leur dernier checkpoint : L_b04_g10 (redémarrage du système pendant le run ; `deviations.md`, E52).
+6 runs sur 6 prévus. Entraînement cumulé : 1,95 h (garde-fou 6 h), 8,37 min par unité, 8154 tokens/s en moyenne. Commit des runs : `9e5bbdd`. Lancements avec un fichier suivi modifié : aucun. Runs repris à leur dernier checkpoint : L_b04_g10 (redémarrage du système pendant le run ; `deviations.md`, E52).
 
 Perte d'évaluation moyenne par budget (1×, 2×, 4×) : 6,122, 5,832, 5,514 nats par token. Santé : S1 oui, S2 oui, S3 oui, S4 oui.
 

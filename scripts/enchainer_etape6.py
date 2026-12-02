@@ -86,7 +86,7 @@ def main() -> None:
     log("contrôle L à 8× : " + json.dumps(s8, ensure_ascii=False))
     ok = ok and s8["sain"]
     if not ok:
-        log("contrôle ÉCHOUÉ : arrêt (preenregistrement-etape-6.md, section 3.5) ; la décision revient à l'auteur")
+        log("contrôle ÉCHOUÉ : arrêt (preenregistrement-etape-6.md, section 3.5) ; reprise sur décision manuelle")
         sys.exit(10)
     log("enchaînement terminé")
 

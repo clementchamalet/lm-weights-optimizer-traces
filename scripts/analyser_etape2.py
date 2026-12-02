@@ -28,7 +28,7 @@ from sante_etape1 import entropie_unigramme, sante
 
 RACINE = C.RACINE
 RECETTES = ("A", "B", "C")
-COMMIT_ETAPE0 = "7d38e3f"
+COMMIT_ETAPE0 = "08b0b76"
 DECISIFS = ["multi_brut", "multi_replie", "multi_invariant", "seule:brut:q.frobenius", "seule:brut:k.frobenius",
             "seule:replie:q.frobenius", "seule:replie:k.frobenius"]
 SECONDAIRES = ["seule:brut:sortie.kurtosis", "seule:replie:sortie.kurtosis"]

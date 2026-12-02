@@ -159,7 +159,7 @@ Aucun résultat n'est interprété avant correction si :
 4. η_pic, λ, `wd_emb`, `lie`, `d`, `sigma_init`, `lot`, `micro_lots` et `pas_unite` de `config.json` ne sont pas ceux du plan ;
 5. le code d'entraînement du commit du run (`CHEMINS_ENTRAINEMENT` de `scripts/enregistrer_tests.py`, qui gagne les trois recettes de l'étape 6) diffère de son empreinte au commit qui introduit ce document, ou aucun passage réussi de la suite de tests n'est enregistré pour ces empreintes ;
 6. le run n'a pas de trace de lancement ;
-7. **accumulation** (K) : `resultat.json` ne porte pas `micro_lots: 2`, ou les comptes d'exposition recalculés à partir de l'ordre des fenêtres (lot de 32, même graine) diffèrent au bit près de `expositions.npz`, ou le passage de tests enregistré ne contient pas les tests de `tests/test_etape6.py` (gradient accumulé égal à celui du lot entier, même pas d'AdamW, comptes exacts, recettes existantes identiques au bit près au code de `6949d8e`) ;
+7. **accumulation** (K) : `resultat.json` ne porte pas `micro_lots: 2`, ou les comptes d'exposition recalculés à partir de l'ordre des fenêtres (lot de 32, même graine) diffèrent au bit près de `expositions.npz`, ou le passage de tests enregistré ne contient pas les tests de `tests/test_etape6.py` (gradient accumulé égal à celui du lot entier, même pas d'AdamW, comptes exacts, recettes existantes identiques au bit près au code de `634cb64`) ;
 8. **code importé** : le commit écrit par le run dans `config.json` et `resultat.json` diffère de celui de `lancement.json` (le module `odometre` importé doit être celui du dépôt du run ; l'environnement Python est celui du dépôt principal, E54).
 
 **Partie B**, pour chaque fichier lu (`poids_publics/olmo7b-0424/manifeste.json`) :

@@ -83,7 +83,7 @@ Produit par `uv run python scripts/analyser_etape3.py` le 2026-11-29.
 | 2. comptes d'entrée = pas × lot × contexte | non | — |
 | 3. ρ journalisé = λ·Σηₜ du plan | non | — |
 | 4. appariement dans les groupes de graine ; η, λ, wd_emb, lie du plan | non | — |
-| 5. code identique à 7d38e3f, recettes de l'étape 3 à leur empreinte, tests enregistrés | non | — |
+| 5. code identique à 08b0b76, recettes de l'étape 3 à leur empreinte, tests enregistrés | non | — |
 | 6. trace de lancement | non | — |
 
 | Recette | S1 : perte maximale (entropie unigramme 7,488) | S2 | S3 : écart-type max / plus petit écart | S4 | Sain |

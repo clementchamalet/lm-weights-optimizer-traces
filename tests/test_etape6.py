@@ -18,7 +18,7 @@ from odometre.entrainer import entrainer
 from odometre.modele import ConfigModele, Decodeur
 
 RACINE = Path(__file__).resolve().parent.parent
-REFERENCE = "6949d8e"   # dernier commit avant l'étape 6 : code d'entraînement des étapes 4 et 5
+REFERENCE = "634cb64"   # dernier commit avant l'étape 6 : code d'entraînement des étapes 4 et 5
 
 
 def _ancien_paquet(tmp_path: Path):

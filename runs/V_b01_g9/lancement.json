@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-11-22 11:46:48",
-    "commit": "9fed840396ae5f820d2868fffca6d328ed6818b5",
+    "commit": "992fd29c68188fd3a1f1a61ea4286e41cd589f99",
     "branche": "etape-4-revision-bb84a8",
     "arbre_propre": false,
     "arbre_propre_hors_sorties_de_runs": true,
@@ -38,8 +38,8 @@
       "configs/etape4_palier_sans_wd_emb.yaml": "890645c2da68dc9e48d373660a27acb53e489ff3",
       "configs/etape4_palier.yaml": "07bc3a76f61ec8e3a93c7ce50819cfe2ce2ddae0"
     },
-    "enregistrement_tests": "verifications/tests/2026-11-21_235543_fb561da.json",
-    "commit_des_tests": "fb561da8c1a1f5b843e85f29978fcc3dd9a26dd2",
+    "enregistrement_tests": "verifications/tests/2026-11-21_235543_6cd37b0.json",
+    "commit_des_tests": "6cd37b024e86860fb9d47ae5fe987ae79ff5c495",
     "reprise": false
   }
 ]

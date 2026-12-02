@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-11-30 14:31:53",
-    "commit": "d540a26b5d7c2006eda23b27160433be9d397b1f",
+    "commit": "8b8aaacbf02b8425a1f3ea92273df18e466e4671",
     "branche": "etape-6-revision-article-f4a0da",
     "arbre_propre": false,
     "arbre_propre_hors_sorties_de_runs": true,
@@ -36,8 +36,8 @@
       "configs/etape6_sigma.yaml": "e0cd1e6a56ca5b8f7b8346461bed9e91a6997984",
       "configs/etape6_accumulation.yaml": "90b717acc04e80d71bf5df609555ee80c9e632d6"
     },
-    "enregistrement_tests": "verifications/tests/2026-11-30_001058_8c0561e.json",
-    "commit_des_tests": "8c0561edd6ace643cea741126f030c19aad3a1a6",
+    "enregistrement_tests": "verifications/tests/2026-11-30_001058_a3c22b4.json",
+    "commit_des_tests": "a3c22b4ecfe48dfdb9851aff76b9daef3b5da90d",
     "reprise": false
   }
 ]

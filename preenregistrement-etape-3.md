@@ -69,7 +69,7 @@ Mesures par recette (grille, A, B, C) et par budget : erreur |log₂(D̂/D)| non
 
 ## 5. Partie B : recettes, graines, coût
 
-Chaque recette à 5 budgets (1× à 16×, 4,1 à 65,5 M tokens), deux graines jamais utilisées. λ du niveau ρ = 1 de l'étape 1, identique pour E, F, G à budget égal. Gains avec weight decay. Le reste est la recette de `configs/etape0.yaml` ; code d'entraînement inchangé (`src/odometre` identique au commit `7d38e3f`).
+Chaque recette à 5 budgets (1× à 16×, 4,1 à 65,5 M tokens), deux graines jamais utilisées. λ du niveau ρ = 1 de l'étape 1, identique pour E, F, G à budget égal. Gains avec weight decay. Le reste est la recette de `configs/etape0.yaml` ; code d'entraînement inchangé (`src/odometre` identique au commit `08b0b76`).
 
 | Recette | η_pic | Embeddings d'entrée | Fichier | Ce qu'elle teste |
 |---|---|---|---|---|
@@ -93,7 +93,7 @@ Aucun résultat de la partie B n'est interprété avant correction si, pour un r
 2. la somme des comptes d'entrée diffère de pas × lot × contexte ;
 3. le ρ journalisé s'écarte de λ·Σηₜ attendu pour la recette (`rho_par_budget` du plan) de plus de 10⁻⁹ en valeur relative ;
 4. **appariement** : dans un groupe de graine, les comptes d'exposition diffèrent entre E, F et G, ou `normes_init.npy` diffère entre E, F et G ; ou η_pic, λ, `wd_emb` et `lie` de `config.json` ne sont pas ceux du plan ;
-5. le code d'entraînement du commit du run (`src`, `configs/etape0.yaml`, `uv.lock`, `pyproject.toml`) diffère de celui du commit `7d38e3f` ; ou les deux fichiers de recette de l'étape 3 n'ont pas l'empreinte qu'ils ont au commit qui introduit ce document ; ou aucun passage réussi de la suite de tests n'est enregistré pour ces empreintes ;
+5. le code d'entraînement du commit du run (`src`, `configs/etape0.yaml`, `uv.lock`, `pyproject.toml`) diffère de celui du commit `08b0b76` ; ou les deux fichiers de recette de l'étape 3 n'ont pas l'empreinte qu'ils ont au commit qui introduit ce document ; ou aucun passage réussi de la suite de tests n'est enregistré pour ces empreintes ;
 6. le run n'a pas de trace de lancement (`runs/<nom>/lancement.json`).
 
 ## 7. Mesures de la partie B

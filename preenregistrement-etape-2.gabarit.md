@@ -57,7 +57,7 @@ La partie A a été faite sur les modèles existants avant ce document (`rapport
 
 ## 4. Recettes, graines, coût
 
-Trois recettes nouvelles, cinq budgets chacune (1× à 16×, 4,1 à 65,5 M tokens). Tout le reste est celui de l'étape 1 : modèle, données, lot de 16 × 256, cosinus jusqu'à zéro avec 5 % d'échauffement, évaluation, code d'entraînement du commit `7d38e3f`. λ = ρ_cible / Σηₜ sur la courbe exacte de chaque budget (`scripts/generer_plan_etape2.py`, `configs/plan_etape2.yaml`).
+Trois recettes nouvelles, cinq budgets chacune (1× à 16×, 4,1 à 65,5 M tokens). Tout le reste est celui de l'étape 1 : modèle, données, lot de 16 × 256, cosinus jusqu'à zéro avec 5 % d'échauffement, évaluation, code d'entraînement du commit `08b0b76`. λ = ρ_cible / Σηₜ sur la courbe exacte de chaque budget (`scripts/generer_plan_etape2.py`, `configs/plan_etape2.yaml`).
 
 {{tableau_recettes}}
 
@@ -88,7 +88,7 @@ Aucun résultat n'est interprété avant correction si, pour un run de l'étape 
 2. la somme des comptes d'entrée diffère de pas × lot × contexte ;
 3. le ρ journalisé s'écarte du ρ cible de sa recette de plus de 10⁻⁹ en valeur relative ;
 4. **appariement** : les comptes d'exposition ou les normes initiales diffèrent entre les runs d'un même groupe de graine (A, B, C de même budget et de même échelle) ; ou η_pic, λ et `wd_gains` enregistrés dans `config.json` ne sont pas ceux du plan ;
-5. le code d'entraînement du commit du run (`src`, `configs/etape0.yaml`, `uv.lock`, `pyproject.toml`) diffère de celui du commit `7d38e3f` ; ou la recette C (`configs/etape2_sans_wd_gains.yaml`) n'a pas l'empreinte `{{empreinte_recette_C}}` ; ou aucun passage réussi de la suite de tests n'est enregistré pour ces empreintes (`verifications/tests/`) ;
+5. le code d'entraînement du commit du run (`src`, `configs/etape0.yaml`, `uv.lock`, `pyproject.toml`) diffère de celui du commit `08b0b76` ; ou la recette C (`configs/etape2_sans_wd_gains.yaml`) n'a pas l'empreinte `{{empreinte_recette_C}}` ; ou aucun passage réussi de la suite de tests n'est enregistré pour ces empreintes (`verifications/tests/`) ;
 6. le run n'a pas de trace de lancement (`runs/<nom>/lancement.json`).
 
 Une perte non finie relève de S4.
