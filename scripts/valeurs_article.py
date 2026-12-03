@@ -90,7 +90,7 @@ def fac(x: float) -> str:
 # Erreurs sur D, calculées en doublements dans les rapports, imprimées dans l'article comme facteurs 2^x.
 FACTEURS = {
     "VMultiOne", "VLossOne", "VQfoldErr", "VAttGainMed", "VAttGainMax", "VAttFoldMed", "VFoldReplayRfour",
-    "VRawA", "VRawB", "VRawC", "VFoldA", "VFoldB", "VFoldC", "VLossA", "VLossB", "VLossC", "VQfoldC", "VGapFold",
+    "VRawA", "VRawB", "VRawC", "VFoldA", "VFoldB", "VFoldC", "VLossA", "VLossB", "VLossC", "VGapFold",
     "VGapFoldLo", "VGapFoldHi", "VHInv", "VWInvCarres", "VWInvPic", "VCountWV", "VLossV",
     "VLDhat", "VNDhat", "VSDhat", "VKDhat", "VKDhatMax", "VCountWE", "VCountWF", "VCountWG",
     "VFrontEstF", "VFrontEtaF", "VFrontEtaTwoF", "VSurvMed",
@@ -234,7 +234,6 @@ def main() -> None:
     val("VAttGainMax", E2A, "attaque.estimateurs.brut.multi.gains_x2.max_abs", nombre, 2)
     val("VAttFoldMed", E2A, "attaque.estimateurs.brut.multi.repli.mediane_abs", nombre, 2)
     val("VAttFoldLoss", E2A, "attaque.perte.repli.ecart_fenetre_max", sci, 1)
-    val("VAttFoldedMax", E2A, "attaque.estimateurs.replie.multi.repli.max_abs", sci, 1, transfo=lambda x: math.log(2) * x)   # variation relative de D̂
     val("VNEvalAtt", E2A, "attaque.n_eval", entier)
     est = get(E2A, "attaque.estimateurs")
     m = max(v[k]["max_abs"] for jeu in ("replie", "invariant") for e, v in est[jeu].items() if e != "perte" for k in ("repli", "gains_x2", "gains_x0.5"))
@@ -249,7 +248,6 @@ def main() -> None:
     val("VGapFold", E2, "est.multi_replie.bat.difference_moyenne", nombre, 2)
     val("VGapFoldLo", E2, "est.multi_replie.bat.ic95.0", nombre, 2)
     val("VGapFoldHi", E2, "est.multi_replie.bat.ic95.1", nombre, 2)
-    val("VQfoldC", E2, "est.[seule:replie:q.frobenius].par_recette.C.mediane", nombre, 2)
     val("VNextPairsFail", E2, "revue_R1_n_suivantes_echouent", entier)
     put("VRhoA", nombre(get(E3A, "runs.0.rho"), 0), f"{E3A} : runs.0.rho (recette A)")
 
@@ -282,8 +280,6 @@ def main() -> None:
     ws = [m["checkpoints"][-1]["rel_poids_seuls"] for m in mods.values()]
     put("VPythiaWsLo", pct(min(ws), 0), f"{E5} : min de B.modeles.*.checkpoints.-1.rel_poids_seuls")
     put("VPythiaWsHi", pct(max(ws), 0), f"{E5} : max de B.modeles.*.checkpoints.-1.rel_poids_seuls")
-    pentes = [get(R5, f"B.modeles.{m}.pente_origine") for m in mods]
-    put("VPythiaSlope", nombre(statistics.median(pentes), 4), f"{R5} : B.modeles.*.pente_origine (les trois valent {min(pentes):.4f} à {max(pentes):.4f})")
 
     # --- front : étape 3 --------------------------------------------------------------------------------------------
     val("VFrontA", E3, "front.[0.25].a", nombre, 2)
@@ -333,7 +329,6 @@ def main() -> None:
     val("VLSqHi", E5, "A.hypotheses.carres_seuls.[0.25].ic95.1", nombre, 2)
     val("VLTok", E5, "A.hypotheses.tokens.[0.25].mediane", nombre, 3)
     val("VLTokHi", E5, "A.hypotheses.tokens.[0.25].ic95.1", nombre, 3)
-    val("VLExceed", E5, "X.depassement_seuil_tokens", nombre, 3)
     val("VLFacOne", R5, "A.facteur_par_budget.1", nombre, 2)
     val("VLFacFour", R5, "A.facteur_par_budget.4", nombre, 2)
 
@@ -383,7 +378,6 @@ def main() -> None:
     val("VOlmoSevenLastStep", E6, "B.checkpoints.-1.pas", entier)
     val("VOlmoSevenRhoMin", E6, "X.B_rho.0", nombre, 3)
     val("VOlmoSevenRhoMax", E6, "X.B_rho.1", nombre, 1)
-    val("VOlmoSevenSlope", E6, "B.pente", nombre, 5)
     val("VOlmoSevenUsual", E6, "X.B_rel_a_1000", pct, 0)
     val("VOlmoSevenWs", E6, "X.B_poids_seuls_fin", pct, 0)
     val("VOlmoSevenDetFirst", E6, "X.B_detectes.0", entier)

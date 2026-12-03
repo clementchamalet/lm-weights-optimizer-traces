@@ -27,7 +27,7 @@ AUTORISES = [
     r"\b(?:70M|160M|410M)\b", r"OLMo~?2~?1B", r"OLMo~2", r"OLMo 2", r"OLMoE-1B-7B", r"GPT-2", r"float(?:16|32)",
     r"Article~51\(2\)", r"\d{1,2} November 2026", r"seed~\d", r"\\bud\{\d+\}", r"\\\{1,2,4,8,16\\\}",
     r"\\log_\{?(?:2|10)\}?", r"\^\{?-?\d\}?", r"_\{?\d\}?", r"\^\{2s\}", r"e\^\{2s\}-1", r"\(1-", r"1/\(", r"\\ll1",
-    r"b/4", r"\\gamma=1", r"\\Sigma\\eta_t\^2", r"step0", r"0425", r"[Tt]able~", r"k=2",
+    r"b/4", r"m/4", r"\\gamma=1", r"\\Sigma\\eta_t\^2", r"step0", r"0425", r"[Tt]able~", r"k=2",
     r"\bc=2\b", r"e\^\{2s_v\}-1", r"10\^\{\\delta\}", r"2\^\{\\,\|\\log_2", r"\\ge 1\b", r"2\^\{(?:\\,)?\|", r"2\^\{ \}", r"s_v\}-1", r"[Ee]xperiments?~\d",
     r"OLMo[~ ]?7B(?:[~ ]April 2024)?", r"OLMo 0424", r"\\beta=[01]\b", r"\\times2\b", r"Q/[24]\b",
 ]

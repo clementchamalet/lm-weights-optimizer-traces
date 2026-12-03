@@ -62,8 +62,10 @@ def titre(ax, lettre: str, texte: str) -> None:
 # --- figure 1 : les deux traces --------------------------------------------------------------------------------------
 
 def figure_traces() -> None:
-    """État des lignes s = ln(n/n_init) contre la fréquence de référence : A (ρ = 2, weight decay sur l'embedding) et E
-    (sans), à 1×, 4× et 16×. Les lignes jamais vues (journal d'exposition) sont à gauche, hors de l'axe des fréquences."""
+    """État des lignes contre la fréquence de référence : A (ρ = 2, weight decay sur l'embedding) et E (sans), à 1×, 4×
+    et 16×. Pour A, s = ln(n/n_init) avec la norme initiale enregistrée (l'identité de l'équation 2) ; pour E, s = ln(n/n̂₀)
+    sur les lignes centrées, n̂₀ estimé sur les poids finaux, comme le front du §4 et la figure 3a. Les lignes jamais vues
+    (journal d'exposition) sont à gauche, hors de l'axe des fréquences."""
     c_ref = np.load(RACINE / "frequences" / "comptes_ref.npy")
     f_ref = c_ref / c_ref.sum()
     x_nv = -8.75
@@ -73,8 +75,11 @@ def figure_traces() -> None:
                                      ("E", 6, "without: a front that moves to rarer tokens"))):
         for b in (1, 4, 16):
             d = RUNS / f"{rec}_b{b:02d}_g{g}"
-            n = np.load(d / "lignes.npz")["normes_emb"]
-            s = np.log(n / np.load(d / "normes_init.npy"))
+            if rec == "A":
+                n = np.load(d / "lignes.npz")["normes_emb"]
+                s = np.log(n / np.load(d / "normes_init.npy"))
+            else:
+                s, _ = C3.etat(np.load(d / "lignes_replie.npz")["normes_emb"])
             nv = np.load(d / "expositions.npz")["entree"] == 0
             cen, med, _ = C3.courbe(s, f_ref)
             ax.plot(cen, med, color=teintes[b], lw=1.3, label=f"{b}" + r"$\times$ budget", zorder=3)
@@ -97,6 +102,7 @@ def figure_traces() -> None:
             ax.axhline(0.25, color=ENCRE2, lw=0.7, ls=":", zorder=1)
             ax.text(-2.0, 0.3, r"$s^\ast$", color=ENCRE2, fontsize=7, ha="right", va="bottom")
             ax.text(-5.0, 0.04, r"$\blacktriangledown$ front: where the curve crosses $s^\ast$", fontsize=6.3, color=ENCRE2)
+            ax.set_ylabel(r"row state $\ln(n_v/\hat n_0)$")
             ax.set_ylim(-0.35, 2.2)
         titre(ax, "ab"[rec == "E"], t)
     fig.tight_layout(w_pad=1.6)
