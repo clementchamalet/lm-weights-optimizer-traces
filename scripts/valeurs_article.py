@@ -120,6 +120,7 @@ E5, E6 = "rapports/etape-5-valeurs.json", "rapports/etape-6-valeurs.json"
 R1, R2, R3, R4, R5, R6 = (f"verifications/revue-etape-{i}.json" for i in range(1, 7))
 C0, CW, CL = "configs/etape0.yaml", "configs/etape4_palier_sans_wd_emb.yaml", "configs/etape5_lot8.yaml"
 RV = "rapports/complements-valeurs.json"
+RF = "rapports/robustesse-front-valeurs.json"
 AD = "rapports/adam-valeurs.json"
 CN, CS, CK, F6 = "configs/etape6_largeur.yaml", "configs/etape6_sigma.yaml", "configs/etape6_accumulation.yaml", "configs/etape6_fige.json"
 
@@ -208,6 +209,9 @@ def main() -> None:
     val("VSurvMax", E5, "seuils.survie_max", entier, transfo=lambda x: 2 ** x)   # doublements → facteur
     val("VFrontThr", E5, "seuils.ecart_median_decade", nombre, 2)
     val("VSStar", E5, "seuils.s_etoile", nombre, 2)
+    seuils = __import__("ast").literal_eval(re.search(r"^SEUILS_FORME = (\(.*\))$", (RACINE / "scripts/etape3_commun.py").read_text(), re.M).group(1))
+    put("VSStarLo", nombre(min(seuils), 1), "scripts/etape3_commun.py : SEUILS_FORME (plus petit seuil)")
+    put("VSStarHi", nombre(max(seuils), 1), "scripts/etape3_commun.py : SEUILS_FORME (plus grand seuil)")
 
     # --- étapes 0 et 1 : normes ------------------------------------------------------------------------------------
     val("VNStatsZero", E0, "n_stats", entier)
@@ -363,6 +367,9 @@ def main() -> None:
     val("VBetaTolLo", F6, "seuils.beta_tokens.0", nombre, 2)
     val("VBetaTolHi", F6, "seuils.beta_tokens.1", nombre, 2)
     val("VKTok", E6, hyp.format("K", "tokens") + ".mediane", nombre, 2)
+    val("VKTokLo", E6, hyp.format("K", "tokens") + ".ic95.0", nombre, 2)
+    val("VKTokHi", E6, hyp.format("K", "tokens") + ".ic95.1", nombre, 2)
+    val("VKSq", E6, hyp.format("K", "carres_seuls") + ".mediane", nombre, 2)
     val("VKDhat", E6, "A.estimateurs.K.tokens.mediane", nombre, 2)
     val("VKDhatMax", E6, "A.estimateurs.K.tokens.max", nombre, 2)
     me = get(R6, "A.moins_E")
@@ -448,7 +455,38 @@ def main() -> None:
     dh = {"W": get(E4, "estimateurs.front_carres.W.mediane"), "H": get(E4, "estimateurs.front_pic.H.mediane"), "N": get(E6, "A.estimateurs.N.coordonnee.mediane"),
           "S": get(E6, "A.estimateurs.S.marche.mediane"), "L": get(E5, "A.estimateurs.tokens.mediane"), "K": get(E6, "A.estimateurs.K.tokens.mediane")}
     put("VDhatMin", fac(min(dh.values())), f"min des médianes d'erreur sur D par le front : {', '.join(f'{k} {v:.3f}' for k, v in dh.items())}")
-    put("VDhatMax", fac(max(dh.values())), "max des mêmes médianes (W, H, N, S, L, K)")
+    put("VDhatNoBatch", fac(max(dh[k] for k in "WHNS")), "max des médianes d'erreur sur D quand le lot ne change pas (W, H, N, S)")
+    # --- robustesse du front à n̂₀ et à s* (scripts/analyser_robustesse_front.py, post hoc) ----
+    val("VRobBiasMin", RF, "biais_n0.min", nombre, 1, transfo=lambda x: 100 * x)
+    val("VRobBiasMax", RF, "biais_n0.max", nombre, 1, transfo=lambda x: 100 * x)
+    val("VRobShift", RF, "decalage_front_exacte_moins_estimee.mediane", nombre, 2, transfo=abs)
+    val("VRobExpExact", RF, "exposant_taux.exacte.a_sur_b", nombre, 2)
+    val("VRobHExact", RF, "resultats.[exacte|0.25|reetalonnee].par_recette.H.mediane", nombre, 2)
+    ex = get(RF, "resultats.[exacte|0.25|reetalonnee].par_recette")
+    put("VRobOthersExactMax", nombre(max(ex[r]["mediane"] for r in "WNSLK"), 2), f"{RF} : max des médianes, référence exacte, s* = 0,25, recettes W, N, S, L, K")
+    # seuils s* = 0,1 et 0,5, n̂₀ estimé, loi figée à chaque seuil : borne haute de l'IC 95 % (règle de décision, seuil 0,10)
+    lo, hi = (get(RF, f"resultats.[estimee|{t}|figee].par_recette") for t in ("0.1", "0.5"))
+    put("VRobHBoundLo", nombre(lo["H"]["ic95"][1], 3), f"{RF} : borne haute de lr×2 à s* = 0,1 (loi figée)")
+    put("VRobOthersBoundLo", nombre(max(lo[r]["ic95"][1] for r in "WNS"), 3), f"{RF} : max des bornes hautes de W, N, S à s* = 0,1 (loi figée)")
+    put("VRobHWBoundHi", nombre(max(hi[r]["ic95"][1] for r in "HW"), 3), f"{RF} : max des bornes hautes de H, W à s* = 0,5 (loi figée)")
+    put("VRobNBoundHi", nombre(hi["N"]["ic95"][1], 3), f"{RF} : borne haute de width×2 à s* = 0,5 (loi figée)")
+    put("VRobSMedHi", nombre(hi["S"]["mediane"], 3), f"{RF} : médiane de init×2 à s* = 0,5, fronts indéfinis comptés ∞ (loi figée)")
+    put("VRobSUndef", entier(hi["S"]["n"] - hi["S"]["n_defini"]), f"{RF} : fronts indéfinis de init×2 à s* = 0,5")
+    assert all(lo[r]["ic95"][1] < 0.1 for r in "WNS") and lo["H"]["ic95"][1] > 0.1 and hi["N"]["ic95"][1] > 0.1 and hi["S"]["mediane"] > 0.1
+    pm = get("rapports/poids-manifeste.json", "n_runs")
+    assert pm == sum(runs) and not get("rapports/poids-manifeste.json", "runs_sans_poids"), "manifeste des poids incomplet"
+    val("VWeightsGB", "rapports/poids-manifeste.json", "go", nombre, 0)
+    cellule = lambda x: nombre(x["mediane"], 3) + r" {\scriptsize(" + (nombre(x["ic95"][1], 3) if math.isfinite(x["ic95"][1]) else r"$\infty$") + ")}"
+    lignes = []
+    noms_r = {"estimee": r"$\hat n_0$ (weights)", "exacte": "recorded init."}
+    for k, v in get(RF, "resultats").items():
+        ref, t, nl = k.split("|")
+        if (ref == "estimee") != (nl == "figee"):
+            continue
+        if lignes and ref == "exacte" and "midrule" not in " ".join(lignes):
+            lignes.append(r"\midrule")
+        lignes.append(f"{noms_r[ref]} & {nombre(float(t), 2)} & " + " & ".join(cellule(v["par_recette"][r]) for r in "HWNSLK") + " \\\\")
+    put("VTabRob", " ".join(lignes), f"{RF} : resultats (n̂₀ estimé avec la loi figée ; référence exacte avec la loi réétalonnée), médianes et bornes hautes de l'IC 95 % par recette H, W, N, S, L, K")
     fd = {"H": get(E4, "H.decision.mediane"), "W": get(E4, "W.par_hyp.carres.mediane"), "N": get(E6, hyp.format("N", "coordonnee") + ".mediane"),
           "S": get(E6, hyp.format("S", "marche") + ".mediane")}
     put("VFrontDevMin", nombre(min(fd.values()), 3), f"min des écarts médians des tests hors échantillon retenus : {', '.join(f'{k} {v:.4f}' for k, v in fd.items())}")

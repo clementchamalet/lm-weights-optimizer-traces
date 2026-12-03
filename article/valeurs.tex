@@ -89,6 +89,10 @@
 \newcommand{\VFrontThr}{0.10}
 % rapports/etape-5-valeurs.json : seuils.s_etoile
 \newcommand{\VSStar}{0.25}
+% scripts/etape3_commun.py : SEUILS_FORME (plus petit seuil)
+\newcommand{\VSStarLo}{0.1}
+% scripts/etape3_commun.py : SEUILS_FORME (plus grand seuil)
+\newcommand{\VSStarHi}{0.5}
 % rapports/etape-0-valeurs.json : n_stats
 \newcommand{\VNStatsZero}{68}
 % rapports/etape-0-valeurs.json : n_separent
@@ -361,6 +365,12 @@
 \newcommand{\VBetaTolHi}{1.25}
 % rapports/etape-6-valeurs.json : A.regles.K.hypotheses.tokens.[0.25].mediane
 \newcommand{\VKTok}{0.13}
+% rapports/etape-6-valeurs.json : A.regles.K.hypotheses.tokens.[0.25].ic95.0
+\newcommand{\VKTokLo}{0.04}
+% rapports/etape-6-valeurs.json : A.regles.K.hypotheses.tokens.[0.25].ic95.1
+\newcommand{\VKTokHi}{0.26}
+% rapports/etape-6-valeurs.json : A.regles.K.hypotheses.carres_seuls.[0.25].mediane
+\newcommand{\VKSq}{0.26}
 % rapports/etape-6-valeurs.json : A.estimateurs.K.tokens.mediane (doublements x, imprimé comme facteur 2^x)
 \newcommand{\VKDhat}{1.27}
 % rapports/etape-6-valeurs.json : A.estimateurs.K.tokens.max (doublements x, imprimé comme facteur 2^x)
@@ -479,8 +489,36 @@
 \newcommand{\VTabLaw}{0.612 & 0.913 & 1.214 & 1.515 & 1.816 & 2.118 & 2.419 \\ $x_f(s^\ast)$ & \ensuremath{-4.299} & \ensuremath{-4.987} & \ensuremath{-5.461} & \ensuremath{-5.874} & \ensuremath{-6.231} & \ensuremath{-6.604} & \ensuremath{-6.969}}
 % min des médianes d'erreur sur D par le front : W 0.036, H 0.107, N 0.115, S 0.008, L 0.095, K 0.349
 \newcommand{\VDhatMin}{1.01}
-% max des mêmes médianes (W, H, N, S, L, K)
-\newcommand{\VDhatMax}{1.27}
+% max des médianes d'erreur sur D quand le lot ne change pas (W, H, N, S)
+\newcommand{\VDhatNoBatch}{1.08}
+% rapports/robustesse-front-valeurs.json : biais_n0.min (transformé)
+\newcommand{\VRobBiasMin}{2.7}
+% rapports/robustesse-front-valeurs.json : biais_n0.max (transformé)
+\newcommand{\VRobBiasMax}{18.5}
+% rapports/robustesse-front-valeurs.json : decalage_front_exacte_moins_estimee.mediane (transformé)
+\newcommand{\VRobShift}{0.25}
+% rapports/robustesse-front-valeurs.json : exposant_taux.exacte.a_sur_b
+\newcommand{\VRobExpExact}{1.80}
+% rapports/robustesse-front-valeurs.json : resultats.[exacte|0.25|reetalonnee].par_recette.H.mediane
+\newcommand{\VRobHExact}{0.19}
+% rapports/robustesse-front-valeurs.json : max des médianes, référence exacte, s* = 0,25, recettes W, N, S, L, K
+\newcommand{\VRobOthersExactMax}{0.08}
+% rapports/robustesse-front-valeurs.json : borne haute de lr×2 à s* = 0,1 (loi figée)
+\newcommand{\VRobHBoundLo}{0.160}
+% rapports/robustesse-front-valeurs.json : max des bornes hautes de W, N, S à s* = 0,1 (loi figée)
+\newcommand{\VRobOthersBoundLo}{0.091}
+% rapports/robustesse-front-valeurs.json : max des bornes hautes de H, W à s* = 0,5 (loi figée)
+\newcommand{\VRobHWBoundHi}{0.029}
+% rapports/robustesse-front-valeurs.json : borne haute de width×2 à s* = 0,5 (loi figée)
+\newcommand{\VRobNBoundHi}{0.120}
+% rapports/robustesse-front-valeurs.json : médiane de init×2 à s* = 0,5, fronts indéfinis comptés ∞ (loi figée)
+\newcommand{\VRobSMedHi}{0.140}
+% rapports/robustesse-front-valeurs.json : fronts indéfinis de init×2 à s* = 0,5
+\newcommand{\VRobSUndef}{2}
+% rapports/poids-manifeste.json : go
+\newcommand{\VWeightsGB}{22}
+% rapports/robustesse-front-valeurs.json : resultats (n̂₀ estimé avec la loi figée ; référence exacte avec la loi réétalonnée), médianes et bornes hautes de l'IC 95 % par recette H, W, N, S, L, K
+\newcommand{\VTabRob}{$\hat n_0$ (weights) & 0.10 & 0.089 {\scriptsize(0.160)} & 0.026 {\scriptsize(0.051)} & 0.041 {\scriptsize(0.091)} & 0.007 {\scriptsize(0.010)} & 0.029 {\scriptsize(0.069)} & 0.077 {\scriptsize(0.132)} \\ $\hat n_0$ (weights) & 0.25 & 0.032 {\scriptsize(0.046)} & 0.013 {\scriptsize(0.032)} & 0.048 {\scriptsize(0.097)} & 0.004 {\scriptsize(0.010)} & 0.034 {\scriptsize(0.105)} & 0.134 {\scriptsize(0.264)} \\ $\hat n_0$ (weights) & 0.50 & 0.015 {\scriptsize(0.029)} & 0.019 {\scriptsize(0.027)} & 0.046 {\scriptsize(0.120)} & 0.140 {\scriptsize($\infty$)} & 0.111 {\scriptsize(0.343)} & 0.274 {\scriptsize(0.893)} \\ \midrule recorded init. & 0.10 & 0.438 {\scriptsize(0.492)} & 0.070 {\scriptsize($\infty$)} & 0.055 {\scriptsize(0.062)} & 0.012 {\scriptsize(0.050)} & 0.064 {\scriptsize(0.080)} & 0.067 {\scriptsize(0.104)} \\ recorded init. & 0.25 & 0.185 {\scriptsize(0.214)} & 0.045 {\scriptsize(0.064)} & 0.035 {\scriptsize(0.085)} & 0.015 {\scriptsize(0.036)} & 0.010 {\scriptsize(0.024)} & 0.077 {\scriptsize(0.163)} \\ recorded init. & 0.50 & 0.113 {\scriptsize(0.132)} & 0.029 {\scriptsize(0.054)} & 0.049 {\scriptsize(0.108)} & 0.026 {\scriptsize(0.125)} & 0.036 {\scriptsize(0.126)} & 0.160 {\scriptsize(0.497)} \\}
 % min des écarts médians des tests hors échantillon retenus : H 0.0328, W 0.0129, N 0.0475, S 0.0038
 \newcommand{\VFrontDevMin}{0.004}
 % max des mêmes écarts (H, W, N, S)

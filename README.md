@@ -91,6 +91,8 @@ $PY verifications/revue_etape6.py                      # revérification de l'é
 $PY scripts/generer_carte.py                           # carte.md
 $PY scripts/analyser_complements.py                     # analyses complémentaires, exploratoires (E60)
 $PY scripts/analyser_adam.py                           # mécanisme du front : impulsions d'Adam, sans paramètre ajusté (E61)
+$PY scripts/analyser_robustesse_front.py               # robustesse du front à sa référence n̂₀ et au seuil s* (post hoc)
+$PY scripts/manifeste_poids.py                         # rapports/poids-manifeste.json : taille et SHA-256 des poids finaux (poids nécessaires)
 ```
 
 ## Rédiger l'article
@@ -167,4 +169,4 @@ litterature/    résultats bruts de la recherche arXiv
 poids_publics/  statistiques par ligne des embeddings de Pythia et d'OLMo 2 (normes, cosinus avec step0) et manifeste des fichiers lus
 ```
 
-Les poids finaux (`poids_final.pt`, 122 Mo par modèle) et le corpus restent hors de git.
+Les poids finaux (`poids_final.pt`, 122 Mo par modèle) et le corpus restent hors de git. Les poids finaux des 174 runs sont archivés sur Zenodo ; `rapports/poids-manifeste.json` donne la taille et le SHA-256 de chaque fichier pour vérifier une copie téléchargée, à placer dans `runs/<run>/poids_final.pt`.

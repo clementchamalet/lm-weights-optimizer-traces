@@ -23,6 +23,7 @@ Depuis la racine du dépôt :
 ```bash
 uv run python scripts/analyser_complements.py    # rapports/complements-valeurs.json (analyses complémentaires, E60)
 uv run python scripts/analyser_adam.py           # rapports/adam-valeurs.json (mécanisme du front, E61)
+uv run python scripts/analyser_robustesse_front.py  # rapports/robustesse-front-valeurs.json (robustesse du front, post hoc)
 uv run python scripts/valeurs_article.py        # article/valeurs.tex
 uv run python scripts/figures_article.py        # article/figures/*.pdf
 uv run python scripts/affirmations_article.py   # article/affirmations.md

@@ -23,6 +23,8 @@ RACINE = Path(__file__).resolve().parent.parent
 ART = RACINE / "article"
 SOUM = ART / "soumission"
 SOURCES = ["main.tex", "annexe.tex", "valeurs.tex", "references.bib", "tmlr.sty", "tmlr.bst", "fancyhdr.sty", "eso-pic.sty"]
+# dépôt anonymisé pour la relecture en double aveugle, créé sur anonymous.4open.science à partir du dépôt GitHub
+URL_ANONYME = "https://anonymous.4open.science/r/lm-weights-optimizer-traces"
 INTERDITS = ("Chamalet", "Clément", "clement", "github.com/clement", "huggingface.co/clement")
 LIMITE_RESUME = 1920
 
@@ -83,6 +85,9 @@ def main() -> None:
     t = t.replace("\\usepackage[preprint]{tmlr}", "\\usepackage{tmlr}")
     t = re.sub(r"\\author\{.*?\}\n", "\\\\author{\\\\name Anonymous authors}\n", t)
     t = re.sub(r"% Style of Transactions.*?\n% For the anonymous TMLR submission.*?\n", "% Anonymous version for submission to TMLR (\\\\usepackage{tmlr}).\n", t, flags=re.S)
+    t, n = re.subn(r"\\newcommand\{\\repourl\}\{.*?\}\n", lambda _: "\\newcommand{\\repourl}{\\url{" + URL_ANONYME + "}}\n", t)
+    if n != 1:
+        raise SystemExit("définition de \\repourl introuvable dans main.tex")
     (SOUM / "main.tex").write_text(t)
     for f in SOUM.glob("*.tex"):
         x = f.read_text()

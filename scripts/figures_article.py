@@ -29,7 +29,7 @@ import etape3_commun as C3  # noqa: E402
 SORTIE = RACINE / "article" / "figures"
 RUNS = RACINE / "runs"
 
-BLEU, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
+BLEU, ORANGE, AQUA, VIOLET = "#2a78d6", "#eb6834", "#1baf7a", "#8b4fc4"
 ENCRE, ENCRE2, GRILLE = "#0b0b0b", "#52514e", "#e4e3df"
 RAMPE = ["#9ec5f4", "#86b6ef", "#6da7ec", "#5598e7", "#3987e5", "#2a78d6", "#256abf", "#1c5cab", "#104281"]
 LARGEUR = 6.5
@@ -128,14 +128,19 @@ def figure_jauge() -> None:
         par = {}
         for nom, niv, b in grille_etape1():
             v = json.loads((RUNS / nom / fichier).read_text())["q.frobenius"]
-            par.setdefault(niv, []).append((math.log2(b), math.log(v)))
+            lam = json.loads((RUNS / nom / "config.json").read_text())["cfg"]["optim"]["lam"]
+            par.setdefault(niv, []).append((math.log2(b) if fichier == "stats.json" else math.log2(lam), math.log(v)))
         for niv, pts in par.items():
             x, y = np.array(pts).T
             ux = np.unique(x)
             ax.plot(ux, [y[x == u].mean() for u in ux], color=coul[niv], lw=1.2, zorder=2)
             ax.scatter(x, y, s=16, marker=mk[niv], color=coul[niv], edgecolor="white", linewidth=0.6, zorder=3, label=noms[niv])
-        ax.set_xticks(range(5), [r"1$\times$", r"2$\times$", r"4$\times$", r"8$\times$", r"16$\times$"])
-        ax.set_xlabel("budget $D$ (doublings)")
+        if fichier == "stats.json":
+            ax.set_xticks(range(5), [r"1$\times$", r"2$\times$", r"4$\times$", r"8$\times$", r"16$\times$"])
+            ax.set_xlabel(r"budget $D$ (multiple of the smallest)")
+        else:
+            ax.set_xticks(range(-6, 3, 2), ["1/64", "1/16", "1/4", "1", "4"])
+            ax.set_xlabel(r"$\lambda$ (log scale)")
         ax.set_ylabel(r"ln of mean $\|W_Q\|_F$" if fichier == "stats.json" else r"ln of mean $\|W_Q\,\mathrm{diag}(\gamma)\|_F$")
         titre(ax, "ab"[axs.tolist().index(ax)], t)
     # la reparamétrisation exacte γ × 2, W_Q ÷ 2 : même fonction, ln‖W_Q‖ − ln 2
@@ -254,7 +259,7 @@ def figure_front() -> None:
         pts.append(("L", r["lq"]["tokens"], r["x_f"]))
         pts.append(("Lsq", r["lq"]["carres_seuls"], r["x_f"]))
     spec = {"EF": (BLEU, "o", True, "base, lr/2 (calibration)"),
-            "H": (BLEU, "D", True, r"lr$\times$2 (out of sample)"),
+            "H": (VIOLET, "D", True, r"lr$\times$2 (out of sample)"),
             "W": (ORANGE, "s", True, r"WSD, $Q=B\,\Sigma_t\eta_t^2$"),
             "Wpic": (ORANGE, "s", False, r"WSD with $Q=\eta_{\mathrm{peak}}^2 D$"),
             "L": (AQUA, "^", True, r"batch/2, $Q=B\,\Sigma_t\eta_t^2$"),
@@ -282,7 +287,7 @@ def figure_mecanisme() -> None:
     loi = lire("configs/front_etape4.json")["lois"]["0.25"]
     import etape4_commun as C4  # noqa: E402
     pred = {p["nom"]: p for p in fige["A"]["runs"]}
-    fig, axs = plt.subplots(1, 3, figsize=(LARGEUR, 2.25), gridspec_kw={"width_ratios": [1.1, 1, 1]})
+    fig, axs = plt.subplots(1, 3, figsize=(LARGEUR, 3.1), gridspec_kw={"width_ratios": [1.1, 1, 1]})
     ax = axs[0]
     L = np.array(loi["niveaux"])
     xs = np.linspace(L[0] - 0.05, L[-1] + 0.05, 50)
@@ -302,13 +307,14 @@ def figure_mecanisme() -> None:
     ax.set_xlabel(r"$\log_{10} Q$ under each hypothesis")
     ax.set_ylabel(r"front $x_f(s^\ast)$, $\log_{10} f$")
     ax.set_ylim(-8.6, -4.0)
-    ax.legend(loc="lower left", fontsize=5.0, handletextpad=0.2, labelspacing=0.25)
+    leg_a = ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), fontsize=5.8, handletextpad=0.2, labelspacing=0.3)
+    leg_a.set_in_layout(False)
     titre(ax, "a", r"width, $\sigma_{\mathrm{init}}$")
     ax = axs[1]
     bt = e6["A"]["beta"]
     ad = lire("rapports/adam-valeurs.json")
     budgets = sorted({r["b"] for r in bt["runs"]})
-    teintes = {1: RAMPE[1], 2: RAMPE[3], 4: RAMPE[5], 8: RAMPE[8]}
+    teintes = {1: BLEU, 2: ORANGE, 4: AQUA, 8: VIOLET}
     for b in budgets:
         rr = [r for r in bt["runs"] if r["b"] == b]
         yE = np.mean([r["y"] for r in rr if r["recette"] == "E"])
@@ -316,7 +322,7 @@ def figure_mecanisme() -> None:
                 [np.mean([r["y"] for r in rr if r["lot_tokens"] == B]) - yE for B in sorted({r["lot_tokens"] for r in rr})],
                 color=teintes[b], lw=0.9, zorder=2)
         ax.scatter([math.log10(r["lot_tokens"]) for r in rr], [r["y"] - yE for r in rr], s=14, color=teintes[b], edgecolor="white", lw=0.4,
-                   zorder=3, label=f"{b}" + r"$\times$: " + f"{bt['par_budget'][str(b)]:.2f}" + r" (Adam " + f"{ad['beta_predit']['par_budget'][str(b)]:.2f})")
+                   zorder=3, label=f"{b}" + r"$\times$: fitted $\hat\beta$ " + f"{bt['par_budget'][str(b)]:.2f}" + r", Adam " + f"{ad['beta_predit']['par_budget'][str(b)]:.2f}")
     xx = np.log10([2048, 8192])
     xl = np.log10([2048, 8192])
     for b in budgets:
@@ -330,7 +336,8 @@ def figure_mecanisme() -> None:
     ax.set_xticks(np.log10([2048, 4096, 8192]), ["batch/2\n2048", "base\n4096", r"batch$\times$2" + "\n8192"])
     ax.set_xlabel("tokens per step $B$")
     ax.set_ylabel(r"$\log_{10}(\hat Q/\Sigma_t\eta_t^2)$ minus base")
-    ax.legend(loc="upper left", fontsize=5.0, handletextpad=0.2, labelspacing=0.25)
+    leg_b = ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), fontsize=5.8, ncol=1, handletextpad=0.2, labelspacing=0.3)
+    leg_b.set_in_layout(False)
     titre(ax, "b", r"batch exponent $\beta$")
     ax = axs[2]
     styles = {"E": (BLEU, "o"), "F": (BLEU, "v"), "H": (BLEU, "D"), "W": (ORANGE, "s"), "L": (AQUA, "^"), "K": (AQUA, "v"), "N": (ENCRE, "o"), "S": (ORANGE, "D")}
@@ -340,12 +347,12 @@ def figure_mecanisme() -> None:
     ax.plot(ad["g"]["p"], ad["g"]["g"], color=ENCRE, lw=1.0, zorder=3)
     ax.set_xscale("log"), ax.set_yscale("log")
     ax.set_xlim(1.5e-4, 1.3), ax.set_ylim(0.015, 2.2)
-    ax.set_xlabel(r"fraction $p$ of steps with the token present")
-    ax.set_ylabel(r"growth per step present, $/A^2$")
+    ax.set_xlabel(r"fraction $p$ of steps at which the token occurs")
+    ax.set_ylabel("growth per step of occurrence\n" + r"$\div\, A^2\langle\eta^2\rangle/\sigma_{\mathrm{init}}^2$")
     ax.legend(loc="lower left", fontsize=5.0, ncol=2, handletextpad=0.1, columnspacing=0.4, labelspacing=0.2, markerscale=1.6)
     titre(ax, "c", "post hoc: Adam's impulses")
-    fig.tight_layout(w_pad=1.0)
-    fig.savefig(SORTIE / "mecanisme.pdf", metadata={"CreationDate": None, "ModDate": None})
+    fig.tight_layout(w_pad=1.0, rect=(0, 0.3, 1, 1))
+    fig.savefig(SORTIE / "mecanisme.pdf", metadata={"CreationDate": None, "ModDate": None}, bbox_extra_artists=(leg_a, leg_b))
     plt.close(fig)
 
 
