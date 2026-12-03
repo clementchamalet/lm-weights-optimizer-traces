@@ -136,6 +136,8 @@ CONSTANTES = [
     ("VClassWidth", 0.25, nombre, "preenregistrement-etape-3.md, section 3 : classes de 0,25 décade de log₁₀ f_ref"),
     ("VFreqTokens", -4, entier, "verifications/revue_etape5.py (R4) : tokens fréquents, log₁₀ f ≥ −4"),
     ("VPythiaLam", 0.1, lambda x: nombre(x, 1), "litterature.md, L12 : pythia-160m.yml, weight-decay 0.1"),
+    ("VPythiaLamPaper", 0.01, lambda x: nombre(x, 2), "litterature.md, L27 : Biderman et al., annexe E, tableau 6, weight-decay 0.01"),
+    ("VPythiaSteps", 143000, entier, "litterature.md, L12 et L26 : pythia-160m.yml et Biderman et al., tableau 6, train-iters et lr-decay-iters 143000"),
     ("VPythiaFloor", 0.1, lambda x: nombre(x, 1), "litterature.md, section I et E50 : plancher de la courbe à 0,1·η (code d'époque de gpt-neox)"),
     ("VLiuUntied", 67, entier, "litterature.md, E4 et I : Liu et al., §2.1, 67 des 190 checkpoints non liés"),
     ("VLiuUntiedTotal", 190, entier, "litterature.md, E4 et I : Liu et al., §2.1"),
@@ -379,6 +381,7 @@ def main() -> None:
     val("VOlmoSevenRhoMin", E6, "X.B_rho.0", nombre, 3)
     val("VOlmoSevenRhoMax", E6, "X.B_rho.1", nombre, 1)
     val("VOlmoSevenUsual", E6, "X.B_rel_a_1000", pct, 0)
+    val("VOlmoSevenUsualLast", E6, "B.checkpoints.-1.rel_a", pct, 2)
     val("VOlmoSevenWs", E6, "X.B_poids_seuls_fin", pct, 0)
     val("VOlmoSevenDetFirst", E6, "X.B_detectes.0", entier)
     val("VOlmoSevenDetLast", E6, "X.B_detectes.1", entier)

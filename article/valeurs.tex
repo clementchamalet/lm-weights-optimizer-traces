@@ -383,6 +383,8 @@
 \newcommand{\VOlmoSevenRhoMax}{9.6}
 % rapports/etape-6-valeurs.json : X.B_rel_a_1000
 \newcommand{\VOlmoSevenUsual}{40}
+% rapports/etape-6-valeurs.json : B.checkpoints.-1.rel_a
+\newcommand{\VOlmoSevenUsualLast}{0.04}
 % rapports/etape-6-valeurs.json : X.B_poids_seuls_fin
 \newcommand{\VOlmoSevenWs}{\ensuremath{-68}}
 % rapports/etape-6-valeurs.json : X.B_detectes.0
@@ -621,6 +623,10 @@
 \newcommand{\VFreqTokens}{\ensuremath{-4}}
 % constante : litterature.md, L12 : pythia-160m.yml, weight-decay 0.1
 \newcommand{\VPythiaLam}{0.1}
+% constante : litterature.md, L27 : Biderman et al., annexe E, tableau 6, weight-decay 0.01
+\newcommand{\VPythiaLamPaper}{0.01}
+% constante : litterature.md, L12 et L26 : pythia-160m.yml et Biderman et al., tableau 6, train-iters et lr-decay-iters 143000
+\newcommand{\VPythiaSteps}{143{,}000}
 % constante : litterature.md, section I et E50 : plancher de la courbe à 0,1·η (code d'époque de gpt-neox)
 \newcommand{\VPythiaFloor}{0.1}
 % constante : litterature.md, E4 et I : Liu et al., §2.1, 67 des 190 checkpoints non liés

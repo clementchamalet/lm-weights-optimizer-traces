@@ -38,6 +38,8 @@ Statuts : **confirmé**, **infirmé**, **précisé** (vrai mais incomplet au poi
 | L23 | Who Built This Model ? : lignée, pas de quantité d'entraînement | Chen et al., arXiv 2608.07786v1 (COLM 2026) | résumé ; recherche plein texte de « training steps/tokens/duration/budget/compute » : 0 occurrence | — | confirmé |
 | L24 | Empreintes spectrales : idem | He et al., arXiv 2610.30626v1 | idem : 0 occurrence | — | confirmé |
 | L25 | AlphaPruning | Lu et al., arXiv 2410.10912 | notice arXiv (NeurIPS 2024) | — | existence confirmée, texte non relu |
+| L26 | Planning de Pythia tel que l'article le décrit | Biderman et al., arXiv 2304.01373v2 | annexe B, p. 18 ; annexe E, tableau 6, p. 22 | « decayed to a minimum LR of 10% the starting LR » ; tableau 6 : `lr-decay-style cosine`, `lr-decay-iters 143000`, `min-lr 0.1 ∗optimizer.params.lr`, `warmup 0.01` | précisé : cosinus jusqu'à 0,1·η sur 143 000 itérations, forme (interpolée ou écrêtée) et point de départ de la phase cosinus non dits ; vérifié le 2026-12-03 |
+| L27 | Weight decay de Pythia tel que l'article le décrit | idem | annexe E, tableau 6, p. 22 (même ligne que la clé) | `weight-decay 0.01` | contredit par les fichiers de configuration (`weight-decay: 0.1`, L12) et par le plancher (ρ̂ à 0,31 % de λΣηₜ avec λ = 0,1 ; avec 0,01, ρ serait dix fois plus petit) ; vérifié le 2026-12-03 |
 
 Non vérifié le 14 novembre : les sources de motivation de la section 3 (Epoch AI, rapport du JRC, Open Problems in Technical AI Governance). Vérifiées le 15 novembre : voir E3.
 
