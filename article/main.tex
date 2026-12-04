@@ -169,7 +169,7 @@ At this precision, the floor separates schedules that the prose documentation do
 
 \paragraph{Pythia: why the unused rows are not near zero.} \citet{land2024magikarp} observed that the unused rows of Pythia are not near zero, and attributed it to a weight decay that only affects rows used in the forward pass. The floor shows that Pythia applies decoupled weight decay to never-seen rows, as its code says. At the final checkpoints, those rows sit at $e^{-\rho}$ times their initial norm, from \VPythiaFloorPctMax\,\% (410M) to \VPythiaFloorPctMin\,\% (70M): whether they look near zero depends on $\rho$.
 
-\paragraph{What the weights add to the files.} Reading the configuration files would have given the same values. What the weights add is which of the conflicting documents describes the training that ran, and a test of a mechanism that had been inferred from the same weights. The comparison relies only on the released checkpoints and the documented recipe.
+\paragraph{What the weights add to the files.} A configuration file is also a declaration. Overrides at launch, a different branch of the code or settings changed when a run is resumed would not appear in it, and the weights are the only released artifact of what actually ran. Here they side with the code and configuration files against the paper and the model card. Those files alone would have given the same values, but not which of the conflicting documents to trust. The weights also test a mechanism that had been inferred from them. The comparison needs only the released checkpoints and the documented recipe.
 
 \begin{figure}[t]
 \centering
@@ -230,7 +230,7 @@ Each later recipe changes one factor. Its predicted variable, derived from \eqre
 \item \textbf{Schedule shape.} \rec{WSD} changes the shape. We tested three variables, each mapped onto the cosine curve: $\eta_{\mathrm{peak}}^2D$; $(\sumeta)^2$, built on the summed learning rate through which, with an annealing term, the loss depends on the schedule \citep{tissue2024annealing}; and $B\sumetasq$. The first two miss by \VWPic{} and \VWSomme. $B\sumetasq$ fits to \VWCarres{} (Figure~\ref{fig:front}b), including at \bud{8} and \bud{16}, which lie beyond the last level of $F$ and are predicted by its end segment. The front follows squared learning rates, where the loss follows summed ones.
 \item \textbf{Width and initialization scale.} \rec{width$\times$2} and \rec{init$\times$2} test the two scale predictions: the front ignores the width, and moves as $Q/\sinit^2$ (Figure~\ref{fig:mech}a). Doubling $\sinit$ shifts the front as predicted, to \VSDev, where ignoring $\sinit$ misses by \VSNoSigma. Under Adam's per-coordinate normalization, the width alternative is weak, so this test mainly confirms an invariance. \rec{init$\times$2} also rejects the $Q/2$ of a coherent drift, linear in $\sinit$, by \VSQtwo{} in median (at least \VSQtwoMin), a comparison added after the data. At \bud{1}, the front of \rec{width$\times$2} lags by \VNOne, far above the seed spread, a gap that narrows at larger budgets (Appendix Table~\ref{tab:budget}).
 \end{itemize}
-Across the four interventions, the predicted variable places the front within \VFrontDevMin{} to \VFrontDevMax{} of the master curve in median, while the alternatives miss by \VWSomme{} to \VSNoSigma.
+Across the four interventions, the predicted variable places the front within \VFrontDevMin{} to \VFrontDevMax{} of the master curve in median. On the three that have a preregistered alternative, the alternatives miss by \VWSomme{} to \VSNoSigma.
 
 \begin{table}[t]
 \centering
@@ -242,11 +242,11 @@ Across the four interventions, the predicted variable places the front within \V
 \toprule
 Recipe & Predicted variable & Deviation & Alternatives & Theirs & Error on $D$ \\
 \midrule
-\rec{lr$\times$2} & $D\eta_{\mathrm{peak}}^2$ & \VHDev{} [\VHDevLo, \VHDevHi] & -- & -- & \VHInv \\
+\rec{lr$\times$2} & $B\sumetasq$ ($\propto D\eta_{\mathrm{peak}}^2$ here) & \VHDev{} [\VHDevLo, \VHDevHi] & -- & -- & \VHInv \\
 \rec{WSD} & $B\sumetasq$ & \VWCarres & $\eta_{\mathrm{peak}}^2D$; $(\sumeta)^2$ & \VWPic; \VWSomme & \VWInvCarres \\
 \rec{width$\times$2} & $Q$ (per-coordinate step) & \VNDev{} [\VNDevLo, \VNDevHi] & $Q/2$ (per-row step) & \VNLine & \VNDhat \\
 \rec{init$\times$2} & $Q/4$ (random walk) & \VSDev{} [\VSDevLo, \VSDevHi] & $Q$ ($\sinit$ without effect) & \VSNoSigma & \VSDhat \\
-\rec{batch/2} & $B\sumetasq$ & \VLTok{} [$\le$ \VLTokHi] & $\sumetasq$ alone & \VLSq & \VLDhat \\
+\rec{batch/2} & $B\sumetasq$ & \VLTok{} [\VLTokLo, \VLTokHi] & $\sumetasq$ alone & \VLSq & \VLDhat \\
 \rec{batch$\times$2} & $B\sumetasq$ & \VKTok{} [\VKTokLo, \VKTokHi] & $\sumetasq$ alone & \VKSq & \VKDhat \\
 \bottomrule
 \end{tabularx}
@@ -304,7 +304,7 @@ Neither trace is a clock of training length. Table~\ref{tab:map} lists what each
 Quantity & Read from & Side information and conditions & Result \\
 \midrule
 $\rho$ & floor of rows still aligned with the initial checkpoint & $\sinit$; untied embedding with WD; \texttt{step0} published & $\le$ \VPythiaErr\,\% on Pythia (\VPythiaNckpt{} checkpoints), $\le$ \VOlmoSevenErr\,\% on OLMo 7B (\VOlmoSevenNckpt) \\
-$\rho$ & floor of padding rows & same; no \texttt{step0}, initialization scale known & $\le$ \VPadErr\,\% at $\rho\ge\VRhoMid$ (\VPadNgeOne{} of \VPadN{} public checkpoints) \\
+$\rho$ & floor of padding rows & same; no \texttt{step0}, initialization scale known & $\le$ \VPadErr\,\% at $\rho\ge\VRhoMid$, which \VPadNgeOne{} of the \VPadN{} public checkpoints reach \\
 $\rho$ & floor of never-seen rows, from the weights alone & same; enough never-seen rows; $\rho\ge\VRhoMid$ & relative error $\le$ \VRhoWsMax\,\% on our \VNModelsRhoGeOne{} models at $\rho\ge\VRhoMid$ \\
 $Q/\sinit^2$ & position of the maturation front & token frequencies of the training distribution; master curve calibrated on the same architecture; untied, no WD on the embedding & median deviation \VFrontDevMin{} to \VFrontDevMax{} on four new recipes; batch exponent \VBeta, from \VBetaOneX{} to \VBetaEightX{} by budget \\
 $D$ & front, through the master curve & same, and peak learning rate, schedule shape, batch size and $\sinit$ & within a factor \VDhatMin{} to \VDhatNoBatch{} on four new recipes; \VLDhat{} and \VKDhat{} when the batch is halved or doubled \\

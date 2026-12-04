@@ -330,6 +330,7 @@ def main() -> None:
     val("VLSqLo", E5, "A.hypotheses.carres_seuls.[0.25].ic95.0", nombre, 2)
     val("VLSqHi", E5, "A.hypotheses.carres_seuls.[0.25].ic95.1", nombre, 2)
     val("VLTok", E5, "A.hypotheses.tokens.[0.25].mediane", nombre, 3)
+    val("VLTokLo", E5, "A.hypotheses.tokens.[0.25].ic95.0", nombre, 3)
     val("VLTokHi", E5, "A.hypotheses.tokens.[0.25].ic95.1", nombre, 3)
     val("VLFacOne", R5, "A.facteur_par_budget.1", nombre, 2)
     val("VLFacFour", R5, "A.facteur_par_budget.4", nombre, 2)
