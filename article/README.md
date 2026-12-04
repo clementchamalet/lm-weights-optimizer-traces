@@ -4,8 +4,8 @@ Sources LaTeX de l'article (en anglais) et fichiers de contrôle. Revue visée :
 
 | Fichier | Rôle | Produit par |
 |---|---|---|
-| `main.tex` | texte principal, organisé par résultat : introduction, cadre, plancher, front, mécanisme du lot, normes, travaux liés, discussion, conclusion, broader impact (12 pages avant les références ; TMLR n'impose pas de limite) | à la main |
-| `annexe.tex` | annexes : protocole, hypothèses P1 à P4, tests préenregistrés et leurs issues, écarts qui touchent une conclusion (A) ; analyses complémentaires (B) ; détails des résultats secondaires (C) ; reproductibilité (D) | à la main |
+| `main.tex` | texte principal, centré sur l'audit : introduction (trois contributions numérotées), cadre (avec un tableau des notations et le protocole en un paragraphe), plancher comme audit de la documentation, front (courbe maîtresse, interventions hors échantillon, exposant du lot et impulsions d'Adam), ce que les traces disent de D, contrôle négatif des matrices denses, travaux liés, discussion, conclusion, broader impact (environ 13 pages avant les références ; TMLR n'impose pas de limite). Pas de marque † dans le texte : les analyses post hoc sont signalées en clair et listées en annexe A | à la main |
+| `annexe.tex` | annexes : protocole, hypothèses P1 à P4, règles de décision, tests préenregistrés et leurs issues, liste des analyses post hoc, écarts qui touchent une conclusion (A) ; analyses complémentaires (B) ; détails des résultats secondaires (C) ; reproductibilité (D) | à la main |
 | `valeurs.tex` | une macro par nombre, avec en commentaire le fichier et la clé JSON | `scripts/valeurs_article.py` |
 | `figures/*.pdf` | les six figures (dont `traces.pdf`, figure 1) | `scripts/figures_article.py` |
 | `references.bib` | bibliographie | à la main ; identifiants arXiv contrôlés par `scripts/verifier_references.py` |
