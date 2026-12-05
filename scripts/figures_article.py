@@ -103,14 +103,14 @@ def figure_traces() -> None:
         if rec == "A":
             ax.axhline(-2, color=ENCRE2, lw=0.8, ls="--", zorder=1)
             ax.text(-5.9, -2.12, r"floor at $-\rho$, at every budget", fontsize=6.5, color=ENCRE2, va="top")
-            ax.set_ylabel(r"row state $\ln(n_v/n_{v,\mathrm{init}})$")
+            ax.set_ylabel(r"log growth $\ln(n_v/n_{v,\mathrm{init}})$")
             ax.set_ylim(-2.45, 1.6)
             ax.legend(loc="upper left", handlelength=1.5, fontsize=6.3)
         else:
             ax.axhline(0.25, color=ENCRE2, lw=0.7, ls=":", zorder=1)
             ax.text(-2.0, 0.3, r"$s^\ast$", color=ENCRE2, fontsize=7, ha="right", va="bottom")
             ax.text(-5.0, 0.04, r"$\blacktriangledown$ front: where the curve crosses $s^\ast$", fontsize=6.3, color=ENCRE2)
-            ax.set_ylabel(r"row state $\ln(n_v/\hat n_0)$")
+            ax.set_ylabel(r"log growth $\ln(n_v/\hat n_0)$")
             ax.set_ylim(-0.35, 2.2)
         titre(ax, "ab"[rec == "E"], t)
     fig.tight_layout(w_pad=1.6)
@@ -249,11 +249,11 @@ def figure_front() -> None:
     ax.axhline(st, color=ENCRE2, lw=0.7, ls=":")
     ax.text(-2.2, st + 0.04, r"$s^\ast$", color=ENCRE2, fontsize=7)
     ax.set_xlabel(r"$\log_{10}$ reference frequency $f$")
-    ax.set_ylabel(r"median row state $s=\ln(n_v/\hat n_0)$")
+    ax.set_ylabel(r"median log growth $s=\ln(n_v/\hat n_0)$")
     ax.set_xlim(-8, -2)
     ax.set_ylim(-0.25, 2.75)
     ax.legend(loc="upper left", ncol=2, columnspacing=0.8, handlelength=1.8, fontsize=6.3)
-    titre(ax, "a", r"state curves, base and lr/2")
+    titre(ax, "a", r"log-growth curves, base and lr/2")
     ax = axs[1]
     dq = decalage_q()
     L = np.array(loi["niveaux"])
@@ -389,7 +389,7 @@ def figure_olmo() -> None:
     ax.text(-6.95, st - 0.08, r"$s^\ast$", color=ENCRE2, fontsize=7)
     ax.set_xlim(-7.1, -2.3)
     ax.set_xlabel(r"$\log_{10} f$ (reliable domain only)")
-    ax.set_ylabel(r"median row state $s$")
+    ax.set_ylabel(r"median log growth $s$")
     titre(ax, "a", "OLMo 2 1B: no front in the measurable range")
     ax = axs[1]
     ours = r5["exploratoire_nos_modeles"]["runs"]

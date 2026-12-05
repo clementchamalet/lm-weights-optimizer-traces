@@ -153,8 +153,6 @@
 \newcommand{\VLossC}{1.31}
 % rapports/etape-2-valeurs.json : explo.p_survie.multi_replie.trois
 \newcommand{\VJointSurv}{0.31}
-% rapports/etape-2-valeurs.json : est.multi_replie.bat.difference_moyenne (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VGapFold}{1.24}
 % rapports/etape-2-valeurs.json : revue_R1_n_suivantes_echouent
 \newcommand{\VNextPairsFail}{4}
 % rapports/etape-3-a-valeurs.json : runs.0.rho (recette A)
@@ -163,8 +161,6 @@
 \newcommand{\VChainDev}{\ensuremath{8\times10^{-6}}}
 % rapports/etape-0-valeurs.json : rho_exact_erreur_max
 \newcommand{\VRhoExactErr}{0.0035}
-% rapports/etape-3-a-valeurs.json : n_modeles
-\newcommand{\VNModelsWD}{88}
 % rapports/etape-3-a-valeurs.json : max de rho.par_recette.*.rel_max_rho_ge_1
 \newcommand{\VRhoWsMax}{15.5}
 % rapports/etape-3-a-valeurs.json : max de rho.par_recette.*.rel_max_exact
@@ -215,16 +211,8 @@
 \newcommand{\VPairKTwo}{0.03}
 % verifications/revue-etape-3.json : test_D_eta_k.[k=0].x_f_ecart_abs_median
 \newcommand{\VPairKZero}{0.74}
-% rapports/etape-3-valeurs.json : front_est.front.F.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VFrontEstF}{4.05}
-% rapports/etape-3-valeurs.json : front_est.front_eta.F.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VFrontEtaF}{2.33}
-% verifications/revue-etape-3.json : front_eta2_sur_F.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VFrontEtaTwoF}{1.10}
 % rapports/etape-4-valeurs.json : H.decision.mediane
 \newcommand{\VHDev}{0.03}
-% rapports/etape-4-valeurs.json : estimateurs.front_pic.H.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VHInv}{1.08}
 % verifications/revue-etape-4.json : bruit_graines_x_f.H.0
 \newcommand{\VHSeed}{0.05}
 % rapports/etape-4-valeurs.json : W.par_hyp.pic.mediane
@@ -233,14 +221,6 @@
 \newcommand{\VWSomme}{0.17}
 % rapports/etape-4-valeurs.json : W.par_hyp.carres.mediane
 \newcommand{\VWCarres}{0.01}
-% rapports/etape-4-valeurs.json : estimateurs.front_carres.W.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VWInvCarres}{1.03}
-% rapports/etape-4-valeurs.json : V.comptage.[fenetres:ref].V.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VCountWV}{1.14}
-% rapports/etape-4-valeurs.json : estimateurs.perte.V.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VLossV}{1.49}
-% rapports/etape-4-valeurs.json : estimateurs.front_pic.W.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VWInvPic}{2.22}
 % verifications/revue-etape-4.json : W.facteur_effectif.0
 \newcommand{\VWFactor}{2.23}
 % verifications/revue-etape-4.json : W.facteur_effectif.1
@@ -253,10 +233,6 @@
 \newcommand{\VWRatioLin}{1.75}
 % verifications/revue-etape-4.json : W.facteurs_candidats.[(Σηₜ)² (somme)]
 \newcommand{\VWRatioSq}{3.06}
-% rapports/etape-4-valeurs.json : p3.[front_pic:H].bat.diff_moyenne (doublements x, imprimé comme facteur 2^(−x))
-\newcommand{\VPHGap}{1.07}
-% rapports/etape-4-valeurs.json : p3.[front_carres:W].bat.diff_moyenne (doublements x, imprimé comme facteur 2^(−x))
-\newcommand{\VPWGap}{1.30}
 % rapports/etape-5-valeurs.json : A.hypotheses.carres_seuls.[0.25].mediane
 \newcommand{\VLSq}{0.32}
 % rapports/etape-5-valeurs.json : A.hypotheses.tokens.[0.25].mediane
@@ -265,8 +241,6 @@
 \newcommand{\VLFacOne}{1.20}
 % verifications/revue-etape-5.json : A.facteur_par_budget.4
 \newcommand{\VLFacFour}{1.03}
-% rapports/etape-5-valeurs.json : A.estimateurs.tokens.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VLDhat}{1.07}
 % rapports/etape-5-valeurs.json : X.L_moins_E_par_budget.1
 \newcommand{\VLMinusEOne}{\ensuremath{-0.10}}
 % configs/etape6_largeur.yaml : modele.d
@@ -289,10 +263,6 @@
 \newcommand{\VSDev}{\ensuremath{<}0.01}
 % rapports/etape-6-valeurs.json : A.regles.S.hypotheses.sans_sigma.[0.25].mediane
 \newcommand{\VSNoSigma}{0.89}
-% rapports/etape-6-valeurs.json : A.estimateurs.N.coordonnee.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VNDhat}{1.08}
-% rapports/etape-6-valeurs.json : A.estimateurs.S.marche.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VSDhat}{1.01}
 % rapports/etape-6-valeurs.json : A.beta.beta
 \newcommand{\VBeta}{0.78}
 % rapports/etape-6-valeurs.json : A.beta.ic95.0
@@ -307,8 +277,6 @@
 \newcommand{\VKTok}{0.13}
 % rapports/etape-6-valeurs.json : A.regles.K.hypotheses.carres_seuls.[0.25].mediane
 \newcommand{\VKSq}{0.26}
-% rapports/etape-6-valeurs.json : A.estimateurs.K.tokens.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VKDhat}{1.27}
 % verifications/revue-etape-6.json : max(|A.moins_E.K_8|, |A.moins_E.L_8|)
 \newcommand{\VGapEightMax}{0.03}
 % verifications/revue-etape-6.json : A.moins_E.K_1
@@ -475,10 +443,6 @@
 \newcommand{\VWeightsGB}{22}
 % rapports/robustesse-front-valeurs.json : resultats (n̂₀ estimé avec la loi figée ; référence exacte avec la loi réétalonnée), médianes par recette H, W, N, S, L, K
 \newcommand{\VTabRob}{$\hat n_0$ (weights) & 0.10 & 0.09 & 0.03 & 0.04 & 0.01 & 0.03 & 0.08 \\ $\hat n_0$ (weights) & 0.25 & 0.03 & 0.01 & 0.05 & \ensuremath{<}0.01 & 0.03 & 0.13 \\ $\hat n_0$ (weights) & 0.50 & 0.01 & 0.02 & 0.05 & 0.14 & 0.11 & 0.27 \\ \midrule recorded init. & 0.10 & 0.44 & 0.07 & 0.06 & 0.01 & 0.06 & 0.07 \\ recorded init. & 0.25 & 0.19 & 0.04 & 0.03 & 0.02 & 0.01 & 0.08 \\ recorded init. & 0.50 & 0.11 & 0.03 & 0.05 & 0.03 & 0.04 & 0.16 \\}
-% min des écarts médians des tests hors échantillon retenus : H 0.0328, W 0.0129, N 0.0475, S 0.0038
-\newcommand{\VFrontDevMin}{\ensuremath{<}0.01}
-% max des mêmes écarts (H, W, N, S)
-\newcommand{\VFrontDevMax}{0.05}
 % rapports/etape-5-valeurs.json : 10^X.C_domaine.log10f_min × X.C_tokens_par_pas
 \newcommand{\VOlmoFbMin}{0.21}
 % rapports/etape-5-valeurs.json : 100·exp(−ρ) au dernier checkpoint, min sur les trois tailles
@@ -535,40 +499,12 @@
 \newcommand{\VOursEFirst}{2{,}900}
 % verifications/revue-etape-5.json : moyenne de exploratoire_nos_modeles.runs.*.rapport, E au plus grand D (arrondie à la centaine)
 \newcommand{\VOursELast}{1{,}800}
-% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : min sur grille, A–G de comptage.[exact:train:oracle].*.mediane
-\newcommand{\VCountExactMin}{1.02}
-% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : max sur grille, A–G de comptage.[exact:train:oracle].*.mediane
-\newcommand{\VCountExactMax}{1.03}
-% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : min sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane
-\newcommand{\VCountWinMin}{1.07}
-% rapports/etape-3-a-valeurs.json, rapports/etape-3-valeurs.json : max sur grille, A–G de comptage.[fenetres:ref:oracle].*.mediane
-\newcommand{\VCountWinMax}{1.10}
-% rapports/etape-3-valeurs.json : comptage.[fenetres:ref].E.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VCountWE}{5.76}
-% rapports/etape-3-valeurs.json : comptage.[fenetres:ref].F.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VCountWF}{34.7}
-% rapports/etape-3-valeurs.json : comptage.[fenetres:ref].G.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VCountWG}{8.30}
-% verifications/revue-etape-3.json : resume_comptage.E.detectes_sur_jamais_vus
-\newcommand{\VDetE}{5.4}
-% verifications/revue-etape-3.json : resume_comptage.F.detectes_sur_jamais_vus
-\newcommand{\VDetF}{20.3}
-% rapports/etape-3-a-valeurs.json : grand_D.[jetons:ref].D_sat
-\newcommand{\VDsat}{\ensuremath{2.5\times10^{8}}}
 % rapports/etape-3-valeurs.json : G.ecart_plancher.0 (transformé)
 \newcommand{\VGFloorDev}{2{,}676}
 % rapports/etape-3-valeurs.json : G.auc_norme_max
 \newcommand{\VGAucNorm}{0.003}
 % rapports/etape-3-valeurs.json : G.auc_magikarp_max
 \newcommand{\VGAucMagikarp}{0.9999}
-% rapports/etape-3-valeurs.json : p3.[jetons:ref].complete.diff_moyenne (doublements x, imprimé comme facteur 2^(−x))
-\newcommand{\VPCountReal}{1.025}
-% rapports/etape-3-valeurs.json : p3.[jetons:ref].controle_constant.complete.diff_moyenne (doublements x, imprimé comme facteur 2^(−x))
-\newcommand{\VPCountConst}{1.021}
-% rapports/etape-3-valeurs.json : p3.[jetons:ref].controle_constant.part_du_poids
-\newcommand{\VPCountWeight}{1.0}
-% constante : preenregistrement-etape-3.md, section 3 : détection |s| < 0,15 (src/odometre/stats.py, au_plancher)
-\newcommand{\VTolDetect}{0.15}
 % constante : preenregistrement-etape-3.md, section 3 : classes de 0,25 décade de log₁₀ f_ref
 \newcommand{\VClassWidth}{0.25}
 % constante : verifications/revue_etape5.py (R4) : tokens fréquents, log₁₀ f ≥ −4
@@ -603,9 +539,5 @@
 \newcommand{\VZooHypLo}{14.3}
 % constante : litterature.md, C4 : Model Zoos, Tableau 3, R² 18,9 %
 \newcommand{\VZooHypHi}{18.9}
-% constante : litterature.md, F : Power Lines, τ_opt = 1,084·TPP^−0,527
-\newcommand{\VPLCoef}{1.084}
-% constante : litterature.md, F : Power Lines, τ_opt = 1,084·TPP^−0,527
-\newcommand{\VPLExp}{0.527}
 % constante : preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)
 \newcommand{\VOlmoSevenWarm}{0.1}

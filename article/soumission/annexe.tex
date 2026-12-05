@@ -33,12 +33,12 @@ Recipe & variable & budget & mean deviation & seed gap \\
 \end{tabular}
 \end{table}
 
-\paragraph{Threshold and reference level of the front.} Table~\ref{tab:robust} recomputes the median deviations of Table~\ref{tab:front} for three thresholds. The first block keeps the reference $\hat n_0$ and fits a master curve at each threshold in the same way; at $s^\ast=\VSStar$ it reproduces Table~\ref{tab:front}. The second block measures each row against its recorded initial norm, normalized by the mean ratio of never-seen rows, under a curve refitted on \rec{base} and \rec{lr/2}. Fronts then sit about \VRobShift{} lower in $\log_{10}f$ in median.
+\paragraph{Threshold and reference level of the front.} The threshold $s^\ast=\VSStar$ sits in the middle of the rise of the log-growth curves. Closer to zero, the front is noisier: at $s^\ast=\VSStarLo$, the deviation of \rec{lr$\times$2} grows to \VRobHMedLo, while the other three held-out recipes stay within \VRobOthersMedLo. Closer to the plateau, the front of small budgets is ill defined: at $s^\ast=\VSStarHi$, the curve of \rec{init$\times$2} does not reach the threshold on \VRobSUndef{} runs at \bud{1}, and \rec{batch$\times$2} deviates by \VRobKMedHi. Table~\ref{tab:robust} gives the median deviations for the three thresholds. Its first block keeps the reference $\hat n_0$ and fits a master curve at each threshold in the same way; at $s^\ast=\VSStar$ it reproduces Table~\ref{tab:front}. The second block measures each row against its recorded initial norm, normalized by the mean ratio of never-seen rows, under a curve refitted on \rec{base} and \rec{lr/2}. Fronts then sit about \VRobShift{} lower in $\log_{10}f$ in median.
 
 \begin{table}[H]
 \centering
 \footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Median deviation of the front from the master curve, in $\log_{10}$ frequency, by reference level and threshold. A front that the state curve never reaches counts as infinitely far. First block: reference $\hat n_0$, curve fitted at each threshold; second block: recorded initial norm, curve refitted on \rec{base} and \rec{lr/2}. Budgets as in Table~\ref{tab:front}.}
+\caption{Median deviation of the front from the master curve, in $\log_{10}$ frequency, by reference level and threshold. A front that the curve never reaches counts as infinitely far. First block: reference $\hat n_0$, curve fitted at each threshold; second block: recorded initial norm, curve refitted on \rec{base} and \rec{lr/2}. Budgets as in Table~\ref{tab:front}.}
 \label{tab:robust}
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
@@ -51,11 +51,20 @@ Reference & $s^\ast$ & \rec{lr$\times$2} & \rec{WSD} & \rec{width$\times$2} & \r
 
 \paragraph{The schedule shape, free shift.} The shift that best aligns \rec{WSD} with the master curve, searched freely, is a factor \VWFactor{} on $Q$ (between \VWFactorLo{} and \VWFactorHi{} when runs are resampled). It matches the ratio of $\sumetasq$ between the two shapes (\VWRatioCarres) and not the linear (\VWRatioLin) or squared-sum (\VWRatioSq) alternatives.
 
-\paragraph{The batch factor per budget.} Read on $Q$, the factor that aligns \rec{batch/2} with the master curve falls from \VLFacOne{} at \bud{1} to \VLFacFour{} at \bud{4}, where $\sumetasq$ alone predicts one and $B\sumetasq$ predicts two.
+\paragraph{The batch, by budget.} At \bud{1}, where $B\sumetasq$ places all three batch sizes at the same front, the front of \rec{batch/2} differs from that of \rec{base} by \VLMinusEOne{} (toward rarer tokens) and that of \rec{batch$\times$2} by \VKMinusEOne{} (toward frequent ones), while at \bud{8} both are within \VGapEightMax{} of \rec{base}. Read on $Q$, the factor that aligns \rec{batch/2} with the master curve falls from \VLFacOne{} at \bud{1} to \VLFacFour{} at \bud{4}, where $\sumetasq$ alone predicts one and $B\sumetasq$ predicts two.
+
+\paragraph{Adam's impulses, in detail.} The impulse~\eqref{eq:impulse} assumes bias corrections near one, which holds late in training. Counted per occurrence rather than per step of occurrence, the growth of rows present at few steps is \VImpOcc{} times the prediction~\eqref{eq:mech} in median, against \VImpMed{} per step (Figure~\ref{fig:mech}c). The ratio of measured to predicted growth rises with the number of steps of occurrence, from \VImpBudOne{} at \bud{1} to \VImpBudSixteen{} at \bud{16}, as a small coherent part of the gradient would make it. The predicted fronts lie up to \VMechFrontMax{} behind the measured ones for \rec{lr/2} and \rec{init$\times$2} at \bud{1}, whose impulses are the smallest. They reproduce the slope against $D$ on \rec{base}, \rec{lr$\times$2} and \rec{WSD} to within \VMechSlopeGap{} per unit of $\log_{10}D$, but not on \rec{lr/2}, consistent with an exponent of the learning rate below two against the recorded norm. Counting occurrences instead of steps offsets the lag of the predicted fronts, which is why the data do not separate the two accounts.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/mecanisme.pdf}
+\caption{Scale invariances, batch exponent and mechanism. (a)~Fronts of \rec{width$\times$2} and \rec{init$\times$2}, placed at $Q/\sinit^2$ under the random-walk prediction (filled) and under the alternative (hollow); the line is the master curve. (b)~$\log_{10}(\hat Q/\sumetasq)$, with $\hat Q$ read from each front through the master curve, minus its mean on \rec{base} at the same budget, against tokens per step; dashed: $\beta=1$, dotted: $\beta=0$. Lines join budget means. Crosses on thin dash-dotted lines: per-budget slopes predicted by Adam's impulses. (c)~Growth per step of occurrence over $A^2\langle\eta^2\rangle/\sinit^2$, against the fraction $p$ of steps at which the token occurs, for rows binned by $p$ in eight recipes; the line is the simulated interference $g(p)$, with no fitted parameter.}
+\label{fig:mech}
+\end{figure}
 
 \paragraph{The floor on our models.} With weight decay on the embedding, never-seen rows equal $\prod_t(1-\eta_t\lambda)$ times their initial norm, with a median relative deviation of at most \VChainDev{} on every model. When those rows are known, inverting the floor, $\hat\rho=\ln(\sinit\sqrt d/\hat n_0)$, gives $\rho$ to within \VRhoExactErr{} in absolute terms. Estimated as a cluster of row norms, the floor is most accurate on \rec{wd-$\rho$2} (\VRhoWsA\,\% at most at $\rho\ge\VRhoMid$); under the plateau-then-decay schedule of \rec{wd-WSD}, its error is \VRhoVMed\,\% in median and \VRhoVMax\,\% at most. On Pythia and OLMo, the same estimate errs by \VPythiaWsLo\,\% to \VPythiaWsHi\,\% and \VOlmoSevenWs\,\% at the last checkpoint.
 
-\paragraph{The floor from padding rows.} Table~\ref{tab:pad}: $\hat\rho=\ln(n_0/\mathrm{median}\,\|w_{\mathrm{pad}}\|)$, with $n_0$ the expected norm of the published initialization (\VPythiaNzero{} for Pythia, \VOlmoNzero{} for OLMo's truncated normal), against $\lambda\sumeta$ with the schedule as coded. The median norm of the padding rows at \texttt{step0} departs from $n_0$ by a few tenths of a percent, which bounds the absolute error.
+\paragraph{The floor from padding rows.} Table~\ref{tab:pad}: $\hat\rho=\ln(n_0/\mathrm{median}\,\|w_{\mathrm{pad}}\|)$, with $n_0$ the expected norm of the published initialization (\VPythiaNzero{} for Pythia, \VOlmoNzero{} for OLMo's truncated normal), against $\lambda\sumeta$ with the schedule as coded. The median norm of the padding rows at \texttt{step0} departs from $n_0$ by a few tenths of a percent, which bounds the absolute error. Of the \VPadN{} checkpoints, \VPadNgeOne{} reach $\rho\ge\VRhoMid$.
 
 \begin{table}[H]
 \centering
@@ -71,57 +80,45 @@ Model & padding rows & \texttt{step0} median vs $n_0$ (\%) & max relative error 
 \end{tabularx}
 \end{table}
 
-\section{Details of secondary results}
+\section{Tied embeddings and OLMo~2}
 \label{app:details}
 
-\begin{table}[H]
-\centering
-\small
-\caption{What finished weights identify about training. Errors on $D$ are factors~\eqref{eq:err}, medians over the models listed; front deviations are in units of $\log_{10}$ frequency. The schedule shape is the learning rate as a function of the fraction of training elapsed. WD: weight decay.}
-\label{tab:map}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-Quantity & Read from & Side information and conditions & Result \\
-\midrule
-$\rho$ & floor of rows aligned with \texttt{step0} & $\sinit$; untied embedding with WD; \texttt{step0} published & $\le$ \VPythiaErr\,\% on Pythia (\VPythiaNckpt{} checkpoints), $\le$ \VOlmoSevenErr\,\% on OLMo 7B (\VOlmoSevenNckpt) \\
-$\rho$ & floor of padding rows & same; initialization scale known & $\le$ \VPadErr\,\% at $\rho\ge\VRhoMid$, which \VPadNgeOne{} of the \VPadN{} public checkpoints reach \\
-$\rho$ & floor from the weights alone & same; enough never-seen rows & $\le$ \VRhoWsMax\,\% on our \VNModelsRhoGeOne{} models at $\rho\ge\VRhoMid$; fails on public models \\
-$Q/\sinit^2$ & maturation front & token frequencies; master curve of the same architecture; untied, no WD on the embedding & median deviation \VFrontDevMin{} to \VFrontDevMax{} on four held-out recipes; batch exponent \VBeta{} (\VBetaOneX{} to \VBetaEightX{} by budget) \\
-$D$ & front, through the master curve & same, and peak learning rate, schedule shape, batch size and $\sinit$ & factor \VDhatMin{} to \VDhatNoBatch{} on four held-out recipes; \VLDhat{} and \VKDhat{} when the batch changes \\
-$D$ & raw norms of $W_Q$, $W_K$ & recipes differing only in $\lambda$ & \VRawA, \VRawB, \VRawC{} on three held-out recipes; moved by a factor \VAttGainMed{} at zero cost \\
-$D$ & best folded statistics & calibration on the same recipe family & \VFoldA, \VFoldB, \VFoldC{} on the same recipes, against \VLossA, \VLossB, \VLossC{} for inverting the loss \\
-$D$ & count of never-seen rows detected on the weights & no WD on the embedding, or tied & \VCountWE, \VCountWF, \VCountWG{} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\paragraph{Counting never-seen tokens.} The number of never-seen tokens decreases with $D$, which a sampling model can invert. With the exact set of never-seen tokens taken from the training log and the window statistics of the training corpus, this model recovers $D$ within a factor of \VCountExactMin--\VCountExactMax{} on seven recipes (\VCountWinMin--\VCountWinMax{} with reference frequencies), which validates the sampling model rather than a property of the weights. Detected on the weights ($|s|<\VTolDetect$), the set is too large: \VDetE{} and \VDetF{} detected rows per never-seen row on \rec{base} and \rec{lr/2}, and the errors grow to the factors of Table~\ref{tab:map}. Part of this limit is principled: a token seen once when $\eta_t$ is nearly zero cannot be told from a token never seen. With our reference corpus, the expected number of informative never-seen tokens also becomes negligible beyond about \VDsat{} tokens, far below any public model.
-
 \paragraph{Tied embeddings.} With a shared input and output matrix (\rec{tied}), every row receives the output gradient at every step: there is no floor (never-seen rows end at least \VGFloorDev\,\% away from it) and no front. Never-seen rows remain detectable, but in reverse: they are the rows furthest from the bulk (the AUC of $-|s|$ is at most \VGAucNorm, so $|s|$ ranks them first; a score in the style of \citet{land2024magikarp} reaches \VGAucMagikarp).
-
-\paragraph{Classifying statistics on the grid.} We compared each of \VNStatsOne{} weight statistics of \rec{wd-grid} (norms, spectral shape, kurtosis, embedding statistics, with the floor and $\hat\rho$ counted as one), out of cell, to models in $\log D$, $\log\rho$, $\log\lambda$ or two of them. This classified \VNClock{} statistics as duration clocks, \VNRhoClass{} as measures of $\rho$, \VNRecipe{} as measures of the recipe, \VNMixed{} as mixed and \VNInsens{} as insensitive. The raw norm of $W_Q$ is classified a duration clock ($R^2_D=\VQrawRD$), its folded version a measure of the recipe ($R^2_\lambda=\VQfoldRL$).
-
-\paragraph{Folding, in numbers.} Folding the gains moves the raw multi-statistic estimate of $D$ by a factor of \VAttFoldMed{}, and changes the loss by at most \VAttFoldLoss{} nats on any evaluation window, through float32 rounding; folded estimates change only at the same level of rounding (relative changes below \VAttFoldedAllMax). Refitted on folded statistics, the grid estimator is off by a factor of \VFoldReplayRfour{} when tested at $\rho=\VRhoHigh$.
-
-\paragraph{The best folded estimator.} The folded estimator that holds on the three recipes outside the grid combines the excess kurtosis of the output matrix and the Hill exponent of the spectrum of $W^\top W$ \citep{martin2021implicit} for the second MLP matrix. We call an estimator accurate on a recipe if its median error is at most \VSurvMed{} and its maximum below \VSurvMax. This estimator is accurate on all three recipes, but fragilely: it remains so in only a fraction \VJointSurv{} of resamples of (budget, seed) pairs, and each of the next \VNextPairsFail{} pairs of statistics is inaccurate on at least one recipe. Inverting the loss has errors smaller by a factor of \VGapFold{} on average.
-
-\paragraph{Beating the loss.} No folded norm or spectral statistic beats a loss inversion calibrated on the same data, architecture and recipe family; the one weight-based estimator that did relied on a reparametrization-dependent quantity. Outside both calibrations, the result depends on the recipe. The loss inversion calibrated on \rec{wd-grid} beat the folded estimator on \rec{wd-$\rho$2}, \rec{wd-lr/2} and \rec{wd-no-gain}, but the inverted front beat that loss on \rec{lr$\times$2} and \rec{WSD}, where the loss is outside its calibration: its errors are larger by factors of \VPHGap{} and \VPWGap{} on average. On \rec{wd-WSD}, so does the window count (within a factor of \VCountWV{} against \VLossV). Combined with the loss, the never-seen counts receive a weight of about \VPCountWeight\,\%, but a constant in their place does as well: the loss's errors shrink on average by a factor of \VPCountReal{} with the counts and \VPCountConst{} with the constant. A loss that is not comparable at all (other data, tokenizer or architecture) was not tested.
-
-\paragraph{What $\rho$ says about $D$.} $\rho$ mixes recipe and length: with $\lambda$ and the schedule known, it gives the number of steps, and with the batch, $D$. Without them, it constrains $D$ only through how recipes are tuned. Under the prescription of \citet{bergsma2025powerlines}, $\tau=B/(\eta\lambda D)\approx\VPLCoef\,(D/N)^{-\VPLExp}$, with $\tau\approx1/(2\rho)$ for schedules that end at zero, so $\rho$ grows with tokens per parameter; this conditional reading of practice is not a property of the weights, and we do not test it.
-
-\paragraph{A front estimator with the learning rate.} A front estimator calibrated on \rec{base} alone and corrected by $D\eta^2$ gives $D$ on \rec{lr/2} within a factor of \VFrontEtaTwoF, against \VFrontEstF{} uncorrected and \VFrontEtaF{} with a correction in $D\eta$.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/olmo.pdf}
-\caption{OLMo~2~1B, early training; never-seen rows fall from \VOlmoNeverFirst{} to \VOlmoNeverLast{} between steps \VOlmoFirst{} and \VOlmoLast. (a)~Median row state per frequency class over the reliable frequency domain at \VOlmoNckpt{} checkpoints (darker is later): the curve rises as a block and never crosses $s^\ast$ from below inside the domain. (b)~$(e^{2s}-1)/\sumetasq$ for the common level of OLMo~2 and for frequent tokens of our recipes without weight decay on the embedding.}
+\caption{OLMo~2~1B, early training; never-seen rows fall from \VOlmoNeverFirst{} to \VOlmoNeverLast{} between steps \VOlmoFirst{} and \VOlmoLast. (a)~Median log growth per frequency class over the reliable frequency domain at \VOlmoNckpt{} checkpoints (darker is later): the curve rises as a block and never crosses $s^\ast$ from below inside the domain. (b)~$(e^{2s}-1)/\sumetasq$ for the common level of OLMo~2 and for frequent tokens of our recipes without weight decay on the embedding.}
 \label{fig:olmo}
 \end{figure}
 
 \paragraph{Frequent tokens on OLMo~2.} For tokens present at nearly every step, the random walk makes $(e^{2s}-1)/\sumetasq$ constant. On OLMo~2, the common level of $s$ over the domain gives a ratio between \VOlmoRatioMin{} and \VOlmoRatioMax{} from step \VOlmoPlateauFrom{} to step \VOlmoLast{} (spread \VOlmoSpread\,\%; at step \VOlmoFirst, $s$ is at noise level), while $\sumetasq$ grows \VOlmoSumFactor-fold: an implied step of \VOlmoStepMin{} to \VOlmoStepMax{} $\eta$ per coordinate and per step (Figure~\ref{fig:olmo}b), of the order of our models.
 
-\paragraph{Frequent tokens on our models.} On our \VOursN{} models without weight decay on the embedding, frequent tokens ($\log_{10}f\ge\VFreqTokens$) give \VOursStepMin{} to \VOursStepMax{} $\eta$ and a slope of \VOursSlope{} of $\log(e^{2s}-1)$ on $\log\sumetasq$, but the ratio falls as the budget grows (about \VOursEFirst{} to \VOursELast{} on \rec{base}).
+\paragraph{Frequent tokens on our models.} This comparison was made when the OLMo~2 checkpoints were read, on the \VOursN{} models without weight decay on the embedding trained by then: \rec{base}, \rec{lr/2}, \rec{lr$\times$2}, \rec{WSD}, and \rec{batch/2} at \bud{1} to \bud{4}, all at the default width and initialization. Frequent tokens ($\log_{10}f\ge\VFreqTokens$) give \VOursStepMin{} to \VOursStepMax{} $\eta$ and a slope of \VOursSlope{} of $\log(e^{2s}-1)$ on $\log\sumetasq$, but the ratio falls as the budget grows (about \VOursEFirst{} to \VOursELast{} on \rec{base}).
+
+\section{Statistics of the dense matrices}
+\label{app:dense}
+
+Why look for traces of training in embedding rows rather than in the dense matrices? At a fixed recipe, almost any weight statistic grows with the number of training tokens: \VNSepZero{} of the \VNStatsZero{} statistics we computed separate budgets. This appendix shows that such statistics of the dense matrices either measure the recipe or depend on an arbitrary reparametrization. We report the error of an estimate $\Dhat$ of the number of training tokens as a multiplicative factor,
+\begin{equation}
+\mathrm{err}(\Dhat)=\max\!\big(\Dhat/D,\;D/\Dhat\big).
+\label{eq:err}
+\end{equation}
+
+\paragraph{Separating length from recipe.} At a fixed learning rate and weight decay, $\rho\propto D$, so any statistic that depends on $\rho$ separates budgets. Recipe \rec{wd-grid} decouples them: it crosses five budgets with three levels of $\rho$ (\VRhoLow, \VRhoMid, \VRhoHigh) at fixed $\eta$, setting $\lambda$ per cell from \VLamMin{} to \VLamMax{} (\VNGrid{} models). Calibrated on two levels of $\rho$ and tested on the third, one estimator recovered $D$ within a factor of \VMultiOne{} in median, better than inverting the evaluation loss (\VLossOne). It relied on the raw Frobenius norm of $W_Q$ or $W_K$.
+
+\paragraph{That norm measures a reparametrization.} The raw norm of $W_Q$ rises with $D$ at every level of $\rho$ (Figure~\ref{fig:gauge}a). Folded with the gain $\gamma$ of the LayerNorm that feeds the attention, $\|W_Q\,\mathrm{diag}(\gamma)\|$ instead falls on one curve in $\lambda$ across budgets that differ by up to a factor of sixteen (Figure~\ref{fig:gauge}b): it measures the recipe, and estimates $D$ at an unseen level of $\rho$ only within a factor of \VQfoldErr. The difference is pure parametrization. Multiplying every LayerNorm gain by two and dividing every matrix that reads it by two leaves the loss bit-identical on each of \VNEvalAtt{} evaluation windows, yet moves the estimate of $D$ by a factor of \VAttGainMed{} in median (at most \VAttGainMax). Folding the gains moves the raw estimate by a factor of \VAttFoldMed{} and changes the loss by at most \VAttFoldLoss{} nats on any window, through float32 rounding; folded estimates change only at the same level of rounding (relative changes below \VAttFoldedAllMax). Refitted on folded statistics, the grid estimator is off by a factor of \VFoldReplayRfour{} when tested at $\rho=\VRhoHigh$.
+
+\paragraph{Folded statistics do not beat the loss.} We then trained \VNRunsTwo{} models on three recipes outside the grid, with estimators fixed on the grid: \rec{wd-$\rho$2}, inside its range of $\rho$; \rec{wd-lr/2}, at equal $D$ and $\lambda$; and \rec{wd-no-gain}. The raw-norm estimator holds on the first (\VRawA) and fails on the other two (\VRawB, \VRawC): it follows $\eta$ and the treatment of the gains. The best folded estimator, which combines the excess kurtosis of the output matrix and the Hill exponent of the spectrum of $W^\top W$ \citep{martin2021implicit} for the second MLP matrix, stays within factors of \VFoldA, \VFoldB{} and \VFoldC, but inverting the loss does better on every recipe (\VLossA, \VLossB, \VLossC). This estimator is also fragile: calling an estimator accurate on a recipe if its median error is at most \VSurvMed{} and its maximum below \VSurvMax, it remains accurate on all three recipes in only a fraction \VJointSurv{} of resamples of (budget, seed) pairs, and each of the next \VNextPairsFail{} pairs of statistics is inaccurate on at least one recipe. A weight statistic proposed as a clock of training should therefore be tested against the symmetries of the architecture and against a loss calibrated on the same recipes. The grid reaches $\lambda=\VLamMax$, far above usual values; the reparametrization result does not depend on it, but the finding that folded statistics measure the recipe may not hold at usual $\lambda$ \citep{kosson2024rotational}.
+
+\paragraph{Classifying statistics on the grid.} We compared each statistic of \rec{wd-grid} out of cell to models in $\log D$, $\log\rho$, $\log\lambda$ or two of them. Counting the floor and $\hat\rho$, which measure the same quantity, as one, the \VNStatsZero{} statistics above make \VNStatsOne. This classified \VNClock{} statistics as duration clocks, \VNRhoClass{} as measures of $\rho$, \VNRecipe{} as measures of the recipe, \VNMixed{} as mixed and \VNInsens{} as insensitive. The raw norm of $W_Q$ is classified a duration clock ($R^2_D=\VQrawRD$), its folded version a measure of the recipe ($R^2_\lambda=\VQfoldRL$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/jauge.pdf}
+\caption{A norm statistic that tracks training length through a reparametrization. (a)~Raw Frobenius norm of $W_Q$ (mean over layers) on the \VNGrid{} models of \rec{wd-grid}, by level of $\rho$: it rises with $D$ at every level. Multiplying the LayerNorm gain by two and dividing $W_Q$, $W_K$ and $W_V$ by two (arrow) changes no output. (b)~The same norm after folding the gain, against $\lambda$: the three levels of $\rho$, hence budgets that differ by up to a factor of sixteen at equal $\lambda$, fall on one curve, and the statistic measures the recipe.}
+\label{fig:gauge}
+\end{figure}
 
 \section{Experimental checks and naming}
 \label{app:checks}
@@ -134,3 +131,5 @@ $D$ & count of never-seen rows detected on the weights & no WD on the embedding,
 \label{app:repro}
 
 Everything in this article is regenerated from the repository, \repourl, with Python and its dependencies pinned. Its \texttt{README.md} gives the commands that retrain the models and rerun each analysis, and those that regenerate every number, table and figure of this article; every number in the text is produced by script from versioned result files, with its source recorded. Per-run statistics, logs and exposure counts are versioned, so every analysis and figure reruns without training. The per-row norms at initialization and at the end of training, with the exposure count of every token, are versioned for every run, so the floor and the front can be recomputed without the weights. The final weights of all \VNRunsTotal{} runs (about \VWeightsGB\,GB in float32) are archived on Zenodo with the repository, which links them. Two inputs cannot be regenerated from the repository alone: the corpus, which must be downloaded and tokenized again, and the public weights. For those, the embedding tensors were read by range requests from Hugging Face; the manifests record each revision, commit and hash, and the per-row statistics derived from them are versioned, so the analyses of public models rerun without downloading. The \VNRunsTotal{} runs took about \VHoursTotal{} hours on one Apple-silicon laptop (MPS backend, float32). Training on the MPS backend is not bit-reproducible: two runs with the same seed see the same data but end with slightly different weights.
+
+\paragraph{Dated choices.} The choices that Section~\ref{sec:setup} describes as fixed in advance are written in files of the repository, in French: the definition of the front and its threshold in \texttt{preenregistrement-etape-3.md}, committed on 20 November 2026, before \rec{base} and \rec{lr/2}, on which the master curve is calibrated, were trained; the master curve, then written in the equivalent variable $D\eta_{\mathrm{peak}}^2$ of the cosine schedule, in \texttt{preenregistrement-etape-4.md} and \texttt{configs/front\_etape4.json}, committed on 21 November 2026, before any held-out recipe was trained; and the measurement of the floor on public weights in \texttt{preenregistrement-etape-5.md}, committed on 22 November 2026, before any public weight was read. These dates come from our own commit history, not from a third-party registry.
