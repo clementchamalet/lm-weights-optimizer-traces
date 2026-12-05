@@ -22,7 +22,7 @@ ART = RACINE / "article"
 AUTORISES = [
     r"1/\(1-\\beta_1\)", r"e\^\{2s\^\\ast\}-1", r"\(1-\\beta_1\)/\\sqrt\{1-\\beta_2\}", r"\(1-\\beta_1/\\sqrt\{\\beta_2\}\)",
     r"\\beta_1/\\sqrt\{\\beta_2\}", r"\\sqrt\{1-\\beta_2\}", r"1-\\beta_[12]\b", r"1-\\beta\b", r"10\^\{-[23]\}", r"\bg=1\b",
-    r"OLMoE-1B-7B", r"\\eta/2", r"e\^\{2s\}-1", r"_\{t-1\}", r"1/c\b", r"1-\\cos", r"1/\(2", r"\(\d to \d\)", r"^\d &", r"& \d &", r"& \d, \d &",
+    r"OLMoE-1B-7B", r"\\eta/2", r"e\^\{2s\}-1", r"_\{t-1\}", r"1/c\b", r"1-\\cos", r"1-\\eta_t\\lambda", r"\\multicolumn\{\d\}", r"\\cmidrule\(lr\)\{\d-\d\}", r"1/\(2", r"\(\d to \d\)", r"^\d &", r"& \d &", r"& \d, \d &",
     r"[Ss]teps?[~ -]?\d(?:[~ ]?(?:to|and)[~ ]?\d)?", r"[Ss]teps~\d", r"\b1B\b", r"l'étape \d", r"\bP[1-4]\b", r"\bE\d{1,2}\b",
     r"\b(?:70M|160M|410M)\b", r"OLMo~?2~?1B", r"OLMo~2", r"OLMo 2", r"OLMoE-1B-7B", r"GPT-2", r"float(?:16|32)",
     r"Article~51\(2\)", r"\d{1,2} November 2026", r"seed~\d", r"\\bud\{\d+\}", r"\\\{1,2,4,8,16\\\}",

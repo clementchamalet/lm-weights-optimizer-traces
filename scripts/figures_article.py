@@ -55,6 +55,14 @@ def lire(rel: str) -> dict:
     return json.loads((RACINE / rel).read_text())
 
 
+def decalage_q() -> float:
+    """log₁₀ Q en unités de D·η_pic² sur le cosinus de base → log₁₀(B·Σηₜ²/σ_init²) en unités absolues (B en tokens par pas)."""
+    import yaml
+    kappa = lire("rapports/robustesse-front-valeurs.json")["kappa"]
+    sigma = yaml.safe_load((RACINE / "configs/etape0.yaml").read_text())["modele"]["sigma_init"]
+    return math.log10(kappa / sigma ** 2)
+
+
 def titre(ax, lettre: str, texte: str) -> None:
     ax.set_title(f"({lettre}) {texte}", loc="left", color=ENCRE)
 
@@ -247,10 +255,11 @@ def figure_front() -> None:
     ax.legend(loc="upper left", ncol=2, columnspacing=0.8, handlelength=1.8, fontsize=6.3)
     titre(ax, "a", r"state curves, base and lr/2")
     ax = axs[1]
+    dq = decalage_q()
     L = np.array(loi["niveaux"])
     xs = np.linspace(L[0] - 0.3, 3.0, 50)
     import etape4_commun as C4  # noqa: E402
-    ax.plot(xs, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="master curve frozen on base, lr/2")
+    ax.plot(xs + dq, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="master curve (fitted on base, lr/2)")
     pts = []
     for r in e3["runs"]:
         if r["recette"] in ("E", "F"):
@@ -265,22 +274,22 @@ def figure_front() -> None:
         pts.append(("L", r["lq"]["tokens"], r["x_f"]))
         pts.append(("Lsq", r["lq"]["carres_seuls"], r["x_f"]))
     spec = {"EF": (BLEU, "o", True, "base, lr/2 (calibration)"),
-            "H": (VIOLET, "D", True, r"lr$\times$2 (out of sample)"),
+            "H": (VIOLET, "D", True, r"lr$\times$2 (held out)"),
             "W": (ORANGE, "s", True, r"WSD, $Q=B\,\Sigma_t\eta_t^2$"),
             "Wpic": (ORANGE, "s", False, r"WSD with $Q=\eta_{\mathrm{peak}}^2 D$"),
             "L": (AQUA, "^", True, r"batch/2, $Q=B\,\Sigma_t\eta_t^2$"),
             "Lsq": (AQUA, "^", False, r"batch/2 with $Q=\Sigma_t\eta_t^2$ alone")}
     for k, (c, m, plein, nom) in spec.items():
-        x = [p[1] for p in pts if p[0] == k]
+        x = [p[1] + dq for p in pts if p[0] == k]
         y = [p[2] for p in pts if p[0] == k]
         if plein:
             ax.scatter(x, y, s=22, marker=m, color=c, edgecolor="white", lw=0.5, zorder=3, label=nom)
         else:
             ax.scatter(x, y, s=15, marker=m, facecolor="none", edgecolor=c, lw=0.8, zorder=3, label=nom)
-    ax.set_xlabel(r"$\log_{10} Q$, $Q$ in units of $D\,\eta_{\mathrm{peak}}^2$ on the cosine")
+    ax.set_xlabel(r"$\log_{10}(Q/\sigma_{\mathrm{init}}^2)$, $Q=B\,\Sigma_t\eta_t^2$")
     ax.set_ylabel(r"front $x_f(s^\ast)$, $\log_{10} f$")
     ax.legend(loc="upper center", bbox_to_anchor=(0.42, -0.33), ncol=2, fontsize=6.3, handletextpad=0.2, columnspacing=0.6, labelspacing=0.3)
-    titre(ax, "b", r"front position against $Q$")
+    titre(ax, "b", r"front position against $Q/\sigma_{\mathrm{init}}^2$")
     fig.tight_layout(w_pad=1.6)
     fig.savefig(SORTIE / "front.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
@@ -295,22 +304,23 @@ def figure_mecanisme() -> None:
     pred = {p["nom"]: p for p in fige["A"]["runs"]}
     fig, axs = plt.subplots(1, 3, figsize=(LARGEUR, 3.1), gridspec_kw={"width_ratios": [1.1, 1, 1]})
     ax = axs[0]
+    dq = decalage_q()
     L = np.array(loi["niveaux"])
     xs = np.linspace(L[0] - 0.05, L[-1] + 0.05, 50)
-    ax.plot(xs, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="master curve frozen on base, lr/2")
+    ax.plot(xs + dq, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="master curve (fitted on base, lr/2)")
     spec = (("N", "coordonnee", BLEU, "o", True, r"width$\times$2: random walk, $Q$"),
             ("N", "ligne", BLEU, "o", False, r"width$\times$2: per-row step, $Q/2$"),
             ("S", "marche", ORANGE, "s", True, r"init$\times$2: random walk, $Q/4$"),
             ("S", "sans_sigma", ORANGE, "s", False, r"init$\times$2: no $\sigma_{\mathrm{init}}$ effect, $Q$"))
     for niv, h, c, m, plein, nom in spec:
         rr = [r for r in e6["A"]["runs"] if r["niveau"] == niv]
-        x = [pred[r["nom"]]["logQ"][h] for r in rr]
+        x = [pred[r["nom"]]["logQ"][h] + dq for r in rr]
         y = [r["front"]["0.25"] for r in rr]
         if plein:
             ax.scatter(x, y, s=20, marker=m, color=c, edgecolor="white", lw=0.5, zorder=3, label=nom)
         else:
             ax.scatter(x, y, s=14, marker=m, facecolor="none", edgecolor=c, lw=0.8, zorder=3, label=nom)
-    ax.set_xlabel(r"$\log_{10} Q$ under each hypothesis")
+    ax.set_xlabel(r"$\log_{10}(Q/\sigma_{\mathrm{init}}^2)$ under each hypothesis")
     ax.set_ylabel(r"front $x_f(s^\ast)$, $\log_{10} f$")
     ax.set_ylim(-8.6, -4.0)
     leg_a = ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), fontsize=5.8, handletextpad=0.2, labelspacing=0.3)

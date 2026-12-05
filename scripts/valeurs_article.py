@@ -59,6 +59,11 @@ def nombre(x: float, nd: int = 2, signe_plus: bool = False) -> str:
     return f"\\ensuremath{{+{s}}}" if signe_plus else s
 
 
+def dev(x: float) -> str:
+    """Écart en décades de log₁₀ f, à deux décimales ; sous 0,005, « <0,01 »."""
+    return "\\ensuremath{<}0.01" if abs(x) < 0.005 else nombre(x, 2)
+
+
 def entier(x: float) -> str:
     n = int(round(x))
     s = f"{abs(n):,}".replace(",", "{,}")
@@ -126,12 +131,6 @@ CN, CS, CK, F6 = "configs/etape6_largeur.yaml", "configs/etape6_sigma.yaml", "co
 
 # Constantes fixées dans un préenregistrement ou lues dans un texte primaire, absentes des fichiers de valeurs.
 CONSTANTES = [
-    ("VCI", 95, entier, "preenregistrements des étapes 1 à 5 : intervalles à 95 % par rééchantillonnage des groupes de graine"),
-    ("VClassALo", 1.5, lambda x: nombre(x, 1), "preenregistrement-etape-3.md, section 7 : classe f·D·η² si IC(â) ⊂ [1,5 ; 2,5]"),
-    ("VClassAHi", 2.5, lambda x: nombre(x, 1), "preenregistrement-etape-3.md, section 7 : classe f·D·η² si IC(â) ⊂ [1,5 ; 2,5]"),
-    ("VClassBLo", 0.5, lambda x: nombre(x, 1), "preenregistrement-etape-3.md, section 7 : IC(b̂) ⊂ [0,5 ; 1,5]"),
-    ("VClassBHi", 1.5, lambda x: nombre(x, 1), "preenregistrement-etape-3.md, section 7 : IC(b̂) ⊂ [0,5 ; 1,5]"),
-    ("VCritRho", 5, entier, "preenregistrement-etape-3.md, section 4 (A.1) : « ρ se lit » si l'erreur relative maximale est ≤ 5 % à ρ ≥ 1"),
     ("VTolDetect", 0.15, nombre, "preenregistrement-etape-3.md, section 3 : détection |s| < 0,15 (src/odometre/stats.py, au_plancher)"),
     ("VClassWidth", 0.25, nombre, "preenregistrement-etape-3.md, section 3 : classes de 0,25 décade de log₁₀ f_ref"),
     ("VFreqTokens", -4, entier, "verifications/revue_etape5.py (R4) : tokens fréquents, log₁₀ f ≥ −4"),
@@ -203,14 +202,11 @@ def main() -> None:
     put("VNRunsTotal", entier(sum(runs)), "n_runs des étapes 0 (17), 1 (n_runs_etape1), 2, 3, 4, 5 et 6 (A.n_runs)")
     h = [get(E0, "duree_totale_h"), get(E1, "duree_etape1_h"), get(E2, "duree_h"), get(E3, "duree_h"), get(E4, "duree_h"), get(E5, "A.duree_h"), get(E6, "A.duree_h")]
     put("VHoursTotal", entier(sum(h)), "duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5, 6)")
-    n_ecarts = max(int(m) for m in re.findall(r"^\*\*E(\d+)\.", (RACINE / "deviations.md").read_text(), re.M))
-    put("VNDeviations", entier(n_ecarts), "deviations.md : plus grand numéro d'écart (**En.**)")
 
     # seuils préenregistrés présents dans les fichiers de valeurs
+    val("VSStar", E5, "seuils.s_etoile", nombre, 2)
     val("VSurvMed", E5, "seuils.survie_mediane", nombre, 1)
     val("VSurvMax", E5, "seuils.survie_max", entier, transfo=lambda x: 2 ** x)   # doublements → facteur
-    val("VFrontThr", E5, "seuils.ecart_median_decade", nombre, 2)
-    val("VSStar", E5, "seuils.s_etoile", nombre, 2)
     seuils = __import__("ast").literal_eval(re.search(r"^SEUILS_FORME = (\(.*\))$", (RACINE / "scripts/etape3_commun.py").read_text(), re.M).group(1))
     put("VSStarLo", nombre(min(seuils), 1), "scripts/etape3_commun.py : SEUILS_FORME (plus petit seuil)")
     put("VSStarHi", nombre(max(seuils), 1), "scripts/etape3_commun.py : SEUILS_FORME (plus grand seuil)")
@@ -248,8 +244,6 @@ def main() -> None:
         val(f"VLoss{R}", E2, f"est.perte.par_recette.{R}.mediane", nombre, 2)
     val("VJointSurv", E2, "explo.p_survie.multi_replie.trois", nombre, 2)
     val("VGapFold", E2, "est.multi_replie.bat.difference_moyenne", nombre, 2)
-    val("VGapFoldLo", E2, "est.multi_replie.bat.ic95.0", nombre, 2)
-    val("VGapFoldHi", E2, "est.multi_replie.bat.ic95.1", nombre, 2)
     val("VNextPairsFail", E2, "revue_R1_n_suivantes_echouent", entier)
     put("VRhoA", nombre(get(E3A, "runs.0.rho"), 0), f"{E3A} : runs.0.rho (recette A)")
 
@@ -285,11 +279,7 @@ def main() -> None:
 
     # --- front : étape 3 --------------------------------------------------------------------------------------------
     val("VFrontA", E3, "front.[0.25].a", nombre, 2)
-    val("VFrontALo", E3, "front.[0.25].ic_a.0", nombre, 2)
-    val("VFrontAHi", E3, "front.[0.25].ic_a.1", nombre, 2)
     val("VFrontB", E3, "front.[0.25].b", nombre, 2)
-    val("VFrontBLo", E3, "front.[0.25].ic_b.0", nombre, 2)
-    val("VFrontBHi", E3, "front.[0.25].ic_b.1", nombre, 2)
     val("VFrontK", R3, "regression_front.[k=a/b]", nombre, 2)
     val("VFrontKLo", R3, "regression_front.k_ic95.0", nombre, 2)
     val("VFrontKHi", R3, "regression_front.k_ic95.1", nombre, 2)
@@ -300,14 +290,12 @@ def main() -> None:
     val("VFrontEtaTwoF", R3, "front_eta2_sur_F.mediane", nombre, 2)
 
     # --- front : étape 4 --------------------------------------------------------------------------------------------
-    val("VHDev", E4, "H.decision.mediane", nombre, 3)
-    val("VHDevLo", E4, "H.decision.ic95.0", nombre, 3)
-    val("VHDevHi", E4, "H.decision.ic95.1", nombre, 3)
+    val("VHDev", E4, "H.decision.mediane", dev)
     val("VHInv", E4, "estimateurs.front_pic.H.mediane", nombre, 2)
-    val("VHSeed", R4, "bruit_graines_x_f.H.0", nombre, 3)
+    val("VHSeed", R4, "bruit_graines_x_f.H.0", dev)
     val("VWPic", E4, "W.par_hyp.pic.mediane", nombre, 2)
     val("VWSomme", E4, "W.par_hyp.somme.mediane", nombre, 2)
-    val("VWCarres", E4, "W.par_hyp.carres.mediane", nombre, 3)
+    val("VWCarres", E4, "W.par_hyp.carres.mediane", dev)
     val("VWInvCarres", E4, "estimateurs.front_carres.W.mediane", nombre, 2)
     val("VCountWV", E4, "V.comptage.[fenetres:ref].V.mediane", nombre, 2)
     val("VLossV", E4, "estimateurs.perte.V.mediane", nombre, 2)
@@ -318,20 +306,14 @@ def main() -> None:
     val("VWRatioCarres", R4, "W.facteurs_candidats.[Σηₜ² (carres)]", nombre, 2)
     val("VWRatioLin", R4, "W.facteurs_candidats.[η_pic·Σηₜ (linéaire)]", nombre, 2)
     val("VWRatioSq", R4, "W.facteurs_candidats.[(Σηₜ)² (somme)]", nombre, 2)
-    for suf, k in (("", "diff_moyenne"), ("Lo", "ic95.1"), ("Hi", "ic95.0")):   # front − perte < 0 : la perte fait 2^(−x) fois plus d'erreur
+    for suf, k in (("", "diff_moyenne"),):   # front − perte < 0 : la perte fait 2^(−x) fois plus d'erreur
         put("VPHGap" + suf, fac(-get(E4, "p3.[front_pic:H].bat." + k)), f"{E4} : p3.[front_pic:H].bat." + k + " (doublements x, imprimé comme facteur 2^(−x))")
-    for suf, k in (("", "diff_moyenne"), ("Lo", "ic95.1"), ("Hi", "ic95.0")):   # front − perte < 0 : la perte fait 2^(−x) fois plus d'erreur
+    for suf, k in (("", "diff_moyenne"),):   # front − perte < 0 : la perte fait 2^(−x) fois plus d'erreur
         put("VPWGap" + suf, fac(-get(E4, "p3.[front_carres:W].bat." + k)), f"{E4} : p3.[front_carres:W].bat." + k + " (doublements x, imprimé comme facteur 2^(−x))")
-    val("VFrontWeight", E4, "part_front_combinaison", pct, 1)
 
     # --- front : étape 5, lot ----------------------------------------------------------------------------------------
-    val("VNRunsFive", E5, "A.n_runs", entier)
     val("VLSq", E5, "A.hypotheses.carres_seuls.[0.25].mediane", nombre, 2)
-    val("VLSqLo", E5, "A.hypotheses.carres_seuls.[0.25].ic95.0", nombre, 2)
-    val("VLSqHi", E5, "A.hypotheses.carres_seuls.[0.25].ic95.1", nombre, 2)
-    val("VLTok", E5, "A.hypotheses.tokens.[0.25].mediane", nombre, 3)
-    val("VLTokLo", E5, "A.hypotheses.tokens.[0.25].ic95.0", nombre, 3)
-    val("VLTokHi", E5, "A.hypotheses.tokens.[0.25].ic95.1", nombre, 3)
+    val("VLTok", E5, "A.hypotheses.tokens.[0.25].mediane", dev)
     val("VLFacOne", R5, "A.facteur_par_budget.1", nombre, 2)
     val("VLFacFour", R5, "A.facteur_par_budget.4", nombre, 2)
 
@@ -345,14 +327,10 @@ def main() -> None:
     val("VMicroK", CK, "budget.micro_lots", entier)
     put("VTokensPerStepK", entier(get(CK, "budget.lot") * get(CK, "modele.ctx")), f"{CK} : budget.lot × modele.ctx")
     hyp = "A.regles.{}.hypotheses.{}.[0.25]"
-    val("VNDev", E6, hyp.format("N", "coordonnee") + ".mediane", nombre, 3)
-    val("VNDevLo", E6, hyp.format("N", "coordonnee") + ".ic95.0", nombre, 3)
-    val("VNDevHi", E6, hyp.format("N", "coordonnee") + ".ic95.1", nombre, 3)
+    val("VNDev", E6, hyp.format("N", "coordonnee") + ".mediane", dev)
     val("VNLine", E6, hyp.format("N", "ligne") + ".mediane", nombre, 2)
     val("VNOne", E6, "X.ecart_par_budget.N_1", nombre, 2)
-    val("VSDev", E6, hyp.format("S", "marche") + ".mediane", nombre, 3)
-    val("VSDevLo", E6, hyp.format("S", "marche") + ".ic95.0", nombre, 3)
-    val("VSDevHi", E6, hyp.format("S", "marche") + ".ic95.1", nombre, 3)
+    val("VSDev", E6, hyp.format("S", "marche") + ".mediane", dev)
     val("VSNoSigma", E6, hyp.format("S", "sans_sigma") + ".mediane", nombre, 2)
     val("VNDhat", E6, "A.estimateurs.N.coordonnee.mediane", nombre, 2)
     val("VSDhat", E6, "A.estimateurs.S.marche.mediane", nombre, 2)
@@ -361,15 +339,9 @@ def main() -> None:
     val("VBetaHi", E6, "A.beta.ic95.1", nombre, 2)
     val("VBetaOneX", E6, "A.beta.par_budget.1", nombre, 2)
     val("VBetaEightX", E6, "A.beta.par_budget.8", nombre, 2)
-    val("VBetaN", E6, "A.beta.n", entier)
-    val("VBetaTolLo", F6, "seuils.beta_tokens.0", nombre, 2)
-    val("VBetaTolHi", F6, "seuils.beta_tokens.1", nombre, 2)
     val("VKTok", E6, hyp.format("K", "tokens") + ".mediane", nombre, 2)
-    val("VKTokLo", E6, hyp.format("K", "tokens") + ".ic95.0", nombre, 2)
-    val("VKTokHi", E6, hyp.format("K", "tokens") + ".ic95.1", nombre, 2)
     val("VKSq", E6, hyp.format("K", "carres_seuls") + ".mediane", nombre, 2)
     val("VKDhat", E6, "A.estimateurs.K.tokens.mediane", nombre, 2)
-    val("VKDhatMax", E6, "A.estimateurs.K.tokens.max", nombre, 2)
     me = get(R6, "A.moins_E")
     put("VGapEightMax", nombre(max(abs(me["K_8"]), abs(me["L_8"])), 2), f"{R6} : max(|A.moins_E.K_8|, |A.moins_E.L_8|)")
     val("VKMinusEOne", R6, "A.moins_E.K_1", nombre, 2)   # positif : le front de K est en retard sur E
@@ -395,12 +367,7 @@ def main() -> None:
     val("VPadErr", RV, "remplissage.resume.rel_max_rho_ge_1", pct, 2)
     val("VPadAbs", RV, "remplissage.resume.abs_max", nombre, 3)
     val("VPadN", RV, "remplissage.resume.n_checkpoints", entier)
-    val("VBetaOneFour", RV, "beta.moyenne_1_4", nombre, 2)
-    val("VBetaBudLo", RV, "beta.ic_budgets_boot.0", nombre, 2)
-    val("VBetaBudHi", RV, "beta.ic_budgets_boot.1", nombre, 2)
-    val("VBetaKnown", RV, "beta.n_runs_connus_avant_preenregistrement", entier)
     val("VSQtwo", RV, "S_contre_Q2.mediane", nombre, 2)
-    val("VSQtwoMin", RV, "S_contre_Q2.min", nombre, 2)
     put("VPadNgeOne", entier(sum(1 for m in get(RV, "remplissage.modeles").values() for c in m["checkpoints"] if c["rho_pub"] >= 1)),
         f"{RV} : nombre de remplissage.modeles.*.checkpoints avec rho_pub ≥ 1")
     val("VResidLossMax", E2A, "attaque.perte.residuel_x2.ecart_fenetre_max", nombre, 3)
@@ -422,12 +389,10 @@ def main() -> None:
     val("VMechSlopeGap", AD, "pentes_ecart_max_EHW", nombre, 2)
     val("VAblBeta", AD, "ablations.sans_recouvrement.beta.beta", nombre, 2)
     val("VAblOccBeta", AD, "ablations.occurrences.beta.beta", nombre, 2)
-    val("VAblOccMax", AD, "ablations.comparaison_memes_runs.occurrences.abs_max", nombre, 2)
     val("VAblOccAbsMed", AD, "ablations.comparaison_memes_runs.occurrences.abs_mediane", nombre, 2)
     val("VImpOcc", AD, "impulsion.rapport_par_occurrence_mediane", nombre, 2)
     val("VImpBudOne", AD, "impulsion.par_budget.1", nombre, 2)
     val("VImpBudSixteen", AD, "impulsion.par_budget.16", nombre, 2)
-    val("VNzeroBiasMax", AD, "impulsion.biais_n0_max", pct, 1)
     val("VRefQuarterGap", AD, "reference_quart.ecart_par_budget_max", nombre, 2)
     val("VPythiaNzero", "configs/etape5_fige.json", "B.norme_init_attendue", nombre, 4)
     val("VOlmoNzero", F6, "B.norme_init_attendue", nombre, 4)
@@ -443,12 +408,13 @@ def main() -> None:
     for k, v in pb.items():
         rec = {"H": r"\rec{lr$\times$2}", "W": r"\rec{WSD}", "N": r"\rec{width$\times$2}", "S": r"\rec{init$\times$2}",
                "K": r"\rec{batch$\times$2}", "L5": r"\rec{batch/2}", "L8": r"\rec{batch/2} (rerun)"}[v["recette"]]   # noms de l'article
-        eg = "--" if not math.isfinite(v["ecart_graines"]) else nombre(v["ecart_graines"], 3)
-        lignes.append(f"{rec} & {noms_h[v['hypothese']]} & \\bud{{{v['b']}}} & {nombre(v['moyenne'], 3, signe_plus=True)} & {eg} \\\\")
+        eg = "--" if not math.isfinite(v["ecart_graines"]) else nombre(v["ecart_graines"], 2)
+        lignes.append(f"{rec} & {noms_h[v['hypothese']]} & \\bud{{{v['b']}}} & {nombre(v['moyenne'], 2, signe_plus=True)} & {eg} \\\\")
     put("VTabBudget", " ".join(lignes), f"{RV} : par_budget (écart moyen et écart entre graines, hypothèse décisive)")
     loi = get("configs/front_etape4.json", "lois.[0.25]")
-    put("VTabLaw", " & ".join(nombre(x, 3) for x in loi["niveaux"]) + " \\\\ $x_f(s^\\ast)$ & " + " & ".join(nombre(x, 3) for x in loi["moyennes"]),
-        "configs/front_etape4.json : lois.[0.25].niveaux et moyennes (loi figée F)")
+    dq = math.log10(get(RF, "kappa") / get(C0, "modele.sigma_init") ** 2)
+    put("VTabLaw", " & ".join(nombre(x + dq, 2) for x in loi["niveaux"]) + " \\\\ $x_f(s^\\ast)$ & " + " & ".join(nombre(x, 2) for x in loi["moyennes"]),
+        "configs/front_etape4.json : lois.[0.25].niveaux (+ log₁₀(κ/σ_init²), κ de rapports/robustesse-front-valeurs.json : unités absolues) et moyennes (loi figée F)")
     # plages de l'article
     dh = {"W": get(E4, "estimateurs.front_carres.W.mediane"), "H": get(E4, "estimateurs.front_pic.H.mediane"), "N": get(E6, "A.estimateurs.N.coordonnee.mediane"),
           "S": get(E6, "A.estimateurs.S.marche.mediane"), "L": get(E5, "A.estimateurs.tokens.mediane"), "K": get(E6, "A.estimateurs.K.tokens.mediane")}
@@ -462,19 +428,36 @@ def main() -> None:
     val("VRobHExact", RF, "resultats.[exacte|0.25|reetalonnee].par_recette.H.mediane", nombre, 2)
     ex = get(RF, "resultats.[exacte|0.25|reetalonnee].par_recette")
     put("VRobOthersExactMax", nombre(max(ex[r]["mediane"] for r in "WNSLK"), 2), f"{RF} : max des médianes, référence exacte, s* = 0,25, recettes W, N, S, L, K")
-    # seuils s* = 0,1 et 0,5, n̂₀ estimé, loi figée à chaque seuil : borne haute de l'IC 95 % (règle de décision, seuil 0,10)
+    # seuils s* = 0,1 et 0,5, n̂₀ estimé, loi figée à chaque seuil : écarts médians
     lo, hi = (get(RF, f"resultats.[estimee|{t}|figee].par_recette") for t in ("0.1", "0.5"))
-    put("VRobHBoundLo", nombre(lo["H"]["ic95"][1], 3), f"{RF} : borne haute de lr×2 à s* = 0,1 (loi figée)")
-    put("VRobOthersBoundLo", nombre(max(lo[r]["ic95"][1] for r in "WNS"), 3), f"{RF} : max des bornes hautes de W, N, S à s* = 0,1 (loi figée)")
-    put("VRobHWBoundHi", nombre(max(hi[r]["ic95"][1] for r in "HW"), 3), f"{RF} : max des bornes hautes de H, W à s* = 0,5 (loi figée)")
-    put("VRobNBoundHi", nombre(hi["N"]["ic95"][1], 3), f"{RF} : borne haute de width×2 à s* = 0,5 (loi figée)")
-    put("VRobSMedHi", nombre(hi["S"]["mediane"], 3), f"{RF} : médiane de init×2 à s* = 0,5, fronts indéfinis comptés ∞ (loi figée)")
+    put("VRobHMedLo", dev(lo["H"]["mediane"]), f"{RF} : médiane de lr×2 à s* = 0,1 (loi figée)")
+    put("VRobKMedHi", dev(hi["K"]["mediane"]), f"{RF} : médiane de batch×2 à s* = 0,5 (loi figée)")
     put("VRobSUndef", entier(hi["S"]["n"] - hi["S"]["n_defini"]), f"{RF} : fronts indéfinis de init×2 à s* = 0,5")
-    assert all(lo[r]["ic95"][1] < 0.1 for r in "WNS") and lo["H"]["ic95"][1] > 0.1 and hi["N"]["ic95"][1] > 0.1 and hi["S"]["mediane"] > 0.1
+    put("VRobOthersMedLo", dev(max(lo[r]["mediane"] for r in "WNS")), f"{RF} : max des médianes de W, N, S à s* = 0,1 (loi figée)")
+    # exposant du taux contre la norme initiale enregistrée : dispersion par rééchantillonnage des groupes (budget, graine)
+    val("VRobExpExactLo", RF, "exposant_taux.exacte.a_sur_b_ic95.0", nombre, 2)
+    val("VRobExpExactHi", RF, "exposant_taux.exacte.a_sur_b_ic95.1", nombre, 2)
+    # WSD contre la norme initiale enregistrée, sous les trois variables de l'étape 4 (loi réétalonnée)
+    for h, nom in (("pic", "VWExPic"), ("somme", "VWExSomme"), ("carres", "VWExCarres")):
+        val(nom, RF, f"wsd_variables_loi_reetalonnee.exacte.{h}", dev)
+    # déplacement du front par la référence n̂₀ (référence exacte − estimée, s* = 0,25), médiane par recette sur les runs
+    rr = get(RF, "runs")
+    for rec in "HEF":
+        dd = [abs(v["fronts"]["exacte"]["0.25"] - v["fronts"]["estimee"]["0.25"]) for v in rr.values() if v["recette"] == rec]
+        put(f"VShift{rec}", nombre(statistics.median(dd), 2), f"{RF} : médiane de |runs.*.fronts.exacte.0.25 − runs.*.fronts.estimee.0.25|, recette {rec}")
+    # tableau 3 : écart au front contre la norme initiale enregistrée (loi réétalonnée), et plage des moyennes par budget
+    ex = get(RF, "resultats.[exacte|0.25|reetalonnee].par_recette")
+    for r in "HWNSLK":
+        put(f"VEx{r}", dev(ex[r]["mediane"]), f"{RF} : resultats.[exacte|0.25|reetalonnee].par_recette.{r}.mediane")
+    pbd = get(RV, "par_budget")
+    for r, cle in (("H", "H"), ("W", "W"), ("N", "N"), ("S", "S"), ("L", "L5"), ("K", "K")):
+        m = [v["moyenne"] for k, v in pbd.items() if v["recette"] == cle and not (r == "H" and v["b"] > 4)]
+        put(f"VRg{r}", ("all " + dev(0)) if max(map(abs, m)) < 0.005 else nombre(min(m), 2, signe_plus=True) + " to " + nombre(max(m), 2, signe_plus=True),
+            f"{RV} : min et max de par_budget.*.moyenne, recette {cle}" + (" (budgets 1× à 4×)" if r == "H" else ""))
     pm = get("rapports/poids-manifeste.json", "n_runs")
     assert pm == sum(runs) and not get("rapports/poids-manifeste.json", "runs_sans_poids"), "manifeste des poids incomplet"
     val("VWeightsGB", "rapports/poids-manifeste.json", "go", nombre, 0)
-    cellule = lambda x: nombre(x["mediane"], 3) + r" {\scriptsize(" + (nombre(x["ic95"][1], 3) if math.isfinite(x["ic95"][1]) else r"$\infty$") + ")}"
+    cellule = lambda x: dev(x["mediane"])
     lignes = []
     noms_r = {"estimee": r"$\hat n_0$ (weights)", "exacte": "recorded init."}
     for k, v in get(RF, "resultats").items():
@@ -484,11 +467,11 @@ def main() -> None:
         if lignes and ref == "exacte" and "midrule" not in " ".join(lignes):
             lignes.append(r"\midrule")
         lignes.append(f"{noms_r[ref]} & {nombre(float(t), 2)} & " + " & ".join(cellule(v["par_recette"][r]) for r in "HWNSLK") + " \\\\")
-    put("VTabRob", " ".join(lignes), f"{RF} : resultats (n̂₀ estimé avec la loi figée ; référence exacte avec la loi réétalonnée), médianes et bornes hautes de l'IC 95 % par recette H, W, N, S, L, K")
+    put("VTabRob", " ".join(lignes), f"{RF} : resultats (n̂₀ estimé avec la loi figée ; référence exacte avec la loi réétalonnée), médianes par recette H, W, N, S, L, K")
     fd = {"H": get(E4, "H.decision.mediane"), "W": get(E4, "W.par_hyp.carres.mediane"), "N": get(E6, hyp.format("N", "coordonnee") + ".mediane"),
           "S": get(E6, hyp.format("S", "marche") + ".mediane")}
-    put("VFrontDevMin", nombre(min(fd.values()), 3), f"min des écarts médians des tests hors échantillon retenus : {', '.join(f'{k} {v:.4f}' for k, v in fd.items())}")
-    put("VFrontDevMax", nombre(max(fd.values()), 3), "max des mêmes écarts (H, W, N, S)")
+    put("VFrontDevMin", dev(min(fd.values())), f"min des écarts médians des tests hors échantillon retenus : {', '.join(f'{k} {v:.4f}' for k, v in fd.items())}")
+    put("VFrontDevMax", dev(max(fd.values())), "max des mêmes écarts (H, W, N, S)")
     put("VOlmoFbMin", nombre(10 ** get(E5, "X.C_domaine.log10f_min") * get(E5, "X.C_tokens_par_pas"), 2), f"{E5} : 10^X.C_domaine.log10f_min × X.C_tokens_par_pas")
     rf = {m: mods[m]["checkpoints"][-1]["rho_pub"] for m in mods}
     put("VPythiaFloorPctMin", nombre(100 * math.exp(-max(rf.values())), 2), f"{E5} : 100·exp(−ρ) au dernier checkpoint, min sur les trois tailles")

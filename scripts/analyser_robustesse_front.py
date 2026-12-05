@@ -107,7 +107,29 @@ def main() -> None:
         X = np.array([[1.0, math.log10(runs[n]["D"]), math.log10(runs[n]["eta"])] for n in etal])
         y = np.array([fronts[n][ref]["0.25"] for n in etal])
         c, mb, ma = np.linalg.lstsq(X, y, rcond=None)[0]
-        expo[ref] = {"a": float(-ma), "b": float(-mb), "a_sur_b": float(ma / mb)}
+        # dispersion : rééchantillonnage des groupes (budget, graine), comme verifications/revue_etape3.py (k_ic95)
+        grp = np.array([runs[n]["groupe"] for n in etal])
+        ug = np.unique(grp)
+        rng = np.random.default_rng(C.GRAINE_BOOT)
+        kb = []
+        for _ in range(C.N_BOOT):
+            t = rng.integers(0, len(ug), len(ug))
+            idx = np.concatenate([np.where(grp == ug[j])[0] for j in t])
+            bb = np.linalg.lstsq(X[idx], y[idx], rcond=None)[0]
+            kb.append(bb[2] / bb[1])
+        expo[ref] = {"a": float(-ma), "b": float(-mb), "a_sur_b": float(ma / mb),
+                     "a_sur_b_ic95": np.quantile(kb, [0.025, 0.975]).tolist(), "part_boot_sous_2": float(np.mean(np.array(kb) < 2))}
+    # WSD sous chaque référence : écart médian au front prédit sous les trois variables de l'étape 4 (pic, somme, carres),
+    # chacune ramenée au cosinus comme dans l'étape 4 (rapports/etape-4-valeurs.json, runs.*.logQ), loi réétalonnée sur E, F
+    lq4 = {r["nom"]: r["logQ"] for r in json.loads((RACINE / "rapports/etape-4-valeurs.json").read_text())["runs"] if r["recette"] == "W"}
+    wsd = {}
+    for ref in ("estimee", "exacte"):
+        L = res[f"{ref}|0.25|reetalonnee"]["loi"]
+        wsd[ref] = {}
+        for h in ("pic", "somme", "carres"):
+            nn = [n for n in runs if runs[n]["recette"] == "W"]
+            e = [abs(fronts[n][ref]["0.25"] - C4.predire(L, lq4[n][h])) for n in nn]
+            wsd[ref][h] = float(np.median(e))
     bj = [v["biais_n0"] for n, v in biais.items()]
     dec = {n: fronts[n]["exacte"]["0.25"] - fronts[n]["estimee"]["0.25"] for n in runs}
     V = {"date": time.strftime("%Y-%m-%d"), "kappa": kappa, "n_runs": len(runs), "resultats": res, "exposant_taux": expo,
@@ -117,6 +139,7 @@ def main() -> None:
          "max_ecart_exacte_025": max(v["mediane"] for v in res["exacte|0.25|reetalonnee"]["par_recette"].values() if v["mediane"] is not None),
          "max_ecart_seuils_figee": max(v["mediane"] for k in ("estimee|0.1|figee", "estimee|0.5|figee") if k in res
                                        for r, v in res[k]["par_recette"].items() if r != "K" and v["mediane"] is not None),
+         "wsd_variables_loi_reetalonnee": wsd,
          "runs": {n: {"recette": R["recette"], "b": R["b"], "logQ": R["logQ"], "fronts": fronts[n], **biais[n]} for n, R in runs.items()}}
     (RACINE / "rapports/robustesse-front-valeurs.json").write_text(json.dumps(V, indent=1, ensure_ascii=False))
     f = lambda x: "—" if x is None else f"{x:.3f}".replace(".", ",")

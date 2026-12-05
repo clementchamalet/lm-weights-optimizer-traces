@@ -1,6 +1,6 @@
 # Robustesse du front à sa référence n̂₀ et au seuil s* (post hoc)
 
-Produit par `uv run python scripts/analyser_robustesse_front.py` le 2026-12-03. Rien de ce document n'était préenregistré et rien n'y fixe une issue ; valeurs complètes dans `rapports/robustesse-front-valeurs.json`.
+Produit par `uv run python scripts/analyser_robustesse_front.py` le 2026-12-05. Rien de ce document n'était préenregistré et rien n'y fixe une issue ; valeurs complètes dans `rapports/robustesse-front-valeurs.json`.
 
 Sur les 66 runs sans weight decay sur l'embedding, n̂₀ dépasse la norme médiane des lignes jamais vues de 2,662 à 18,507 % (médiane 13,341 %). Avec la référence exacte, le front se déplace de -0,255 décade en médiane (-0,534 à -0,034).
 
