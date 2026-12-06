@@ -154,6 +154,8 @@ CONSTANTES = [
     ("VPhiOneBase", 24000, entier, "arXiv:2306.11644 §2 : We use the checkpoint at 24,000 steps as our phi-1-base"),
     ("VPhiHalfGpus", 32, entier, "fiche de microsoft/phi-1_5 (README.md, révision 77aa61e) : GPUs: 32xA100-40G"),
     ("VPhiHalfDays", 8, entier, "fiche de microsoft/phi-1_5 (README.md, révision 77aa61e) : Training time: 8 days"),
+    ("VSkipWindow", 1000, entier, "EleutherAI/pythia, models/160M/pythia-160m.yml (et les autres tailles) : fp16.loss_scale_window 1000"),
+    ("VSkipHyst", 2, entier, "EleutherAI/pythia, models/160M/pythia-160m.yml : fp16.hysteresis 2"),
     ("VSlmSteps", 955000, entier, "Stability-AI/StableLM, configs/stablelm-3b-4e1t.yml : train-iters 955_000"),
     ("VOlmoSevenWarm", 0.1, lambda x: nombre(x, 1), "preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)"),
 ]
@@ -440,18 +442,22 @@ def main() -> None:
     put("VFamDsTrainedMax", entier(round(max(max(get(FO, f"[deepseek-ai/{k}].inatteignables.rapport_a_n0")) for k in ds))),
         f"{FO} : max de [deepseek-ai/*].inatteignables.rapport_a_n0")
     se = fm["budget_se_rel"]
-    for nom, cle in (("VFamSePhiOne", "microsoft/phi-1"), ("VFamSePhiHalf", "microsoft/phi-1_5"), ("VFamSeSlm", "stabilityai/stablelm-3b-4e1t")):
-        val(nom, PF, f"forme.budget_se_rel.[{cle}]", pct, 3)
-    put("VFamSlmSeA", entier(round(fm["stablelm_en_se"]["A"])), f"{PF} : forme.stablelm_en_se.A")
-    put("VFamSlmSeB", entier(round(abs(fm["stablelm_en_se"]["B"]))), f"{PF} : |forme.stablelm_en_se.B|")
-    val("VFamSlmSeC", PF, "forme.stablelm_en_se.C", nombre, 1)
-    for nom, cle in (("VFamPhiOneSeLo", "ft_1000"), ("VFamPhiOneSeHi", "ft_6000")):
-        put(nom, nombre(abs(p1["ecart_rel"][cle]) / se["microsoft/phi-1"], 1),
-            f"{PF} : |releve.[microsoft/phi-1].ecart_rel.{cle}| / forme.budget_se_rel.[microsoft/phi-1]")
+    put("VFamSeMax", pct(max(se.values()), 3), f"{PF} : max de forme.budget_se_rel.* (Phi-1, Phi-1.5, StableLM-3B-4E1T)")
     pv = fm["phi1_variantes"]
-    put("VFamPhiOneVarTenth", pct(abs(pv["dixieme_36000"]["ecart_rel"]), 1), f"{PF} : |forme.phi1_variantes.dixieme_36000.ecart_rel|")
-    put("VFamPhiOneVarEarly", pct(abs(pv["zero_24000"]["ecart_rel"]), 0), f"{PF} : |forme.phi1_variantes.zero_24000.ecart_rel|")
-    put("VFamPhiOneVarConst", pct(abs(pv["constant"]["ecart_rel"]), 0), f"{PF} : |forme.phi1_variantes.constant.ecart_rel|")
+    for nom, cle, nd in (("VFamPhiOneSigTenth", "dixieme_36000", 2), ("VFamPhiOneSigEarly", "zero_24000", 2), ("VFamPhiOneSigConst", "constant", 1)):
+        put(nom, nombre(math.exp(pv[cle]["rho"] - p1["rho_hat"]), nd), f"{PF} : exp(forme.phi1_variantes.{cle}.rho − releve.[microsoft/phi-1].rho_hat)")
+    put("VFamPhiOneSigTenthPct", pct(math.exp(pv["dixieme_36000"]["rho"] - p1["rho_hat"]) - 1, 0),
+        f"{PF} : exp(forme.phi1_variantes.dixieme_36000.rho − releve.[microsoft/phi-1].rho_hat) − 1")
+    for nom, cle in (("VFamRatioPhiOne", "ft_1000"), ("VFamRatioPhiOneHi", "ft_6000")):
+        put(nom, nombre(p1["rho_hat"] / p1["rho_doc"][cle], 3), f"{PF} : releve.[microsoft/phi-1].rho_hat / rho_doc.{cle}")
+    for c in "ABC":
+        put(f"VFamRatioSlm{c}", nombre(sl["rho_hat"] / sl["rho_doc"][c], 3), f"{PF} : releve.[stabilityai/stablelm-3b-4e1t].rho_hat / rho_doc.{c}")
+    for nom, k in (("VFamDsSevenSig", "deepseek-llm-7b-base"), ("VFamDsSixtySevenSig", "deepseek-llm-67b-base"), ("VFamDsMoeSig", "deepseek-moe-16b-base")):
+        put(nom, entier(math.exp(ds[k]["rho_doc"] - ds[k]["rho_hat"])), f"{PF} : exp({k}.rho_doc − rho_hat)")
+    put("VFamDsRatioMax", sci(max(v["rho_hat"] / v["rho_doc"] for v in ds.values()), 1), f"{PF} : max des rho_hat / rho_doc DeepSeek")
+    OP = "poids_publics/familles/origine_phi.json"
+    assert all(x["ecart_rel_max"] == 0 for x in lire(OP).values())
+    put("VPhiFirstRelease", "10 September 2023", f"{OP} : revision_origine (premier commit de poids des deux dépôts, 2023-09-10, format MixFormer) ; lignes de remplissage identiques à la révision courante (ecart_rel_max = 0)")
     val("VFamPhiHalfCorrTen", PF, "forme.phi15.corrections.lr_ou_lambda_x10", nombre, 2)
     val("VFamPhiHalfCorrSteps", PF, "forme.phi15.corrections.pas_x8", nombre, 2)
     val("VPhiHalfGpuPaper", PF, "forme.phi15.gpu_heures_article", entier)
@@ -471,12 +477,9 @@ def main() -> None:
     put("VFamSigFacPhiOneHi", nombre(fs(p1, "ft_6000"), 3), f"{PF} : exp(releve.[microsoft/phi-1].rho_doc.ft_6000 − rho_hat)")
     for c in "ABC":
         put(f"VFamSigFacSlm{c}", nombre(fs(sl, c), 3 if c == "C" else 2), f"{PF} : exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.{c} − rho_hat)")
-    put("VFamSigFacSlmBPct", pct(fs(sl, "B") - 1, 0), f"{PF} : exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.B − rho_hat) − 1")
     put("VFamSigFacSlmAInv", nombre(1 / fs(sl, "A"), 2), f"{PF} : 1 / exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.A − rho_hat)")
     put("VFamSigSlmA", nombre(0.02 * fs(sl, "A"), 4), f"{PF} : 0,02 · exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.A − rho_hat)")
     put("VFamSigFacPhiHalf", nombre(fs(ph, "doc"), 3), f"{PF} : exp(releve.[microsoft/phi-1_5].rho_doc.doc − rho_hat)")
-    put("VFamSigFacDsMin", entier(min(math.exp(v["rho_doc"] - v["rho_hat"]) for v in ds.values())), f"{PF} : min des exp(rho_doc − rho_hat) DeepSeek")
-    put("VFamSigFacDsMax", entier(max(math.exp(v["rho_doc"] - v["rho_hat"]) for v in ds.values())), f"{PF} : max des exp(rho_doc − rho_hat) DeepSeek")
     sm = math.sqrt(2 / (5 * 2560))
     put("VSlmSmallInit", nombre(sm, 4), "gpt-neox, init_method small_init : σ = √(2/(5d)), d = 2560 (StableLM-3B-4E1T)")
     put("VSlmSmallInitPct", pct(abs(0.02 * fs(sl, "A") / sm - 1), 0), f"{PF} : |0,02·exp(rho_doc.A − rho_hat) / σ_small_init − 1|, StableLM-3B-4E1T")
@@ -495,6 +498,20 @@ def main() -> None:
     put("VCoupDecAbs", nombre(max(abs(x["decouple"]["rho_hat"] - x["decouple"]["rho_doc"]) for x in dc.values()), 3),
         f"{DC} : max |*.decouple.rho_hat − rho_doc|")
     assert all(x["decouple"]["cos_min_a_w0"] > 0.99999 and x["couple"]["cos_min_a_w0"] < 0.1 for x in dc.values())
+
+    # pas sautés par le loss scaling float16 de Pythia (scripts/pas_sautes_pythia.py, post hoc)
+    PS = "rapports/pas-sautes-pythia.json"
+    rs_ = get(PS, "resume")
+    assert rs_["modele_rel_max"] == "pythia-12b" and abs(rs_["rel_max"] - get(PE, "resume.rel_max")) < 1e-12
+    val("VSkipNOneSign", PS, "resume.n_un_signe", entier)
+    val("VSkipRateMax", PS, "resume.taux_max_par_mille_hors_1b", nombre, 1)
+    put("VSkipAtMax", entier(rs_["s_au_rel_max"]), f"{PS} : resume.s_au_rel_max (Pythia 12B, pas 2 000)")
+    val("VSkipOneBPos", PS, "resume.un_b_rel_positif_max", pct, 2)
+    val("VSkipTMin", PS, "t_min", entier)
+    # runs de l'article (tableau des recettes) : étape 0 (b*), grille (r*), A, B, C, V, G
+    noms_runs = [p.name for p in (RACINE / "runs").iterdir() if p.is_dir()]
+    put("VNRunsArticle", entier(sum(re.match(r"(b\d|r\d|[ABCVG]_)", n) is not None for n in noms_runs)),
+        "runs/ : dossiers des recettes du tableau des recettes (b*, r*, A, B, C, V, G)")
 
     # --- comptage, liés, P3 -------------------------------------------------------------------------------------------
     val("VGFloorDev", E3, "G.ecart_plancher.0", entier, transfo=lambda x: 100 * x)

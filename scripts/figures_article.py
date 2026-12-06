@@ -86,17 +86,10 @@ def figure_pythia() -> None:
         ck = e5["B"]["modeles"][m]["checkpoints"]
         rp = np.array([c["rho_pub"] for c in ck])
         ax.scatter(rp, [c["rho_hat"] for c in ck], s=16, marker=mk[m], color=coul[m], edgecolor="white", lw=0.6, zorder=3, label=noms[m])
-        ws = np.array([c["rho_poids_seuls"] for c in ck])
-        ok = ws > 0
-        ax.scatter(rp[ok], ws[ok], s=14, marker=mk[m], facecolor="none", edgecolor=coul[m], lw=0.8, zorder=3)
     ck = e6["B"]["checkpoints"]
     rp = np.array([c["rho_pub"] for c in ck])
     ax.scatter(rp, [c["rho_hat"] for c in ck], s=16, marker="D", color=ENCRE, edgecolor="white", lw=0.6, zorder=3, label="OLMo 7B (Apr. 2024)")
-    ws = np.array([c["rho_poids_seuls"] for c in ck])
-    ok = ws > 0
-    ax.scatter(rp[ok], ws[ok], s=14, marker="D", facecolor="none", edgecolor=ENCRE, lw=0.8, zorder=3)
-    ax.scatter([], [], s=14, marker="o", facecolor="none", edgecolor=ENCRE2, lw=0.8, label="weights only")
-    ax.set_xscale("log"), ax.set_yscale("log"), ax.set_xlim(lim), ax.set_ylim(lim[0], 3000)   # place au-dessus pour la légende
+    ax.set_xscale("log"), ax.set_yscale("log"), ax.set_xlim(lim), ax.set_ylim(lim[0], 60)   # place au-dessus pour la légende
     ax.set_xlabel(r"$\rho = \lambda\sum_t\eta_t$ (coded schedule)")
     ax.set_ylabel(r"$\hat\rho$ from rows aligned with step0")
     ax.legend(loc="upper left", handletextpad=0.2, fontsize=5.8, labelspacing=0.3, borderaxespad=0.2)

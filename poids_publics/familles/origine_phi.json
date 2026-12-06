@@ -1,0 +1,28 @@
+{
+ "microsoft/phi-1": {
+  "revision_origine": "0f4ae0e584e9f9b3d99c4c62fd909eb5a30c2d7c",
+  "cle_origine": "layers.0.wte.weight",
+  "dtype_origine": "float32",
+  "revision_courante": "d4c0adcb065e84e00ca814e35cba3012ea9841ab",
+  "cle_courante": "model.embed_tokens.weight",
+  "n": 905,
+  "ecart_rel_max": 0.0,
+  "rapport_median_normes": 1.0,
+  "identiques_au_bit": true,
+  "sha256_origine": "3dee31d3c8aff156b1ab7885bd6ae1e11bdcb49f7b284dc3cb1d3db4f1e24a1f",
+  "sha256_courante": "443d02ae02f87682a6b10aa70d0cc2354d69b72be7256a6ed8d5cd290de822c2"
+ },
+ "microsoft/phi-1_5": {
+  "revision_origine": "16982066f0b1b2ee4ffe5d895e348c31477ee1db",
+  "cle_origine": "layers.0.wte.weight",
+  "dtype_origine": "float32",
+  "revision_courante": "77aa61eeac94fbf33d492b9f2744c98b42d5b5eb",
+  "cle_courante": "model.embed_tokens.weight",
+  "n": 905,
+  "ecart_rel_max": 0.0,
+  "rapport_median_normes": 1.0,
+  "identiques_au_bit": true,
+  "sha256_origine": "dee4b60249f65aa0a53e68e06639fbdd99dd92b30642fcfba6ef09ea2fde6e4d",
+  "sha256_courante": "90f13efe5a27e28b343353f28fc2368e2420ab43d37ee73e69203fb2015e4484"
+ }
+}

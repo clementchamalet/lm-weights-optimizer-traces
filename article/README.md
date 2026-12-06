@@ -5,7 +5,7 @@ Sources LaTeX de l'article (en anglais) et fichiers de contrôle. Revue visée :
 | Fichier | Rôle | Produit par |
 |---|---|---|
 | `main.tex` | texte principal, titre « Checking the Documented Training Schedule of Language Models from Their Embedding Rows » : introduction (accroche sur Ding 2026 et le weight decay de Pythia, issue 132 ; deux contributions : contrôle à résolution connue, audit de sept modèles ; figure 1 = Pythia et OLMo 7B), le plancher, accord avec le code (Pythia, OLMo 7B, sans step0, Phi-1 et StableLM-3B-4E1T sans code public), ce que le plancher détecte (tableau 1, `scripts/sensibilite_plancher.py`), audit (tableau 2 des neuf désaccords, colonne « déjà signalé » ; StableLM-3B-4E1T, Phi-1.5, DeepSeek), travaux liés, discussion et limites (dont la seconde trace, sans weight decay sur l'embedding, comme piste ouverte), conclusion, broader impact | à la main |
-| `annexe.tex` | annexes : runs contrôlés (A) ; plancher en détail (B) ; seconde trace sans weight decay sur l'embedding, autonome (équation, figure des deux traces, résumé, protocole, recettes tenues à l'écart, lot et impulsions d'Adam, OLMo 2) (C) ; reproductibilité (D). La correspondance entre noms de recettes et lettres du dépôt est dans le `README.md` racine | à la main |
+| `annexe.tex` | annexes : runs contrôlés (A) ; plancher en détail, modèles sans code et embeddings liés (B) ; reproductibilité (C). La correspondance entre noms de recettes et lettres du dépôt est dans le `README.md` racine | à la main |
 | `valeurs.tex` | une macro par nombre, avec en commentaire le fichier et la clé JSON | `scripts/valeurs_article.py` |
 | `figures/*.pdf` | les deux figures (`pythia.pdf`, `familles.pdf`) | `scripts/figures_article.py` |
 | `references.bib` | bibliographie | à la main ; identifiants arXiv contrôlés par `scripts/verifier_references.py` |
@@ -28,6 +28,8 @@ uv run python scripts/plancher_familles.py --lire --releve microsoft/phi-1 micro
 uv run python scripts/plancher_familles.py --forme --octets-phi --inatteignables --paire-phi   # tests sans code : forme des lignes, octets invalides de Phi, tokens inatteignables de DeepSeek, paire Phi-1/Phi-1.5 (réseau ; poids_publics/familles/forme.json, phi_paire.npz)
 uv run python scripts/plancher_familles.py --analyser   # rapports/plancher-familles-valeurs.json (sans réseau)
 uv run python scripts/decroissance_couplee.py   # rapports/decroissance-couplee.json (Adam couplé contre AdamW sur des lignes de remplissage simulées, CPU, quelques minutes)
+uv run python scripts/plancher_familles.py --origine-phi   # poids_publics/familles/origine_phi.json (lignes de remplissage des premières révisions de Phi-1 et Phi-1.5, 10 septembre 2023, contre les actuelles)
+uv run python scripts/pas_sautes_pythia.py   # rapports/pas-sautes-pythia.json (pas sautés du loss scaling float16 impliqués par l'écart du plancher sur Pythia, sans réseau)
 uv run python scripts/valeurs_article.py        # article/valeurs.tex
 uv run python scripts/figures_article.py        # article/figures/*.pdf
 uv run python scripts/affirmations_article.py   # article/affirmations.md

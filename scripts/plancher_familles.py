@@ -296,6 +296,38 @@ def paire_phi() -> None:
     np.savez(SORTIE / "phi_paire.npz", phi1=w["microsoft/phi-1"][i].astype(np.float32), phi15=w["microsoft/phi-1_5"][i].astype(np.float32))
 
 
+def origine_phi() -> None:
+    """Les lignes de remplissage de Phi-1 et Phi-1.5 ont-elles changé à la conversion vers le format de transformers ?
+    Lit la première révision publiée de chaque dépôt (10 septembre 2023, format MixFormer d'origine, pytorch_model.bin)
+    et la révision courante (format Phi de transformers, safetensors), et compare les lignes de remplissage.
+    Écrit poids_publics/familles/origine_phi.json."""
+    cand = json.loads((RACINE / "rapports" / "candidats-familles.json").read_text())
+    premieres = {"microsoft/phi-1": "0f4ae0e584e9f9b3d99c4c62fd909eb5a30c2d7c",
+                 "microsoft/phi-1_5": "16982066f0b1b2ee4ffe5d895e348c31477ee1db"}
+    out = {}
+    for dep, rev in premieres.items():
+        EP.N_TOKENIZER = cand[dep]["n_tokenizer"]
+        e = cand[dep]["embedding"]
+        lc = EP.LecteurDirect(f"https://huggingface.co/{dep}/resolve/main/{e['fichier']}")
+        wc, ic = EP.bloc_remplissage(lc, EP.localiser_st(lc, e["cle"]))
+        lo = EP.LecteurDirect(f"https://huggingface.co/{dep}/resolve/{rev}/pytorch_model.bin")
+        fo = EP.FichierPlages(lo, lo.taille)
+        import zipfile
+        z = zipfile.ZipFile(fo)
+        pkl = [n for n in z.namelist() if n.endswith("/data.pkl")][0]
+        etat = EP.UnpicklerTenseurs(EP.io.BytesIO(z.read(pkl))).load()
+        cle = [k for k in etat if k.endswith("wte.weight")][0]
+        wo, io_ = EP.bloc_remplissage(lo, EP.localiser_bin(fo, cle))
+        no, nc = np.linalg.norm(wo, axis=1), np.linalg.norm(wc, axis=1)
+        out[dep] = {"revision_origine": lo.commit, "cle_origine": cle, "dtype_origine": str(np.dtype(EP.localiser_bin(fo, cle)["dtype"])),
+                    "revision_courante": lc.commit, "cle_courante": e["cle"], "n": int(len(wo)),
+                    "ecart_rel_max": float(np.max(np.abs(wo - wc)) / np.max(np.abs(wo))),
+                    "rapport_median_normes": float(np.median(nc / no)), "identiques_au_bit": bool(np.array_equal(wo.astype(np.float16), wc.astype(np.float16))),
+                    "sha256_origine": io_["sha256_octets_lus"], "sha256_courante": ic["sha256_octets_lus"]}
+        print(dep, out[dep], flush=True)
+    (SORTIE / "origine_phi.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+
+
 # Recettes des modèles du relevé dont les lignes ont décru, Σηₜ en pas (le pas k au taux lr(k − 1)).
 def _phi1(fin_ft: int) -> float:
     """Phi-1 (Gunasekar et al., 2023, arXiv:2306.11644, §2) : warm-up linéaire de 750 pas jusqu'à 1e-3, décroissance
@@ -443,6 +475,7 @@ def main() -> None:
     p.add_argument("--octets-phi", action="store_true")
     p.add_argument("--inatteignables", action="store_true")
     p.add_argument("--paire-phi", action="store_true")
+    p.add_argument("--origine-phi", action="store_true")
     a = p.parse_args()
     if a.lire:
         lire(a.modeles)
@@ -456,6 +489,8 @@ def main() -> None:
         inatteignables()
     if a.paire_phi:
         paire_phi()
+    if a.origine_phi:
+        origine_phi()
     if a.analyser:
         analyser()
 

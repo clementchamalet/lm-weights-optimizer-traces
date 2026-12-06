@@ -315,28 +315,36 @@
 \newcommand{\VFamDsTrainedMin}{5.2}
 % poids_publics/familles/forme.json : max de [deepseek-ai/*].inatteignables.rapport_a_n0
 \newcommand{\VFamDsTrainedMax}{27}
-% rapports/plancher-familles-valeurs.json : forme.budget_se_rel.[microsoft/phi-1]
-\newcommand{\VFamSePhiOne}{0.042}
-% rapports/plancher-familles-valeurs.json : forme.budget_se_rel.[microsoft/phi-1_5]
-\newcommand{\VFamSePhiHalf}{0.011}
-% rapports/plancher-familles-valeurs.json : forme.budget_se_rel.[stabilityai/stablelm-3b-4e1t]
-\newcommand{\VFamSeSlm}{0.019}
-% rapports/plancher-familles-valeurs.json : forme.stablelm_en_se.A
-\newcommand{\VFamSlmSeA}{144}
-% rapports/plancher-familles-valeurs.json : |forme.stablelm_en_se.B|
-\newcommand{\VFamSlmSeB}{22}
-% rapports/plancher-familles-valeurs.json : forme.stablelm_en_se.C
-\newcommand{\VFamSlmSeC}{1.9}
-% rapports/plancher-familles-valeurs.json : |releve.[microsoft/phi-1].ecart_rel.ft_1000| / forme.budget_se_rel.[microsoft/phi-1]
-\newcommand{\VFamPhiOneSeLo}{0.1}
-% rapports/plancher-familles-valeurs.json : |releve.[microsoft/phi-1].ecart_rel.ft_6000| / forme.budget_se_rel.[microsoft/phi-1]
-\newcommand{\VFamPhiOneSeHi}{3.0}
-% rapports/plancher-familles-valeurs.json : |forme.phi1_variantes.dixieme_36000.ecart_rel|
-\newcommand{\VFamPhiOneVarTenth}{4.6}
-% rapports/plancher-familles-valeurs.json : |forme.phi1_variantes.zero_24000.ecart_rel|
-\newcommand{\VFamPhiOneVarEarly}{33}
-% rapports/plancher-familles-valeurs.json : |forme.phi1_variantes.constant.ecart_rel|
-\newcommand{\VFamPhiOneVarConst}{32}
+% rapports/plancher-familles-valeurs.json : max de forme.budget_se_rel.* (Phi-1, Phi-1.5, StableLM-3B-4E1T)
+\newcommand{\VFamSeMax}{0.042}
+% rapports/plancher-familles-valeurs.json : exp(forme.phi1_variantes.dixieme_36000.rho − releve.[microsoft/phi-1].rho_hat)
+\newcommand{\VFamPhiOneSigTenth}{1.08}
+% rapports/plancher-familles-valeurs.json : exp(forme.phi1_variantes.zero_24000.rho − releve.[microsoft/phi-1].rho_hat)
+\newcommand{\VFamPhiOneSigEarly}{0.67}
+% rapports/plancher-familles-valeurs.json : exp(forme.phi1_variantes.constant.rho − releve.[microsoft/phi-1].rho_hat)
+\newcommand{\VFamPhiOneSigConst}{2.2}
+% rapports/plancher-familles-valeurs.json : exp(forme.phi1_variantes.dixieme_36000.rho − releve.[microsoft/phi-1].rho_hat) − 1
+\newcommand{\VFamPhiOneSigTenthPct}{8}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1].rho_hat / rho_doc.ft_1000
+\newcommand{\VFamRatioPhiOne}{1.000}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1].rho_hat / rho_doc.ft_6000
+\newcommand{\VFamRatioPhiOneHi}{0.999}
+% rapports/plancher-familles-valeurs.json : releve.[stabilityai/stablelm-3b-4e1t].rho_hat / rho_doc.A
+\newcommand{\VFamRatioSlmA}{1.028}
+% rapports/plancher-familles-valeurs.json : releve.[stabilityai/stablelm-3b-4e1t].rho_hat / rho_doc.B
+\newcommand{\VFamRatioSlmB}{0.996}
+% rapports/plancher-familles-valeurs.json : releve.[stabilityai/stablelm-3b-4e1t].rho_hat / rho_doc.C
+\newcommand{\VFamRatioSlmC}{1.000}
+% rapports/plancher-familles-valeurs.json : exp(deepseek-llm-7b-base.rho_doc − rho_hat)
+\newcommand{\VFamDsSevenSig}{1{,}718}
+% rapports/plancher-familles-valeurs.json : exp(deepseek-llm-67b-base.rho_doc − rho_hat)
+\newcommand{\VFamDsSixtySevenSig}{17}
+% rapports/plancher-familles-valeurs.json : exp(deepseek-moe-16b-base.rho_doc − rho_hat)
+\newcommand{\VFamDsMoeSig}{41}
+% rapports/plancher-familles-valeurs.json : max des rho_hat / rho_doc DeepSeek
+\newcommand{\VFamDsRatioMax}{\ensuremath{1.3\times10^{-4}}}
+% poids_publics/familles/origine_phi.json : revision_origine (premier commit de poids des deux dépôts, 2023-09-10, format MixFormer) ; lignes de remplissage identiques à la révision courante (ecart_rel_max = 0)
+\newcommand{\VPhiFirstRelease}{10 September 2023}
 % rapports/plancher-familles-valeurs.json : forme.phi15.corrections.lr_ou_lambda_x10
 \newcommand{\VFamPhiHalfCorrTen}{7.15}
 % rapports/plancher-familles-valeurs.json : forme.phi15.corrections.pas_x8
@@ -363,18 +371,12 @@
 \newcommand{\VFamSigFacSlmB}{1.07}
 % rapports/plancher-familles-valeurs.json : exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.C − rho_hat)
 \newcommand{\VFamSigFacSlmC}{0.994}
-% rapports/plancher-familles-valeurs.json : exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.B − rho_hat) − 1
-\newcommand{\VFamSigFacSlmBPct}{7}
 % rapports/plancher-familles-valeurs.json : 1 / exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.A − rho_hat)
 \newcommand{\VFamSigFacSlmAInv}{1.55}
 % rapports/plancher-familles-valeurs.json : 0,02 · exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.A − rho_hat)
 \newcommand{\VFamSigSlmA}{0.0129}
 % rapports/plancher-familles-valeurs.json : exp(releve.[microsoft/phi-1_5].rho_doc.doc − rho_hat)
 \newcommand{\VFamSigFacPhiHalf}{0.004}
-% rapports/plancher-familles-valeurs.json : min des exp(rho_doc − rho_hat) DeepSeek
-\newcommand{\VFamSigFacDsMin}{17}
-% rapports/plancher-familles-valeurs.json : max des exp(rho_doc − rho_hat) DeepSeek
-\newcommand{\VFamSigFacDsMax}{1{,}718}
 % gpt-neox, init_method small_init : σ = √(2/(5d)), d = 2560 (StableLM-3B-4E1T)
 \newcommand{\VSlmSmallInit}{0.0125}
 % rapports/plancher-familles-valeurs.json : |0,02·exp(rho_doc.A − rho_hat) / σ_small_init − 1|, StableLM-3B-4E1T
@@ -395,6 +397,18 @@
 \newcommand{\VCoupRhoPhi}{8.4}
 % rapports/decroissance-couplee.json : max |*.decouple.rho_hat − rho_doc|
 \newcommand{\VCoupDecAbs}{0.002}
+% rapports/pas-sautes-pythia.json : resume.n_un_signe
+\newcommand{\VSkipNOneSign}{17}
+% rapports/pas-sautes-pythia.json : resume.taux_max_par_mille_hors_1b
+\newcommand{\VSkipRateMax}{1.9}
+% rapports/pas-sautes-pythia.json : resume.s_au_rel_max (Pythia 12B, pas 2 000)
+\newcommand{\VSkipAtMax}{5}
+% rapports/pas-sautes-pythia.json : resume.un_b_rel_positif_max
+\newcommand{\VSkipOneBPos}{0.09}
+% rapports/pas-sautes-pythia.json : t_min
+\newcommand{\VSkipTMin}{1{,}000}
+% runs/ : dossiers des recettes du tableau des recettes (b*, r*, A, B, C, V, G)
+\newcommand{\VNRunsArticle}{108}
 % rapports/etape-3-valeurs.json : G.ecart_plancher.0 (transformé)
 \newcommand{\VGFloorDev}{2{,}676}
 % rapports/etape-3-valeurs.json : G.auc_norme_max
@@ -453,6 +467,10 @@
 \newcommand{\VPhiHalfGpus}{32}
 % constante : fiche de microsoft/phi-1_5 (README.md, révision 77aa61e) : Training time: 8 days
 \newcommand{\VPhiHalfDays}{8}
+% constante : EleutherAI/pythia, models/160M/pythia-160m.yml (et les autres tailles) : fp16.loss_scale_window 1000
+\newcommand{\VSkipWindow}{1{,}000}
+% constante : EleutherAI/pythia, models/160M/pythia-160m.yml : fp16.hysteresis 2
+\newcommand{\VSkipHyst}{2}
 % constante : Stability-AI/StableLM, configs/stablelm-3b-4e1t.yml : train-iters 955_000
 \newcommand{\VSlmSteps}{955{,}000}
 % constante : preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)
