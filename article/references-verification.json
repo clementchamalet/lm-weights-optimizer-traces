@@ -443,6 +443,30 @@
    "premier_auteur_bib": "Dai, Damai",
    "auteur_ok": true,
    "date_arxiv": "2024-01-11"
+  },
+  {
+   "cle": "loshchilov2017sgdr",
+   "eprint": "1608.03983",
+   "trouve": true,
+   "titre_arxiv": "SGDR: Stochastic Gradient Descent with Warm Restarts",
+   "titre_bib": "{SGDR}: Stochastic Gradient Descent with Warm Restarts",
+   "titre_ok": true,
+   "premier_auteur_arxiv": "Ilya Loshchilov",
+   "premier_auteur_bib": "Loshchilov, Ilya",
+   "auteur_ok": true,
+   "date_arxiv": "2016-08-13"
+  },
+  {
+   "cle": "liu2023llm360",
+   "eprint": "2312.06550",
+   "trouve": true,
+   "titre_arxiv": "LLM360: Towards Fully Transparent Open-Source LLMs",
+   "titre_bib": "{LLM360}: Towards Fully Transparent Open-Source {LLMs}",
+   "titre_ok": true,
+   "premier_auteur_arxiv": "Zhengzhong Liu",
+   "premier_auteur_bib": "Liu, Zhengzhong",
+   "auteur_ok": true,
+   "date_arxiv": "2023-12-11"
   }
  ],
  "entrees_sans_arxiv": [
@@ -547,6 +571,12 @@
    "type": "misc",
    "title": "Train tokens amount",
    "url": "https://huggingface.co/microsoft/phi-1_5/discussions/74"
+  },
+  {
+   "cle": "microsoft2023phi15card",
+   "type": "misc",
+   "title": "{phi-1\\_5}: model card",
+   "url": "https://huggingface.co/microsoft/phi-1_5"
   }
  ]
 }

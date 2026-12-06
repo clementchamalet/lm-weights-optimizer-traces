@@ -51,10 +51,6 @@
 \newcommand{\VDOneM}{4.1}
 % rapports/etape-0-valeurs.json : D_16 (transformé)
 \newcommand{\VDSixteenM}{65.5}
-% rapports/etape-0-valeurs.json : tokens_par_parametre_min
-\newcommand{\VTppMin}{0.13}
-% rapports/etape-0-valeurs.json : tokens_par_parametre_max
-\newcommand{\VTppMax}{2.1}
 % rapports/etape-1-valeurs.json : rho_niveaux.r025
 \newcommand{\VRhoLow}{0.25}
 % rapports/etape-1-valeurs.json : rho_niveaux.r1
@@ -63,24 +59,12 @@
 \newcommand{\VRhoHigh}{4}
 % rapports/etape-3-valeurs.json : runs.10.eta
 \newcommand{\VEtaF}{\ensuremath{10^{-3}}}
-% rapports/etape-4-valeurs.json : runs.0.eta
-\newcommand{\VEtaH}{\ensuremath{4\times10^{-3}}}
 % configs/etape4_palier_sans_wd_emb.yaml : optim.frac_palier (transformé)
 \newcommand{\VPlateau}{80}
-% configs/etape5_lot8.yaml : budget.lot
-\newcommand{\VBatchL}{8}
-% configs/etape5_lot8.yaml : budget.lot × modele.ctx
-\newcommand{\VTokensPerStepL}{2{,}048}
 % n_runs des étapes 0 (17), 1 (n_runs_etape1), 2, 3, 4, 5 et 6 (A.n_runs)
 \newcommand{\VNRunsTotal}{174}
 % duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5, 6)
 \newcommand{\VHoursTotal}{127}
-% rapports/etape-5-valeurs.json : seuils.s_etoile
-\newcommand{\VSStar}{0.25}
-% scripts/etape3_commun.py : SEUILS_FORME (plus petit seuil)
-\newcommand{\VSStarLo}{0.1}
-% scripts/etape3_commun.py : SEUILS_FORME (plus grand seuil)
-\newcommand{\VSStarHi}{0.5}
 % rapports/etape-3-a-valeurs.json : runs.0.rho (recette A)
 \newcommand{\VRhoA}{2}
 % rapports/etape-0-valeurs.json : chaine_ecart_median_max
@@ -121,90 +105,6 @@
 \newcommand{\VPythiaWsLo}{\ensuremath{-88}}
 % rapports/etape-5-valeurs.json : max de B.modeles.*.checkpoints.-1.rel_poids_seuls
 \newcommand{\VPythiaWsHi}{\ensuremath{-64}}
-% rapports/etape-3-valeurs.json : front.[0.25].a
-\newcommand{\VFrontA}{2.79}
-% rapports/etape-3-valeurs.json : front.[0.25].b
-\newcommand{\VFrontB}{1.42}
-% verifications/revue-etape-3.json : regression_front.[k=a/b]
-\newcommand{\VFrontK}{1.96}
-% verifications/revue-etape-3.json : regression_front.k_ic95.0
-\newcommand{\VFrontKLo}{1.82}
-% verifications/revue-etape-3.json : regression_front.k_ic95.1
-\newcommand{\VFrontKHi}{2.16}
-% verifications/revue-etape-3.json : test_D_eta_k.[k=2].x_f_ecart_abs_median
-\newcommand{\VPairKTwo}{0.03}
-% verifications/revue-etape-3.json : test_D_eta_k.[k=0].x_f_ecart_abs_median
-\newcommand{\VPairKZero}{0.74}
-% rapports/etape-4-valeurs.json : H.decision.mediane
-\newcommand{\VHDev}{0.03}
-% verifications/revue-etape-4.json : bruit_graines_x_f.H.0
-\newcommand{\VHSeed}{0.05}
-% rapports/etape-4-valeurs.json : W.par_hyp.pic.mediane
-\newcommand{\VWPic}{0.43}
-% rapports/etape-4-valeurs.json : W.par_hyp.somme.mediane
-\newcommand{\VWSomme}{0.17}
-% rapports/etape-4-valeurs.json : W.par_hyp.carres.mediane
-\newcommand{\VWCarres}{0.01}
-% verifications/revue-etape-4.json : W.facteur_effectif.0
-\newcommand{\VWFactor}{2.23}
-% verifications/revue-etape-4.json : W.facteur_effectif.1
-\newcommand{\VWFactorLo}{2.11}
-% verifications/revue-etape-4.json : W.facteur_effectif.2
-\newcommand{\VWFactorHi}{2.24}
-% verifications/revue-etape-4.json : W.facteurs_candidats.[Σηₜ² (carres)]
-\newcommand{\VWRatioCarres}{2.23}
-% verifications/revue-etape-4.json : W.facteurs_candidats.[η_pic·Σηₜ (linéaire)]
-\newcommand{\VWRatioLin}{1.75}
-% verifications/revue-etape-4.json : W.facteurs_candidats.[(Σηₜ)² (somme)]
-\newcommand{\VWRatioSq}{3.06}
-% rapports/etape-5-valeurs.json : A.hypotheses.carres_seuls.[0.25].mediane
-\newcommand{\VLSq}{0.32}
-% rapports/etape-5-valeurs.json : A.hypotheses.tokens.[0.25].mediane
-\newcommand{\VLTok}{0.03}
-% verifications/revue-etape-5.json : A.facteur_par_budget.1
-\newcommand{\VLFacOne}{1.20}
-% verifications/revue-etape-5.json : A.facteur_par_budget.4
-\newcommand{\VLFacFour}{1.03}
-% rapports/etape-5-valeurs.json : X.L_moins_E_par_budget.1
-\newcommand{\VLMinusEOne}{\ensuremath{-0.10}}
-% configs/etape6_largeur.yaml : modele.d
-\newcommand{\VDimN}{512}
-% configs/etape6_sigma.yaml : modele.sigma_init
-\newcommand{\VSigmaS}{0.04}
-% configs/etape6_accumulation.yaml : budget.lot
-\newcommand{\VBatchK}{32}
-% configs/etape6_accumulation.yaml : budget.micro_lots
-\newcommand{\VMicroK}{2}
-% configs/etape6_accumulation.yaml : budget.lot × modele.ctx
-\newcommand{\VTokensPerStepK}{8{,}192}
-% rapports/etape-6-valeurs.json : A.regles.N.hypotheses.coordonnee.[0.25].mediane
-\newcommand{\VNDev}{0.05}
-% rapports/etape-6-valeurs.json : A.regles.N.hypotheses.ligne.[0.25].mediane
-\newcommand{\VNLine}{0.37}
-% rapports/etape-6-valeurs.json : X.ecart_par_budget.N_1
-\newcommand{\VNOne}{0.10}
-% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.marche.[0.25].mediane
-\newcommand{\VSDev}{\ensuremath{<}0.01}
-% rapports/etape-6-valeurs.json : A.regles.S.hypotheses.sans_sigma.[0.25].mediane
-\newcommand{\VSNoSigma}{0.89}
-% rapports/etape-6-valeurs.json : A.beta.beta
-\newcommand{\VBeta}{0.78}
-% rapports/etape-6-valeurs.json : A.beta.ic95.0
-\newcommand{\VBetaLo}{0.77}
-% rapports/etape-6-valeurs.json : A.beta.ic95.1
-\newcommand{\VBetaHi}{0.79}
-% rapports/etape-6-valeurs.json : A.beta.par_budget.1
-\newcommand{\VBetaOneX}{0.58}
-% rapports/etape-6-valeurs.json : A.beta.par_budget.8
-\newcommand{\VBetaEightX}{0.96}
-% rapports/etape-6-valeurs.json : A.regles.K.hypotheses.tokens.[0.25].mediane
-\newcommand{\VKTok}{0.13}
-% rapports/etape-6-valeurs.json : A.regles.K.hypotheses.carres_seuls.[0.25].mediane
-\newcommand{\VKSq}{0.26}
-% verifications/revue-etape-6.json : max(|A.moins_E.K_8|, |A.moins_E.L_8|)
-\newcommand{\VGapEightMax}{0.03}
-% verifications/revue-etape-6.json : A.moins_E.K_1
-\newcommand{\VKMinusEOne}{0.27}
 % rapports/etape-6-valeurs.json : B.rel_max
 \newcommand{\VOlmoSevenErr}{0.045}
 % rapports/etape-6-valeurs.json : nombre de B.checkpoints
@@ -233,54 +133,8 @@
 \newcommand{\VOlmoSevenLam}{0.1}
 % configs/etape6_fige.json : nombre de B.remplissage
 \newcommand{\VOlmoSevenPad}{24}
-% rapports/complements-valeurs.json : S_contre_Q2.mediane
-\newcommand{\VSQtwo}{0.48}
 % rapports/etape-2-a-valeurs.json : attaque.perte.residuel_x2.ecart_fenetre_max
 \newcommand{\VResidLossMax}{0.012}
-% rapports/adam-valeurs.json : A
-\newcommand{\VAdamA}{5.84}
-% rapports/adam-valeurs.json : g.g.10
-\newcommand{\VAdamGThree}{0.96}
-% rapports/adam-valeurs.json : g.g.15
-\newcommand{\VAdamGTwo}{0.73}
-% rapports/adam-valeurs.json : impulsion.mediane
-\newcommand{\VImpMed}{1.07}
-% rapports/adam-valeurs.json : impulsion.n_runs
-\newcommand{\VImpNRuns}{66}
-% rapports/adam-valeurs.json : fronts.ecarts.mediane
-\newcommand{\VMechFrontMed}{0.08}
-% rapports/adam-valeurs.json : fronts.ecarts.abs_max
-\newcommand{\VMechFrontMax}{0.95}
-% rapports/adam-valeurs.json : beta_predit.beta
-\newcommand{\VMechBeta}{0.79}
-% rapports/adam-valeurs.json : beta_predit.par_budget.1
-\newcommand{\VMechBetaOne}{0.58}
-% rapports/adam-valeurs.json : beta_predit.par_budget.2
-\newcommand{\VMechBetaTwo}{0.77}
-% rapports/adam-valeurs.json : beta_predit.par_budget.4
-\newcommand{\VMechBetaFour}{0.86}
-% rapports/adam-valeurs.json : beta_predit.par_budget.8
-\newcommand{\VMechBetaEight}{0.95}
-% rapports/etape-6-valeurs.json : A.beta.par_budget.2
-\newcommand{\VBetaTwoX}{0.77}
-% rapports/etape-6-valeurs.json : A.beta.par_budget.4
-\newcommand{\VBetaFourX}{0.82}
-% rapports/adam-valeurs.json : pentes_ecart_max_EHW
-\newcommand{\VMechSlopeGap}{0.04}
-% rapports/adam-valeurs.json : ablations.sans_recouvrement.beta.beta
-\newcommand{\VAblBeta}{1.00}
-% rapports/adam-valeurs.json : ablations.occurrences.beta.beta
-\newcommand{\VAblOccBeta}{0.79}
-% rapports/adam-valeurs.json : ablations.comparaison_memes_runs.occurrences.abs_mediane
-\newcommand{\VAblOccAbsMed}{0.04}
-% rapports/adam-valeurs.json : impulsion.rapport_par_occurrence_mediane
-\newcommand{\VImpOcc}{0.55}
-% rapports/adam-valeurs.json : impulsion.par_budget.1
-\newcommand{\VImpBudOne}{0.97}
-% rapports/adam-valeurs.json : impulsion.par_budget.16
-\newcommand{\VImpBudSixteen}{1.28}
-% rapports/adam-valeurs.json : reference_quart.ecart_par_budget_max
-\newcommand{\VRefQuarterGap}{0.04}
 % configs/etape5_fige.json : B.norme_init_attendue
 \newcommand{\VPythiaNzero}{0.6325}
 % configs/etape6_fige.json : B.norme_init_attendue
@@ -353,76 +207,8 @@
 \newcommand{\VPyOneBUncosOthers}{\ensuremath{3.0\times10^{-8}}}
 % rapports/pythia-etendu-valeurs.json : pythia_1b.rel_max_rho_ge_seuil
 \newcommand{\VPyOneBLater}{0.33}
-% rapports/complements-valeurs.json : par_budget (écart moyen et écart entre graines, hypothèse décisive)
-\newcommand{\VTabBudget}{\rec{lr$\times$2} & $B\sumetasq$ & \bud{1} & \ensuremath{-0.04} & 0.00 \\ \rec{lr$\times$2} & $B\sumetasq$ & \bud{2} & \ensuremath{+0.01} & 0.04 \\ \rec{lr$\times$2} & $B\sumetasq$ & \bud{4} & \ensuremath{+0.02} & 0.06 \\ \rec{lr$\times$2} & $B\sumetasq$ & \bud{8} & 0.00 & 0.12 \\ \rec{WSD} & $B\sumetasq$ & \bud{1} & \ensuremath{+0.03} & 0.01 \\ \rec{WSD} & $B\sumetasq$ & \bud{2} & \ensuremath{+0.02} & 0.03 \\ \rec{WSD} & $B\sumetasq$ & \bud{4} & \ensuremath{+0.01} & 0.03 \\ \rec{WSD} & $B\sumetasq$ & \bud{8} & \ensuremath{-0.04} & 0.08 \\ \rec{WSD} & $B\sumetasq$ & \bud{16} & 0.00 & 0.01 \\ \rec{batch/2} & $B\sumetasq$ & \bud{1} & \ensuremath{-0.11} & 0.01 \\ \rec{batch/2} & $B\sumetasq$ & \bud{2} & \ensuremath{-0.03} & 0.01 \\ \rec{batch/2} & $B\sumetasq$ & \bud{4} & \ensuremath{-0.02} & 0.01 \\ \rec{width$\times$2} & $Q$ & \bud{1} & \ensuremath{+0.10} & 0.00 \\ \rec{width$\times$2} & $Q$ & \bud{2} & \ensuremath{+0.05} & 0.00 \\ \rec{width$\times$2} & $Q$ & \bud{4} & \ensuremath{+0.03} & 0.00 \\ \rec{init$\times$2} & $Q/\sinit^2$ & \bud{1} & 0.00 & 0.02 \\ \rec{init$\times$2} & $Q/\sinit^2$ & \bud{2} & 0.00 & 0.00 \\ \rec{init$\times$2} & $Q/\sinit^2$ & \bud{4} & 0.00 & 0.01 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{1} & \ensuremath{+0.27} & 0.02 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{2} & \ensuremath{+0.15} & 0.01 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{4} & \ensuremath{+0.11} & 0.02 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{8} & \ensuremath{+0.03} & 0.02 \\ \rec{batch/2} (rerun) & $B\sumetasq$ & \bud{8} & 0.00 & 0.02 \\}
-% configs/front_etape4.json : lois.[0.25].niveaux (+ log₁₀(κ/σ_init²), κ de rapports/robustesse-front-valeurs.json : unités absolues) et moyennes (loi figée F)
-\newcommand{\VTabLaw}{3.58 & 3.88 & 4.18 & 4.49 & 4.79 & 5.09 & 5.39 \\ $x_f(s^\ast)$ & \ensuremath{-4.30} & \ensuremath{-4.99} & \ensuremath{-5.46} & \ensuremath{-5.87} & \ensuremath{-6.23} & \ensuremath{-6.60} & \ensuremath{-6.97}}
-% rapports/robustesse-front-valeurs.json : biais_n0.min (transformé)
-\newcommand{\VRobBiasMin}{2.7}
-% rapports/robustesse-front-valeurs.json : biais_n0.max (transformé)
-\newcommand{\VRobBiasMax}{18.5}
-% rapports/robustesse-front-valeurs.json : decalage_front_exacte_moins_estimee.mediane (transformé)
-\newcommand{\VRobShift}{0.25}
-% rapports/robustesse-front-valeurs.json : exposant_taux.exacte.a_sur_b
-\newcommand{\VRobExpExact}{1.80}
-% rapports/robustesse-front-valeurs.json : resultats.[exacte|0.25|reetalonnee].par_recette.H.mediane
-\newcommand{\VRobHExact}{0.19}
-% rapports/robustesse-front-valeurs.json : max des médianes, référence exacte, s* = 0,25, recettes W, N, S, L, K
-\newcommand{\VRobOthersExactMax}{0.08}
-% rapports/robustesse-front-valeurs.json : médiane de lr×2 à s* = 0,1 (loi figée)
-\newcommand{\VRobHMedLo}{0.09}
-% rapports/robustesse-front-valeurs.json : médiane de batch×2 à s* = 0,5 (loi figée)
-\newcommand{\VRobKMedHi}{0.27}
-% rapports/robustesse-front-valeurs.json : fronts indéfinis de init×2 à s* = 0,5
-\newcommand{\VRobSUndef}{2}
-% rapports/robustesse-front-valeurs.json : max des médianes de W, N, S à s* = 0,1 (loi figée)
-\newcommand{\VRobOthersMedLo}{0.04}
-% rapports/robustesse-front-valeurs.json : exposant_taux.exacte.a_sur_b_ic95.0
-\newcommand{\VRobExpExactLo}{1.69}
-% rapports/robustesse-front-valeurs.json : exposant_taux.exacte.a_sur_b_ic95.1
-\newcommand{\VRobExpExactHi}{1.97}
-% rapports/robustesse-front-valeurs.json : wsd_variables_loi_reetalonnee.exacte.pic
-\newcommand{\VWExPic}{0.34}
-% rapports/robustesse-front-valeurs.json : wsd_variables_loi_reetalonnee.exacte.somme
-\newcommand{\VWExSomme}{0.19}
-% rapports/robustesse-front-valeurs.json : wsd_variables_loi_reetalonnee.exacte.carres
-\newcommand{\VWExCarres}{0.04}
-% rapports/robustesse-front-valeurs.json : médiane de |runs.*.fronts.exacte.0.25 − runs.*.fronts.estimee.0.25|, recette H
-\newcommand{\VShiftH}{0.04}
-% rapports/robustesse-front-valeurs.json : médiane de |runs.*.fronts.exacte.0.25 − runs.*.fronts.estimee.0.25|, recette E
-\newcommand{\VShiftE}{0.25}
-% rapports/robustesse-front-valeurs.json : médiane de |runs.*.fronts.exacte.0.25 − runs.*.fronts.estimee.0.25|, recette F
-\newcommand{\VShiftF}{0.40}
-% rapports/robustesse-front-valeurs.json : resultats.[exacte|0.25|reetalonnee].par_recette.H.mediane
-\newcommand{\VExH}{0.19}
-% rapports/robustesse-front-valeurs.json : resultats.[exacte|0.25|reetalonnee].par_recette.W.mediane
-\newcommand{\VExW}{0.04}
-% rapports/robustesse-front-valeurs.json : resultats.[exacte|0.25|reetalonnee].par_recette.N.mediane
-\newcommand{\VExN}{0.03}
-% rapports/robustesse-front-valeurs.json : resultats.[exacte|0.25|reetalonnee].par_recette.S.mediane
-\newcommand{\VExS}{0.02}
-% rapports/robustesse-front-valeurs.json : resultats.[exacte|0.25|reetalonnee].par_recette.L.mediane
-\newcommand{\VExL}{0.01}
-% rapports/robustesse-front-valeurs.json : resultats.[exacte|0.25|reetalonnee].par_recette.K.mediane
-\newcommand{\VExK}{0.08}
-% rapports/complements-valeurs.json : min et max de par_budget.*.moyenne, recette H (budgets 1× à 4×)
-\newcommand{\VRgH}{\ensuremath{-0.04} to \ensuremath{+0.02}}
-% rapports/complements-valeurs.json : min et max de par_budget.*.moyenne, recette W
-\newcommand{\VRgW}{\ensuremath{-0.04} to \ensuremath{+0.03}}
-% rapports/complements-valeurs.json : min et max de par_budget.*.moyenne, recette N
-\newcommand{\VRgN}{\ensuremath{+0.03} to \ensuremath{+0.10}}
-% rapports/complements-valeurs.json : min et max de par_budget.*.moyenne, recette S
-\newcommand{\VRgS}{all \ensuremath{<}0.01}
-% rapports/complements-valeurs.json : min et max de par_budget.*.moyenne, recette L5
-\newcommand{\VRgL}{\ensuremath{-0.11} to \ensuremath{-0.02}}
-% rapports/complements-valeurs.json : min et max de par_budget.*.moyenne, recette K
-\newcommand{\VRgK}{\ensuremath{+0.03} to \ensuremath{+0.27}}
 % rapports/poids-manifeste.json : go
 \newcommand{\VWeightsGB}{22}
-% rapports/robustesse-front-valeurs.json : resultats (n̂₀ estimé avec la loi figée ; référence exacte avec la loi réétalonnée), médianes par recette H, W, N, S, L, K
-\newcommand{\VTabRob}{$\hat n_0$ (weights) & 0.10 & 0.09 & 0.03 & 0.04 & 0.01 & 0.03 & 0.08 \\ $\hat n_0$ (weights) & 0.25 & 0.03 & 0.01 & 0.05 & \ensuremath{<}0.01 & 0.03 & 0.13 \\ $\hat n_0$ (weights) & 0.50 & 0.01 & 0.02 & 0.05 & 0.14 & 0.11 & 0.27 \\ \midrule recorded init. & 0.10 & 0.44 & 0.07 & 0.06 & 0.01 & 0.06 & 0.07 \\ recorded init. & 0.25 & 0.19 & 0.04 & 0.03 & 0.02 & 0.01 & 0.08 \\ recorded init. & 0.50 & 0.11 & 0.03 & 0.05 & 0.03 & 0.04 & 0.16 \\}
-% rapports/etape-5-valeurs.json : 10^X.C_domaine.log10f_min × X.C_tokens_par_pas
-\newcommand{\VOlmoFbMin}{0.21}
 % rapports/etape-5-valeurs.json : 100·exp(−ρ) au dernier checkpoint, min sur les trois tailles
 \newcommand{\VPythiaFloorPctMin}{0.06}
 % rapports/etape-5-valeurs.json : 100·exp(−ρ) au dernier checkpoint, max sur les trois tailles
@@ -451,8 +237,6 @@
 \newcommand{\VFamPhiOneDocLo}{1.597}
 % rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1].rho_doc.ft_6000
 \newcommand{\VFamPhiOneDocHi}{1.599}
-% rapports/plancher-familles-valeurs.json : max |releve.[microsoft/phi-1].ecart_rel.*| (fine-tuning arrêté entre 1000 et 6000 pas)
-\newcommand{\VFamPhiOneErr}{0.13}
 % rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1].n
 \newcommand{\VFamPhiOnePad}{905}
 % rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].n
@@ -477,16 +261,8 @@
 \newcommand{\VFamPhiHalfRho}{6.24}
 % rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].rho_doc.doc
 \newcommand{\VFamPhiHalfDoc}{0.72}
-% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].rho_hat_sigma_0_002
-\newcommand{\VFamPhiHalfRhoMin}{3.9}
-% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].rho_hat_sigma_0_002 / rho_doc.doc
-\newcommand{\VFamPhiHalfRatio}{5.5}
 % rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].rho_hat / rho_doc.doc
 \newcommand{\VFamPhiHalfRatioCfg}{8.7}
-% rapports/plancher-familles-valeurs.json : max sur releve.* de erreur_stat_mediane / rho_hat (erreur type relative de la médiane, ramenée à ρ)
-\newcommand{\VFamStatMax}{0.04}
-% rapports/plancher-familles-valeurs.json : max |*.rho_hat| des trois modèles DeepSeek
-\newcommand{\VFamDsRhoMax}{0.0004}
 % rapports/plancher-familles-valeurs.json : min *.rho_doc des trois modèles DeepSeek
 \newcommand{\VFamDsDocMin}{2.8}
 % rapports/plancher-familles-valeurs.json : max *.rho_doc des trois modèles DeepSeek
@@ -507,66 +283,76 @@
 \newcommand{\VFamDsMoeRhoDoc}{3.72}
 % rapports/plancher-familles-valeurs.json : deepseek-moe-16b-base.rho_hat
 \newcommand{\VFamDsMoeRhoHat}{0.0002}
-% rapports/etape-5-valeurs.json : X.C_n_checkpoints
-\newcommand{\VOlmoNckpt}{9}
-% rapports/etape-5-valeurs.json : C.checkpoints.0.pas
-\newcommand{\VOlmoFirst}{1{,}000}
-% rapports/etape-5-valeurs.json : X.C_pas_dernier
-\newcommand{\VOlmoLast}{36{,}000}
-% rapports/etape-5-valeurs.json : X.C_tokens_par_pas (transformé)
-\newcommand{\VOlmoTokStepM}{2.1}
-% rapports/etape-5-valeurs.json : X.C_n_remplissage
-\newcommand{\VOlmoPad}{74}
-% rapports/etape-5-valeurs.json : C.checkpoints.0.n_jamais_vus
-\newcommand{\VOlmoNeverFirst}{536}
-% rapports/etape-5-valeurs.json : C.checkpoints.8.n_jamais_vus
-\newcommand{\VOlmoNeverLast}{165}
-% rapports/etape-5-valeurs.json : X.C_tokens_echantillon
-\newcommand{\VOlmoSample}{\ensuremath{1.56\times10^{9}}}
-% rapports/etape-5-valeurs.json : X.C_domaine.log10f_min
-\newcommand{\VOlmoDomMin}{\ensuremath{-7.00}}
-% rapports/etape-5-valeurs.json : X.C_domaine.log10f_max
-\newcommand{\VOlmoDomMax}{\ensuremath{-2.75}}
-% rapports/etape-5-valeurs.json : dernier C.checkpoints.*.pas où toutes les medianes < seuils.s_etoile
-\newcommand{\VOlmoBelowUntil}{4{,}000}
-% rapports/etape-5-valeurs.json : premier C.checkpoints.*.pas où toutes les medianes > seuils.s_etoile
-\newcommand{\VOlmoAboveFrom}{6{,}000}
-% rapports/etape-5-valeurs.json : X.C_plateau_resume.dispersion_rel
-\newcommand{\VOlmoSpread}{9}
-% rapports/etape-5-valeurs.json : X.C_plateau_resume.min
-\newcommand{\VOlmoRatioMin}{2{,}033}
-% rapports/etape-5-valeurs.json : X.C_plateau_resume.max
-\newcommand{\VOlmoRatioMax}{2{,}224}
-% rapports/etape-5-valeurs.json : X.C_plateau_resume.facteur_somme
-\newcommand{\VOlmoSumFactor}{200}
-% rapports/etape-5-valeurs.json : X.C_plateau_resume.a_min
-\newcommand{\VOlmoStepMin}{0.89}
-% rapports/etape-5-valeurs.json : X.C_plateau_resume.a_max
-\newcommand{\VOlmoStepMax}{0.93}
-% rapports/etape-5-valeurs.json : X.C_plateau.1.pas
-\newcommand{\VOlmoPlateauFrom}{2{,}000}
-% verifications/revue-etape-5.json : exploratoire_nos_modeles.n
-\newcommand{\VOursN}{44}
-% verifications/revue-etape-5.json : exploratoire_nos_modeles.pas_implicite_min
-\newcommand{\VOursStepMin}{0.93}
-% verifications/revue-etape-5.json : exploratoire_nos_modeles.pas_implicite_max
-\newcommand{\VOursStepMax}{1.25}
-% verifications/revue-etape-5.json : exploratoire_nos_modeles.pente_log_niveau_contre_log_somme
-\newcommand{\VOursSlope}{0.96}
-% verifications/revue-etape-5.json : moyenne de exploratoire_nos_modeles.runs.*.rapport, E au plus petit D (arrondie à la centaine)
-\newcommand{\VOursEFirst}{2{,}900}
-% verifications/revue-etape-5.json : moyenne de exploratoire_nos_modeles.runs.*.rapport, E au plus grand D (arrondie à la centaine)
-\newcommand{\VOursELast}{1{,}800}
+% rapports/plancher-familles-valeurs.json : forme.kurtosis_z_max_abs
+\newcommand{\VFamKurtZ}{1.9}
+% rapports/plancher-familles-valeurs.json : forme.kurtosis_exces_max_abs
+\newcommand{\VFamKurtMax}{0.023}
+% rapports/plancher-familles-valeurs.json : forme.phi_paire.facteur
+\newcommand{\VFamPairFactor}{0.0096}
+% rapports/plancher-familles-valeurs.json : 1 − forme.phi_paire.cos_min
+\newcommand{\VFamPairUncos}{\ensuremath{1.1\times10^{-6}}}
+% rapports/plancher-familles-valeurs.json : forme.phi_paire.residu_pas_fp16
+\newcommand{\VFamPairResid}{0.9}
+% rapports/plancher-familles-valeurs.json : forme.phi_paire.rho_relatif
+\newcommand{\VFamPairRho}{4.65}
+% rapports/plancher-familles-valeurs.json : forme.phi15.rapport_continue
+\newcommand{\VFamPhiHalfRatioCont}{6.5}
+% rapports/plancher-familles-valeurs.json : max |forme.phi_octets.* − 1|
+\newcommand{\VFamPhiOctErr}{0.12}
+% poids_publics/familles/forme.json : nombre de [microsoft/phi-1].octets_invalides.ids
+\newcommand{\VFamPhiOctN}{13}
+% rapports/plancher-familles-valeurs.json : forme.deepseek_inatteignables.n
+\newcommand{\VFamDsUnreachN}{32}
+% rapports/plancher-familles-valeurs.json : forme.deepseek_inatteignables.n_a_n0.* (identique pour les trois modèles)
+\newcommand{\VFamDsUnreachAt}{20}
+% rapports/plancher-familles-valeurs.json : forme.deepseek_inatteignables.n − n_a_n0
+\newcommand{\VFamDsUnreachTrained}{12}
+% rapports/plancher-familles-valeurs.json : max(|forme.deepseek_inatteignables.min_a_n0 − 1|, |max_a_n0 − 1|)
+\newcommand{\VFamDsUnreachErr}{3.6}
+% rapports/plancher-familles-valeurs.json : forme.deepseek_inatteignables.min_entraines
+\newcommand{\VFamDsTrainedMin}{5.2}
+% poids_publics/familles/forme.json : max de [deepseek-ai/*].inatteignables.rapport_a_n0
+\newcommand{\VFamDsTrainedMax}{27}
+% rapports/plancher-familles-valeurs.json : forme.budget_se_rel.[microsoft/phi-1]
+\newcommand{\VFamSePhiOne}{0.042}
+% rapports/plancher-familles-valeurs.json : forme.budget_se_rel.[microsoft/phi-1_5]
+\newcommand{\VFamSePhiHalf}{0.011}
+% rapports/plancher-familles-valeurs.json : forme.budget_se_rel.[stabilityai/stablelm-3b-4e1t]
+\newcommand{\VFamSeSlm}{0.019}
+% rapports/plancher-familles-valeurs.json : forme.stablelm_en_se.A
+\newcommand{\VFamSlmSeA}{144}
+% rapports/plancher-familles-valeurs.json : |forme.stablelm_en_se.B|
+\newcommand{\VFamSlmSeB}{22}
+% rapports/plancher-familles-valeurs.json : forme.stablelm_en_se.C
+\newcommand{\VFamSlmSeC}{1.9}
+% rapports/plancher-familles-valeurs.json : |releve.[microsoft/phi-1].ecart_rel.ft_1000| / forme.budget_se_rel.[microsoft/phi-1]
+\newcommand{\VFamPhiOneSeLo}{0.1}
+% rapports/plancher-familles-valeurs.json : |releve.[microsoft/phi-1].ecart_rel.ft_6000| / forme.budget_se_rel.[microsoft/phi-1]
+\newcommand{\VFamPhiOneSeHi}{3.0}
+% rapports/plancher-familles-valeurs.json : |forme.phi1_variantes.dixieme_36000.ecart_rel|
+\newcommand{\VFamPhiOneVarTenth}{4.6}
+% rapports/plancher-familles-valeurs.json : |forme.phi1_variantes.zero_24000.ecart_rel|
+\newcommand{\VFamPhiOneVarEarly}{33}
+% rapports/plancher-familles-valeurs.json : |forme.phi1_variantes.constant.ecart_rel|
+\newcommand{\VFamPhiOneVarConst}{32}
+% rapports/plancher-familles-valeurs.json : forme.phi15.corrections.lr_ou_lambda_x10
+\newcommand{\VFamPhiHalfCorrTen}{7.15}
+% rapports/plancher-familles-valeurs.json : forme.phi15.corrections.pas_x8
+\newcommand{\VFamPhiHalfCorrSteps}{5.72}
+% rapports/plancher-familles-valeurs.json : forme.phi15.gpu_heures_article
+\newcommand{\VPhiHalfGpuPaper}{1{,}500}
+% rapports/plancher-familles-valeurs.json : forme.phi15.gpu_heures_fiche
+\newcommand{\VPhiHalfGpuCard}{6{,}144}
+% rapports/plancher-familles-valeurs.json : forme.phi15.rapport_calcul
+\newcommand{\VPhiHalfGpuRatio}{4.1}
+% rapports/plancher-familles-valeurs.json : forme.phi15.rapport_calcul × forme.phi15.doc (pas multipliés par le rapport de calcul)
+\newcommand{\VFamPhiHalfRhoCompute}{2.9}
 % rapports/etape-3-valeurs.json : G.ecart_plancher.0 (transformé)
 \newcommand{\VGFloorDev}{2{,}676}
 % rapports/etape-3-valeurs.json : G.auc_norme_max
 \newcommand{\VGAucNorm}{0.003}
 % rapports/etape-3-valeurs.json : G.auc_magikarp_max
 \newcommand{\VGAucMagikarp}{0.9999}
-% constante : preenregistrement-etape-3.md, section 3 : classes de 0,25 décade de log₁₀ f_ref
-\newcommand{\VClassWidth}{0.25}
-% constante : verifications/revue_etape5.py (R4) : tokens fréquents, log₁₀ f ≥ −4
-\newcommand{\VFreqTokens}{\ensuremath{-4}}
 % constante : litterature.md, L12 : pythia-160m.yml, weight-decay 0.1
 \newcommand{\VPythiaLam}{0.1}
 % constante : litterature.md, L27 : Biderman et al., annexe E, tableau 6, weight-decay 0.01
@@ -597,8 +383,6 @@
 \newcommand{\VDsLam}{0.1}
 % constante : Phi-1 : modeling_mixformer_sequential.py, _init_weights, révision 8d2c4ce ; StableLM-3B-4E1T : défaut de gpt-neox
 \newcommand{\VFamSigma}{0.02}
-% constante : scripts/plancher_familles.py : borne basse de σ₀ pour Phi-1.5
-\newcommand{\VFamSigmaLow}{0.002}
 % constante : arXiv:2309.05463 §2.3 : constant learning rate 2e-4 (no warm up)
 \newcommand{\VPhiHalfLr}{\ensuremath{2\times10^{-4}}}
 % constante : arXiv:2309.05463 §2.3 : batch size 2048 (séquences de 2048 tokens, arXiv:2306.11644 §2)
@@ -611,6 +395,16 @@
 \newcommand{\VPhiHalfLam}{0.1}
 % constante : config.json de microsoft/phi-1_5 (n_positions / max_position_embeddings 2048) ; arXiv:2306.11644 §2 : séquences de 2048
 \newcommand{\VPhiHalfCtx}{2{,}048}
+% constante : scripts/plancher_familles.py, stats_forme : intervalle à 95 % de la dispersion des normes sous la loi du χ (simulé)
+\newcommand{\VChiLevel}{95}
+% constante : arXiv:2306.11644 §2 : for a total of 36,000 steps
+\newcommand{\VPhiOneSteps}{36{,}000}
+% constante : arXiv:2306.11644 §2 : We use the checkpoint at 24,000 steps as our phi-1-base
+\newcommand{\VPhiOneBase}{24{,}000}
+% constante : fiche de microsoft/phi-1_5 (README.md, révision 77aa61e) : GPUs: 32xA100-40G
+\newcommand{\VPhiHalfGpus}{32}
+% constante : fiche de microsoft/phi-1_5 (README.md, révision 77aa61e) : Training time: 8 days
+\newcommand{\VPhiHalfDays}{8}
 % constante : Stability-AI/StableLM, configs/stablelm-3b-4e1t.yml : train-iters 955_000
 \newcommand{\VSlmSteps}{955{,}000}
 % constante : preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)

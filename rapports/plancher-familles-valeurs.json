@@ -132,5 +132,74 @@
    "source_sigma": "défaut de gpt-neox (init_method normal, 0,02)",
    "commit": "fa4a6a92fca83c3b4223a3c9bf792887090ebfba"
   }
+ },
+ "forme": {
+  "kurtosis_z_max_abs": 1.8700897897572561,
+  "kurtosis_exces_max_abs": 0.023272776289204433,
+  "dispersion_dans_chi_95": true,
+  "n_modeles_forme": 6,
+  "phi_paire": {
+   "facteur": 0.009587303622321007,
+   "cos_min": 0.9999989105885204,
+   "rho_relatif": 4.647315595176918,
+   "residu_pas_fp16": 0.9049131372809726,
+   "rho15_meme_tirage": 6.244011592262474,
+   "ecart_releve": 4.546245782410807e-05
+  },
+  "phi_octets": {
+   "microsoft/phi-1": 0.9987707578888678,
+   "microsoft/phi-1_5": 0.998774863544269
+  },
+  "deepseek_inatteignables": {
+   "n": 32,
+   "n_a_n0": {
+    "deepseek-ai/deepseek-llm-7b-base": 20,
+    "deepseek-ai/deepseek-llm-67b-base": 20,
+    "deepseek-ai/deepseek-moe-16b-base": 20
+   },
+   "min_a_n0": 0.9687640769802767,
+   "max_a_n0": 1.0362512085753062,
+   "min_entraines": 5.15066759325655
+  },
+  "budget_se_rel": {
+   "microsoft/phi-1": 0.00041804327948036685,
+   "microsoft/phi-1_5": 0.00010691419801813687,
+   "stabilityai/stablelm-3b-4e1t": 0.0001913392471430916
+  },
+  "stablelm_en_se": {
+   "A": 144.49583429073414,
+   "B": -22.223950890022213,
+   "C": 1.8924353226940138
+  },
+  "phi1_variantes": {
+   "zero_36000": {
+    "rho": 1.5966263990702665,
+    "ecart_rel": 4.359067050996565e-05
+   },
+   "dixieme_36000": {
+    "rho": 1.67329863311282,
+    "ecart_rel": -0.04577941708155283
+   },
+   "zero_24000": {
+    "rho": 1.2008987394957984,
+    "ecart_rel": 0.32958420603883254
+   },
+   "constant": {
+    "rho": 2.3633487394957986,
+    "ecart_rel": -0.3243925577288276
+   }
+  },
+  "phi15": {
+   "doc": 0.7152557373046876,
+   "rapport_meme_tirage": 8.729760932490953,
+   "rapport_continue": 6.497418130037642,
+   "corrections": {
+    "lr_ou_lambda_x10": 7.152557373046876,
+    "pas_x8": 5.722045898437501
+   },
+   "gpu_heures_article": 1500,
+   "gpu_heures_fiche": 6144,
+   "rapport_calcul": 4.096
+  }
  }
 }

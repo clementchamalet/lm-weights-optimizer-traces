@@ -20,7 +20,7 @@ RACINE = Path(__file__).resolve().parent.parent
 ART = RACINE / "article"
 
 AUTORISES = [
-    r"OLMo~?2[~ ]7B", r"its Equation~1\b",
+    r"OLMo~?2[~ ]7B", r"its Equation~1\b", r"report's Table~1\b", r"UTF-8", r"A100", r"\\sqrt\{\\pi/2\}",
     r"1/\(1-\\beta_1\)", r"e\^\{2s\^\\ast\}-1", r"\(1-\\beta_1\)/\\sqrt\{1-\\beta_2\}", r"\(1-\\beta_1/\\sqrt\{\\beta_2\}\)",
     r"\\beta_1/\\sqrt\{\\beta_2\}", r"\\sqrt\{1-\\beta_2\}", r"1-\\beta_[12]\b", r"1-\\beta\b", r"10\^\{-[23]\}", r"\bg=1\b",
     r"OLMoE-1B-7B", r"\\eta/2", r"e\^\{2s\}-1", r"_\{t-1\}", r"1/c\b", r"1-\\cos", r"1-\\eta_t\\lambda", r"\\multicolumn\{\d\}", r"\\cmidrule\(lr\)\{\d-\d\}", r"1/\(2", r"\(\d to \d\)", r"^\d &", r"& \d &", r"& \d, \d &",

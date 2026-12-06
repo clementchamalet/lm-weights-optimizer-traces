@@ -7,7 +7,7 @@ Sources LaTeX de l'article (en anglais) et fichiers de contrôle. Revue visée :
 | `main.tex` | texte principal, titre « Checking the Documented Training Schedule of Language Models from Their Embedding Rows » : introduction (accroche sur Ding 2026 et le weight decay de Pythia, issue 132 ; deux contributions : contrôle à résolution connue, audit de sept modèles ; figure 1 = Pythia et OLMo 7B), le plancher, accord avec le code (Pythia, OLMo 7B, sans step0, Phi-1 et StableLM-3B-4E1T sans code public), ce que le plancher détecte (tableau 1, `scripts/sensibilite_plancher.py`), audit (tableau 2 des neuf désaccords, colonne « déjà signalé » ; StableLM-3B-4E1T, Phi-1.5, DeepSeek), travaux liés, discussion et limites (dont la seconde trace, sans weight decay sur l'embedding, comme piste ouverte), conclusion, broader impact | à la main |
 | `annexe.tex` | annexes : runs contrôlés (A) ; plancher en détail (B) ; seconde trace sans weight decay sur l'embedding, autonome (équation, figure des deux traces, résumé, protocole, recettes tenues à l'écart, lot et impulsions d'Adam, OLMo 2) (C) ; reproductibilité (D). La correspondance entre noms de recettes et lettres du dépôt est dans le `README.md` racine | à la main |
 | `valeurs.tex` | une macro par nombre, avec en commentaire le fichier et la clé JSON | `scripts/valeurs_article.py` |
-| `figures/*.pdf` | les six figures (dont `traces.pdf`, figure 1) | `scripts/figures_article.py` |
+| `figures/*.pdf` | les deux figures (`pythia.pdf`, `familles.pdf`) | `scripts/figures_article.py` |
 | `references.bib` | bibliographie | à la main ; identifiants arXiv contrôlés par `scripts/verifier_references.py` |
 | `references-verification.json` | titre et premier auteur arXiv de chaque entrée, et leur accord avec le `.bib` | `scripts/verifier_references.py` |
 | `affirmations.md` | chaque affirmation factuelle, sa source (rapport, section, revérification) et les clés JSON de ses nombres | `scripts/affirmations_article.py` |
@@ -22,11 +22,10 @@ Depuis la racine du dépôt :
 
 ```bash
 uv run python scripts/analyser_complements.py    # rapports/complements-valeurs.json (analyses complémentaires, E60)
-uv run python scripts/analyser_adam.py           # rapports/adam-valeurs.json (mécanisme du front, E61)
-uv run python scripts/analyser_robustesse_front.py  # rapports/robustesse-front-valeurs.json (robustesse du front, post hoc)
 uv run python scripts/sensibilite_plancher.py   # rapports/sensibilite-plancher-valeurs.json (sensibilité du plancher, post hoc)
 uv run python scripts/candidats_familles.py     # rapports/candidats-familles.json (tri des dépôts publics : embedding, remplissage)
 uv run python scripts/plancher_familles.py --lire --releve microsoft/phi-1 microsoft/phi-1_5 microsoft/phi-2 Qwen/Qwen1.5-7B Qwen/Qwen2-7B Qwen/Qwen2.5-7B stabilityai/stablelm-3b-4e1t stabilityai/stablelm-2-1_6b apple/DCLM-7B allenai/OLMo-7B-hf allenai/OLMo-2-1124-7B LLM360/K2   # lectures par plages (réseau)
+uv run python scripts/plancher_familles.py --forme --octets-phi --inatteignables --paire-phi   # tests sans code : forme des lignes, octets invalides de Phi, tokens inatteignables de DeepSeek, paire Phi-1/Phi-1.5 (réseau ; poids_publics/familles/forme.json, phi_paire.npz)
 uv run python scripts/plancher_familles.py --analyser   # rapports/plancher-familles-valeurs.json (sans réseau)
 uv run python scripts/valeurs_article.py        # article/valeurs.tex
 uv run python scripts/figures_article.py        # article/figures/*.pdf

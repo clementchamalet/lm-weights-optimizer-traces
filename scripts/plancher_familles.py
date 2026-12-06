@@ -19,6 +19,7 @@ import hashlib
 import json
 import math
 import sys
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -120,6 +121,181 @@ def releve(depots: list[str]) -> None:
                                              "lignes_nulles", "lignes_distinctes", "initializer_range_config")}, flush=True)
 
 
+# --- forme des lignes : décroissance découplée (pur changement d'échelle) ou couplée ------------------------------------
+# Une décroissance découplée multiplie chaque ligne jamais vue par le même facteur : ses coordonnées restent gaussiennes
+# (kurtosis 3) et la dispersion des normes reste celle d'une loi du χ à d degrés de liberté (≈ 1/√(2d)). Une régularisation L2
+# couplée dans Adam donne à une ligne sans gradient de données le gradient λw, qu'Adam normalise : chaque coordonnée descend
+# d'environ η par pas quelle que soit sa taille, ce qui déforme la distribution. DeepSeek : les tokens ajoutés 100002–100014
+# sont les octets 0xC0, 0xC1 et 0xF5–0xFF, absents de tout texte UTF-8 valide, donc jamais vus.
+FORME = {
+    "microsoft/phi-1": {"debut": 50295}, "microsoft/phi-1_5": {"debut": 50295}, "stabilityai/stablelm-3b-4e1t": {"debut": 50277},
+    "deepseek-ai/deepseek-llm-7b-base": {"debut": 100000, "octets_invalides": [100002, 100015]},
+    "deepseek-ai/deepseek-llm-67b-base": {"debut": 100000, "octets_invalides": [100002, 100015]},
+    "deepseek-ai/deepseek-moe-16b-base": {"debut": 100000, "octets_invalides": [100002, 100015]},
+}
+
+
+def stats_forme(w: np.ndarray) -> dict:
+    from scipy import stats
+    n = np.linalg.norm(w, axis=1)
+    x = w.ravel()
+    ech = math.sqrt(float(np.mean(x ** 2)))
+    z = x / ech
+    k = float(np.mean(z ** 4) - 3)
+    d = w.shape[1]
+    # dispersion des normes : écart-type relatif, et son intervalle à 95 % sous une loi du χ_d (simulation)
+    rng = np.random.default_rng(0)
+    sim = np.array([np.std(q := np.linalg.norm(rng.standard_normal((len(n), d)), axis=1)) / np.mean(q) for _ in range(200)])
+    return {"n": int(len(n)), "d": d, "mediane": float(np.median(n)), "kurtosis_exces": k, "kurtosis_se": math.sqrt(24 / len(z)),
+            "ks": float(stats.kstest(z, "norm").statistic), "ks_seuil_95": 1.358 / math.sqrt(len(z)),
+            "dispersion": float(n.std() / n.mean()), "dispersion_chi_95": [float(np.quantile(sim, 0.025)), float(np.quantile(sim, 0.975))],
+            "frac_petites": float(np.mean(np.abs(z) < 0.1)), "frac_petites_gauss": 0.0797, "moyenne_rel": float(abs(x.mean()) / ech)}
+
+
+def forme() -> None:
+    cand = json.loads((RACINE / "rapports" / "candidats-familles.json").read_text())
+    out, lignes = {}, {}
+    for dep, f in FORME.items():
+        c = cand[dep]
+        if dep.startswith("deepseek-ai"):
+            nom = dep.split("/")[1]
+            for idx_nom in ("model.safetensors.index.json", "pytorch_model.bin.index.json"):
+                try:
+                    fichier = EP.api(f"https://huggingface.co/{dep}/resolve/main/{idx_nom}")["weight_map"][CLE]
+                    break
+                except Exception:  # noqa: BLE001
+                    continue
+            cle = CLE
+        else:
+            fichier, cle = c["embedding"]["fichier"], c["embedding"]["cle"]
+        lect = EP.LecteurDirect(f"https://huggingface.co/{dep}/resolve/main/{fichier}")
+        loc = (EP.localiser_st(lect, cle) if fichier.endswith(".safetensors")
+               else EP.localiser_bin(EP.FichierPlages(lect, lect.taille), cle))
+        EP.N_TOKENIZER = f["debut"]
+        w, info = EP.bloc_remplissage(lect, loc)
+        ntok = c["n_tokenizer"]
+        pad = w[ntok - f["debut"]:]
+        r = {"commit": lect.commit, "fichier": fichier, "plage": info["plage"], "sha256_octets_lus": info["sha256_octets_lus"],
+             "remplissage": stats_forme(pad)}
+        if "octets_invalides" in f:
+            a, b = f["octets_invalides"]
+            inv = w[a - f["debut"]:b - f["debut"]]
+            ni = np.linalg.norm(inv, axis=1)
+            u = inv / ni[:, None]
+            g = (u @ u.T)[~np.eye(len(ni), dtype=bool)]
+            r["octets_invalides"] = {"ids": [a, b - 1], "normes": [float(v) for v in ni],
+                                      "rapport_median_au_remplissage": float(np.median(ni) / np.median(np.linalg.norm(pad, axis=1))),
+                                      "cos_entre_eux_moyen": float(np.mean(g)), "cos_entre_eux_max_abs": float(np.max(np.abs(g)))}
+            r["bos_eos_normes"] = [float(v) for v in np.linalg.norm(w[:2], axis=1)]
+        out[dep] = r
+        lignes[dep] = pad
+        print(dep, {k: (round(v, 5) if isinstance(v, float) else v) for k, v in r["remplissage"].items()},
+              r.get("octets_invalides", {}).get("rapport_median_au_remplissage", ""), flush=True)
+    # même tirage initial ? cosinus entre lignes de remplissage homologues de Phi-1 et Phi-1.5
+    a, b = lignes["microsoft/phi-1"], lignes["microsoft/phi-1_5"]
+    cos = np.sum(a * b, axis=1) / (np.linalg.norm(a, axis=1) * np.linalg.norm(b, axis=1))
+    c = float(np.sum(a * b) / np.sum(a * a))          # b ≈ c·a, coordonnée par coordonnée
+    res = b - c * a
+    out["phi1_phi15_cos"] = {"median": float(np.median(cos)), "min": float(cos.min()), "max": float(cos.max()),
+                             "rapport_normes_median": float(np.median(np.linalg.norm(b, axis=1) / np.linalg.norm(a, axis=1))),
+                             "facteur_global": c, "residu_rel": float(np.sqrt(np.mean(res ** 2) / np.mean(b ** 2))),
+                             "rho_relatif": float(-math.log(c)),
+                             "residu_pas_fp16": float(np.sqrt(np.mean(res ** 2)) / 5.96e-8)}
+    print("phi-1 / phi-1.5", out["phi1_phi15_cos"])
+    (SORTIE / "forme.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+
+
+def lire_lignes(lect, loc: dict, i0: int, i1: int) -> np.ndarray:
+    """Lignes i0 à i1 − 1 de l'embedding (lecture par plage)."""
+    d = loc["forme"][1]
+    a = loc["debut"] + i0 * d * loc["octets"]
+    brut = lect.lire(a, (i1 - i0) * d * loc["octets"])
+    if loc["dtype"] == "bf16":
+        arr = (np.frombuffer(brut, dtype="<u2").astype(np.uint32) << 16).view(np.float32)
+    else:
+        arr = np.frombuffer(brut, dtype=np.dtype(loc["dtype"]).newbyteorder("<"))
+    return arr.reshape(i1 - i0, d).astype(np.float64)
+
+
+def octets_phi() -> None:
+    """Phi-1 et Phi-1.5 (vocabulaire de GPT-2) : les tokens 124, 125 et 177–187 sont les octets 0xC0, 0xC1 et 0xF5–0xFF,
+    absents de tout texte UTF-8 valide. Leurs lignes doivent décroître comme celles du remplissage. Complète forme.json."""
+    cand = json.loads((RACINE / "rapports" / "candidats-familles.json").read_text())
+    f = SORTIE / "forme.json"
+    out = json.loads(f.read_text())
+    ids = [124, 125] + list(range(177, 188))
+    for dep in ("microsoft/phi-1", "microsoft/phi-1_5"):
+        e = cand[dep]["embedding"]
+        lect = EP.LecteurDirect(f"https://huggingface.co/{dep}/resolve/main/{e['fichier']}")
+        loc = EP.localiser_st(lect, e["cle"])
+        w = lire_lignes(lect, loc, 124, 188)[[i - 124 for i in ids]]
+        n = np.linalg.norm(w, axis=1)
+        med_pad = out[dep]["remplissage"]["mediane"]
+        out[dep]["octets_invalides"] = {"ids": ids, "normes": [float(v) for v in n],
+                                         "rapport_median_au_remplissage": float(np.median(n) / med_pad),
+                                         "rho_ecart": float(-math.log(np.median(n) / med_pad))}
+        print(dep, out[dep]["octets_invalides"]["rapport_median_au_remplissage"], flush=True)
+    f.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+
+
+def inatteignables() -> None:
+    """DeepSeek : tokens du vocabulaire qu'aucun texte ne produit (méthode de Land & Bartolo, 2024 : decode puis encode ne
+    redonne pas le token). Les 13 tokens ajoutés 100002–100014 (ú, ü, ö…) captent ces caractères avant le BPE, ce qui rend
+    inatteignables leurs anciens tokens BPE ; d'autres le sont par la pré-tokenisation des espaces. Leurs lignes sont de
+    vraies lignes du vocabulaire, jamais vues : si elles sont restées à σ√d comme le remplissage, le weight decay n'a
+    atteint aucune ligne jamais vue de l'embedding. Complète forme.json."""
+    from tokenizers import Tokenizer
+    f = SORTIE / "forme.json"
+    out = json.loads(f.read_text())
+    for nom, d_ in (("deepseek-llm-7b-base", 4096), ("deepseek-llm-67b-base", 8192), ("deepseek-moe-16b-base", 2048)):
+        dep = f"deepseek-ai/{nom}"
+        tj = EP.ouvrir(urllib.request.Request(f"https://huggingface.co/{dep}/resolve/main/tokenizer.json", headers=EP.UA)).read()
+        tok = Tokenizer.from_str(tj.decode())
+        ids = []
+        for i in range(100000):
+            s_ = tok.decode([i], skip_special_tokens=False)
+            if not s_ or "\ufffd" in s_:
+                continue
+            if tok.encode(s_, add_special_tokens=False).ids != [i]:
+                ids.append(i)
+        fichier = None
+        for idx_nom in ("model.safetensors.index.json", "pytorch_model.bin.index.json"):
+            try:
+                fichier = EP.api(f"https://huggingface.co/{dep}/resolve/main/{idx_nom}")["weight_map"][CLE]
+                break
+            except Exception:  # noqa: BLE001
+                continue
+        lect = EP.LecteurDirect(f"https://huggingface.co/{dep}/resolve/main/{fichier}")
+        loc = (EP.localiser_st(lect, CLE) if fichier.endswith(".safetensors")
+               else EP.localiser_bin(EP.FichierPlages(lect, lect.taille), CLE))
+        w = np.vstack([lire_lignes(lect, loc, i, i + 1) for i in ids])
+        n = np.linalg.norm(w, axis=1)
+        n0 = 0.006 * math.sqrt(loc["forme"][1])
+        r = out[dep]
+        r["inatteignables"] = {"ids": ids, "tokens": [tok.id_to_token(i) for i in ids], "normes": [float(v) for v in n],
+                               "rapport_a_n0": [float(v / n0) for v in n], "n0": n0,
+                               "n_a_n0_1pct": int(np.sum(np.abs(n / n0 - 1) < 0.01)),
+                               "rapport_median_a_n0": float(np.median(n) / n0)}
+        print(nom, len(ids), "médiane / n0", round(float(np.median(n) / n0), 4), "à 1 % de n0 :", r["inatteignables"]["n_a_n0_1pct"],
+              sorted(round(float(v / n0), 3) for v in n), flush=True)
+    f.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+
+
+def paire_phi() -> None:
+    """Échantillon de 20 000 coordonnées homologues des lignes de remplissage de Phi-1 et Phi-1.5 (graine 0), pour la
+    figure ; écrit poids_publics/familles/phi_paire.npz."""
+    cand = json.loads((RACINE / "rapports" / "candidats-familles.json").read_text())
+    w = {}
+    for dep in ("microsoft/phi-1", "microsoft/phi-1_5"):
+        e = cand[dep]["embedding"]
+        lect = EP.LecteurDirect(f"https://huggingface.co/{dep}/resolve/main/{e['fichier']}")
+        loc = EP.localiser_st(lect, e["cle"])
+        EP.N_TOKENIZER = cand[dep]["n_tokenizer"]
+        w[dep] = EP.bloc_remplissage(lect, loc)[0].ravel()
+    i = np.random.default_rng(0).choice(len(w["microsoft/phi-1"]), 20000, replace=False)
+    np.savez(SORTIE / "phi_paire.npz", phi1=w["microsoft/phi-1"][i].astype(np.float32), phi15=w["microsoft/phi-1_5"][i].astype(np.float32))
+
+
 # Recettes des modèles du relevé dont les lignes ont décru, Σηₜ en pas (le pas k au taux lr(k − 1)).
 def _phi1(fin_ft: int) -> float:
     """Phi-1 (Gunasekar et al., 2023, arXiv:2306.11644, §2) : warm-up linéaire de 750 pas jusqu'à 1e-3, décroissance
@@ -180,6 +356,55 @@ def analyser_releve() -> dict:
     return out
 
 
+def _phi1_variante(fin_lr: float = 0.0, fin: int = 36000, ft: int = 1000) -> float:
+    t = np.arange(24000, dtype=np.float64)
+    e = np.where(t <= 750, t / 750, 1 - (1 - fin_lr) * (t - 750) / (fin - 750)) * 1e-3
+    f = np.arange(ft, dtype=np.float64)
+    ef = np.where(f <= 50, f / 50, (6000 - f) / (6000 - 50)) * 1e-4
+    return 0.1 * e.sum() + 0.01 * ef.sum()
+
+
+def analyser_forme(out: dict) -> dict:
+    """Tests sans code (forme.json) et grandeurs dérivées : forme des lignes, paire Phi-1/Phi-1.5, tokens jamais vus,
+    budget d'erreur par modèle, variantes de lecture de Phi-1, corrections d'un seul facteur pour Phi-1.5."""
+    fo = json.loads((SORTIE / "forme.json").read_text())
+    rl = out["releve"]
+    mod = [k for k in fo if "/" in k]
+    kz = {k: fo[k]["remplissage"]["kurtosis_exces"] / fo[k]["remplissage"]["kurtosis_se"] for k in mod}
+    disp_ok = {k: fo[k]["remplissage"]["dispersion_chi_95"][0] <= fo[k]["remplissage"]["dispersion"] <= fo[k]["remplissage"]["dispersion_chi_95"][1] for k in mod}
+    pc = fo["phi1_phi15_cos"]
+    ina = {k: fo[k]["inatteignables"] for k in mod if "inatteignables" in fo[k]}
+    a_n0 = {k: [r for r in v["rapport_a_n0"] if abs(r - 1) < 0.1] for k, v in ina.items()}
+    entraines = {k: [r for r in v["rapport_a_n0"] if r > 2] for k, v in ina.items()}
+    assert all(len(a_n0[k]) + len(entraines[k]) == len(ina[k]["ids"]) for k in ina)
+    rho1 = rl["microsoft/phi-1"]["rho_hat"]
+    doc15 = rl["microsoft/phi-1_5"]["rho_doc"]["doc"]
+    rho15_meme_tirage = rho1 + pc["rho_relatif"]
+    var = {"zero_36000": _phi1_variante(), "dixieme_36000": _phi1_variante(fin_lr=0.1), "zero_24000": _phi1_variante(fin=24000),
+           "constant": _phi1_variante(fin_lr=1.0)}
+    se = {k: rl[k]["erreur_stat_mediane"] for k in rl}
+    sl = rl["stabilityai/stablelm-3b-4e1t"]
+    r = {
+        "kurtosis_z_max_abs": max(abs(v) for v in kz.values()), "kurtosis_exces_max_abs": max(abs(fo[k]["remplissage"]["kurtosis_exces"]) for k in mod),
+        "dispersion_dans_chi_95": all(disp_ok.values()), "n_modeles_forme": len(mod),
+        "phi_paire": {"facteur": pc["facteur_global"], "cos_min": pc["min"], "rho_relatif": pc["rho_relatif"],
+                      "residu_pas_fp16": pc["residu_pas_fp16"], "rho15_meme_tirage": rho15_meme_tirage,
+                      "ecart_releve": rho15_meme_tirage - rl["microsoft/phi-1_5"]["rho_hat"]},
+        "phi_octets": {k: fo[k]["octets_invalides"]["rapport_median_au_remplissage"] for k in ("microsoft/phi-1", "microsoft/phi-1_5")},
+        "deepseek_inatteignables": {"n": len(next(iter(ina.values()))["ids"]), "n_a_n0": {k: len(v) for k, v in a_n0.items()},
+                                    "min_a_n0": min(min(v) for v in a_n0.values()), "max_a_n0": max(max(v) for v in a_n0.values()),
+                                    "min_entraines": min(min(v) for v in entraines.values())},
+        "budget_se_rel": {k: se[k] / rl[k]["rho_hat"] for k in rl},
+        "stablelm_en_se": {f: (sl["rho_hat"] - v) / sl["erreur_stat_mediane"] for f, v in sl["rho_doc"].items()},
+        "phi1_variantes": {k: {"rho": v, "ecart_rel": (rho1 - v) / v} for k, v in var.items()},
+        "phi15": {"doc": doc15, "rapport_meme_tirage": rho15_meme_tirage / doc15, "rapport_continue": pc["rho_relatif"] / doc15,
+                  "corrections": {"lr_ou_lambda_x10": 10 * doc15, "pas_x8": 8 * doc15},
+                  "gpu_heures_article": 1500, "gpu_heures_fiche": 32 * 8 * 24, "rapport_calcul": 32 * 8 * 24 / 1500},
+    }
+    print(json.dumps(r, indent=1, ensure_ascii=False)[:3000])
+    return r
+
+
 def analyser() -> None:
     man = json.loads((SORTIE / "manifeste.json").read_text())
     out = {}
@@ -204,6 +429,7 @@ def analyser() -> None:
         print(nom, {k: out[nom][k] for k in ("rho_hat", "rho_doc", "rho_doc_bornes", "ecart_rel", "dispersion",
                                               "dispersion_gauss", "moyenne_norme_rel", "sigma_pour_accord")})
     out["releve"] = analyser_releve()
+    out["forme"] = analyser_forme(out)
     VALEURS.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
 
 
@@ -213,11 +439,23 @@ def main() -> None:
     p.add_argument("--analyser", action="store_true")
     p.add_argument("--modeles", nargs="*", default=list(RECETTES))
     p.add_argument("--releve", nargs="*")
+    p.add_argument("--forme", action="store_true")
+    p.add_argument("--octets-phi", action="store_true")
+    p.add_argument("--inatteignables", action="store_true")
+    p.add_argument("--paire-phi", action="store_true")
     a = p.parse_args()
     if a.lire:
         lire(a.modeles)
     if a.releve:
         releve(a.releve)
+    if a.forme:
+        forme()
+    if a.octets_phi:
+        octets_phi()
+    if a.inatteignables:
+        inatteignables()
+    if a.paire_phi:
+        paire_phi()
     if a.analyser:
         analyser()
 

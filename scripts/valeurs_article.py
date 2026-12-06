@@ -15,7 +15,6 @@ from __future__ import annotations
 import json
 import math
 import re
-import statistics
 from pathlib import Path
 
 import yaml
@@ -120,19 +119,15 @@ def val(nom: str, rel: str, cle: str, f=nombre, *a, transfo=None, **k) -> float:
 
 
 E0, E1, E2, E2A = "rapports/etape-0-valeurs.json", "rapports/etape-1-valeurs.json", "rapports/etape-2-valeurs.json", "rapports/etape-2-a-valeurs.json"
-E3, E3A, E4, E4A = "rapports/etape-3-valeurs.json", "rapports/etape-3-a-valeurs.json", "rapports/etape-4-valeurs.json", "rapports/etape-4-a-valeurs.json"
+E3, E3A, E4 = "rapports/etape-3-valeurs.json", "rapports/etape-3-a-valeurs.json", "rapports/etape-4-valeurs.json"
 E5, E6 = "rapports/etape-5-valeurs.json", "rapports/etape-6-valeurs.json"
-R1, R2, R3, R4, R5, R6 = (f"verifications/revue-etape-{i}.json" for i in range(1, 7))
-C0, CW, CL = "configs/etape0.yaml", "configs/etape4_palier_sans_wd_emb.yaml", "configs/etape5_lot8.yaml"
+R5, R6 = "verifications/revue-etape-5.json", "verifications/revue-etape-6.json"
+C0, CW = "configs/etape0.yaml", "configs/etape4_palier_sans_wd_emb.yaml"
 RV = "rapports/complements-valeurs.json"
-RF = "rapports/robustesse-front-valeurs.json"
-AD = "rapports/adam-valeurs.json"
-CN, CS, CK, F6 = "configs/etape6_largeur.yaml", "configs/etape6_sigma.yaml", "configs/etape6_accumulation.yaml", "configs/etape6_fige.json"
+F6 = "configs/etape6_fige.json"
 
 # Constantes fixées dans un préenregistrement ou lues dans un texte primaire, absentes des fichiers de valeurs.
 CONSTANTES = [
-    ("VClassWidth", 0.25, nombre, "preenregistrement-etape-3.md, section 3 : classes de 0,25 décade de log₁₀ f_ref"),
-    ("VFreqTokens", -4, entier, "verifications/revue_etape5.py (R4) : tokens fréquents, log₁₀ f ≥ −4"),
     ("VPythiaLam", 0.1, lambda x: nombre(x, 1), "litterature.md, L12 : pythia-160m.yml, weight-decay 0.1"),
     ("VPythiaLamPaper", 0.01, lambda x: nombre(x, 2), "litterature.md, L27 : Biderman et al., annexe E, tableau 6, weight-decay 0.01"),
     ("VPythiaSteps", 143000, entier, "litterature.md, L12 et L26 : pythia-160m.yml et Biderman et al., tableau 6, train-iters et lr-decay-iters 143000"),
@@ -148,13 +143,17 @@ CONSTANTES = [
     ("VDsSigmaCfg", 0.02, lambda x: nombre(x, 2), "config.json des trois dépôts DeepSeek (rapports/candidats-familles.json : initializer_range)"),
     ("VDsLam", 0.1, lambda x: nombre(x, 1), "arXiv:2401.02954 §2.3 et arXiv:2401.06066 §5.1.2 : weight_decay = 0.1"),
     ("VFamSigma", 0.02, lambda x: nombre(x, 2), "Phi-1 : modeling_mixformer_sequential.py, _init_weights, révision 8d2c4ce ; StableLM-3B-4E1T : défaut de gpt-neox"),
-    ("VFamSigmaLow", 0.002, lambda x: nombre(x, 3), "scripts/plancher_familles.py : borne basse de σ₀ pour Phi-1.5"),
     ("VPhiHalfLr", 2e-4, lambda x: sci(x, 0), "arXiv:2309.05463 §2.3 : constant learning rate 2e-4 (no warm up)"),
     ("VPhiHalfBatch", 2048, entier, "arXiv:2309.05463 §2.3 : batch size 2048 (séquences de 2048 tokens, arXiv:2306.11644 §2)"),
     ("VPhiHalfTokens", 150, entier, "arXiv:2309.05463 §2.3 : 150B tokens ; confirmé (5 époques de 30B) dans la discussion 74 du dépôt microsoft/phi-1_5"),
     ("VSlmBranches", 56, entier, "API GitHub, github.com/Stability-AI/gpt-neox/branches (lue le 2026-12-06) : 56 branches, aucune ne définit mlp_type ni mlp_multiple_of, toutes codent le cosinus d'avant EleutherAI/gpt-neox#1008"),
     ("VPhiHalfLam", 0.1, lambda x: nombre(x, 1), "arXiv:2309.05463 §2.3 : weight decay 0.1"),
     ("VPhiHalfCtx", 2048, entier, "config.json de microsoft/phi-1_5 (n_positions / max_position_embeddings 2048) ; arXiv:2306.11644 §2 : séquences de 2048"),
+    ("VChiLevel", 95, entier, "scripts/plancher_familles.py, stats_forme : intervalle à 95 % de la dispersion des normes sous la loi du χ (simulé)"),
+    ("VPhiOneSteps", 36000, entier, "arXiv:2306.11644 §2 : for a total of 36,000 steps"),
+    ("VPhiOneBase", 24000, entier, "arXiv:2306.11644 §2 : We use the checkpoint at 24,000 steps as our phi-1-base"),
+    ("VPhiHalfGpus", 32, entier, "fiche de microsoft/phi-1_5 (README.md, révision 77aa61e) : GPUs: 32xA100-40G"),
+    ("VPhiHalfDays", 8, entier, "fiche de microsoft/phi-1_5 (README.md, révision 77aa61e) : Training time: 8 days"),
     ("VSlmSteps", 955000, entier, "Stability-AI/StableLM, configs/stablelm-3b-4e1t.yml : train-iters 955_000"),
     ("VOlmoSevenWarm", 0.1, lambda x: nombre(x, 1), "preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)"),
 ]
@@ -187,31 +186,19 @@ def main() -> None:
     val("VLamZero", C0, "optim.lam", nombre, 2)
     val("VDOneM", E0, "D_1", nombre, 1, transfo=lambda x: x / 1e6)
     val("VDSixteenM", E0, "D_16", nombre, 1, transfo=lambda x: x / 1e6)
-    val("VTppMin", E0, "tokens_par_parametre_min", nombre, 2)
-    val("VTppMax", E0, "tokens_par_parametre_max", nombre, 1)
     val("VRhoLow", E1, "rho_niveaux.r025", nombre, 2)
     val("VRhoMid", E1, "rho_niveaux.r1", nombre, 0)
     val("VRhoHigh", E1, "rho_niveaux.r4", nombre, 0)
     val("VEtaF", E3, "runs.10.eta", sci, 0)  # F_b01_g6
     assert get(E3, "runs.10.recette") == "F"
-    val("VEtaH", E4, "runs.0.eta", sci, 0)
     assert get(E4, "runs.0.recette") == "H"
     val("VPlateau", CW, "optim.frac_palier", entier, transfo=lambda x: 100 * x)
-    val("VBatchL", CL, "budget.lot", entier)
-    put("VTokensPerStepL", entier(get(CL, "budget.lot") * get(CL, "modele.ctx")), f"{CL} : budget.lot × modele.ctx")
 
     # volume total
     runs = [get(E0, "n_runs"), get(E1, "n_runs_etape1"), get(E2, "n_runs"), get(E3, "n_runs"), get(E4, "n_runs"), get(E5, "A.n_runs"), get(E6, "A.n_runs")]
     put("VNRunsTotal", entier(sum(runs)), "n_runs des étapes 0 (17), 1 (n_runs_etape1), 2, 3, 4, 5 et 6 (A.n_runs)")
     h = [get(E0, "duree_totale_h"), get(E1, "duree_etape1_h"), get(E2, "duree_h"), get(E3, "duree_h"), get(E4, "duree_h"), get(E5, "A.duree_h"), get(E6, "A.duree_h")]
     put("VHoursTotal", entier(sum(h)), "duree_totale_h (0), duree_etape1_h (1), duree_h (2, 3, 4), A.duree_h (5, 6)")
-
-    # seuils préenregistrés présents dans les fichiers de valeurs
-    val("VSStar", E5, "seuils.s_etoile", nombre, 2)
-    seuils = __import__("ast").literal_eval(re.search(r"^SEUILS_FORME = (\(.*\))$", (RACINE / "scripts/etape3_commun.py").read_text(), re.M).group(1))
-    put("VSStarLo", nombre(min(seuils), 1), "scripts/etape3_commun.py : SEUILS_FORME (plus petit seuil)")
-    put("VSStarHi", nombre(max(seuils), 1), "scripts/etape3_commun.py : SEUILS_FORME (plus grand seuil)")
-
 
     put("VRhoA", nombre(get(E3A, "runs.0.rho"), 0), f"{E3A} : runs.0.rho (recette A)")
 
@@ -243,60 +230,6 @@ def main() -> None:
     put("VPythiaWsLo", pct(min(ws), 0), f"{E5} : min de B.modeles.*.checkpoints.-1.rel_poids_seuls")
     put("VPythiaWsHi", pct(max(ws), 0), f"{E5} : max de B.modeles.*.checkpoints.-1.rel_poids_seuls")
 
-    # --- front : étape 3 --------------------------------------------------------------------------------------------
-    val("VFrontA", E3, "front.[0.25].a", nombre, 2)
-    val("VFrontB", E3, "front.[0.25].b", nombre, 2)
-    val("VFrontK", R3, "regression_front.[k=a/b]", nombre, 2)
-    val("VFrontKLo", R3, "regression_front.k_ic95.0", nombre, 2)
-    val("VFrontKHi", R3, "regression_front.k_ic95.1", nombre, 2)
-    val("VPairKTwo", R3, "test_D_eta_k.[k=2].x_f_ecart_abs_median", nombre, 2)
-    val("VPairKZero", R3, "test_D_eta_k.[k=0].x_f_ecart_abs_median", nombre, 2)
-
-    # --- front : étape 4 --------------------------------------------------------------------------------------------
-    val("VHDev", E4, "H.decision.mediane", dev)
-    val("VHSeed", R4, "bruit_graines_x_f.H.0", dev)
-    val("VWPic", E4, "W.par_hyp.pic.mediane", nombre, 2)
-    val("VWSomme", E4, "W.par_hyp.somme.mediane", nombre, 2)
-    val("VWCarres", E4, "W.par_hyp.carres.mediane", dev)
-    val("VWFactor", R4, "W.facteur_effectif.0", nombre, 2)
-    val("VWFactorLo", R4, "W.facteur_effectif.1", nombre, 2)
-    val("VWFactorHi", R4, "W.facteur_effectif.2", nombre, 2)
-    val("VWRatioCarres", R4, "W.facteurs_candidats.[Σηₜ² (carres)]", nombre, 2)
-    val("VWRatioLin", R4, "W.facteurs_candidats.[η_pic·Σηₜ (linéaire)]", nombre, 2)
-    val("VWRatioSq", R4, "W.facteurs_candidats.[(Σηₜ)² (somme)]", nombre, 2)
-
-    # --- front : étape 5, lot ----------------------------------------------------------------------------------------
-    val("VLSq", E5, "A.hypotheses.carres_seuls.[0.25].mediane", nombre, 2)
-    val("VLTok", E5, "A.hypotheses.tokens.[0.25].mediane", dev)
-    val("VLFacOne", R5, "A.facteur_par_budget.1", nombre, 2)
-    val("VLFacFour", R5, "A.facteur_par_budget.4", nombre, 2)
-
-    val("VLMinusEOne", E5, "X.L_moins_E_par_budget.1", nombre, 2)
-
-    # --- étape 6 : mécanisme du front (N, S), exposant du lot (K, L à 8×) ----------------------------------------------
-    val("VDimN", CN, "modele.d", entier)
-    val("VSigmaS", CS, "modele.sigma_init", nombre, 2)
-    val("VBatchK", CK, "budget.lot", entier)
-    val("VMicroK", CK, "budget.micro_lots", entier)
-    put("VTokensPerStepK", entier(get(CK, "budget.lot") * get(CK, "modele.ctx")), f"{CK} : budget.lot × modele.ctx")
-    hyp = "A.regles.{}.hypotheses.{}.[0.25]"
-    val("VNDev", E6, hyp.format("N", "coordonnee") + ".mediane", dev)
-    val("VNLine", E6, hyp.format("N", "ligne") + ".mediane", nombre, 2)
-    val("VNOne", E6, "X.ecart_par_budget.N_1", nombre, 2)
-    val("VSDev", E6, hyp.format("S", "marche") + ".mediane", dev)
-    val("VSNoSigma", E6, hyp.format("S", "sans_sigma") + ".mediane", nombre, 2)
-    val("VBeta", E6, "A.beta.beta", nombre, 2)
-    val("VBetaLo", E6, "A.beta.ic95.0", nombre, 2)
-    val("VBetaHi", E6, "A.beta.ic95.1", nombre, 2)
-    val("VBetaOneX", E6, "A.beta.par_budget.1", nombre, 2)
-    val("VBetaEightX", E6, "A.beta.par_budget.8", nombre, 2)
-    val("VKTok", E6, hyp.format("K", "tokens") + ".mediane", nombre, 2)
-    val("VKSq", E6, hyp.format("K", "carres_seuls") + ".mediane", nombre, 2)
-    me = get(R6, "A.moins_E")
-    put("VGapEightMax", nombre(max(abs(me["K_8"]), abs(me["L_8"])), 2), f"{R6} : max(|A.moins_E.K_8|, |A.moins_E.L_8|)")
-    val("VKMinusEOne", R6, "A.moins_E.K_1", nombre, 2)   # positif : le front de K est en retard sur E
-    assert abs(get(E6, "X.facteur_Q_tokens.L_1") - get(R5, "A.facteur_par_budget.1")) < 1e-9   # VLFacOne réutilisé pour L à 1×
-
     # --- étape 6 : OLMo 7B April 2024 ------------------------------------------------------------------------------
     val("VOlmoSevenErr", E6, "B.rel_max", pct, 3)
     put("VOlmoSevenNckpt", entier(len(get(E6, "B.checkpoints"))), f"{E6} : nombre de B.checkpoints")
@@ -314,31 +247,8 @@ def main() -> None:
     put("VOlmoSevenPad", entier(len(get(F6, "B.remplissage"))), f"{F6} : nombre de B.remplissage")
 
     # --- analyses complémentaires, exploratoires (scripts/analyser_complements.py ; deviations.md, E60) ----
-    val("VSQtwo", RV, "S_contre_Q2.mediane", nombre, 2)
     val("VResidLossMax", E2A, "attaque.perte.residuel_x2.ecart_fenetre_max", nombre, 3)
     # --- le mécanisme : une impulsion d'Adam par pas de présence (scripts/analyser_adam.py ; deviations.md, E61) ------
-    val("VAdamA", AD, "A", nombre, 2)
-    val("VAdamGThree", AD, "g.g.10", nombre, 2)
-    val("VAdamGTwo", AD, "g.g.15", nombre, 2)
-    val("VImpMed", AD, "impulsion.mediane", nombre, 2)
-    val("VImpNRuns", AD, "impulsion.n_runs", entier)
-    val("VMechFrontMed", AD, "fronts.ecarts.mediane", nombre, 2)
-    val("VMechFrontMax", AD, "fronts.ecarts.abs_max", nombre, 2)
-    val("VMechBeta", AD, "beta_predit.beta", nombre, 2)
-    val("VMechBetaOne", AD, "beta_predit.par_budget.1", nombre, 2)
-    val("VMechBetaTwo", AD, "beta_predit.par_budget.2", nombre, 2)
-    val("VMechBetaFour", AD, "beta_predit.par_budget.4", nombre, 2)
-    val("VMechBetaEight", AD, "beta_predit.par_budget.8", nombre, 2)
-    val("VBetaTwoX", E6, "A.beta.par_budget.2", nombre, 2)
-    val("VBetaFourX", E6, "A.beta.par_budget.4", nombre, 2)
-    val("VMechSlopeGap", AD, "pentes_ecart_max_EHW", nombre, 2)
-    val("VAblBeta", AD, "ablations.sans_recouvrement.beta.beta", nombre, 2)
-    val("VAblOccBeta", AD, "ablations.occurrences.beta.beta", nombre, 2)
-    val("VAblOccAbsMed", AD, "ablations.comparaison_memes_runs.occurrences.abs_mediane", nombre, 2)
-    val("VImpOcc", AD, "impulsion.rapport_par_occurrence_mediane", nombre, 2)
-    val("VImpBudOne", AD, "impulsion.par_budget.1", nombre, 2)
-    val("VImpBudSixteen", AD, "impulsion.par_budget.16", nombre, 2)
-    val("VRefQuarterGap", AD, "reference_quart.ecart_par_budget_max", nombre, 2)
     val("VPythiaNzero", "configs/etape5_fige.json", "B.norme_init_attendue", nombre, 4)
     val("VOlmoNzero", F6, "B.norme_init_attendue", nombre, 4)
     # --- Pythia, toutes tailles, tous les fichiers de chaque révision (scripts/etendre_pythia.py) ----------------------
@@ -426,68 +336,9 @@ def main() -> None:
     val("VPyOneBUncos", PE, f"{P1}.uncos", sci, 1)
     val("VPyOneBUncosOthers", PE, f"{P1}.uncos_autres_max", sci, 1)
     val("VPyOneBLater", PE, f"{P1}.rel_max_rho_ge_seuil", pct, 2)
-    pb = get(RV, "par_budget")
-    lignes = []
-    noms_h = {"carres": r"$B\sumetasq$", "tokens": r"$B\sumetasq$", "coordonnee": r"$Q$", "marche": r"$Q/\sinit^2$"}
-    for k, v in pb.items():
-        rec = {"H": r"\rec{lr$\times$2}", "W": r"\rec{WSD}", "N": r"\rec{width$\times$2}", "S": r"\rec{init$\times$2}",
-               "K": r"\rec{batch$\times$2}", "L5": r"\rec{batch/2}", "L8": r"\rec{batch/2} (rerun)"}[v["recette"]]   # noms de l'article
-        eg = "--" if not math.isfinite(v["ecart_graines"]) else nombre(v["ecart_graines"], 2)
-        lignes.append(f"{rec} & {noms_h[v['hypothese']]} & \\bud{{{v['b']}}} & {nombre(v['moyenne'], 2, signe_plus=True)} & {eg} \\\\")
-    put("VTabBudget", " ".join(lignes), f"{RV} : par_budget (écart moyen et écart entre graines, hypothèse décisive)")
-    loi = get("configs/front_etape4.json", "lois.[0.25]")
-    dq = math.log10(get(RF, "kappa") / get(C0, "modele.sigma_init") ** 2)
-    put("VTabLaw", " & ".join(nombre(x + dq, 2) for x in loi["niveaux"]) + " \\\\ $x_f(s^\\ast)$ & " + " & ".join(nombre(x, 2) for x in loi["moyennes"]),
-        "configs/front_etape4.json : lois.[0.25].niveaux (+ log₁₀(κ/σ_init²), κ de rapports/robustesse-front-valeurs.json : unités absolues) et moyennes (loi figée F)")
-    # --- robustesse du front à n̂₀ et à s* (scripts/analyser_robustesse_front.py, post hoc) ----
-    val("VRobBiasMin", RF, "biais_n0.min", nombre, 1, transfo=lambda x: 100 * x)
-    val("VRobBiasMax", RF, "biais_n0.max", nombre, 1, transfo=lambda x: 100 * x)
-    val("VRobShift", RF, "decalage_front_exacte_moins_estimee.mediane", nombre, 2, transfo=abs)
-    val("VRobExpExact", RF, "exposant_taux.exacte.a_sur_b", nombre, 2)
-    val("VRobHExact", RF, "resultats.[exacte|0.25|reetalonnee].par_recette.H.mediane", nombre, 2)
-    ex = get(RF, "resultats.[exacte|0.25|reetalonnee].par_recette")
-    put("VRobOthersExactMax", nombre(max(ex[r]["mediane"] for r in "WNSLK"), 2), f"{RF} : max des médianes, référence exacte, s* = 0,25, recettes W, N, S, L, K")
-    # seuils s* = 0,1 et 0,5, n̂₀ estimé, loi figée à chaque seuil : écarts médians
-    lo, hi = (get(RF, f"resultats.[estimee|{t}|figee].par_recette") for t in ("0.1", "0.5"))
-    put("VRobHMedLo", dev(lo["H"]["mediane"]), f"{RF} : médiane de lr×2 à s* = 0,1 (loi figée)")
-    put("VRobKMedHi", dev(hi["K"]["mediane"]), f"{RF} : médiane de batch×2 à s* = 0,5 (loi figée)")
-    put("VRobSUndef", entier(hi["S"]["n"] - hi["S"]["n_defini"]), f"{RF} : fronts indéfinis de init×2 à s* = 0,5")
-    put("VRobOthersMedLo", dev(max(lo[r]["mediane"] for r in "WNS")), f"{RF} : max des médianes de W, N, S à s* = 0,1 (loi figée)")
-    # exposant du taux contre la norme initiale enregistrée : dispersion par rééchantillonnage des groupes (budget, graine)
-    val("VRobExpExactLo", RF, "exposant_taux.exacte.a_sur_b_ic95.0", nombre, 2)
-    val("VRobExpExactHi", RF, "exposant_taux.exacte.a_sur_b_ic95.1", nombre, 2)
-    # WSD contre la norme initiale enregistrée, sous les trois variables de l'étape 4 (loi réétalonnée)
-    for h, nom in (("pic", "VWExPic"), ("somme", "VWExSomme"), ("carres", "VWExCarres")):
-        val(nom, RF, f"wsd_variables_loi_reetalonnee.exacte.{h}", dev)
-    # déplacement du front par la référence n̂₀ (référence exacte − estimée, s* = 0,25), médiane par recette sur les runs
-    rr = get(RF, "runs")
-    for rec in "HEF":
-        dd = [abs(v["fronts"]["exacte"]["0.25"] - v["fronts"]["estimee"]["0.25"]) for v in rr.values() if v["recette"] == rec]
-        put(f"VShift{rec}", nombre(statistics.median(dd), 2), f"{RF} : médiane de |runs.*.fronts.exacte.0.25 − runs.*.fronts.estimee.0.25|, recette {rec}")
-    # tableau 3 : écart au front contre la norme initiale enregistrée (loi réétalonnée), et plage des moyennes par budget
-    ex = get(RF, "resultats.[exacte|0.25|reetalonnee].par_recette")
-    for r in "HWNSLK":
-        put(f"VEx{r}", dev(ex[r]["mediane"]), f"{RF} : resultats.[exacte|0.25|reetalonnee].par_recette.{r}.mediane")
-    pbd = get(RV, "par_budget")
-    for r, cle in (("H", "H"), ("W", "W"), ("N", "N"), ("S", "S"), ("L", "L5"), ("K", "K")):
-        m = [v["moyenne"] for k, v in pbd.items() if v["recette"] == cle and not (r == "H" and v["b"] > 4)]
-        put(f"VRg{r}", ("all " + dev(0)) if max(map(abs, m)) < 0.005 else nombre(min(m), 2, signe_plus=True) + " to " + nombre(max(m), 2, signe_plus=True),
-            f"{RV} : min et max de par_budget.*.moyenne, recette {cle}" + (" (budgets 1× à 4×)" if r == "H" else ""))
     pm = get("rapports/poids-manifeste.json", "n_runs")
     assert pm == sum(runs) and not get("rapports/poids-manifeste.json", "runs_sans_poids"), "manifeste des poids incomplet"
     val("VWeightsGB", "rapports/poids-manifeste.json", "go", nombre, 0)
-    cellule = lambda x: dev(x["mediane"])
-    lignes = []
-    noms_r = {"estimee": r"$\hat n_0$ (weights)", "exacte": "recorded init."}
-    for k, v in get(RF, "resultats").items():
-        ref, t, nl = k.split("|")
-        if (ref == "estimee") != (nl == "figee"):
-            continue
-        if lignes and ref == "exacte" and "midrule" not in " ".join(lignes):
-            lignes.append(r"\midrule")
-        lignes.append(f"{noms_r[ref]} & {nombre(float(t), 2)} & " + " & ".join(cellule(v["par_recette"][r]) for r in "HWNSLK") + " \\\\")
-    put("VTabRob", " ".join(lignes), f"{RF} : resultats (n̂₀ estimé avec la loi figée ; référence exacte avec la loi réétalonnée), médianes par recette H, W, N, S, L, K")
-    put("VOlmoFbMin", nombre(10 ** get(E5, "X.C_domaine.log10f_min") * get(E5, "X.C_tokens_par_pas"), 2), f"{E5} : 10^X.C_domaine.log10f_min × X.C_tokens_par_pas")
     rf = {m: mods[m]["checkpoints"][-1]["rho_pub"] for m in mods}
     put("VPythiaFloorPctMin", nombre(100 * math.exp(-max(rf.values())), 2), f"{E5} : 100·exp(−ρ) au dernier checkpoint, min sur les trois tailles")
     put("VPythiaFloorPctMax", entier(100 * math.exp(-min(rf.values()))), f"{E5} : 100·exp(−ρ) au dernier checkpoint, max sur les trois tailles")
@@ -539,8 +390,6 @@ def main() -> None:
     val("VFamPhiOneRho", PF, "releve.[microsoft/phi-1].rho_hat", nombre, 3)
     val("VFamPhiOneDocLo", PF, "releve.[microsoft/phi-1].rho_doc.ft_1000", nombre, 3)
     val("VFamPhiOneDocHi", PF, "releve.[microsoft/phi-1].rho_doc.ft_6000", nombre, 3)
-    put("VFamPhiOneErr", pct(max(abs(x) for x in p1["ecart_rel"].values()), 2),
-        f"{PF} : max |releve.[microsoft/phi-1].ecart_rel.*| (fine-tuning arrêté entre 1000 et 6000 pas)")
     val("VFamPhiOnePad", PF, "releve.[microsoft/phi-1].n", entier)
     val("VFamPhiHalfPad", PF, "releve.[microsoft/phi-1_5].n", entier)
     put("VFamNRepos", entier(len(lire("rapports/candidats-familles.json"))), "rapports/candidats-familles.json : nombre de dépôts lus (scripts/candidats_familles.py)")
@@ -553,14 +402,8 @@ def main() -> None:
     val("VFamSlmPad", PF, "releve.[stabilityai/stablelm-3b-4e1t].n", entier)
     val("VFamPhiHalfRho", PF, "releve.[microsoft/phi-1_5].rho_hat", nombre, 2)
     val("VFamPhiHalfDoc", PF, "releve.[microsoft/phi-1_5].rho_doc.doc", nombre, 2)
-    val("VFamPhiHalfRhoMin", PF, "releve.[microsoft/phi-1_5].rho_hat_sigma_0_002", nombre, 1)
-    put("VFamPhiHalfRatio", nombre(ph["rho_hat_sigma_0_002"] / ph["rho_doc"]["doc"], 1),
-        f"{PF} : releve.[microsoft/phi-1_5].rho_hat_sigma_0_002 / rho_doc.doc")
     put("VFamPhiHalfRatioCfg", nombre(ph["rho_hat"] / ph["rho_doc"]["doc"], 1), f"{PF} : releve.[microsoft/phi-1_5].rho_hat / rho_doc.doc")
-    put("VFamStatMax", pct(max(r["erreur_stat_mediane"] / r["rho_hat"] for r in rl.values()), 2),
-        f"{PF} : max sur releve.* de erreur_stat_mediane / rho_hat (erreur type relative de la médiane, ramenée à ρ)")
     ds = {k: get(PF, k) for k in ("deepseek-llm-7b-base", "deepseek-llm-67b-base", "deepseek-moe-16b-base")}
-    put("VFamDsRhoMax", nombre(max(abs(v["rho_hat"]) for v in ds.values()), 4), f"{PF} : max |*.rho_hat| des trois modèles DeepSeek")
     put("VFamDsDocMin", nombre(min(v["rho_doc"] for v in ds.values()), 1), f"{PF} : min *.rho_doc des trois modèles DeepSeek")
     put("VFamDsDocMax", nombre(max(v["rho_doc"] for v in ds.values()), 1), f"{PF} : max *.rho_doc des trois modèles DeepSeek")
     put("VFamDsSigmaErr", pct(max(abs(math.exp(-v["rho_hat"]) - 1) for v in ds.values()), 2),
@@ -571,41 +414,50 @@ def main() -> None:
         val(nom + "Doc", PF, f"{cle}.rho_doc", nombre, 2)
         put(nom + "Hat", nombre(get(PF, f"{cle}.rho_hat"), 4), f"{PF} : {cle}.rho_hat")
 
-    # --- OLMo 2 -----------------------------------------------------------------------------------------------------
-    val("VOlmoNckpt", E5, "X.C_n_checkpoints", entier)
-    val("VOlmoFirst", E5, "C.checkpoints.0.pas", entier)
-    val("VOlmoLast", E5, "X.C_pas_dernier", entier)
-    val("VOlmoTokStepM", E5, "X.C_tokens_par_pas", nombre, 1, transfo=lambda x: x / 1e6)
-    val("VOlmoPad", E5, "X.C_n_remplissage", entier)
-    val("VOlmoNeverFirst", E5, "C.checkpoints.0.n_jamais_vus", entier)
-    val("VOlmoNeverLast", E5, "C.checkpoints.8.n_jamais_vus", entier)
-    val("VOlmoSample", E5, "X.C_tokens_echantillon", sci, 2)
-    val("VOlmoDomMin", E5, "X.C_domaine.log10f_min", nombre, 2)
-    val("VOlmoDomMax", E5, "X.C_domaine.log10f_max", nombre, 2)
-    ck = get(E5, "C.checkpoints")
-    st = get(E5, "seuils.s_etoile")
-    sous = [c["pas"] for c in ck if max(c["medianes"]) < st]
-    dessus = [c["pas"] for c in ck if min(c["medianes"]) > st]
-    assert max(sous) < min(dessus)
-    put("VOlmoBelowUntil", entier(max(sous)), f"{E5} : dernier C.checkpoints.*.pas où toutes les medianes < seuils.s_etoile")
-    put("VOlmoAboveFrom", entier(min(dessus)), f"{E5} : premier C.checkpoints.*.pas où toutes les medianes > seuils.s_etoile")
-    val("VOlmoSpread", E5, "X.C_plateau_resume.dispersion_rel", pct, 0)
-    val("VOlmoRatioMin", E5, "X.C_plateau_resume.min", entier)
-    val("VOlmoRatioMax", E5, "X.C_plateau_resume.max", entier)
-    val("VOlmoSumFactor", E5, "X.C_plateau_resume.facteur_somme", entier)
-    val("VOlmoStepMin", E5, "X.C_plateau_resume.a_min", nombre, 2)
-    val("VOlmoStepMax", E5, "X.C_plateau_resume.a_max", nombre, 2)
-    val("VOlmoPlateauFrom", E5, "X.C_plateau.1.pas", entier)
-    val("VOursN", R5, "exploratoire_nos_modeles.n", entier)
-    val("VOursStepMin", R5, "exploratoire_nos_modeles.pas_implicite_min", nombre, 2)
-    val("VOursStepMax", R5, "exploratoire_nos_modeles.pas_implicite_max", nombre, 2)
-    val("VOursSlope", R5, "exploratoire_nos_modeles.pente_log_niveau_contre_log_somme", nombre, 2)
-    rE = [r for r in get(R5, "exploratoire_nos_modeles.runs") if r["nom"].startswith("E_")]
-    dmin, dmax = min(r["D"] for r in rE), max(r["D"] for r in rE)
-    put("VOursEFirst", entier(round(statistics.mean(r["rapport"] for r in rE if r["D"] == dmin), -2)),
-        f"{R5} : moyenne de exploratoire_nos_modeles.runs.*.rapport, E au plus petit D (arrondie à la centaine)")
-    put("VOursELast", entier(round(statistics.mean(r["rapport"] for r in rE if r["D"] == dmax), -2)),
-        f"{R5} : moyenne de exploratoire_nos_modeles.runs.*.rapport, E au plus grand D (arrondie à la centaine)")
+    # tests sans code (forme des lignes, paire Phi-1/Phi-1.5, tokens inatteignables), budget d'erreur par modèle
+    FO = "poids_publics/familles/forme.json"
+    fm = get(PF, "forme")
+    assert fm["dispersion_dans_chi_95"]
+    assert fm["n_modeles_forme"] == 6   # « each of the six models »
+    val("VFamKurtZ", PF, "forme.kurtosis_z_max_abs", nombre, 1)
+    val("VFamKurtMax", PF, "forme.kurtosis_exces_max_abs", nombre, 3)
+    val("VFamPairFactor", PF, "forme.phi_paire.facteur", nombre, 4)
+    put("VFamPairUncos", sci(1 - fm["phi_paire"]["cos_min"], 1), f"{PF} : 1 − forme.phi_paire.cos_min")
+    val("VFamPairResid", PF, "forme.phi_paire.residu_pas_fp16", nombre, 1)
+    val("VFamPairRho", PF, "forme.phi_paire.rho_relatif", nombre, 2)
+    val("VFamPhiHalfRatioCont", PF, "forme.phi15.rapport_continue", nombre, 1)
+    put("VFamPhiOctErr", pct(max(abs(x - 1) for x in fm["phi_octets"].values()), 2), f"{PF} : max |forme.phi_octets.* − 1|")
+    put("VFamPhiOctN", entier(len(get(FO, "[microsoft/phi-1].octets_invalides.ids"))), f"{FO} : nombre de [microsoft/phi-1].octets_invalides.ids")
+    di = fm["deepseek_inatteignables"]
+    assert len(set(di["n_a_n0"].values())) == 1
+    val("VFamDsUnreachN", PF, "forme.deepseek_inatteignables.n", entier)
+    put("VFamDsUnreachAt", entier(next(iter(di["n_a_n0"].values()))), f"{PF} : forme.deepseek_inatteignables.n_a_n0.* (identique pour les trois modèles)")
+    put("VFamDsUnreachTrained", entier(di["n"] - next(iter(di["n_a_n0"].values()))), f"{PF} : forme.deepseek_inatteignables.n − n_a_n0")
+    put("VFamDsUnreachErr", pct(max(abs(di["min_a_n0"] - 1), abs(di["max_a_n0"] - 1)), 1),
+        f"{PF} : max(|forme.deepseek_inatteignables.min_a_n0 − 1|, |max_a_n0 − 1|)")
+    val("VFamDsTrainedMin", PF, "forme.deepseek_inatteignables.min_entraines", nombre, 1)
+    put("VFamDsTrainedMax", entier(round(max(max(get(FO, f"[deepseek-ai/{k}].inatteignables.rapport_a_n0")) for k in ds))),
+        f"{FO} : max de [deepseek-ai/*].inatteignables.rapport_a_n0")
+    se = fm["budget_se_rel"]
+    for nom, cle in (("VFamSePhiOne", "microsoft/phi-1"), ("VFamSePhiHalf", "microsoft/phi-1_5"), ("VFamSeSlm", "stabilityai/stablelm-3b-4e1t")):
+        val(nom, PF, f"forme.budget_se_rel.[{cle}]", pct, 3)
+    put("VFamSlmSeA", entier(round(fm["stablelm_en_se"]["A"])), f"{PF} : forme.stablelm_en_se.A")
+    put("VFamSlmSeB", entier(round(abs(fm["stablelm_en_se"]["B"]))), f"{PF} : |forme.stablelm_en_se.B|")
+    val("VFamSlmSeC", PF, "forme.stablelm_en_se.C", nombre, 1)
+    for nom, cle in (("VFamPhiOneSeLo", "ft_1000"), ("VFamPhiOneSeHi", "ft_6000")):
+        put(nom, nombre(abs(p1["ecart_rel"][cle]) / se["microsoft/phi-1"], 1),
+            f"{PF} : |releve.[microsoft/phi-1].ecart_rel.{cle}| / forme.budget_se_rel.[microsoft/phi-1]")
+    pv = fm["phi1_variantes"]
+    put("VFamPhiOneVarTenth", pct(abs(pv["dixieme_36000"]["ecart_rel"]), 1), f"{PF} : |forme.phi1_variantes.dixieme_36000.ecart_rel|")
+    put("VFamPhiOneVarEarly", pct(abs(pv["zero_24000"]["ecart_rel"]), 0), f"{PF} : |forme.phi1_variantes.zero_24000.ecart_rel|")
+    put("VFamPhiOneVarConst", pct(abs(pv["constant"]["ecart_rel"]), 0), f"{PF} : |forme.phi1_variantes.constant.ecart_rel|")
+    val("VFamPhiHalfCorrTen", PF, "forme.phi15.corrections.lr_ou_lambda_x10", nombre, 2)
+    val("VFamPhiHalfCorrSteps", PF, "forme.phi15.corrections.pas_x8", nombre, 2)
+    val("VPhiHalfGpuPaper", PF, "forme.phi15.gpu_heures_article", entier)
+    val("VPhiHalfGpuCard", PF, "forme.phi15.gpu_heures_fiche", entier)
+    val("VPhiHalfGpuRatio", PF, "forme.phi15.rapport_calcul", nombre, 1)
+    put("VFamPhiHalfRhoCompute", nombre(fm["phi15"]["rapport_calcul"] * fm["phi15"]["doc"], 1),
+        f"{PF} : forme.phi15.rapport_calcul × forme.phi15.doc (pas multipliés par le rapport de calcul)")
 
     # --- comptage, liés, P3 -------------------------------------------------------------------------------------------
     val("VGFloorDev", E3, "G.ecart_plancher.0", entier, transfo=lambda x: 100 * x)

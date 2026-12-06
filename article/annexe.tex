@@ -3,12 +3,12 @@
 \section{Controlled runs}
 \label{app:runs}
 
-\paragraph{Models and data.} We train decoder-only transformers with \VLayers{} layers, width \VDim, \VHeads{} heads, context \VCtx{} and the GPT-2 tokenizer of \VVocab{} tokens \citep{radford2019gpt2}, with untied input and output embeddings: \VParamsM M parameters, of which \VEmbParamsM M are in the two embedding matrices. We keep the full vocabulary because the traces live in the rows of rare tokens. Pre-LN blocks have gain-only LayerNorms and no biases. Models are trained in a single pass over OpenWebText \citep{gokaslan2019openwebtext} with AdamW ($\beta=(\VBetaOne,\VBetaTwo)$, $\epsilon=\VEps$, gradient clipping at \VClip), batches of \VBatch{} sequences (\VTokensPerStep{} tokens per step), \VWarmup\% warm-up followed by cosine decay to zero, peak learning rate \VEtaPeak{} and initialization standard deviation \VSigmaInit. Budget \bud{m} has $\VStepsUnit\,m$ steps, $m\in\{1,2,4,8,16\}$, so the number of training tokens $D$ runs from \VDOneM M to \VDSixteenM M. Token frequencies are estimated on a held-out split of the same corpus. Table~\ref{tab:recipes} lists the recipes.
+\paragraph{Models and data.} We train decoder-only transformers with \VLayers{} layers, width \VDim, \VHeads{} heads, context \VCtx{} and the GPT-2 tokenizer of \VVocab{} tokens \citep{radford2019gpt2}, with untied input and output embeddings: \VParamsM M parameters, of which \VEmbParamsM M are in the two embedding matrices. We keep the full vocabulary, so that many tokens never occur in training. Pre-LN blocks have gain-only LayerNorms and no biases. Models are trained in a single pass over OpenWebText \citep{gokaslan2019openwebtext} with AdamW ($\beta=(\VBetaOne,\VBetaTwo)$, $\epsilon=\VEps$, gradient clipping at \VClip), batches of \VBatch{} sequences (\VTokensPerStep{} tokens per step), \VWarmup\% warm-up followed by cosine decay to zero, peak learning rate \VEtaPeak{} and initialization standard deviation \VSigmaInit. Budget \bud{m} has $\VStepsUnit\,m$ steps, $m\in\{1,2,4,8,16\}$, so the number of training tokens $D$ runs from \VDOneM M to \VDSixteenM M. Token frequencies are estimated on a held-out split of the same corpus. Table~\ref{tab:recipes} lists the recipes; the repository also holds runs without weight decay on the input embedding, trained for a question this article does not address.
 
 \begin{table}[H]
 \centering
 \small
-\caption{Controlled recipes. Recipes whose name starts with \rec{wd-} apply weight decay to every tensor, the input embedding included; the others apply it to every tensor except the input embedding. Unless stated, the schedule is a cosine to zero and $\rho=\VRhoMid$ on the decayed tensors. Budgets are multiples of \VStepsUnit{} steps.}
+\caption{Controlled recipes used in this article. Every recipe applies weight decay to every tensor, the input embedding included. Unless stated, the schedule is a cosine to zero and $\rho=\VRhoMid$ on the decayed tensors. Budgets are multiples of \VStepsUnit{} steps.}
 \label{tab:recipes}
 \renewcommand{\arraystretch}{1.08}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
@@ -20,14 +20,6 @@ Recipe & Change & Budgets \\
 \rec{wd-lr/2} & peak learning rate \VEtaF{} & \bud{1}--\bud{16} \\
 \rec{wd-no-gain} & no weight decay on LayerNorm gains & \bud{1}--\bud{16} \\
 \rec{wd-WSD} & warm-up, plateau until \VPlateau\% of steps, then linear decay to zero & \bud{1}--\bud{16} \\
-\midrule
-\rec{base} & no weight decay on the input embedding & \bud{1}--\bud{16} \\
-\rec{lr/2}, \rec{lr$\times$2} & peak learning rate \VEtaF, \VEtaH & \bud{1}--\bud{16}, \bud{1}--\bud{8} \\
-\rec{WSD} & warm-up, plateau until \VPlateau\% of steps, then linear decay to zero & \bud{1}--\bud{16} \\
-\rec{batch/2} & batches of \VBatchL{} sequences, twice the steps (same tokens), $\lambda$ halved & \bud{1}--\bud{8} \\
-\rec{batch$\times$2} & batches of \VBatchK{} sequences in \VMicroK{} micro-batches, half the steps, $\lambda$ doubled & \bud{1}--\bud{8} \\
-\rec{width$\times$2} & width \VDimN{} (same depth and heads) & \bud{1}--\bud{4} \\
-\rec{init$\times$2} & $\sinit=\VSigmaS$ for every matrix & \bud{1}--\bud{4} \\
 \rec{tied} & tied input and output embeddings, with weight decay (\VParamsGM M parameters) & \bud{1}--\bud{16} \\
 \bottomrule
 \end{tabularx}
@@ -35,7 +27,7 @@ Recipe & Change & Budgets \\
 
 \paragraph{Seeds.} A seed group is one budget at one seed, shared by the recipes compared with each other, so that recipes differ only by the factor they change. Every recipe after \rec{wd-grid} has two seeds per budget, except \rec{wd-$\rho$2}, which has three. \rec{wd-grid} also includes runs at $\lambda=\VLamZero$ at \bud{2} and \bud{8} ($\rho=\VRhoTwoX$ and $\VRhoEightX$), a same-seed duplicate, and a control at $\lambda=\VCtrlLam$ ($\rho=\VCtrlRho$). The repository's \texttt{README.md} maps recipe names to the letters used in its directories.
 
-\paragraph{Sanity checks.} Before any analysis, each group of runs was checked as follows. Never-seen rows equal $\prod_t(1-\eta_t\lambda)$ times their initial norm under weight decay on the embedding, or their initialization bit for bit without it; input token counts equal steps times batch times context; the logged $\rho$ equals $\lambda\sumeta$ of the plan, and the logged learning rates equal the planned schedule; runs of a seed group share data order and initialization. Final losses lie below the unigram entropy, decrease strictly with the budget, and differ between seeds less than between budgets. Every run passed. The decisive numbers of each group were also recomputed from raw files by a separate script that does not import the analysis code.
+\paragraph{Sanity checks.} Before any analysis, each group of runs was checked as follows. Never-seen rows equal $\prod_t(1-\eta_t\lambda)$ times their initial norm; input token counts equal steps times batch times context; the logged $\rho$ equals $\lambda\sumeta$ of the plan, and the logged learning rates equal the planned schedule; runs of a seed group share data order and initialization. Final losses lie below the unigram entropy, decrease strictly with the budget, and differ between seeds less than between budgets. Every run passed. The decisive numbers of each group were also recomputed from raw files by a separate script that does not import the analysis code.
 
 \section{The floor in detail}
 \label{app:floor}
@@ -90,216 +82,34 @@ Model & file & checkpoints & first step & last step \\
 
 \paragraph{Models released without training code.}
 \label{app:families}
-We looked up the configuration file, the tokenizer and the header of the weight file holding the input embedding in \VFamNRepos{} repositories of released models, and read the padding rows of those with an untied embedding and padding rows. Several could not be checked. Some have no padding rows (Mistral~7B, Yi~6B, Falcon~7B, Amber), and some have rows that the export overwrote with a single constant (Qwen2 and Qwen2.5 7B, DCLM-7B). For Qwen1.5 7B and Phi-2, the rows have decayed but no recipe is published. For StableLM~2 1.6B, the schedule of the report cannot be reconstructed: the continuity conditions of its Equation~1 make the learning rate negative, and the configuration names a variant whose code is not public. The padding rows of OLMo 7B (February 2024) and OLMo~2 7B are at their initial norm. We did not read the weights of the remaining repositories, which are gated, tie their embeddings, publish their weights only as PyTorch files, which we parsed only for DeepSeek LLM, or have public training code. Table~\ref{tab:families} gives the models we could check. For Phi-1, $\lambda\sumeta$ follows the recipe of its paper: a linear warm-up and a linear decay over the planned length of pre-training, stopped at the checkpoint that the paper names, then a fine-tuning with a smaller learning rate and weight decay. We assume that the decay reaches zero at the planned end, which the paper does not state, and give the range over the fine-tuning checkpoints it may have kept. For StableLM-3B-4E1T, the configuration file gives every element but the form of the cosine. For Phi-1.5, the number of steps is the number of tokens divided by the batch and the context length. For DeepSeek LLM, it is the number of tokens divided by the batch, and DeepSeekMoE gives it. In each case, $n_0=\sigma\sqrt d$ with the $\sigma$ of the table. With few padding rows, the median norm has a statistical error; relative to $\rho$, its standard error is at most \VFamStatMax\% here. An initialization off by a factor $c$ shifts $\hat\rho$ by $\ln c$, so the relative error it causes shrinks as $\rho$ grows.
+We looked up the configuration file, the tokenizer and the header of the weight file holding the input embedding in \VFamNRepos{} repositories of released models, and read the padding rows of those with an untied embedding and padding rows. Several could not be checked. Some have no padding rows (Mistral~7B, Yi~6B, Falcon~7B, Amber), and some have rows that the export overwrote with a single constant (Qwen2 and Qwen2.5 7B, DCLM-7B). For Qwen1.5 7B and Phi-2, the rows have decayed but no recipe is published. For StableLM~2 1.6B, the schedule of the report cannot be reconstructed: the continuity conditions of its Equation~1 make the learning rate negative, and the configuration names a variant whose code is not public. The padding rows of OLMo 7B (February 2024) and OLMo~2 7B are at their initial norm. We did not read the weights of the remaining repositories, which are gated, tie their embeddings, publish their weights only as PyTorch files, which we parsed only for DeepSeek LLM, or have public training code. Table~\ref{tab:families} gives the models we could check.
+
+For Phi-1.5, the number of steps is the number of tokens divided by the batch and the context length; for DeepSeek LLM, the number of tokens divided by the batch; DeepSeekMoE gives it. In each case, $n_0=\sigma\sqrt d$ with the $\sigma$ of the table. An initialization off by a factor $c$ shifts $\hat\rho$ by $\ln c$, so the relative error it causes shrinks as $\rho$ grows. The statistical error of $\hat\rho$ is that of the median norm of $n$ rows, $\sqrt{\pi/2}\,s/\sqrt n$ for a relative spread $s$ of their norms; the table gives it relative to $\rho$, and the difference in these units. For Phi-1 and StableLM-3B-4E1T, the readings of the documentation in the table were chosen after reading the weights, among those listed in Section~\ref{sec:families}.
 
 \begin{table}[H]
 \centering
 \small
-\caption{The floor of padding rows in the final checkpoint of models released without training code, against $\lambda\sumeta$ from their documentation. For StableLM-3B-4E1T, the cosine of gpt-neox since August 2023 and that of Stability AI's public fork; for Phi-1.5, $\hat\rho$ also with $\sigma=\VFamSigmaLow$.}
+\caption{The floor of padding rows in the final checkpoint of models released without training code, against $\lambda\sumeta$ from their documentation. SE: statistical standard error of $\hat\rho$, relative to $\rho$; the last column gives the difference in these units. For Phi-1, the two ends of the fine-tuning the paper allows; for StableLM-3B-4E1T, the cosine of gpt-neox since August 2023 and that of Stability AI's public fork. Readings for Phi-1 and StableLM-3B-4E1T chosen after reading the weights (Section~\ref{sec:families}).}
 \label{tab:families}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{1.3cm}>{\raggedleft\arraybackslash}p{1.9cm}>{\raggedleft\arraybackslash}p{2.2cm}>{\raggedleft\arraybackslash}p{2.2cm}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{0.9cm}>{\raggedleft\arraybackslash}p{1.1cm}>{\raggedleft\arraybackslash}p{1.9cm}>{\raggedleft\arraybackslash}p{1.0cm}>{\raggedleft\arraybackslash}p{2.0cm}@{}}
 \toprule
-Model & recipe; $\sigma$ & padding rows & $\hat\rho$ & documented $\lambda\sumeta$ & difference \\
+Model & recipe; $\sigma$ & padding rows & $\hat\rho$ & documented $\lambda\sumeta$ & SE & difference \\
 \midrule
-Phi-1 & paper \citep[Section~2]{gunasekar2023textbooks}; \VFamSigma{} (modelling code) & \VFamPhiOnePad & \VFamPhiOneRho & \VFamPhiOneDocLo--\VFamPhiOneDocHi & within \VFamPhiOneErr\% \\
-StableLM-3B-4E1T & configuration file \citep{stability2023stablelm3b}; \VFamSigma{} (gpt-neox default) & \VFamSlmPad & \VFamSlmRho & \VFamSlmDocC; \VFamSlmDocA & \VFamSlmErrC\%; \VFamSlmErrA\% \\
-Phi-1.5 & paper \citep[Section~2.3]{li2023textbooks}; \VFamSigma{} (as Phi-1) & \VFamPhiHalfPad & \VFamPhiHalfRho; \VFamPhiHalfRhoMin & \VFamPhiHalfDoc & $\times\VFamPhiHalfRatioCfg$; $\times\VFamPhiHalfRatio$ \\
-DeepSeek LLM 7B & paper \citep[Section~2.3, Table~2]{deepseek2024llm}; \VDsSigma{} (paper) & \VFamDsPad & \VFamDsSevenRhoHat & \VFamDsSevenRhoDoc & no decay \\
-DeepSeek LLM 67B & same & \VFamDsPad & \VFamDsSixtySevenRhoHat & \VFamDsSixtySevenRhoDoc & no decay \\
-DeepSeekMoE 16B & paper \citep[Section~5.1.2]{dai2024deepseekmoe}; \VDsSigma{} (paper) & \VFamDsPad & \VFamDsMoeRhoHat & \VFamDsMoeRhoDoc & no decay \\
+Phi-1 & paper \citep[Section~2]{gunasekar2023textbooks}; \VFamSigma{} (modelling code) & \VFamPhiOnePad & \VFamPhiOneRho & \VFamPhiOneDocLo; \VFamPhiOneDocHi & \VFamSePhiOne\% & \VFamPhiOneSeLo; \VFamPhiOneSeHi{} SE \\
+StableLM-3B-4E1T & configuration file \citep{stability2023stablelm3b}; \VFamSigma{} (gpt-neox default) & \VFamSlmPad & \VFamSlmRho & \VFamSlmDocC; \VFamSlmDocA & \VFamSeSlm\% & \VFamSlmSeC; \VFamSlmSeA{} SE \\
+Phi-1.5 & paper \citep[Section~2.3]{li2023textbooks}; \VFamSigma{} (as Phi-1) & \VFamPhiHalfPad & \VFamPhiHalfRho & \VFamPhiHalfDoc & \VFamSePhiHalf\% & $\times\VFamPhiHalfRatioCfg$ \\
+DeepSeek LLM 7B & paper \citep[Section~2.3, Table~2]{deepseek2024llm}; \VDsSigma{} (paper) & \VFamDsPad & \VFamDsSevenRhoHat & \VFamDsSevenRhoDoc & & no decay \\
+DeepSeek LLM 67B & same & \VFamDsPad & \VFamDsSixtySevenRhoHat & \VFamDsSixtySevenRhoDoc & & no decay \\
+DeepSeekMoE 16B & paper \citep[Section~5.1.2]{dai2024deepseekmoe}; \VDsSigma{} (paper) & \VFamDsPad & \VFamDsMoeRhoHat & \VFamDsMoeRhoDoc & & no decay \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \paragraph{Tied embeddings.}
 \label{app:tied}
-With a shared input and output matrix (\rec{tied}), every row receives the output gradient at every step: there is no floor (never-seen rows end at least \VGFloorDev\% away from it) and no front. Never-seen rows remain detectable, but in reverse: they are the rows furthest from the bulk (the AUC of $-|s|$ is at most \VGAucNorm, so $|s|$ ranks them first; a score in the style of \citet{land2024magikarp} reaches \VGAucMagikarp).
-
-\section{The trace without weight decay on the embedding}
-\label{app:front}
-
-Without weight decay on the embedding, never-seen rows stay at initialization and carry no information about the schedule. The schedule still leaves a trace, in how far the rows of rare tokens have grown (Figure~\ref{fig:traces}). This appendix describes it on our controlled runs, where it is established, and on OLMo~2 1B, where we could not read it. Table~\ref{tab:notation} lists the notation.
-
-\paragraph{The trace.} When its gradient is present and well above $\epsilon$, Adam moves each coordinate of a row by a multiple of $\eta_t$ that does not depend on the size of the gradient. If successive occurrences move a row in weakly correlated directions, squared displacements add, and a row of width $d$, which starts with a squared norm of about $d\sinit^2$, should grow as
-\begin{equation}
-e^{2s}-1\approx \kappa^2\,\frac{f\,Q}{\sinit^2},\qquad Q=B\sumetasq ,
-\label{eq:walk}
-\end{equation}
-where $s=\ln(n/n_0)$ is the log growth of its norm, $f$ the token's frequency, $B$ the number of tokens per step and $\kappa$ the displacement per occurrence and per coordinate, in units of $\eta_t$ (Section~\ref{app:mech} relates $\kappa$ to Adam's update). We summarize the growth curve by the \emph{maturation front}: the $\log_{10}$ frequency at which the median log growth, over tokens of similar frequency, crosses $s^\ast=\VSStar$, in the middle of its rise.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{figures/traces.pdf}
-\caption{Two traces of the optimizer in the input embedding of our small models. Each curve is the median, over tokens of similar frequency in a held-out split of the training corpus, of a row's log growth at three budgets. The rows of tokens never seen in training, identified from the training log, are shown at left. (a)~With weight decay on the embedding (recipe \rec{wd-$\rho$2}, $\rho=\VRhoA$), log growth is measured against each row's recorded initial norm. Never-seen rows end at $e^{-\rho}$ times their initial norm whatever the budget: this is the floor. (b)~Without it (recipe \rec{base}), log growth is measured from the final weights alone. Never-seen rows stay near zero, and the frequency at which the curve crosses $s^\ast=\VSStar$, the maturation front, moves to rarer tokens as training proceeds.}
-\label{fig:traces}
-\end{figure}
-
-\paragraph{Summary.} Four results hold on runs that change one factor at a time; the rest of this appendix gives them in detail. First, rows grow with roughly the squared learning rate: against the recorded initial norm, the fitted exponent of the peak learning rate is \VRobExpExact{} (\VRobExpExactLo{} to \VRobExpExactHi{} under resampling), and \VFrontK{} with $n_0$ estimated from the weights, both far from one, the exponent of the summed learning rate. Second, the shape of the schedule enters through $\sumetasq$: a calibration curve fitted on two learning rates places a warmup-stable-decay schedule to within \VWCarres{} in $\log_{10}$ frequency under $B\sumetasq$, against \VWPic{} under $\eta_{\mathrm{peak}}^2D$ and \VWSomme{} under $(\sumeta)^2$, the summed learning rate through which the loss depends on the schedule \citep{tissue2024annealing}. Third, the same curve places a doubled initialization scale through $\sinit^2$ (deviation \VSDev, against \VSNoSigma{} if $\sinit$ is ignored) and a doubled width where $Q$ places it (\VNDev). Fourth, the batch size enters with an exponent below one, $\hat\beta=\VBeta$ in $Q=B^\beta\sumetasq$, rising with the budget; a model of Adam's updates on sparse, overlapping gradients, built after these measurements and without fitted parameter, gives $\beta=\VMechBeta$. On OLMo~2 1B, the front lies at frequencies too rare to measure (Section~\ref{app:olmo2}). Related work on rare-token embeddings describes frequent words converging early and rare ones keeping part of their initialization \citep{papadimitriou2025vocabulary}, input-embedding parameters of public models that never receive a gradient in continued pre-training \citep{han2026silence}, about $fBT$ nonzero gradients for a rare row under SGD \citep{jaiswal2026tide}, larger Adam updates for rare-word embeddings \citep{stollenwerk2025coupled}, and a change per exposure linear in $\eta$ for a rare output token \citep{kar2026rare}; none gives a dependence on $\sumetasq$, $\sinit$ or width.
-
-\begin{table}[H]
-\centering
-\small
-\caption{Notation.}
-\label{tab:notation}
-\renewcommand{\arraystretch}{1.08}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
-\toprule
-Symbol & Meaning \\
-\midrule
-$D$, $B$, $T$ & training tokens; tokens per step; number of steps \\
-$\eta_t$, $\eta_{\mathrm{peak}}$, $\lambda$ & learning rate at step $t$ and its peak; weight decay, multiplied by $\eta_t$ \\
-$Q=B\sumetasq$ & tokens per step times the sum of squared learning rates \\
-$\sinit$ & standard deviation of the initialization \\
-$f$, $p$ & frequency of a token in the training distribution; fraction of steps at which it occurs \\
-$n_v$, $\hat n_0$ & norm of the (mean-centered) row of token $v$; level of the rows still at initialization, estimated from the final weights \\
-$s_v=\ln(n_v/\hat n_0)$ & log growth of a row since initialization \\
-$s^\ast$, $x_f$ & threshold of the front; front, the $\log_{10}$ frequency at which the median log growth crosses $s^\ast$ \\
-$F$ & calibration curve: the front as a function of $\log_{10}(Q/\sinit^2)$ \\
-$A$, $g(p)$ & Adam's impulse, in units of $\eta_t$; its interference at fraction $p$ \\
-$\beta$ & exponent of the batch in $Q=B^\beta\sumetasq$ (distinct from Adam's $\beta_1$, $\beta_2$) \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\paragraph{Evaluation.} Every fitted quantity is fitted once, on designated calibration runs, and then evaluated without refitting on runs of other recipes, which we call held-out. Front positions are in units of $\log_{10}$ frequency, so that a deviation $\delta$ is a factor $10^{\delta}$ in frequency. Each recipe is run at three to five budgets with two or three seeds. Seeds move a front by a few hundredths of a unit, budgets by up to a few tenths (Table~\ref{tab:budget}). We therefore report medians over runs together with the range of the per-budget means, which shows the variation that matters; where we resample, we resample (budget, seed) pairs.
-
-\paragraph{The random-walk account.} Equation~\eqref{eq:walk} can be written $Q=B\sumetasq=D\,\langle\eta^2\rangle$, with $\langle\eta^2\rangle$ the mean squared learning rate. It predicts which quantity governs the growth of rows: squared rather than summed learning rates, the initialization variance $\sinit^2$, not the width, and the batch size through the number of occurrences. It does not predict the shape of the growth curve, which Appendix~\ref{app:mech} traces to Adam.
-
-\paragraph{Measuring the front from the final weights.} We estimate a common reference level $\hat n_0$ from the final weights, as the lowest dense cluster of the norms of the mean-centered rows, and define the log growth of a row as $s_v=\ln(n_v/\hat n_0)$. This estimate is biased upward, because rows of rarely seen tokens that have grown only a little join the cluster: on our runs, $\hat n_0$ lies \VRobBiasMin\% to \VRobBiasMax\% above the never-seen rows. We keep $\hat n_0$ because it is the only reference available on released weights, and we also measure every result against each row's recorded initial norm. The median of $s_v$ over classes of \VClassWidth{} in $\log_{10}$ reference frequency, holding at least thirty tokens each, rises from about zero for rare tokens to a plateau for frequent ones. The front $x_f$ is the $\log_{10}$ frequency at which this curve first crosses $s^\ast=\VSStar$.
-
-\paragraph{The learning rate.} Recipes \rec{base} and \rec{lr/2} share $D$, $\lambda$ and seeds, and differ only by the peak learning rate (\VEtaPeak{} and \VEtaF). On them, the regression $x_f=c-k_D\log_{10}D-k_\eta\log_{10}\eta_{\mathrm{peak}}$ gives $\hat k_\eta=\VFrontA$ and $\hat k_D=\VFrontB$, so the front depends on $D\eta_{\mathrm{peak}}^k$ with $k=\hat k_\eta/\hat k_D=\VFrontK$ (\VFrontKLo{} to \VFrontKHi{} under resampling). Directly, \rec{lr/2} at budget \bud{m} has the front of \rec{base} at budget \bud{m/4}, to within \VPairKTwo{} in median, against \VPairKZero{} at equal budget (Figure~\ref{fig:front}a). Measured against each row's recorded initial norm, the same regression gives $k=\VRobExpExact$ (\VRobExpExactLo{} to \VRobExpExactHi), which excludes two: $\hat n_0$ displaces the front toward frequent tokens, and more so at low learning rates (by \VShiftH{} in median under \rec{lr$\times$2}, \VShiftE{} under \rec{base} and \VShiftF{} under \rec{lr/2}). Rows therefore grow with roughly, not exactly, the squared learning rate.
-
-\paragraph{The calibration curve.} On these two recipes we fit, once, a curve $F$ by linear interpolation between their fronts, extended by its end segments (Table~\ref{tab:law}):
-\begin{equation}
-x_f=F\!\left(\log_{10}\frac{Q}{\sinit^2}\right),\qquad Q=B\sumetasq ,
-\label{eq:law}
-\end{equation}
-with $B$ in tokens per step and the learning rates of each run as logged. $F$ fixes the variable and a calibration, not a functional form. Each held-out recipe changes one factor of \rec{base}, and Equation~\eqref{eq:walk} says where its front should fall on $F$. Table~\ref{tab:front} gives the deviations, under the predicted variable and under the natural alternatives.
-
-\begin{table}[H]
-\centering
-\small
-\caption{The calibration curve of the front, fitted on \rec{base} and \rec{lr/2} only ($s^\ast=\VSStar$).}
-\label{tab:law}
-\begin{tabular}{@{}lccccccc@{}}
-\toprule
-$\log_{10}(Q/\sinit^2)$ & \VTabLaw \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering
-\small
-\caption{The front on recipes held out from the calibration curve. Deviations are medians of $|x_f-F(\cdot)|$ in $\log_{10}$ frequency over all runs of a recipe; \emph{per budget} gives the range of the signed per-budget means (Table~\ref{tab:budget}), and \emph{recorded init.} the median deviation when the front is measured against each row's recorded initial norm, under a curve refitted on the same calibration recipes. The alternatives are the shape-free $\eta_{\mathrm{peak}}^2D$ and the summed $(\sumeta)^2$ for \rec{WSD}, a step per row rather than per coordinate ($Q/2$) for \rec{width$\times$2}, no effect of $\sinit$ ($Q$) for \rec{init$\times$2}, and $\sumetasq$ without the factor $B$ for the batch recipes.}
-\label{tab:front}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccc ll@{}}
-\toprule
- & & \multicolumn{3}{c}{Deviation under the prediction} & \multicolumn{2}{c}{Alternative} \\
-\cmidrule(lr){3-5}\cmidrule(lr){6-7}
-Recipe & Prediction & median & per budget & recorded init. & variable & deviation \\
-\midrule
-\rec{lr$\times$2} & $B\sumetasq$ & \VHDev & \VRgH & \VExH & -- & -- \\
-\rec{WSD} & $B\sumetasq$ & \VWCarres & \VRgW & \VExW & $\eta_{\mathrm{peak}}^2D$; $(\sumeta)^2$ & \VWPic; \VWSomme \\
-\rec{width$\times$2} & $Q$ & \VNDev & \VRgN & \VExN & $Q/2$ & \VNLine \\
-\rec{init$\times$2} & $Q/4$ & \VSDev & \VRgS & \VExS & $Q$ & \VSNoSigma \\
-\rec{batch/2} & $B\sumetasq$ & \VLTok & \VRgL & \VExL & $\sumetasq$ & \VLSq \\
-\rec{batch$\times$2} & $B\sumetasq$ & \VKTok & \VRgK & \VExK & $\sumetasq$ & \VKSq \\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{figures/front.pdf}
-\caption{The maturation front. (a)~Median log growth against reference frequency, recipes \rec{base} and \rec{lr/2} at three budgets (seed~6). \rec{lr/2} at \bud{4} crosses $s^\ast$ where \rec{base} at \bud{1} does, and at \bud{16} where \rec{base} at \bud{4} does. The plateaus of frequent tokens differ, so only the front position matches. (b)~Front position against $Q/\sinit^2$. Filled markers: recipes placed at $Q=B\sumetasq$; hollow markers: the same runs placed at an alternative variable. The line is the calibration curve, fitted on \rec{base} and \rec{lr/2} before the other recipes were trained.}
-\label{fig:front}
-\end{figure}
-
-\paragraph{Schedule shape.} \rec{WSD} holds the learning rate at its peak until \VPlateau\% of training, then decays it linearly. Of the three variables mapped onto the cosine of \rec{base}, $\eta_{\mathrm{peak}}^2D$ and $(\sumeta)^2$ miss by \VWPic{} and \VWSomme, while $B\sumetasq$ fits to \VWCarres{} (Figure~\ref{fig:front}b), including at \bud{8} and \bud{16}, beyond the last level of $F$. The shift that best aligns \rec{WSD} with the curve, searched freely, is a factor \VWFactor{} on $Q$ (between \VWFactorLo{} and \VWFactorHi{} when runs are resampled). It matches the ratio of $\sumetasq$ between the two shapes (\VWRatioCarres) and not the linear (\VWRatioLin) or squared-sum (\VWRatioSq) alternatives.
-
-\paragraph{Width and initialization scale.} Doubling $\sinit$ shifts the front as $Q/\sinit^2$ predicts, with a deviation of \VSDev{}, where ignoring $\sinit$ misses by \VSNoSigma{} and a coherent drift, linear in $\sinit$, by \VSQtwo. Doubling the width leaves the front where $Q$ places it, to \VNDev; since Adam normalizes per coordinate, this test mainly confirms an invariance. At \bud{1}, the front of \rec{width$\times$2} lags by \VNOne, far above the seed spread, and the gap narrows at larger budgets.
-
-\paragraph{A learning rate outside the calibration.} On budgets \bud{1} to \bud{4} of \rec{lr$\times$2} (\bud{8} lies beyond the range of $F$), the front deviates from the curve by \VHDev{} in median, less than the gap between its seeds (\VHSeed). Against the recorded initial norm, with $F$ refitted on the same calibration recipes, it deviates by \VRobHExact, as an exponent of \VRobExpExact{} rather than two implies, while \rec{WSD}, \rec{width$\times$2} and \rec{init$\times$2} stay within \VRobOthersExactMax{} and the ranking of the schedule variables holds ($B\sumetasq$ at \VWExCarres, against \VWExPic{} and \VWExSomme). What survives the change of reference is the role of the schedule through $\sumetasq$, of $\sinit$ and of the width; what does not is the exact exponent of the peak learning rate.
-
-\paragraph{Deviations by budget.} Table~\ref{tab:budget} gives, for each held-out test of the front, the mean deviation of the two seeds at each budget and the gap between them. Seed gaps are mostly a few hundredths of a unit of $\log_{10}f$ or less, largest on \rec{lr$\times$2}; deviations change with budget by up to a few tenths.
-
-\begin{table}[H]
-\centering
-\small
-\caption{Front deviations from the predicted variable, by budget ($\log_{10}$ frequency; mean of two seeds, and gap between them). On \rec{lr$\times$2}, budget \bud{8} lies beyond the range of the calibration curve, is read on its end segment, and is not part of Table~\ref{tab:front}.}
-\label{tab:budget}
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Recipe & variable & budget & mean deviation & seed gap \\
-\midrule
-\VTabBudget
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Threshold and reference level.} The threshold $s^\ast=\VSStar$ sits in the middle of the rise of the log-growth curves. Closer to zero, the front is noisier: at $s^\ast=\VSStarLo$, the deviation of \rec{lr$\times$2} grows to \VRobHMedLo, while the other three held-out recipes stay within \VRobOthersMedLo. Closer to the plateau, the front of small budgets is ill defined: at $s^\ast=\VSStarHi$, the curve of \rec{init$\times$2} does not reach the threshold on \VRobSUndef{} runs at \bud{1}, and \rec{batch$\times$2} deviates by \VRobKMedHi. Table~\ref{tab:robust} gives the median deviations for the three thresholds. Its first block keeps the reference $\hat n_0$ and fits a calibration curve at each threshold in the same way; at $s^\ast=\VSStar$ it reproduces Table~\ref{tab:front}. The second block measures each row against its recorded initial norm, normalized by the mean ratio of never-seen rows, under a curve refitted on \rec{base} and \rec{lr/2}. Fronts then sit about \VRobShift{} lower in $\log_{10}f$ in median.
-
-\begin{table}[H]
-\centering
-\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Median deviation of the front from the calibration curve, in $\log_{10}$ frequency, by reference level and threshold. A front that the curve never reaches counts as infinitely far. First block: reference $\hat n_0$, curve fitted at each threshold; second block: recorded initial norm, curve refitted on \rec{base} and \rec{lr/2}. Budgets as in Table~\ref{tab:front}.}
-\label{tab:robust}
-\begin{tabular}{@{}llcccccc@{}}
-\toprule
-Reference & $s^\ast$ & \rec{lr$\times$2} & \rec{WSD} & \rec{width$\times$2} & \rec{init$\times$2} & \rec{batch/2} & \rec{batch$\times$2} \\
-\midrule
-\VTabRob
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{The batch size, and Adam's impulses}
-\label{app:mech}
-
-\paragraph{The batch enters, with an exponent below one.} At a fixed batch, $B\sumetasq$ and $\sumetasq$ alone differ only by a constant; halving or doubling the batch at equal tokens separates them. Without the factor $B$, the fronts of \rec{batch/2} and \rec{batch$\times$2} miss the calibration curve by \VLSq{} and \VKSq{} in median; with it, by \VLTok{} and \VKTok, but not evenly across budgets (Table~\ref{tab:front}). At equal tokens and small budgets, a smaller batch, and therefore more steps, moves the front further than $B\sumetasq$ says. Fitting $Q=B^\beta\sumetasq$ on the three batch sizes, with one constant per budget, gives $\hat\beta=\VBeta$ overall (\VBetaLo{} to \VBetaHi{} when seeds are resampled), rising with the budget from \VBetaOneX{} at \bud{1} through \VBetaTwoX{} and \VBetaFourX{} to \VBetaEightX{} at \bud{8} (Figure~\ref{fig:mech}b). At \bud{1}, where $B\sumetasq$ places all three batch sizes at the same front, the front of \rec{batch/2} differs from that of \rec{base} by \VLMinusEOne{} (toward rarer tokens) and that of \rec{batch$\times$2} by \VKMinusEOne{} (toward frequent ones), while at \bud{8} both are within \VGapEightMax{} of \rec{base}. Read on $Q$, the factor that aligns \rec{batch/2} with the curve falls from \VLFacOne{} at \bud{1} to \VLFacFour{} at \bud{4}, where $\sumetasq$ alone predicts one and $B\sumetasq$ predicts two.
-
-\paragraph{Adam's impulses.} We built the following account after these measurements; it has no fitted parameter. A row receives one gradient per step at which its token occurs. Late in training and with $\epsilon$ negligible, an isolated gradient sets the Adam direction to $\pm(1-\beta_1)/\sqrt{1-\beta_2}$ per coordinate whatever its size, and this direction then decays by $\beta_1/\sqrt{\beta_2}$ per step, for a total displacement per coordinate, or impulse,
-\begin{equation}
-A=\frac{1-\beta_1}{\sqrt{1-\beta_2}\,\big(1-\beta_1/\sqrt{\beta_2}\big)}=\VAdamA
-\label{eq:impulse}
-\end{equation}
-in units of $\eta$. Impulses from nearby steps of occurrence interfere, by a factor $g(p)$ that a simulation of Adam's moments gives for a token present at a fraction $p$ of steps ($g=\VAdamGThree$ at $p=10^{-3}$, \VAdamGTwo{} at $10^{-2}$). With $\mathcal T_v$ the steps at which token $v$ occurs, taken from the training log, Equation~\eqref{eq:walk} becomes
-\begin{equation}
-e^{2s_v}-1=A^2\,g(p_v)\,\frac{\sum_{t\in\mathcal T_v}\eta_t^2}{\sinit^2},
-\label{eq:mech}
-\end{equation}
-with $s_v$ measured against the row's recorded initial norm. Compared with Equation~\eqref{eq:walk}, $\kappa^2\approx A^2g(p)$ when each occurrence falls at a distinct step. Over all \VImpNRuns{} runs of the eight recipes without weight decay on the embedding (\rec{tied} aside), rows present at few steps grow by \VImpMed{} times this prediction in median (Figure~\ref{fig:mech}c). The predicted norms, read as the front is, give $\beta=\VMechBeta$, with per-budget slopes \VMechBetaOne, \VMechBetaTwo, \VMechBetaFour{} and \VMechBetaEight{} against the measured \VBetaOneX, \VBetaTwoX, \VBetaFourX{} and \VBetaEightX; without interference ($g=1$), the model gives $\beta=\VAblBeta$. The exponent below one thus comes from overlap: at small budgets, fronts sit among tokens present every few dozen steps, where impulses overlap, and they overlap more with fewer, larger batches. The account places fronts \VMechFrontMed{} behind the measured ones in median, and it does not tell whether Adam's updates count steps or occurrences: counting occurrences gives the same $\beta$ (\VAblOccBeta) and fronts within \VAblOccAbsMed.
-
-\paragraph{Adam's impulses, in detail.} The impulse~\eqref{eq:impulse} assumes bias corrections near one, which holds late in training. Counted per occurrence rather than per step of occurrence, the growth of rows present at few steps is \VImpOcc{} times the prediction~\eqref{eq:mech} in median, against \VImpMed{} per step (Figure~\ref{fig:mech}c). The ratio of measured to predicted growth rises with the number of steps of occurrence, from \VImpBudOne{} at \bud{1} to \VImpBudSixteen{} at \bud{16}, as a small coherent part of the gradient would make it. The predicted fronts lie up to \VMechFrontMax{} behind the measured ones for \rec{lr/2} and \rec{init$\times$2} at \bud{1}, whose impulses are the smallest. They reproduce the slope against $D$ on \rec{base}, \rec{lr$\times$2} and \rec{WSD} to within \VMechSlopeGap{} per unit of $\log_{10}D$, but not on \rec{lr/2}, consistent with an exponent of the learning rate below two against the recorded norm. Counting occurrences instead of steps offsets the lag of the predicted fronts, which is why the data do not separate the two accounts.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{figures/mecanisme.pdf}
-\caption{Scale invariances, batch exponent and mechanism. (a)~Fronts of \rec{width$\times$2} and \rec{init$\times$2}, placed at $Q/\sinit^2$ under the random-walk prediction (filled) and under the alternative (hollow); the line is the calibration curve. (b)~$\log_{10}(\hat Q/\sumetasq)$, with $\hat Q$ read from each front through the calibration curve, minus its mean on \rec{base} at the same budget, against tokens per step; dashed: $\beta=1$, dotted: $\beta=0$. Lines join budget means. Crosses on thin dash-dotted lines: per-budget slopes predicted by Adam's impulses. (c)~Growth per step of occurrence over $A^2\langle\eta^2\rangle/\sinit^2$, against the fraction $p$ of steps at which the token occurs, for rows binned by $p$ in eight recipes; the line is the simulated interference $g(p)$, with no fitted parameter.}
-\label{fig:mech}
-\end{figure}
-
-\paragraph{Size of the reference split.} At our largest budgets the front lies where the reference split counts each token only a few times, so the shape of the calibration curve may depend on the size of that split; with a split four times smaller, the per-budget slopes of $\beta$ move by at most \VRefQuarterGap.
-
-\subsection{OLMo~2 1B}
-\label{app:olmo2}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{figures/olmo.pdf}
-\caption{OLMo~2~1B, early training; never-seen rows fall from \VOlmoNeverFirst{} to \VOlmoNeverLast{} between steps \VOlmoFirst{} and \VOlmoLast. (a)~Median log growth per frequency class over the reliable frequency domain at \VOlmoNckpt{} checkpoints (darker is later): the curve rises as a block and never crosses $s^\ast$ from below inside the domain. (b)~$(e^{2s}-1)/\sumetasq$ for the common level of OLMo~2 and for frequent tokens of our recipes without weight decay on the embedding.}
-\label{fig:olmo}
-\end{figure}
-
-\paragraph{No front in the measurable range.} OLMo~2 turns off weight decay on embeddings \citep{olmo2024olmo2}, and checkpoints of its 1B model were regenerated every thousand steps over early training \citep{olmo2early}. Its \VOlmoPad{} padding rows are bit-identical to \texttt{step0} at every checkpoint, which confirms the recipe. On a sample of \VOlmoSample{} tokens of its training mixture, token frequencies are reliable for $\log_{10}f$ between \VOlmoDomMin{} and \VOlmoDomMax. At none of the \VOlmoNckpt{} checkpoints is a front defined in that range. The median log growth is nearly flat in frequency over the reliable domain: it lies below $s^\ast$ everywhere up to step \VOlmoBelowUntil{} and above it everywhere from step \VOlmoAboveFrom{} (Figure~\ref{fig:olmo}a). With \VOlmoTokStepM M tokens per step, $fB$ exceeds \VOlmoFbMin{} even at the lower edge of the domain, so every measurable token occurs at a large fraction of steps, and its row moves at nearly the same rate. The calibration curve of our models placed the fronts of the first two checkpoints inside the measurable domain, and none appeared there. Reading this trace on a public model would need tokens rare enough at public batch sizes, checkpoints of known length from the same run, and a batch exponent tested at those sizes.
-
-\paragraph{Frequent tokens on OLMo~2.} For tokens present at nearly every step, the random walk makes $(e^{2s}-1)/\sumetasq$ constant. On OLMo~2, the common level of $s$ over the domain gives a ratio between \VOlmoRatioMin{} and \VOlmoRatioMax{} from step \VOlmoPlateauFrom{} to step \VOlmoLast{} (spread \VOlmoSpread\%; at step \VOlmoFirst, $s$ is at noise level), while $\sumetasq$ grows \VOlmoSumFactor-fold: an implied step of \VOlmoStepMin{} to \VOlmoStepMax{} $\eta$ per coordinate and per step (Figure~\ref{fig:olmo}b), of the order of our models.
-
-\paragraph{Frequent tokens on our models.} This comparison was made when the OLMo~2 checkpoints were read, on the \VOursN{} models without weight decay on the embedding trained by then: \rec{base}, \rec{lr/2}, \rec{lr$\times$2}, \rec{WSD}, and \rec{batch/2} at \bud{1} to \bud{4}, all at the default width and initialization. Frequent tokens ($\log_{10}f\ge\VFreqTokens$) give \VOursStepMin{} to \VOursStepMax{} $\eta$ and a slope of \VOursSlope{} of $\log(e^{2s}-1)$ on $\log\sumetasq$, but the ratio falls as the budget grows (about \VOursEFirst{} to \VOursELast{} on \rec{base}).
+With a shared input and output matrix (\rec{tied}), every row receives the output gradient at every step: there is no floor (never-seen rows end at least \VGFloorDev\% away from it). Never-seen rows remain detectable, but in reverse: they are the rows furthest from the bulk (the AUC of $-|s|$ is at most \VGAucNorm, so $|s|$ ranks them first; a score in the style of \citet{land2024magikarp} reaches \VGAucMagikarp).
 
 \section{Reproducibility}
 \label{app:repro}
 
-Everything in this article is regenerated from the repository, \repourl, with Python and its dependencies pinned. Its \texttt{README.md} gives the commands that retrain the models and rerun each analysis, and those that regenerate every number, table and figure of this article; every number in the text is produced by script from versioned result files, with its source recorded. Per-run statistics, logs and exposure counts are versioned, so every analysis and figure reruns without training. The per-row norms at initialization and at the end of training, with the exposure count of every token, are versioned for every run, so the floor and the front can be recomputed without the weights. The final weights of all \VNRunsTotal{} runs (about \VWeightsGB\,GB in float32) are archived on Zenodo with the repository, which links them. Two inputs cannot be regenerated from the repository alone: the corpus, which must be downloaded and tokenized again, and the public weights. For those, the embedding tensors were read by range requests from Hugging Face; the manifests record each revision, commit and hash, and the per-row statistics derived from them are versioned, so the analyses of public models rerun without downloading. The \VNRunsTotal{} runs took about \VHoursTotal{} hours on one Apple-silicon laptop (MPS backend, float32). Training on the MPS backend is not bit-reproducible: two runs with the same seed see the same data but end with slightly different weights.
+Everything in this article is regenerated from the repository, \repourl, with Python and its dependencies pinned. Its \texttt{README.md} gives the commands that retrain the models and rerun each analysis, and those that regenerate every number, table and figure of this article; every number in the text is produced by script from versioned result files, with its source recorded. Per-run statistics, logs and exposure counts are versioned, so every analysis and figure reruns without training. The per-row norms at initialization and at the end of training, with the exposure count of every token, are versioned for every run, so the floor can be recomputed without the weights. The final weights of all \VNRunsTotal{} runs (about \VWeightsGB\,GB in float32) are archived on Zenodo with the repository, which links them. Two inputs cannot be regenerated from the repository alone: the corpus, which must be downloaded and tokenized again, and the public weights. For those, the embedding tensors were read by range requests from Hugging Face; the manifests record each revision, commit and hash, and the per-row statistics derived from them are versioned, so the analyses of public models rerun without downloading. The \VNRunsTotal{} runs took about \VHoursTotal{} hours on one Apple-silicon laptop (MPS backend, float32). Training on the MPS backend is not bit-reproducible: two runs with the same seed see the same data but end with slightly different weights.
