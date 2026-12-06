@@ -61,10 +61,6 @@
 \newcommand{\VRhoMid}{1}
 % rapports/etape-1-valeurs.json : rho_niveaux.r4
 \newcommand{\VRhoHigh}{4}
-% rapports/etape-1-valeurs.json : lam_min
-\newcommand{\VLamMin}{0.016}
-% rapports/etape-1-valeurs.json : lam_max
-\newcommand{\VLamMax}{4.0}
 % rapports/etape-3-valeurs.json : runs.10.eta
 \newcommand{\VEtaF}{\ensuremath{10^{-3}}}
 % rapports/etape-4-valeurs.json : runs.0.eta
@@ -81,80 +77,10 @@
 \newcommand{\VHoursTotal}{127}
 % rapports/etape-5-valeurs.json : seuils.s_etoile
 \newcommand{\VSStar}{0.25}
-% rapports/etape-5-valeurs.json : seuils.survie_mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VSurvMed}{1.41}
-% rapports/etape-5-valeurs.json : seuils.survie_max (transformé)
-\newcommand{\VSurvMax}{4}
 % scripts/etape3_commun.py : SEUILS_FORME (plus petit seuil)
 \newcommand{\VSStarLo}{0.1}
 % scripts/etape3_commun.py : SEUILS_FORME (plus grand seuil)
 \newcommand{\VSStarHi}{0.5}
-% rapports/etape-0-valeurs.json : n_stats
-\newcommand{\VNStatsZero}{68}
-% rapports/etape-0-valeurs.json : n_separent
-\newcommand{\VNSepZero}{16}
-% rapports/etape-1-valeurs.json : n_modeles_grille
-\newcommand{\VNGrid}{45}
-% rapports/etape-1-valeurs.json : n_stats
-\newcommand{\VNStatsOne}{67}
-% rapports/etape-1-valeurs.json : n_classe.[horloge de durée]
-\newcommand{\VNClock}{3}
-% rapports/etape-1-valeurs.json : n_classe.[mesure de ρ]
-\newcommand{\VNRhoClass}{1}
-% rapports/etape-1-valeurs.json : n_classe.[mesure de la recette]
-\newcommand{\VNRecipe}{5}
-% rapports/etape-1-valeurs.json : n_classe.mixte
-\newcommand{\VNMixed}{57}
-% rapports/etape-1-valeurs.json : n_classe.insensible
-\newcommand{\VNInsens}{1}
-% rapports/etape-1-valeurs.json : est.multi.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VMultiOne}{1.17}
-% rapports/etape-1-valeurs.json : est.perte.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VLossOne}{1.36}
-% rapports/etape-1-valeurs.json : revue.jauge.log_q_brute.classement.R2.MD
-\newcommand{\VQrawRD}{0.91}
-% rapports/etape-1-valeurs.json : revue.jauge.log_q_effective.classement.R2.Mlam
-\newcommand{\VQfoldRL}{0.98}
-% rapports/etape-1-valeurs.json : revue.jauge.log_q_effective.recette_non_vue.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VQfoldErr}{3.67}
-% rapports/etape-2-a-valeurs.json : attaque.estimateurs.brut.multi.gains_x2.mediane_abs (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VAttGainMed}{3.22}
-% rapports/etape-2-a-valeurs.json : attaque.estimateurs.brut.multi.gains_x2.max_abs (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VAttGainMax}{3.99}
-% rapports/etape-2-a-valeurs.json : attaque.estimateurs.brut.multi.repli.mediane_abs (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VAttFoldMed}{6.82}
-% rapports/etape-2-a-valeurs.json : attaque.perte.repli.ecart_fenetre_max
-\newcommand{\VAttFoldLoss}{\ensuremath{9.5\times10^{-7}}}
-% rapports/etape-2-a-valeurs.json : attaque.n_eval
-\newcommand{\VNEvalAtt}{512}
-% rapports/etape-2-a-valeurs.json : max de attaque.estimateurs.(replie|invariant).*.(repli|gains_x2|gains_x0.5).max_abs, inversion de la perte exclue ; × ln 2, variation relative de D̂
-\newcommand{\VAttFoldedAllMax}{\ensuremath{3.2\times10^{-9}}}
-% rapports/etape-2-a-valeurs.json : jeux.replie.est.multi.par_rotation.r4 (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VFoldReplayRfour}{2.04}
-% rapports/etape-2-valeurs.json : n_runs
-\newcommand{\VNRunsTwo}{35}
-% rapports/etape-2-valeurs.json : est.multi_brut.par_recette.A.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VRawA}{1.26}
-% rapports/etape-2-valeurs.json : est.multi_replie.par_recette.A.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VFoldA}{1.35}
-% rapports/etape-2-valeurs.json : est.perte.par_recette.A.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VLossA}{1.05}
-% rapports/etape-2-valeurs.json : est.multi_brut.par_recette.B.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VRawB}{2.29}
-% rapports/etape-2-valeurs.json : est.multi_replie.par_recette.B.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VFoldB}{1.40}
-% rapports/etape-2-valeurs.json : est.perte.par_recette.B.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VLossB}{1.05}
-% rapports/etape-2-valeurs.json : est.multi_brut.par_recette.C.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VRawC}{1.82}
-% rapports/etape-2-valeurs.json : est.multi_replie.par_recette.C.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VFoldC}{1.37}
-% rapports/etape-2-valeurs.json : est.perte.par_recette.C.mediane (doublements x, imprimé comme facteur 2^x)
-\newcommand{\VLossC}{1.31}
-% rapports/etape-2-valeurs.json : explo.p_survie.multi_replie.trois
-\newcommand{\VJointSurv}{0.31}
-% rapports/etape-2-valeurs.json : revue_R1_n_suivantes_echouent
-\newcommand{\VNextPairsFail}{4}
 % rapports/etape-3-a-valeurs.json : runs.0.rho (recette A)
 \newcommand{\VRhoA}{2}
 % rapports/etape-0-valeurs.json : chaine_ecart_median_max
@@ -431,10 +357,6 @@
 \newcommand{\VTabBudget}{\rec{lr$\times$2} & $B\sumetasq$ & \bud{1} & \ensuremath{-0.04} & 0.00 \\ \rec{lr$\times$2} & $B\sumetasq$ & \bud{2} & \ensuremath{+0.01} & 0.04 \\ \rec{lr$\times$2} & $B\sumetasq$ & \bud{4} & \ensuremath{+0.02} & 0.06 \\ \rec{lr$\times$2} & $B\sumetasq$ & \bud{8} & 0.00 & 0.12 \\ \rec{WSD} & $B\sumetasq$ & \bud{1} & \ensuremath{+0.03} & 0.01 \\ \rec{WSD} & $B\sumetasq$ & \bud{2} & \ensuremath{+0.02} & 0.03 \\ \rec{WSD} & $B\sumetasq$ & \bud{4} & \ensuremath{+0.01} & 0.03 \\ \rec{WSD} & $B\sumetasq$ & \bud{8} & \ensuremath{-0.04} & 0.08 \\ \rec{WSD} & $B\sumetasq$ & \bud{16} & 0.00 & 0.01 \\ \rec{batch/2} & $B\sumetasq$ & \bud{1} & \ensuremath{-0.11} & 0.01 \\ \rec{batch/2} & $B\sumetasq$ & \bud{2} & \ensuremath{-0.03} & 0.01 \\ \rec{batch/2} & $B\sumetasq$ & \bud{4} & \ensuremath{-0.02} & 0.01 \\ \rec{width$\times$2} & $Q$ & \bud{1} & \ensuremath{+0.10} & 0.00 \\ \rec{width$\times$2} & $Q$ & \bud{2} & \ensuremath{+0.05} & 0.00 \\ \rec{width$\times$2} & $Q$ & \bud{4} & \ensuremath{+0.03} & 0.00 \\ \rec{init$\times$2} & $Q/\sinit^2$ & \bud{1} & 0.00 & 0.02 \\ \rec{init$\times$2} & $Q/\sinit^2$ & \bud{2} & 0.00 & 0.00 \\ \rec{init$\times$2} & $Q/\sinit^2$ & \bud{4} & 0.00 & 0.01 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{1} & \ensuremath{+0.27} & 0.02 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{2} & \ensuremath{+0.15} & 0.01 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{4} & \ensuremath{+0.11} & 0.02 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{8} & \ensuremath{+0.03} & 0.02 \\ \rec{batch/2} (rerun) & $B\sumetasq$ & \bud{8} & 0.00 & 0.02 \\}
 % configs/front_etape4.json : lois.[0.25].niveaux (+ log₁₀(κ/σ_init²), κ de rapports/robustesse-front-valeurs.json : unités absolues) et moyennes (loi figée F)
 \newcommand{\VTabLaw}{3.58 & 3.88 & 4.18 & 4.49 & 4.79 & 5.09 & 5.39 \\ $x_f(s^\ast)$ & \ensuremath{-4.30} & \ensuremath{-4.99} & \ensuremath{-5.46} & \ensuremath{-5.87} & \ensuremath{-6.23} & \ensuremath{-6.60} & \ensuremath{-6.97}}
-% min des médianes d'erreur sur D par le front : W 0.036, H 0.107, N 0.115, S 0.008, L 0.095, K 0.349
-\newcommand{\VDhatMin}{1.01}
-% max des médianes d'erreur sur D quand le lot ne change pas (W, H, N, S)
-\newcommand{\VDhatNoBatch}{1.08}
 % rapports/robustesse-front-valeurs.json : biais_n0.min (transformé)
 \newcommand{\VRobBiasMin}{2.7}
 % rapports/robustesse-front-valeurs.json : biais_n0.max (transformé)

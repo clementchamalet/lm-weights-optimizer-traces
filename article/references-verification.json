@@ -441,6 +441,12 @@
    "url": "https://huggingface.co/allenai/OLMo-7B-0424-hf"
   },
   {
+   "cle": "eleuther2023pythia132",
+   "type": "misc",
+   "title": "The value of weight decay",
+   "url": "https://github.com/EleutherAI/pythia/issues/132"
+  },
+  {
    "cle": "raghavendra2026pythia205",
    "type": "misc",
    "title": "pythia-2.8b: 86 of 154 step branches (incl. step0 and the entire early grid) serve final-era checkpoint content",

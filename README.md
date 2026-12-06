@@ -181,4 +181,18 @@ litterature/    résultats bruts de la recherche arXiv
 poids_publics/  statistiques par ligne des embeddings de Pythia et d'OLMo 2 (normes, cosinus avec step0) et manifeste des fichiers lus
 ```
 
+## Noms des recettes
+
+L'article nomme les recettes par ce qu'elles changent ; le dépôt (dossiers `runs/`, plans de `configs/`, rapports) les désigne par une lettre.
+
+| Article | Dépôt | Article | Dépôt |
+|---|---|---|---|
+| `wd-grid` | grille de l'étape 1 | `base` | E |
+| `wd-ρ2` | A | `lr/2` | F |
+| `wd-lr/2` | B | `tied` | G |
+| `wd-no-gain` | C | `lr×2` | H |
+| `wd-WSD` | V | `WSD` | W |
+| `batch/2` | L | `width×2` | N |
+| `init×2` | S | `batch×2` | K |
+
 Les poids finaux (`poids_final.pt`, 122 Mo par modèle) et le corpus restent hors de git. Les poids finaux des 174 runs sont archivés sur Zenodo ; `rapports/poids-manifeste.json` donne la taille et le SHA-256 de chaque fichier pour vérifier une copie téléchargée, à placer dans `runs/<run>/poids_final.pt`.

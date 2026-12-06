@@ -180,8 +180,6 @@ def main() -> None:
     val("VRhoLow", E1, "rho_niveaux.r025", nombre, 2)
     val("VRhoMid", E1, "rho_niveaux.r1", nombre, 0)
     val("VRhoHigh", E1, "rho_niveaux.r4", nombre, 0)
-    val("VLamMin", E1, "lam_min", nombre, 3)
-    val("VLamMax", E1, "lam_max", nombre, 1)
     val("VEtaF", E3, "runs.10.eta", sci, 0)  # F_b01_g6
     assert get(E3, "runs.10.recette") == "F"
     val("VEtaH", E4, "runs.0.eta", sci, 0)
@@ -198,45 +196,11 @@ def main() -> None:
 
     # seuils préenregistrés présents dans les fichiers de valeurs
     val("VSStar", E5, "seuils.s_etoile", nombre, 2)
-    val("VSurvMed", E5, "seuils.survie_mediane", nombre, 1)
-    val("VSurvMax", E5, "seuils.survie_max", entier, transfo=lambda x: 2 ** x)   # doublements → facteur
     seuils = __import__("ast").literal_eval(re.search(r"^SEUILS_FORME = (\(.*\))$", (RACINE / "scripts/etape3_commun.py").read_text(), re.M).group(1))
     put("VSStarLo", nombre(min(seuils), 1), "scripts/etape3_commun.py : SEUILS_FORME (plus petit seuil)")
     put("VSStarHi", nombre(max(seuils), 1), "scripts/etape3_commun.py : SEUILS_FORME (plus grand seuil)")
 
-    # --- étapes 0 et 1 : normes ------------------------------------------------------------------------------------
-    val("VNStatsZero", E0, "n_stats", entier)
-    val("VNSepZero", E0, "n_separent", entier)
-    val("VNGrid", E1, "n_modeles_grille", entier)
-    val("VNStatsOne", E1, "n_stats", entier)
-    val("VNClock", E1, "n_classe.[horloge de durée]", entier)
-    val("VNRhoClass", E1, "n_classe.[mesure de ρ]", entier)
-    val("VNRecipe", E1, "n_classe.[mesure de la recette]", entier)
-    val("VNMixed", E1, "n_classe.mixte", entier)
-    val("VNInsens", E1, "n_classe.insensible", entier)
-    val("VMultiOne", E1, "est.multi.mediane", nombre, 2)
-    val("VLossOne", E1, "est.perte.mediane", nombre, 2)
-    val("VQrawRD", E1, "revue.jauge.log_q_brute.classement.R2.MD", nombre, 2)
-    val("VQfoldRL", E1, "revue.jauge.log_q_effective.classement.R2.Mlam", nombre, 2)
-    val("VQfoldErr", E1, "revue.jauge.log_q_effective.recette_non_vue.mediane", nombre, 2)
 
-    # --- étape 2 : jauge et recettes hors famille -------------------------------------------------------------------
-    val("VAttGainMed", E2A, "attaque.estimateurs.brut.multi.gains_x2.mediane_abs", nombre, 2)
-    val("VAttGainMax", E2A, "attaque.estimateurs.brut.multi.gains_x2.max_abs", nombre, 2)
-    val("VAttFoldMed", E2A, "attaque.estimateurs.brut.multi.repli.mediane_abs", nombre, 2)
-    val("VAttFoldLoss", E2A, "attaque.perte.repli.ecart_fenetre_max", sci, 1)
-    val("VNEvalAtt", E2A, "attaque.n_eval", entier)
-    est = get(E2A, "attaque.estimateurs")
-    m = max(v[k]["max_abs"] for jeu in ("replie", "invariant") for e, v in est[jeu].items() if e != "perte" for k in ("repli", "gains_x2", "gains_x0.5"))
-    put("VAttFoldedAllMax", sci(math.log(2) * m, 1), f"{E2A} : max de attaque.estimateurs.(replie|invariant).*.(repli|gains_x2|gains_x0.5).max_abs, inversion de la perte exclue ; × ln 2, variation relative de D̂")
-    val("VFoldReplayRfour", E2A, "jeux.replie.est.multi.par_rotation.r4", nombre, 2)
-    val("VNRunsTwo", E2, "n_runs", entier)
-    for R in "ABC":
-        val(f"VRaw{R}", E2, f"est.multi_brut.par_recette.{R}.mediane", nombre, 2)
-        val(f"VFold{R}", E2, f"est.multi_replie.par_recette.{R}.mediane", nombre, 2)
-        val(f"VLoss{R}", E2, f"est.perte.par_recette.{R}.mediane", nombre, 2)
-    val("VJointSurv", E2, "explo.p_survie.multi_replie.trois", nombre, 2)
-    val("VNextPairsFail", E2, "revue_R1_n_suivantes_echouent", entier)
     put("VRhoA", nombre(get(E3A, "runs.0.rho"), 0), f"{E3A} : runs.0.rho (recette A)")
 
     # --- plancher : nos modèles -------------------------------------------------------------------------------------
@@ -463,11 +427,6 @@ def main() -> None:
     dq = math.log10(get(RF, "kappa") / get(C0, "modele.sigma_init") ** 2)
     put("VTabLaw", " & ".join(nombre(x + dq, 2) for x in loi["niveaux"]) + " \\\\ $x_f(s^\\ast)$ & " + " & ".join(nombre(x, 2) for x in loi["moyennes"]),
         "configs/front_etape4.json : lois.[0.25].niveaux (+ log₁₀(κ/σ_init²), κ de rapports/robustesse-front-valeurs.json : unités absolues) et moyennes (loi figée F)")
-    # plages de l'article
-    dh = {"W": get(E4, "estimateurs.front_carres.W.mediane"), "H": get(E4, "estimateurs.front_pic.H.mediane"), "N": get(E6, "A.estimateurs.N.coordonnee.mediane"),
-          "S": get(E6, "A.estimateurs.S.marche.mediane"), "L": get(E5, "A.estimateurs.tokens.mediane"), "K": get(E6, "A.estimateurs.K.tokens.mediane")}
-    put("VDhatMin", fac(min(dh.values())), f"min des médianes d'erreur sur D par le front : {', '.join(f'{k} {v:.3f}' for k, v in dh.items())}")
-    put("VDhatNoBatch", fac(max(dh[k] for k in "WHNS")), "max des médianes d'erreur sur D quand le lot ne change pas (W, H, N, S)")
     # --- robustesse du front à n̂₀ et à s* (scripts/analyser_robustesse_front.py, post hoc) ----
     val("VRobBiasMin", RF, "biais_n0.min", nombre, 1, transfo=lambda x: 100 * x)
     val("VRobBiasMax", RF, "biais_n0.max", nombre, 1, transfo=lambda x: 100 * x)

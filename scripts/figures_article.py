@@ -118,56 +118,6 @@ def figure_traces() -> None:
     plt.close(fig)
 
 
-# --- figure de la jauge ----------------------------------------------------------------------------------------------
-
-def grille_etape1() -> list[tuple[str, str, int]]:
-    """Les 45 modèles de la grille de l'étape 1 : (dossier, niveau, budget). La diagonale λ = 0,25 vient de l'étape 0."""
-    out = []
-    diag = {"r025": 1, "r1": 4, "r4": 16}
-    for niv in ("r025", "r1", "r4"):
-        for b in (1, 2, 4, 8, 16):
-            for g in (0, 1, 2):
-                nom = f"b{b:02d}_g{g}" if b == diag[niv] else f"{niv}_b{b:02d}_g{g}"
-                out.append((nom, niv, b))
-    return out
-
-
-def figure_jauge() -> None:
-    noms = {"r025": r"$\rho = 0.25$", "r1": r"$\rho = 1$", "r4": r"$\rho = 4$"}
-    coul = {"r025": BLEU, "r1": ORANGE, "r4": AQUA}
-    mk = {"r025": "o", "r1": "s", "r4": "^"}
-    fig, axs = plt.subplots(1, 2, figsize=(LARGEUR, 2.15))
-    for ax, fichier, t in ((axs[0], "stats.json", r"raw $\|W_Q\|_F$: reads like a duration clock"),
-                           (axs[1], "stats_replie.json", r"folded $\|W_Q\,\mathrm{diag}(\gamma)\|_F$: reads the recipe")):
-        par = {}
-        for nom, niv, b in grille_etape1():
-            v = json.loads((RUNS / nom / fichier).read_text())["q.frobenius"]
-            lam = json.loads((RUNS / nom / "config.json").read_text())["cfg"]["optim"]["lam"]
-            par.setdefault(niv, []).append((math.log2(b) if fichier == "stats.json" else math.log2(lam), math.log(v)))
-        for niv, pts in par.items():
-            x, y = np.array(pts).T
-            ux = np.unique(x)
-            ax.plot(ux, [y[x == u].mean() for u in ux], color=coul[niv], lw=1.2, zorder=2)
-            ax.scatter(x, y, s=16, marker=mk[niv], color=coul[niv], edgecolor="white", linewidth=0.6, zorder=3, label=noms[niv])
-        if fichier == "stats.json":
-            ax.set_xticks(range(5), [r"1$\times$", r"2$\times$", r"4$\times$", r"8$\times$", r"16$\times$"])
-            ax.set_xlabel(r"budget $D$ (multiple of the smallest)")
-        else:
-            ax.set_xticks(range(-6, 3, 2), ["1/64", "1/16", "1/4", "1", "4"])
-            ax.set_xlabel(r"$\lambda$ (log scale)")
-        ax.set_ylabel(r"ln of mean $\|W_Q\|_F$" if fichier == "stats.json" else r"ln of mean $\|W_Q\,\mathrm{diag}(\gamma)\|_F$")
-        titre(ax, "ab"[axs.tolist().index(ax)], t)
-    # la reparamétrisation exacte γ × 2, W_Q ÷ 2 : même fonction, ln‖W_Q‖ − ln 2
-    x0, y0 = math.log2(4), float(np.mean([math.log(json.loads((RUNS / f"b04_g{g}" / "stats.json").read_text())["q.frobenius"]) for g in range(3)]))
-    axs[0].annotate("", xy=(x0 + 0.25, y0 - math.log(2)), xytext=(x0 + 0.25, y0),
-                    arrowprops=dict(arrowstyle="->", color=ENCRE, lw=0.9))
-    axs[0].text(x0 + 0.35, y0 - 0.5 * math.log(2), r"$\gamma\times2$, $W_{Q,K,V}\div2$:" + "\nsame function", fontsize=6.5, va="center", color=ENCRE)
-    axs[0].legend(loc="upper left", handletextpad=0.3)
-    fig.tight_layout(w_pad=2.0)
-    fig.savefig(SORTIE / "jauge.pdf", metadata={"CreationDate": None, "ModDate": None})
-    plt.close(fig)
-
-
 # --- figure 2 : Pythia -----------------------------------------------------------------------------------------------
 
 def figure_pythia() -> None:
@@ -420,7 +370,6 @@ def main() -> None:
     SORTIE.mkdir(parents=True, exist_ok=True)
     style()
     figure_traces()
-    figure_jauge()
     figure_pythia()
     figure_front()
     figure_mecanisme()
