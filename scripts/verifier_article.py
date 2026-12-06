@@ -25,7 +25,7 @@ AUTORISES = [
     r"OLMoE-1B-7B", r"\\eta/2", r"e\^\{2s\}-1", r"_\{t-1\}", r"1/c\b", r"1-\\cos", r"1-\\eta_t\\lambda", r"\\multicolumn\{\d\}", r"\\cmidrule\(lr\)\{\d-\d\}", r"1/\(2", r"\(\d to \d\)", r"^\d &", r"& \d &", r"& \d, \d &",
     r"[Ss]teps?[~ -]?\d(?:[~ ]?(?:to|and)[~ ]?\d)?", r"[Ss]teps~\d", r"\b1B\b", r"l'étape \d", r"\bP[1-4]\b", r"\bE\d{1,2}\b",
     r"\b(?:14M|31M|70M|160M|410M|1\.4B|2\.8B|6\.9B|12B)\b", r"OLMo~?2~?1B", r"OLMo~2", r"OLMo 2", r"OLMoE-1B-7B", r"GPT-2", r"float(?:16|32)",
-    r"Article~51\(2\)", r"\d{1,2}(?: and \d{1,2})? (?:November|December) 2026", r"seed~\d", r"\\bud\{\d+\}", r"\\\{1,2,4,8,16\\\}",
+    r"Article~51\(2\)", r"\d{1,2}(?: and \d{1,2})? (?:November|December) 2026", r"(?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d", r"seed~\d", r"\\bud\{\d+\}", r"\\\{1,2,4,8,16\\\}",
     r"\\log_\{?(?:2|10)\}?", r"\^\{?-?\d\}?", r"_\{?\d\}?", r"\^\{2s\}", r"e\^\{2s\}-1", r"\(1-", r"1/\(", r"\\ll1",
     r"b/4", r"m/4", r"\\gamma=1", r"\\Sigma\\eta_t\^2", r"step0", r"0425", r"[Tt]able~", r"their Section~\d(?:\.\d)?", r"k=2",
     r"\bc=2\b", r"e\^\{2s_v\}-1", r"10\^\{\\delta\}", r"2\^\{\\,\|\\log_2", r"\\ge 1\b", r"2\^\{(?:\\,)?\|", r"2\^\{ \}", r"s_v\}-1", r"[Ee]xperiments?~\d",

@@ -4,8 +4,8 @@ Sources LaTeX de l'article (en anglais) et fichiers de contrôle. Revue visée :
 
 | Fichier | Rôle | Produit par |
 |---|---|---|
-| `main.tex` | texte principal, titre « Checking the Documented Training Schedule of Language Models from Their Embedding Rows » : introduction (accroche sur le weight decay de Pythia, issue 132 ; trois contributions : contrôle à précision donnée, audit de deux publications, cas sans weight decay sur l'embedding), le plancher, accord avec le code (Pythia, OLMo 7B, sans step0), audit (tableau 1 des cinq désaccords, avec la colonne « déjà signalé »), section courte sur la seconde trace (front), travaux liés, discussion et limites (seule section qui traite de l'export et de l'échelle des runs), conclusion, broader impact | à la main |
-| `annexe.tex` | annexes : runs contrôlés (modèles, tableau des recettes, graines, contrôles) (A) ; plancher en détail (nos modèles, remplissage, tous les fichiers de Pythia, embeddings liés) (B) ; seconde trace en détail (notations, protocole, taux, courbe d'étalonnage, recettes tenues à l'écart, seuil et référence, lot et impulsions d'Adam, OLMo 2) (C) ; reproductibilité (D). La correspondance entre noms de recettes et lettres du dépôt est dans le `README.md` racine | à la main |
+| `main.tex` | texte principal, titre « Checking the Documented Training Schedule of Language Models from Their Embedding Rows » : introduction (accroche sur Ding 2026 et le weight decay de Pythia, issue 132 ; deux contributions : contrôle à résolution connue, audit de deux publications ; figure 1 = Pythia et OLMo 7B), le plancher, accord avec le code (Pythia, OLMo 7B, sans step0), ce que le plancher détecte (tableau 1, `scripts/sensibilite_plancher.py`), audit (tableau 2 des cinq désaccords, colonne « déjà signalé »), travaux liés, discussion et limites (dont la seconde trace, sans weight decay sur l'embedding, comme piste ouverte), conclusion, broader impact | à la main |
+| `annexe.tex` | annexes : runs contrôlés (A) ; plancher en détail (B) ; seconde trace sans weight decay sur l'embedding, autonome (équation, figure des deux traces, résumé, protocole, recettes tenues à l'écart, lot et impulsions d'Adam, OLMo 2) (C) ; reproductibilité (D). La correspondance entre noms de recettes et lettres du dépôt est dans le `README.md` racine | à la main |
 | `valeurs.tex` | une macro par nombre, avec en commentaire le fichier et la clé JSON | `scripts/valeurs_article.py` |
 | `figures/*.pdf` | les six figures (dont `traces.pdf`, figure 1) | `scripts/figures_article.py` |
 | `references.bib` | bibliographie | à la main ; identifiants arXiv contrôlés par `scripts/verifier_references.py` |
@@ -24,6 +24,7 @@ Depuis la racine du dépôt :
 uv run python scripts/analyser_complements.py    # rapports/complements-valeurs.json (analyses complémentaires, E60)
 uv run python scripts/analyser_adam.py           # rapports/adam-valeurs.json (mécanisme du front, E61)
 uv run python scripts/analyser_robustesse_front.py  # rapports/robustesse-front-valeurs.json (robustesse du front, post hoc)
+uv run python scripts/sensibilite_plancher.py   # rapports/sensibilite-plancher-valeurs.json (sensibilité du plancher, post hoc)
 uv run python scripts/valeurs_article.py        # article/valeurs.tex
 uv run python scripts/figures_article.py        # article/figures/*.pdf
 uv run python scripts/affirmations_article.py   # article/affirmations.md

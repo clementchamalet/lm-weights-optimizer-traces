@@ -427,6 +427,24 @@
 \newcommand{\VPythiaFloorPctMin}{0.06}
 % rapports/etape-5-valeurs.json : 100·exp(−ρ) au dernier checkpoint, max sur les trois tailles
 \newcommand{\VPythiaFloorPctMax}{11}
+% rapports/sensibilite-plancher-valeurs.json : ecarts.*.(pythia|olmo7b).plages, epsilon, decalage_etiquette (scripts/sensibilite_plancher.py)
+\newcommand{\VTabSens}{$\lambda$ or $\eta_{\mathrm{peak}}$ off by a factor $1+x$ & $|x|>0.40\%$, all checkpoints & $|x|>0.045\%$, all checkpoints \\ warm-up from zero instead of $0.1\,\eta$ & -- & up to 319{,}000 \\ warm-up twice as long & 1{,}000--60{,}000 and 91{,}000--143{,}000 & all checkpoints \\ no warm-up & 1{,}000--59{,}000 and 90{,}000--143{,}000 & all checkpoints \\ decay to zero instead of to $0.1\,\eta$ & from 125{,}000 & from 56{,}000 \\ schedule length 10\% longer & from 26{,}000 & from 46{,}000 \\ checkpoint labelled $\Delta$ steps off & $\Delta>460$ at 72{,}000; $\Delta>2{,}940$ at 143{,}000 & $\Delta>100$ at 201{,}000; $\Delta>310$ at 400{,}000 \\}
+% rapports/sensibilite-plancher-valeurs.json : ecarts.warmup_depuis_zero.olmo7b.plages[-1][1]
+\newcommand{\VSensWarmZeroLast}{319{,}000}
+% rapports/sensibilite-plancher-valeurs.json : ecarts.decroissance_vers_zero.pythia.plages[0][0]
+\newcommand{\VSensFloorFromP}{125{,}000}
+% rapports/sensibilite-plancher-valeurs.json : ecarts.decroissance_vers_zero.olmo7b.plages[0][0]
+\newcommand{\VSensFloorFromO}{56{,}000}
+% rapports/sensibilite-plancher-valeurs.json : ecarts.horizon_plus_10.pythia.plages[0][0]
+\newcommand{\VSensLenFromP}{26{,}000}
+% rapports/sensibilite-plancher-valeurs.json : ecarts.horizon_plus_10.olmo7b.plages[0][0]
+\newcommand{\VSensLenFromO}{46{,}000}
+% rapports/sensibilite-plancher-valeurs.json : ecarts.warmup_double.pythia.plages[0][1]
+\newcommand{\VSensGapA}{60{,}000}
+% rapports/sensibilite-plancher-valeurs.json : ecarts.warmup_double.pythia.plages[1][0]
+\newcommand{\VSensGapB}{91{,}000}
+% rapports/sensibilite-plancher-valeurs.json : grilles.olmo7b[1]
+\newcommand{\VSensLastO}{400{,}000}
 % rapports/etape-5-valeurs.json : X.C_n_checkpoints
 \newcommand{\VOlmoNckpt}{9}
 % rapports/etape-5-valeurs.json : C.checkpoints.0.pas

@@ -480,6 +480,46 @@ def main() -> None:
     put("VPythiaFloorPctMin", nombre(100 * math.exp(-max(rf.values())), 2), f"{E5} : 100·exp(−ρ) au dernier checkpoint, min sur les trois tailles")
     put("VPythiaFloorPctMax", entier(100 * math.exp(-min(rf.values()))), f"{E5} : 100·exp(−ρ) au dernier checkpoint, max sur les trois tailles")
 
+    # --- sensibilité du plancher (scripts/sensibilite_plancher.py, post hoc) ------------------------------------------
+    SP = "rapports/sensibilite-plancher-valeurs.json"
+    sp = get(SP, "ecarts")
+    gr = get(SP, "grilles")
+
+    def plages_txt(r, code):
+        if r is None:
+            return "--"
+        pl = r["plages"]
+        if not pl:
+            return "none"
+        if pl == [gr[code]]:
+            return "all checkpoints"
+        if len(pl) == 1 and pl[0][1] == gr[code][1]:
+            return f"from {entier(pl[0][0])}"
+        if len(pl) == 1 and pl[0][0] == gr[code][0]:
+            return f"up to {entier(pl[0][1])}"
+        return " and ".join(f"{entier(a)}--{entier(b)}" for a, b in pl)
+
+    lignes = []
+    noms_e = (("warmup_depuis_zero", r"warm-up from zero instead of $0.1\,\eta$"), ("warmup_double", "warm-up twice as long"),
+              ("sans_warmup", "no warm-up"), ("decroissance_vers_zero", r"decay to zero instead of to $0.1\,\eta$"),
+              ("horizon_plus_10", "schedule length 10\\% longer"))
+    lignes.append(r"$\lambda$ or $\eta_{\mathrm{peak}}$ off by a factor $1+x$ & $|x|>" + pct(get(SP, "epsilon.pythia"), 2) + r"\%$, all checkpoints & $|x|>"
+                  + pct(get(SP, "epsilon.olmo7b"), 3) + r"\%$, all checkpoints \\")
+    for cle, nom in noms_e:
+        lignes.append(f"{nom} & {plages_txt(sp[cle]['pythia'], 'pythia')} & {plages_txt(sp[cle]['olmo7b'], 'olmo7b')} \\\\")
+    dec = get(SP, "decalage_etiquette")
+    cel = lambda d: "; ".join(f"$\\Delta>{entier(round(v, -1))}$ at {entier(int(k))}" for k, v in d.items())
+    lignes.append(f"checkpoint labelled $\\Delta$ steps off & {cel(dec['pythia'])} & {cel(dec['olmo7b'])} \\\\")
+    put("VTabSens", " ".join(lignes), f"{SP} : ecarts.*.(pythia|olmo7b).plages, epsilon, decalage_etiquette (scripts/sensibilite_plancher.py)")
+    put("VSensWarmZeroLast", entier(sp["warmup_depuis_zero"]["olmo7b"]["plages"][-1][1]), f"{SP} : ecarts.warmup_depuis_zero.olmo7b.plages[-1][1]")
+    put("VSensFloorFromP", entier(sp["decroissance_vers_zero"]["pythia"]["plages"][0][0]), f"{SP} : ecarts.decroissance_vers_zero.pythia.plages[0][0]")
+    put("VSensFloorFromO", entier(sp["decroissance_vers_zero"]["olmo7b"]["plages"][0][0]), f"{SP} : ecarts.decroissance_vers_zero.olmo7b.plages[0][0]")
+    put("VSensLenFromP", entier(sp["horizon_plus_10"]["pythia"]["plages"][0][0]), f"{SP} : ecarts.horizon_plus_10.pythia.plages[0][0]")
+    put("VSensLenFromO", entier(sp["horizon_plus_10"]["olmo7b"]["plages"][0][0]), f"{SP} : ecarts.horizon_plus_10.olmo7b.plages[0][0]")
+    put("VSensGapA", entier(sp["warmup_double"]["pythia"]["plages"][0][1]), f"{SP} : ecarts.warmup_double.pythia.plages[0][1]")
+    put("VSensGapB", entier(sp["warmup_double"]["pythia"]["plages"][1][0]), f"{SP} : ecarts.warmup_double.pythia.plages[1][0]")
+    put("VSensLastO", entier(gr["olmo7b"][1]), f"{SP} : grilles.olmo7b[1]")
+
     # --- OLMo 2 -----------------------------------------------------------------------------------------------------
     val("VOlmoNckpt", E5, "X.C_n_checkpoints", entier)
     val("VOlmoFirst", E5, "C.checkpoints.0.pas", entier)

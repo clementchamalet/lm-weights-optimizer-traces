@@ -1,0 +1,204 @@
+{
+ "epsilon": {
+  "pythia": 0.003975886418985608,
+  "olmo7b": 0.0004517863304333014
+ },
+ "grilles": {
+  "pythia": [
+   1000,
+   143000
+  ],
+  "olmo7b": [
+   1000,
+   400000
+  ]
+ },
+ "warmup_pas": {
+  "pythia": 1430,
+  "olmo7b": 2500.0
+ },
+ "ecarts": {
+  "warmup_double": {
+   "pythia": {
+    "rel_max": 0.5,
+    "rel_dernier": 0.007728579844734207,
+    "n_detectes": 113,
+    "n": 143,
+    "premier_detecte": 1000,
+    "dernier_detecte": 143000,
+    "tous": false,
+    "aucun": false,
+    "intervalle": false,
+    "plages": [
+     [
+      1000,
+      60000
+     ],
+     [
+      91000,
+      143000
+     ]
+    ]
+   },
+   "olmo7b": {
+    "rel_max": 0.4079980227961268,
+    "rel_dernier": 0.0008230741501528757,
+    "n_detectes": 400,
+    "n": 400,
+    "premier_detecte": 1000,
+    "dernier_detecte": 400000,
+    "tous": true,
+    "aucun": false,
+    "intervalle": true,
+    "plages": [
+     [
+      1000,
+      400000
+     ]
+    ]
+   }
+  },
+  "sans_warmup": {
+   "pythia": {
+    "rel_max": 1.862747892795459,
+    "rel_dernier": 0.007721824093123153,
+    "n_detectes": 113,
+    "n": 143,
+    "premier_detecte": 1000,
+    "dernier_detecte": 143000,
+    "tous": false,
+    "aucun": false,
+    "intervalle": false,
+    "plages": [
+     [
+      1000,
+      59000
+     ],
+     [
+      90000,
+      143000
+     ]
+    ]
+   },
+   "olmo7b": {
+    "rel_max": 2.569128956138984,
+    "rel_dernier": 0.000814224940509063,
+    "n_detectes": 400,
+    "n": 400,
+    "premier_detecte": 1000,
+    "dernier_detecte": 400000,
+    "tous": true,
+    "aucun": false,
+    "intervalle": true,
+    "plages": [
+     [
+      1000,
+      400000
+     ]
+    ]
+   }
+  },
+  "warmup_depuis_zero": {
+   "pythia": null,
+   "olmo7b": {
+    "rel_max": 0.2854593475622824,
+    "rel_dernier": 0.0003899539235609719,
+    "n_detectes": 319,
+    "n": 400,
+    "premier_detecte": 1000,
+    "dernier_detecte": 319000,
+    "tous": false,
+    "aucun": false,
+    "intervalle": true,
+    "plages": [
+     [
+      1000,
+      319000
+     ]
+    ]
+   }
+  },
+  "decroissance_vers_zero": {
+   "pythia": {
+    "rel_max": 0.024260448515907307,
+    "rel_dernier": 0.024260448515907307,
+    "n_detectes": 19,
+    "n": 143,
+    "premier_detecte": 125000,
+    "dernier_detecte": 143000,
+    "tous": false,
+    "aucun": false,
+    "intervalle": true,
+    "plages": [
+     [
+      125000,
+      143000
+     ]
+    ]
+   },
+   "olmo7b": {
+    "rel_max": 0.027204701204458812,
+    "rel_dernier": 0.027204701204458812,
+    "n_detectes": 345,
+    "n": 400,
+    "premier_detecte": 56000,
+    "dernier_detecte": 400000,
+    "tous": false,
+    "aucun": false,
+    "intervalle": true,
+    "plages": [
+     [
+      56000,
+      400000
+     ]
+    ]
+   }
+  },
+  "horizon_plus_10": {
+   "pythia": {
+    "rel_max": 0.08180167296862188,
+    "rel_dernier": 0.07990575996369331,
+    "n_detectes": 118,
+    "n": 143,
+    "premier_detecte": 26000,
+    "dernier_detecte": 143000,
+    "tous": false,
+    "aucun": false,
+    "intervalle": true,
+    "plages": [
+     [
+      26000,
+      143000
+     ]
+    ]
+   },
+   "olmo7b": {
+    "rel_max": 0.037113143322807816,
+    "rel_dernier": 0.037113143322807816,
+    "n_detectes": 355,
+    "n": 400,
+    "premier_detecte": 46000,
+    "dernier_detecte": 400000,
+    "tous": false,
+    "aucun": false,
+    "intervalle": true,
+    "plages": [
+     [
+      46000,
+      400000
+     ]
+    ]
+   }
+  }
+ },
+ "decalage_etiquette": {
+  "pythia": {
+   "72000": 457.83605894559923,
+   "143000": 2942.593694204339
+  },
+  "olmo7b": {
+   "201000": 101.78690834373776,
+   "400000": 308.7396468019382
+  }
+ }
+}

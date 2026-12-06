@@ -40,8 +40,8 @@ NOM = {"E": "base", "F": "lr/2", "H": r"lr$\times$2", "W": "WSD", "L": "batch/2"
 
 def style() -> None:
     plt.rcParams.update({
-        "font.family": "serif", "font.serif": ["cmr10"], "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True,
-        "axes.unicode_minus": False,
+        "font.family": "serif", "font.serif": ["STIXGeneral"], "mathtext.fontset": "stix", "axes.formatter.use_mathtext": True,
+        "axes.unicode_minus": True,
         "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8.5, "legend.fontsize": 7, "xtick.labelsize": 7,
         "ytick.labelsize": 7, "axes.edgecolor": ENCRE2, "axes.labelcolor": ENCRE, "xtick.color": ENCRE2,
         "ytick.color": ENCRE2, "text.color": ENCRE, "axes.spines.top": False, "axes.spines.right": False,
@@ -148,10 +148,10 @@ def figure_pythia() -> None:
     ok = ws > 0
     ax.scatter(rp[ok], ws[ok], s=14, marker="D", facecolor="none", edgecolor=ENCRE, lw=0.8, zorder=3)
     ax.scatter([], [], s=14, marker="o", facecolor="none", edgecolor=ENCRE2, lw=0.8, label="weights only")
-    ax.set_xscale("log"), ax.set_yscale("log"), ax.set_xlim(lim), ax.set_ylim(lim)
+    ax.set_xscale("log"), ax.set_yscale("log"), ax.set_xlim(lim), ax.set_ylim(lim[0], 3000)   # place au-dessus pour la légende
     ax.set_xlabel(r"$\rho = \lambda\sum_t\eta_t$ (coded schedule)")
     ax.set_ylabel(r"$\hat\rho$ from rows aligned with step0")
-    ax.legend(loc="upper left", handletextpad=0.2, fontsize=5.8, labelspacing=0.3)
+    ax.legend(loc="upper left", handletextpad=0.2, fontsize=5.8, labelspacing=0.3, borderaxespad=0.2)
     titre(ax, "a", "never-seen rows decay as $e^{-\\rho}$")
     ax = axs[1]
     formes = (("rel_c", "as coded in gpt-neox", BLEU, "-"),
@@ -174,8 +174,7 @@ def figure_pythia() -> None:
     titre(ax, "b", "Pythia, 18 models: schedule")
     ax = axs[2]
     ck = e6["B"]["checkpoints"]
-    for cle, nom, c, ls in (("rel", "as coded in OLMo", BLEU, "-"), ("rel_a", r"model card: warm-up from 0", ORANGE, "--"),
-                            ("rel_b", r"card, cosine on $t/t_{\max}$", AQUA, ":")):
+    for cle, nom, c, ls in (("rel", "as coded in OLMo", BLEU, "-"), ("rel_a", r"model card: warm-up from 0", ORANGE, "--")):
         ax.plot([k["pas"] for k in ck], [100 * k[cle] for k in ck], color=c, ls=ls, lw=1.1, marker="D", ms=2.8, label=nom)
     ax.axhline(0, color=ENCRE2, lw=0.6)
     ax.set_xscale("log")
