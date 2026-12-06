@@ -479,9 +479,7 @@ def main() -> None:
     put("VFamSigFacDsMax", entier(max(math.exp(v["rho_doc"] - v["rho_hat"]) for v in ds.values())), f"{PF} : max des exp(rho_doc − rho_hat) DeepSeek")
     sm = math.sqrt(2 / (5 * 2560))
     put("VSlmSmallInit", nombre(sm, 4), "gpt-neox, init_method small_init : σ = √(2/(5d)), d = 2560 (StableLM-3B-4E1T)")
-    rs = sl["rho_hat"] + math.log(sm / 0.02)
-    put("VSlmSmallInitSe", entier(abs((rs - sl["rho_doc"]["A"]) / sl["rho_doc"]["A"] / se["stabilityai/stablelm-3b-4e1t"])),
-        f"{PF} : |ρ̂ + ln(σ_small_init/0,02) − rho_doc.A| / rho_doc.A / forme.budget_se_rel, StableLM-3B-4E1T")
+    put("VSlmSmallInitPct", pct(abs(0.02 * fs(sl, "A") / sm - 1), 0), f"{PF} : |0,02·exp(rho_doc.A − rho_hat) / σ_small_init − 1|, StableLM-3B-4E1T")
     put("VFamDsDecayMin", pct(math.exp(-max(v["rho_doc"] for v in ds.values())), 2), f"{PF} : exp(−max rho_doc) DeepSeek")
     put("VFamDsDecayMax", pct(math.exp(-min(v["rho_doc"] for v in ds.values())), 0), f"{PF} : exp(−min rho_doc) DeepSeek")
 

@@ -41,7 +41,7 @@ def nettoyer(txt: str) -> str:
     if r"\begin{document}" in txt:
         txt = txt.split(r"\begin{document}", 1)[1]
     txt = re.sub(r"\\begin\{verbatim\}.*?\\end\{verbatim\}", " ", txt, flags=re.S)
-    for cmd in ("cite", "citet", "citep", "ref", "eqref", "rec", "label", "input", "includegraphics", "texttt", "bibliography",
+    for cmd in ("cite", "citet", "citep", "citealp", "ref", "eqref", "rec", "label", "input", "includegraphics", "texttt", "bibliography",
                 "bibliographystyle", "url", "begin", "end"):
         txt = re.sub(r"\\" + cmd + r"(?:\[[^\]]*\])?\{[^{}]*\}", " ", txt)
     txt = re.sub(r"\\item\[E\d+\]", " ", txt)
