@@ -396,6 +396,7 @@ def main() -> None:
     val("VFamSlmRho", PF, "releve.[stabilityai/stablelm-3b-4e1t].rho_hat", nombre, 2)
     val("VFamSlmDocA", PF, "releve.[stabilityai/stablelm-3b-4e1t].rho_doc.A", nombre, 2)
     val("VFamSlmDocC", PF, "releve.[stabilityai/stablelm-3b-4e1t].rho_doc.C", nombre, 2)
+    val("VFamSlmDocB", PF, "releve.[stabilityai/stablelm-3b-4e1t].rho_doc.B", nombre, 2)
     val("VFamSlmErrA", PF, "releve.[stabilityai/stablelm-3b-4e1t].ecart_rel.A", pct, 1)
     put("VFamSlmErrB", pct(abs(sl["ecart_rel"]["B"]), 2), f"{PF} : |releve.[stabilityai/stablelm-3b-4e1t].ecart_rel.B|")
     val("VFamSlmErrC", PF, "releve.[stabilityai/stablelm-3b-4e1t].ecart_rel.C", pct, 2)
@@ -458,6 +459,44 @@ def main() -> None:
     val("VPhiHalfGpuRatio", PF, "forme.phi15.rapport_calcul", nombre, 1)
     put("VFamPhiHalfRhoCompute", nombre(fm["phi15"]["rapport_calcul"] * fm["phi15"]["doc"], 1),
         f"{PF} : forme.phi15.rapport_calcul × forme.phi15.doc (pas multipliés par le rapport de calcul)")
+
+    # facteur sur σ qui réconcilierait chaque lecture : ρ̂ devient ρ̂ + ln c, donc c = exp(ρ_doc − ρ̂) ; troncature exclue
+    from scipy import stats as SS
+    kt = float(SS.truncnorm(-3, 3).stats(moments="k"))
+    put("VTruncKurt", nombre(kt, 2), "scipy.stats.truncnorm(−3, 3) : kurtosis en excès d'une normale tronquée à ±3σ")
+    zt = [(get(FO, f"[{k}].remplissage.kurtosis_exces") - kt) / get(FO, f"[{k}].remplissage.kurtosis_se") for k in lire(FO) if "/" in k]
+    put("VTruncZMin", nombre(min(zt), 1), f"{FO} : min sur les six modèles de (remplissage.kurtosis_exces − kurtosis(±3σ)) / kurtosis_se")
+    fs = lambda r, c: math.exp(r["rho_doc"][c] - r["rho_hat"])
+    put("VFamSigFacPhiOne", nombre(fs(p1, "ft_1000"), 3), f"{PF} : exp(releve.[microsoft/phi-1].rho_doc.ft_1000 − rho_hat)")
+    put("VFamSigFacPhiOneHi", nombre(fs(p1, "ft_6000"), 3), f"{PF} : exp(releve.[microsoft/phi-1].rho_doc.ft_6000 − rho_hat)")
+    for c in "ABC":
+        put(f"VFamSigFacSlm{c}", nombre(fs(sl, c), 3 if c == "C" else 2), f"{PF} : exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.{c} − rho_hat)")
+    put("VFamSigFacSlmBPct", pct(fs(sl, "B") - 1, 0), f"{PF} : exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.B − rho_hat) − 1")
+    put("VFamSigFacSlmAInv", nombre(1 / fs(sl, "A"), 2), f"{PF} : 1 / exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.A − rho_hat)")
+    put("VFamSigSlmA", nombre(0.02 * fs(sl, "A"), 4), f"{PF} : 0,02 · exp(releve.[stabilityai/stablelm-3b-4e1t].rho_doc.A − rho_hat)")
+    put("VFamSigFacPhiHalf", nombre(fs(ph, "doc"), 3), f"{PF} : exp(releve.[microsoft/phi-1_5].rho_doc.doc − rho_hat)")
+    put("VFamSigFacDsMin", entier(min(math.exp(v["rho_doc"] - v["rho_hat"]) for v in ds.values())), f"{PF} : min des exp(rho_doc − rho_hat) DeepSeek")
+    put("VFamSigFacDsMax", entier(max(math.exp(v["rho_doc"] - v["rho_hat"]) for v in ds.values())), f"{PF} : max des exp(rho_doc − rho_hat) DeepSeek")
+    sm = math.sqrt(2 / (5 * 2560))
+    put("VSlmSmallInit", nombre(sm, 4), "gpt-neox, init_method small_init : σ = √(2/(5d)), d = 2560 (StableLM-3B-4E1T)")
+    rs = sl["rho_hat"] + math.log(sm / 0.02)
+    put("VSlmSmallInitSe", entier(abs((rs - sl["rho_doc"]["A"]) / sl["rho_doc"]["A"] / se["stabilityai/stablelm-3b-4e1t"])),
+        f"{PF} : |ρ̂ + ln(σ_small_init/0,02) − rho_doc.A| / rho_doc.A / forme.budget_se_rel, StableLM-3B-4E1T")
+    put("VFamDsDecayMin", pct(math.exp(-max(v["rho_doc"] for v in ds.values())), 2), f"{PF} : exp(−max rho_doc) DeepSeek")
+    put("VFamDsDecayMax", pct(math.exp(-min(v["rho_doc"] for v in ds.values())), 0), f"{PF} : exp(−min rho_doc) DeepSeek")
+
+    # weight decay couplé contre découplé, simulation exacte des lignes de remplissage (scripts/decroissance_couplee.py)
+    DC = "rapports/decroissance-couplee.json"
+    dc = lire(DC)
+    S, P = "[stabilityai/stablelm-3b-4e1t]", "[microsoft/phi-1_5]"
+    val("VCoupKurtSlm", DC, f"{S}.couple.forme.kurtosis_exces", nombre, 1)
+    val("VCoupKurtPhi", DC, f"{P}.couple.forme.kurtosis_exces", nombre, 1)
+    put("VCoupZSlm", entier(abs(get(DC, f"{S}.couple.kurtosis_z"))), f"{DC} : |{S}.couple.kurtosis_z|")
+    put("VCoupZPhi", entier(abs(get(DC, f"{P}.couple.kurtosis_z"))), f"{DC} : |{P}.couple.kurtosis_z|")
+    val("VCoupRhoPhi", DC, f"{P}.couple.rho_hat", nombre, 1)
+    put("VCoupDecAbs", nombre(max(abs(x["decouple"]["rho_hat"] - x["decouple"]["rho_doc"]) for x in dc.values()), 3),
+        f"{DC} : max |*.decouple.rho_hat − rho_doc|")
+    assert all(x["decouple"]["cos_min_a_w0"] > 0.99999 and x["couple"]["cos_min_a_w0"] < 0.1 for x in dc.values())
 
     # --- comptage, liés, P3 -------------------------------------------------------------------------------------------
     val("VGFloorDev", E3, "G.ecart_plancher.0", entier, transfo=lambda x: 100 * x)

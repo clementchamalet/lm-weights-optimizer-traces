@@ -27,6 +27,7 @@ uv run python scripts/candidats_familles.py     # rapports/candidats-familles.js
 uv run python scripts/plancher_familles.py --lire --releve microsoft/phi-1 microsoft/phi-1_5 microsoft/phi-2 Qwen/Qwen1.5-7B Qwen/Qwen2-7B Qwen/Qwen2.5-7B stabilityai/stablelm-3b-4e1t stabilityai/stablelm-2-1_6b apple/DCLM-7B allenai/OLMo-7B-hf allenai/OLMo-2-1124-7B LLM360/K2   # lectures par plages (réseau)
 uv run python scripts/plancher_familles.py --forme --octets-phi --inatteignables --paire-phi   # tests sans code : forme des lignes, octets invalides de Phi, tokens inatteignables de DeepSeek, paire Phi-1/Phi-1.5 (réseau ; poids_publics/familles/forme.json, phi_paire.npz)
 uv run python scripts/plancher_familles.py --analyser   # rapports/plancher-familles-valeurs.json (sans réseau)
+uv run python scripts/decroissance_couplee.py   # rapports/decroissance-couplee.json (Adam couplé contre AdamW sur des lignes de remplissage simulées, CPU, quelques minutes)
 uv run python scripts/valeurs_article.py        # article/valeurs.tex
 uv run python scripts/figures_article.py        # article/figures/*.pdf
 uv run python scripts/affirmations_article.py   # article/affirmations.md

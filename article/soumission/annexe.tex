@@ -88,19 +88,20 @@ For Phi-1.5, the number of steps is the number of tokens divided by the batch an
 
 \begin{table}[H]
 \centering
-\small
-\caption{The floor of padding rows in the final checkpoint of models released without training code, against $\lambda\sumeta$ from their documentation. SE: statistical standard error of $\hat\rho$, relative to $\rho$; the last column gives the difference in these units. For Phi-1, the two ends of the fine-tuning the paper allows; for StableLM-3B-4E1T, the cosine of gpt-neox since August 2023 and that of Stability AI's public fork. Readings for Phi-1 and StableLM-3B-4E1T chosen after reading the weights (Section~\ref{sec:families}).}
+\footnotesize
+\caption{The floor of padding rows in the final checkpoint of models released without training code, against $\lambda\sumeta$ from their documentation. SE: statistical standard error of $\hat\rho$, relative to $\rho$; \emph{in SE}: the difference in these units; \emph{$\sigma$ factor}: the factor on the initialization that would reconcile the reading with the floor. For Phi-1, the two ends of the fine-tuning the paper allows; for StableLM-3B-4E1T, the cosine of gpt-neox since August 2023, after its first change only, and that of Stability AI's public fork. Readings for Phi-1 and StableLM-3B-4E1T chosen after reading the weights (Section~\ref{sec:families}). Phi-1.5 shares Phi-1's initial draw, whose floor fixes $\sigma$.}
 \label{tab:families}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{0.9cm}>{\raggedleft\arraybackslash}p{1.1cm}>{\raggedleft\arraybackslash}p{1.9cm}>{\raggedleft\arraybackslash}p{1.0cm}>{\raggedleft\arraybackslash}p{2.0cm}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{0.8cm}>{\raggedleft\arraybackslash}p{1.0cm}>{\raggedleft\arraybackslash}p{1.6cm}>{\raggedleft\arraybackslash}p{0.9cm}>{\raggedleft\arraybackslash}p{1.6cm}>{\raggedleft\arraybackslash}p{1.6cm}@{}}
 \toprule
-Model & recipe; $\sigma$ & padding rows & $\hat\rho$ & documented $\lambda\sumeta$ & SE & difference \\
+Model & recipe; $\sigma$ & padding rows & $\hat\rho$ & documented $\lambda\sumeta$ & SE & in SE & $\sigma$ factor \\
 \midrule
-Phi-1 & paper \citep[Section~2]{gunasekar2023textbooks}; \VFamSigma{} (modelling code) & \VFamPhiOnePad & \VFamPhiOneRho & \VFamPhiOneDocLo; \VFamPhiOneDocHi & \VFamSePhiOne\% & \VFamPhiOneSeLo; \VFamPhiOneSeHi{} SE \\
-StableLM-3B-4E1T & configuration file \citep{stability2023stablelm3b}; \VFamSigma{} (gpt-neox default) & \VFamSlmPad & \VFamSlmRho & \VFamSlmDocC; \VFamSlmDocA & \VFamSeSlm\% & \VFamSlmSeC; \VFamSlmSeA{} SE \\
-Phi-1.5 & paper \citep[Section~2.3]{li2023textbooks}; \VFamSigma{} (as Phi-1) & \VFamPhiHalfPad & \VFamPhiHalfRho & \VFamPhiHalfDoc & \VFamSePhiHalf\% & $\times\VFamPhiHalfRatioCfg$ \\
-DeepSeek LLM 7B & paper \citep[Section~2.3, Table~2]{deepseek2024llm}; \VDsSigma{} (paper) & \VFamDsPad & \VFamDsSevenRhoHat & \VFamDsSevenRhoDoc & & no decay \\
-DeepSeek LLM 67B & same & \VFamDsPad & \VFamDsSixtySevenRhoHat & \VFamDsSixtySevenRhoDoc & & no decay \\
-DeepSeekMoE 16B & paper \citep[Section~5.1.2]{dai2024deepseekmoe}; \VDsSigma{} (paper) & \VFamDsPad & \VFamDsMoeRhoHat & \VFamDsMoeRhoDoc & & no decay \\
+Phi-1 & paper \citep[Section~2]{gunasekar2023textbooks}; \VFamSigma{} (modelling code) & \VFamPhiOnePad & \VFamPhiOneRho & \VFamPhiOneDocLo; \VFamPhiOneDocHi & \VFamSePhiOne\% & \VFamPhiOneSeLo; \VFamPhiOneSeHi & \VFamSigFacPhiOne; \VFamSigFacPhiOneHi \\
+StableLM-3B-4E1T & configuration file \citep{stability2023stablelm3b}; \VFamSigma{} (gpt-neox default) & \VFamSlmPad & \VFamSlmRho & \VFamSlmDocC; \VFamSlmDocB; \VFamSlmDocA & \VFamSeSlm\% & \VFamSlmSeC; \VFamSlmSeB; \VFamSlmSeA & \VFamSigFacSlmC; \VFamSigFacSlmB; \VFamSigFacSlmA \\
+Phi-1.5 & paper \citep[Section~2.3]{li2023textbooks}; \VFamSigma{} (as Phi-1) & \VFamPhiHalfPad & \VFamPhiHalfRho & \VFamPhiHalfDoc & \VFamSePhiHalf\% & $\times\VFamPhiHalfRatioCfg$ & \VFamSigFacPhiHalf \\
+DeepSeek LLM 7B & paper \citep[Section~2.3, Table~2]{deepseek2024llm}; \VDsSigma{} (paper) & \VFamDsPad & \VFamDsSevenRhoHat & \VFamDsSevenRhoDoc & & no decay & \\
+DeepSeek LLM 67B & same & \VFamDsPad & \VFamDsSixtySevenRhoHat & \VFamDsSixtySevenRhoDoc & & no decay & \VFamSigFacDsMin{} to \VFamSigFacDsMax \\
+DeepSeekMoE 16B & paper \citep[Section~5.1.2]{dai2024deepseekmoe}; \VDsSigma{} (paper) & \VFamDsPad & \VFamDsMoeRhoHat & \VFamDsMoeRhoDoc & & no decay & \\
 \bottomrule
 \end{tabularx}
 \end{table}
