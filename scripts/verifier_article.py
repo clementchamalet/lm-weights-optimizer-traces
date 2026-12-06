@@ -20,6 +20,7 @@ RACINE = Path(__file__).resolve().parent.parent
 ART = RACINE / "article"
 
 AUTORISES = [
+    r"OLMo~?2[~ ]7B", r"its Equation~1\b",
     r"1/\(1-\\beta_1\)", r"e\^\{2s\^\\ast\}-1", r"\(1-\\beta_1\)/\\sqrt\{1-\\beta_2\}", r"\(1-\\beta_1/\\sqrt\{\\beta_2\}\)",
     r"\\beta_1/\\sqrt\{\\beta_2\}", r"\\sqrt\{1-\\beta_2\}", r"1-\\beta_[12]\b", r"1-\\beta\b", r"10\^\{-[23]\}", r"\bg=1\b",
     r"OLMoE-1B-7B", r"\\eta/2", r"e\^\{2s\}-1", r"_\{t-1\}", r"1/c\b", r"1-\\cos", r"1-\\eta_t\\lambda", r"\\multicolumn\{\d\}", r"\\cmidrule\(lr\)\{\d-\d\}", r"1/\(2", r"\(\d to \d\)", r"^\d &", r"& \d &", r"& \d, \d &",
@@ -29,7 +30,9 @@ AUTORISES = [
     r"\\log_\{?(?:2|10)\}?", r"\^\{?-?\d\}?", r"_\{?\d\}?", r"\^\{2s\}", r"e\^\{2s\}-1", r"\(1-", r"1/\(", r"\\ll1",
     r"b/4", r"m/4", r"\\gamma=1", r"\\Sigma\\eta_t\^2", r"step0", r"0425", r"[Tt]able~", r"their Section~\d(?:\.\d)?", r"k=2",
     r"\bc=2\b", r"e\^\{2s_v\}-1", r"10\^\{\\delta\}", r"2\^\{\\,\|\\log_2", r"\\ge 1\b", r"2\^\{(?:\\,)?\|", r"2\^\{ \}", r"s_v\}-1", r"[Ee]xperiments?~\d",
-    r"OLMo[~ ]?7B(?:[~ ]April 2024)?", r"OLMo 0424", r"\\beta=[01]\b", r"\\times2\b", r"Q/[24]\b",
+    r"OLMo[~ ]?7B(?:[~ ]April 2024)?", r"OLMo 0424", r"Phi-[12](?:\.5)?", r"StableLM-3B-4E1T", r"StableLM~2 1\.6B",
+    r"DeepSeek(?:MoE| LLM) (?:7B|67B|16B)(?: and 67B)?", r"Qwen(?:1\.5|2\.5|2)(?: and Qwen2\.5)?(?: 7B)?", r"DCLM-7B", r"Mistral~7B", r"Yi~6B",
+    r"Falcon~7B", r"7B, 67B and 16B", r"\\beta=[01]\b", r"\\times2\b", r"Q/[24]\b",
 ]
 
 

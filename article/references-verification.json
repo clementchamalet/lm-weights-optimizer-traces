@@ -395,6 +395,54 @@
    "premier_auteur_bib": "Ding, Tiexin",
    "auteur_ok": true,
    "date_arxiv": "2026-06-11"
+  },
+  {
+   "cle": "gunasekar2023textbooks",
+   "eprint": "2306.11644",
+   "trouve": true,
+   "titre_arxiv": "Textbooks Are All You Need",
+   "titre_bib": "Textbooks Are All You Need",
+   "titre_ok": true,
+   "premier_auteur_arxiv": "Suriya Gunasekar",
+   "premier_auteur_bib": "Gunasekar, Suriya",
+   "auteur_ok": true,
+   "date_arxiv": "2023-06-20"
+  },
+  {
+   "cle": "li2023textbooks",
+   "eprint": "2309.05463",
+   "trouve": true,
+   "titre_arxiv": "Textbooks Are All You Need II: phi-1.5 technical report",
+   "titre_bib": "Textbooks Are All You Need {II}: phi-1.5 technical report",
+   "titre_ok": true,
+   "premier_auteur_arxiv": "Yuanzhi Li",
+   "premier_auteur_bib": "Li, Yuanzhi",
+   "auteur_ok": true,
+   "date_arxiv": "2023-09-11"
+  },
+  {
+   "cle": "deepseek2024llm",
+   "eprint": "2401.02954",
+   "trouve": true,
+   "titre_arxiv": "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism",
+   "titre_bib": "{DeepSeek LLM}: Scaling Open-Source Language Models with Longtermism",
+   "titre_ok": true,
+   "premier_auteur_arxiv": "DeepSeek-AI",
+   "premier_auteur_bib": "{DeepSeek-AI}",
+   "auteur_ok": true,
+   "date_arxiv": "2024-01-05"
+  },
+  {
+   "cle": "dai2024deepseekmoe",
+   "eprint": "2401.06066",
+   "trouve": true,
+   "titre_arxiv": "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models",
+   "titre_bib": "{DeepSeekMoE}: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models",
+   "titre_ok": true,
+   "premier_auteur_arxiv": "Damai Dai",
+   "premier_auteur_bib": "Dai, Damai",
+   "auteur_ok": true,
+   "date_arxiv": "2024-01-11"
   }
  ],
  "entrees_sans_arxiv": [
@@ -463,6 +511,42 @@
    "type": "misc",
    "title": "Hub checkpoints of pythia-2.8b, 1b-deduped and 1.4b-deduped served the final model from {April} 2023 to {February} 2026; repair incomplete",
    "url": "https://github.com/EleutherAI/pythia/issues/207"
+  },
+  {
+   "cle": "stability2023stablelm3b",
+   "type": "misc",
+   "title": "{StableLM-3B-4E1T}: model card and training configuration",
+   "url": "https://github.com/Stability-AI/StableLM"
+  },
+  {
+   "cle": "stability2023gptneox",
+   "type": "misc",
+   "title": "{GPT-NeoX} (fork of {EleutherAI/gpt-neox})",
+   "url": "https://github.com/Stability-AI/gpt-neox"
+  },
+  {
+   "cle": "gupta2023gptneox1008",
+   "type": "misc",
+   "title": "Fixed {AnnealingLR} Class and Cosine Decay Schedule",
+   "url": "https://github.com/EleutherAI/gpt-neox/pull/1008"
+  },
+  {
+   "cle": "gupta2023gptneox1011",
+   "type": "misc",
+   "title": "Fixed final value of cosine decay lr",
+   "url": "https://github.com/EleutherAI/gpt-neox/pull/1011"
+  },
+  {
+   "cle": "wangzl2024phi77",
+   "type": "misc",
+   "title": "The training time mentioned in the paper and the explanations in the Git repository have a significant gap",
+   "url": "https://huggingface.co/microsoft/phi-1_5/discussions/77"
+  },
+  {
+   "cle": "aynetdia2024phi74",
+   "type": "misc",
+   "title": "Train tokens amount",
+   "url": "https://huggingface.co/microsoft/phi-1_5/discussions/74"
   }
  ]
 }

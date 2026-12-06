@@ -1,0 +1,606 @@
+{
+ "deepseek-ai/deepseek-llm-7b-base": {
+  "vocab_size": 102400,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 100015,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": null,
+  "branches": 1,
+  "embedding": {
+   "erreur": "model.safetensors : HTTPError HTTP Error 404: Not Found"
+  },
+  "architectures": [
+   "LlamaForCausalLM"
+  ]
+ },
+ "deepseek-ai/deepseek-llm-67b-base": {
+  "vocab_size": 102400,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 100015,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": null,
+  "branches": 1,
+  "embedding": {
+   "erreur": "model.safetensors : HTTPError HTTP Error 404: Not Found"
+  },
+  "architectures": [
+   "LlamaForCausalLM"
+  ]
+ },
+ "deepseek-ai/deepseek-moe-16b-base": {
+  "vocab_size": 102400,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 100015,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 2385,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model-00001-of-00007.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    102400,
+    2048
+   ],
+   "dtype": "BF16",
+   "commit": "521d2bc4fb69a3f3ae565310fcc3b65f97af2580",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "DeepseekForCausalLM"
+  ]
+ },
+ "microsoft/phi-1": {
+  "vocab_size": 51200,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 50295,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 905,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    51200,
+    2048
+   ],
+   "dtype": "F16",
+   "commit": "d4c0adcb065e84e00ca814e35cba3012ea9841ab",
+   "tete_sortie_dans_ce_fichier": [
+    "lm_head.weight"
+   ]
+  },
+  "architectures": [
+   "PhiForCausalLM"
+  ]
+ },
+ "microsoft/phi-1_5": {
+  "vocab_size": 51200,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 50295,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 905,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    51200,
+    2048
+   ],
+   "dtype": "F16",
+   "commit": "77aa61eeac94fbf33d492b9f2744c98b42d5b5eb",
+   "tete_sortie_dans_ce_fichier": [
+    "lm_head.weight"
+   ]
+  },
+  "architectures": [
+   "PhiForCausalLM"
+  ]
+ },
+ "microsoft/phi-2": {
+  "vocab_size": 51200,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 50295,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 905,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model-00001-of-00002.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    51200,
+    2560
+   ],
+   "dtype": "F16",
+   "commit": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "PhiForCausalLM"
+  ]
+ },
+ "Qwen/Qwen-7B": {
+  "vocab_size": 151936,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": null,
+  "source_tokenizer": "tokenizer.json absent (404)",
+  "n_remplissage": null,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model-00001-of-00008.safetensors",
+   "cle": "transformer.wte.weight",
+   "forme": [
+    151936,
+    4096
+   ],
+   "dtype": "BF16",
+   "commit": "ef3c5c9c57b252f3149c1408daf4d649ec8b6c85",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "QWenLMHeadModel"
+  ]
+ },
+ "Qwen/Qwen1.5-7B": {
+  "vocab_size": 151936,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 151646,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 290,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model-00001-of-00004.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    151936,
+    4096
+   ],
+   "dtype": "BF16",
+   "commit": "831096e3a59a0789a541415da25ef195ceb802fe",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "Qwen2ForCausalLM"
+  ]
+ },
+ "Qwen/Qwen2-7B": {
+  "vocab_size": 152064,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 151646,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 418,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model-00001-of-00004.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    152064,
+    3584
+   ],
+   "dtype": "BF16",
+   "commit": "453ed1575b739b5b03ce3758b23befdb0967f40e",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "Qwen2ForCausalLM"
+  ]
+ },
+ "Qwen/Qwen2.5-7B": {
+  "vocab_size": 152064,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 151665,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 399,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model-00001-of-00004.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    152064,
+    3584
+   ],
+   "dtype": "BF16",
+   "commit": "d149729398750b98c0af14eb82c78cfe92750796",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "Qwen2ForCausalLM"
+  ]
+ },
+ "EleutherAI/gpt-j-6b": {
+  "vocab_size": 50400,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 50400,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": null,
+  "branches": 4,
+  "embedding": {
+   "erreur": "model.safetensors : HTTPError HTTP Error 404: Not Found"
+  },
+  "architectures": [
+   "GPTJForCausalLM"
+  ]
+ },
+ "apple/DCLM-7B": {
+  "vocab_size": 50432,
+  "tie_word_embeddings": null,
+  "initializer_range": null,
+  "n_tokenizer": 50277,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 155,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model-00001-of-00006.safetensors",
+   "cle": "model.tok_embeddings.weight",
+   "forme": [
+    50432,
+    4096
+   ],
+   "dtype": "F32",
+   "commit": "c85bfa168f999ce27e954808bc005a2748fda5c5",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "OpenLMModel"
+  ]
+ },
+ "tiiuae/falcon-7b": {
+  "vocab_size": 65024,
+  "tie_word_embeddings": null,
+  "initializer_range": 0.02,
+  "n_tokenizer": 65024,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 0,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model-00001-of-00002.safetensors",
+   "cle": "transformer.word_embeddings.weight",
+   "forme": [
+    65024,
+    4544
+   ],
+   "dtype": "BF16",
+   "commit": "ec89142b67d748a1865ea4451372db8313ada0d8",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "FalconForCausalLM"
+  ]
+ },
+ "cerebras/Cerebras-GPT-1.3B": {
+  "erreur": "config.json : HTTP 401"
+ },
+ "baichuan-inc/Baichuan2-7B-Base": {
+  "vocab_size": 125696,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": null,
+  "source_tokenizer": "tokenizer.json absent (404)",
+  "n_remplissage": null,
+  "branches": 1,
+  "embedding": {
+   "erreur": "model.safetensors : HTTPError HTTP Error 404: Not Found"
+  },
+  "architectures": [
+   "BaichuanForCausalLM"
+  ]
+ },
+ "baichuan-inc/Baichuan2-7B-Intermediate-Checkpoints": {
+  "erreur": "config.json : HTTP 404"
+ },
+ "Skywork/Skywork-13B-base": {
+  "vocab_size": 65519,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.01,
+  "n_tokenizer": null,
+  "source_tokenizer": "tokenizer.json absent (404)",
+  "n_remplissage": null,
+  "branches": 1,
+  "embedding": {
+   "erreur": "model.safetensors : HTTPError HTTP Error 404: Not Found"
+  },
+  "architectures": [
+   "SkyworkForCausalLM"
+  ]
+ },
+ "internlm/internlm2-7b": {
+  "vocab_size": 92544,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": null,
+  "source_tokenizer": "tokenizer.json absent (404)",
+  "n_remplissage": null,
+  "branches": 2,
+  "embedding": {
+   "erreur": "model.safetensors : HTTPError HTTP Error 404: Not Found"
+  },
+  "architectures": [
+   "InternLM2ForCausalLM"
+  ]
+ },
+ "01-ai/Yi-6B": {
+  "vocab_size": 64000,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 64000,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 0,
+  "branches": 2,
+  "embedding": {
+   "fichier": "model-00001-of-00002.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    64000,
+    4096
+   ],
+   "dtype": "BF16",
+   "commit": "80080be87ec5a0103f643195f2d9003b8068941b",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "LlamaForCausalLM"
+  ]
+ },
+ "LLM360/Amber": {
+  "vocab_size": 32000,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 32000,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 0,
+  "branches": 360,
+  "embedding": {
+   "fichier": "model-00001-of-00003.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    32000,
+    4096
+   ],
+   "dtype": "BF16",
+   "commit": null,
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "LlamaForCausalLM"
+  ]
+ },
+ "LLM360/K2": {
+  "vocab_size": 32032,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 32018,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 14,
+  "branches": 141,
+  "embedding": {
+   "fichier": "model-00001-of-00027.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    32032,
+    8192
+   ],
+   "dtype": "F16",
+   "commit": null,
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "LlamaForCausalLM"
+  ]
+ },
+ "LLM360/Crystal": {
+  "vocab_size": 32032,
+  "tie_word_embeddings": null,
+  "initializer_range": 0.02,
+  "n_tokenizer": 32022,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": null,
+  "branches": 250,
+  "embedding": {
+   "erreur": "model.safetensors : HTTPError HTTP Error 404: Not Found"
+  },
+  "architectures": [
+   "CrystalCoderLMHeadModel"
+  ]
+ },
+ "stabilityai/stablelm-3b-4e1t": {
+  "vocab_size": 50304,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 50277,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 27,
+  "branches": 3,
+  "embedding": {
+   "fichier": "model.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    2560
+   ],
+   "dtype": "BF16",
+   "commit": "fa4a6a92fca83c3b4223a3c9bf792887090ebfba",
+   "tete_sortie_dans_ce_fichier": [
+    "lm_head.weight"
+   ]
+  },
+  "architectures": [
+   "StableLmForCausalLM"
+  ]
+ },
+ "stabilityai/stablelm-2-1_6b": {
+  "vocab_size": 100352,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 100289,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 63,
+  "branches": 3,
+  "embedding": {
+   "fichier": "model.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    2048
+   ],
+   "dtype": "BF16",
+   "commit": "f499ead74c53749bd93cebc6ce8bc0d7bdf1eaef",
+   "tete_sortie_dans_ce_fichier": [
+    "lm_head.weight"
+   ]
+  },
+  "architectures": [
+   "StableLmForCausalLM"
+  ]
+ },
+ "togethercomputer/RedPajama-INCITE-7B-Base": {
+  "vocab_size": 50432,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 50277,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": null,
+  "branches": 12,
+  "embedding": {
+   "erreur": "model.safetensors : HTTPError HTTP Error 404: Not Found"
+  },
+  "architectures": [
+   "GPTNeoXForCausalLM"
+  ]
+ },
+ "allenai/OLMo-7B-hf": {
+  "vocab_size": 50304,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 50280,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 24,
+  "branches": 1,
+  "embedding": {
+   "fichier": "model-00001-of-00006.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    50304,
+    4096
+   ],
+   "dtype": "F32",
+   "commit": "11fb3186a2e4f681edea621fa8b4345147a9db6a",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "OlmoForCausalLM"
+  ]
+ },
+ "allenai/OLMo-2-1124-7B": {
+  "vocab_size": 100352,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 100278,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 74,
+  "branches": 965,
+  "embedding": {
+   "fichier": "model-00001-of-00006.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    100352,
+    4096
+   ],
+   "dtype": "F32",
+   "commit": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "Olmo2ForCausalLM"
+  ]
+ },
+ "mistralai/Mistral-7B-v0.1": {
+  "vocab_size": 32000,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": 32000,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": 0,
+  "branches": 2,
+  "embedding": {
+   "fichier": "model-00001-of-00002.safetensors",
+   "cle": "model.embed_tokens.weight",
+   "forme": [
+    32000,
+    4096
+   ],
+   "dtype": "BF16",
+   "commit": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+   "tete_sortie_dans_ce_fichier": []
+  },
+  "architectures": [
+   "MistralForCausalLM"
+  ]
+ },
+ "openlm-research/open_llama_7b": {
+  "vocab_size": 32000,
+  "tie_word_embeddings": false,
+  "initializer_range": 0.02,
+  "n_tokenizer": null,
+  "source_tokenizer": "tokenizer.json absent (404)",
+  "n_remplissage": null,
+  "branches": 1,
+  "embedding": {
+   "erreur": "model.safetensors : HTTPError HTTP Error 404: Not Found"
+  },
+  "architectures": [
+   "LlamaForCausalLM"
+  ]
+ },
+ "bigscience/bloom-7b1": {
+  "vocab_size": 250880,
+  "tie_word_embeddings": null,
+  "initializer_range": 0.02,
+  "n_tokenizer": 250680,
+  "source_tokenizer": "tokenizer.json (max id + 1)",
+  "n_remplissage": null,
+  "branches": 3,
+  "embedding": {
+   "erreur": "clé d'embedding inconnue",
+   "cles": [
+    "word_embeddings.weight",
+    "word_embeddings_layernorm.bias",
+    "word_embeddings_layernorm.weight"
+   ]
+  },
+  "architectures": [
+   "BloomForCausalLM"
+  ]
+ },
+ "facebook/opt-6.7b": {
+  "vocab_size": 50272,
+  "tie_word_embeddings": null,
+  "initializer_range": null,
+  "n_tokenizer": null,
+  "source_tokenizer": "tokenizer.json absent (404)",
+  "n_remplissage": null,
+  "branches": 1,
+  "embedding": {
+   "erreur": "model.safetensors : HTTPError HTTP Error 404: Not Found"
+  },
+  "architectures": [
+   "OPTForCausalLM"
+  ]
+ },
+ "mosaicml/mpt-7b": {
+  "erreur": "config.json : HTTP 401"
+ },
+ "google/gemma-7b": {
+  "erreur": "config.json : HTTP 401"
+ }
+}

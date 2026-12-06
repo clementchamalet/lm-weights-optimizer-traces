@@ -445,6 +445,68 @@
 \newcommand{\VSensGapB}{91{,}000}
 % rapports/sensibilite-plancher-valeurs.json : grilles.olmo7b[1]
 \newcommand{\VSensLastO}{400{,}000}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1].rho_hat
+\newcommand{\VFamPhiOneRho}{1.597}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1].rho_doc.ft_1000
+\newcommand{\VFamPhiOneDocLo}{1.597}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1].rho_doc.ft_6000
+\newcommand{\VFamPhiOneDocHi}{1.599}
+% rapports/plancher-familles-valeurs.json : max |releve.[microsoft/phi-1].ecart_rel.*| (fine-tuning arrêté entre 1000 et 6000 pas)
+\newcommand{\VFamPhiOneErr}{0.13}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1].n
+\newcommand{\VFamPhiOnePad}{905}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].n
+\newcommand{\VFamPhiHalfPad}{905}
+% rapports/candidats-familles.json : nombre de dépôts lus (scripts/candidats_familles.py)
+\newcommand{\VFamNRepos}{33}
+% rapports/plancher-familles-valeurs.json : releve.[stabilityai/stablelm-3b-4e1t].rho_hat
+\newcommand{\VFamSlmRho}{15.89}
+% rapports/plancher-familles-valeurs.json : releve.[stabilityai/stablelm-3b-4e1t].rho_doc.A
+\newcommand{\VFamSlmDocA}{15.45}
+% rapports/plancher-familles-valeurs.json : releve.[stabilityai/stablelm-3b-4e1t].rho_doc.C
+\newcommand{\VFamSlmDocC}{15.89}
+% rapports/plancher-familles-valeurs.json : releve.[stabilityai/stablelm-3b-4e1t].ecart_rel.A
+\newcommand{\VFamSlmErrA}{2.8}
+% rapports/plancher-familles-valeurs.json : |releve.[stabilityai/stablelm-3b-4e1t].ecart_rel.B|
+\newcommand{\VFamSlmErrB}{0.42}
+% rapports/plancher-familles-valeurs.json : releve.[stabilityai/stablelm-3b-4e1t].ecart_rel.C
+\newcommand{\VFamSlmErrC}{0.04}
+% rapports/plancher-familles-valeurs.json : releve.[stabilityai/stablelm-3b-4e1t].n
+\newcommand{\VFamSlmPad}{27}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].rho_hat
+\newcommand{\VFamPhiHalfRho}{6.24}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].rho_doc.doc
+\newcommand{\VFamPhiHalfDoc}{0.72}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].rho_hat_sigma_0_002
+\newcommand{\VFamPhiHalfRhoMin}{3.9}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].rho_hat_sigma_0_002 / rho_doc.doc
+\newcommand{\VFamPhiHalfRatio}{5.5}
+% rapports/plancher-familles-valeurs.json : releve.[microsoft/phi-1_5].rho_hat / rho_doc.doc
+\newcommand{\VFamPhiHalfRatioCfg}{8.7}
+% rapports/plancher-familles-valeurs.json : max sur releve.* de erreur_stat_mediane / rho_hat (erreur type relative de la médiane, ramenée à ρ)
+\newcommand{\VFamStatMax}{0.04}
+% rapports/plancher-familles-valeurs.json : max |*.rho_hat| des trois modèles DeepSeek
+\newcommand{\VFamDsRhoMax}{0.0004}
+% rapports/plancher-familles-valeurs.json : min *.rho_doc des trois modèles DeepSeek
+\newcommand{\VFamDsDocMin}{2.8}
+% rapports/plancher-familles-valeurs.json : max *.rho_doc des trois modèles DeepSeek
+\newcommand{\VFamDsDocMax}{7.4}
+% rapports/plancher-familles-valeurs.json : max |médiane/(σ√d) − 1| = |exp(−rho_hat) − 1| des trois modèles DeepSeek, σ = 0,006
+\newcommand{\VFamDsSigmaErr}{0.04}
+% rapports/plancher-familles-valeurs.json : deepseek-llm-7b-base.n_remplissage
+\newcommand{\VFamDsPad}{2{,}385}
+% rapports/plancher-familles-valeurs.json : deepseek-llm-7b-base.rho_doc
+\newcommand{\VFamDsSevenRhoDoc}{7.45}
+% rapports/plancher-familles-valeurs.json : deepseek-llm-7b-base.rho_hat
+\newcommand{\VFamDsSevenRhoHat}{0.0000}
+% rapports/plancher-familles-valeurs.json : deepseek-llm-67b-base.rho_doc
+\newcommand{\VFamDsSixtySevenRhoDoc}{2.82}
+% rapports/plancher-familles-valeurs.json : deepseek-llm-67b-base.rho_hat
+\newcommand{\VFamDsSixtySevenRhoHat}{0.0004}
+% rapports/plancher-familles-valeurs.json : deepseek-moe-16b-base.rho_doc
+\newcommand{\VFamDsMoeRhoDoc}{3.72}
+% rapports/plancher-familles-valeurs.json : deepseek-moe-16b-base.rho_hat
+\newcommand{\VFamDsMoeRhoHat}{0.0002}
 % rapports/etape-5-valeurs.json : X.C_n_checkpoints
 \newcommand{\VOlmoNckpt}{9}
 % rapports/etape-5-valeurs.json : C.checkpoints.0.pas
@@ -527,5 +589,29 @@
 \newcommand{\VLiuSumLo}{26}
 % constante : litterature.md, E4 et I : Liu et al., Σηₜλ ≈ 26–27
 \newcommand{\VLiuSumHi}{27}
+% constante : arXiv:2401.02954 §2.3 et arXiv:2401.06066 §5.1.2 : initialisation, écart-type 0,006
+\newcommand{\VDsSigma}{0.006}
+% constante : config.json des trois dépôts DeepSeek (rapports/candidats-familles.json : initializer_range)
+\newcommand{\VDsSigmaCfg}{0.02}
+% constante : arXiv:2401.02954 §2.3 et arXiv:2401.06066 §5.1.2 : weight_decay = 0.1
+\newcommand{\VDsLam}{0.1}
+% constante : Phi-1 : modeling_mixformer_sequential.py, _init_weights, révision 8d2c4ce ; StableLM-3B-4E1T : défaut de gpt-neox
+\newcommand{\VFamSigma}{0.02}
+% constante : scripts/plancher_familles.py : borne basse de σ₀ pour Phi-1.5
+\newcommand{\VFamSigmaLow}{0.002}
+% constante : arXiv:2309.05463 §2.3 : constant learning rate 2e-4 (no warm up)
+\newcommand{\VPhiHalfLr}{\ensuremath{2\times10^{-4}}}
+% constante : arXiv:2309.05463 §2.3 : batch size 2048 (séquences de 2048 tokens, arXiv:2306.11644 §2)
+\newcommand{\VPhiHalfBatch}{2{,}048}
+% constante : arXiv:2309.05463 §2.3 : 150B tokens ; confirmé (5 époques de 30B) dans la discussion 74 du dépôt microsoft/phi-1_5
+\newcommand{\VPhiHalfTokens}{150}
+% constante : API GitHub, github.com/Stability-AI/gpt-neox/branches (lue le 2026-12-06) : 56 branches, aucune ne définit mlp_type ni mlp_multiple_of, toutes codent le cosinus d'avant EleutherAI/gpt-neox#1008
+\newcommand{\VSlmBranches}{56}
+% constante : arXiv:2309.05463 §2.3 : weight decay 0.1
+\newcommand{\VPhiHalfLam}{0.1}
+% constante : config.json de microsoft/phi-1_5 (n_positions / max_position_embeddings 2048) ; arXiv:2306.11644 §2 : séquences de 2048
+\newcommand{\VPhiHalfCtx}{2{,}048}
+% constante : Stability-AI/StableLM, configs/stablelm-3b-4e1t.yml : train-iters 955_000
+\newcommand{\VSlmSteps}{955{,}000}
 % constante : preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)
 \newcommand{\VOlmoSevenWarm}{0.1}

@@ -1,0 +1,136 @@
+{
+ "deepseek-llm-7b-base": {
+  "n_remplissage": 2385,
+  "d": 4096,
+  "mediane": 0.3840191020133523,
+  "n0": 0.384,
+  "rho_hat": -4.9743589205423534e-05,
+  "rho_doc": 7.449060024,
+  "rho_doc_bornes": [
+   7.261770936,
+   7.636325255999999
+  ],
+  "ecart_rel": -1.0000066778343906,
+  "dispersion": 0.010972754745193282,
+  "dispersion_gauss": 0.011048543456039804,
+  "min_max": [
+   0.3680202317464715,
+   0.3983703082116572
+  ],
+  "moyenne_norme_rel": 0.020759260920781696,
+  "pas": 211927.62586805556,
+  "sigma_pour_accord": 10.30999649260308,
+  "source": "arXiv:2401.02954, §2.1, §2.3, tableau 2",
+  "commit": "7683fea62db869066ddaff6a41d032262c490d4f"
+ },
+ "deepseek-llm-67b-base": {
+  "n_remplissage": 2385,
+  "d": 8192,
+  "mediane": 0.5428640863980723,
+  "n0": 0.5430580079512686,
+  "rho_hat": 0.00035715555704546965,
+  "rho_doc": 2.821745152,
+  "rho_doc_bornes": [
+   2.7503875840000003,
+   2.8930808320000003
+  ],
+  "ecart_rel": -0.9998734274224614,
+  "dispersion": 0.007867191609160797,
+  "dispersion_gauss": 0.0078125,
+  "min_max": [
+   0.5285708222433191,
+   0.5559033950899034
+  ],
+  "moyenne_norme_rel": 0.020726615931609516,
+  "pas": 105963.81293402778,
+  "sigma_pour_accord": 0.10080091829558399,
+  "source": "arXiv:2401.02954, §2.1, §2.3, tableau 2",
+  "commit": "c3f813a1121c95488a20132d3a4da89f4a46452f"
+ },
+ "deepseek-moe-16b-base": {
+  "n_remplissage": 2385,
+  "d": 2048,
+  "mediane": 0.27147291598382717,
+  "n0": 0.2715290039756343,
+  "rho_hat": 0.0002065848754669995,
+  "rho_doc": 3.7206240590400004,
+  "rho_doc_bornes": [
+   3.7206240590400004,
+   3.7206240590400004
+  ],
+  "ecart_rel": -0.9999444757459531,
+  "dispersion": 0.01584675251483883,
+  "dispersion_gauss": 0.015625,
+  "min_max": [
+   0.25652450257902687,
+   0.28596516359083207
+  ],
+  "moyenne_norme_rel": 0.02023923554006115,
+  "pas": 106449.0,
+  "sigma_pour_accord": 0.2476897471406552,
+  "source": "arXiv:2401.06066, §5.1.2",
+  "commit": "521d2bc4fb69a3f3ae565310fcc3b65f97af2580"
+ },
+ "releve": {
+  "microsoft/phi-1": {
+   "rho_hat": 1.5966959970855559,
+   "rho_doc": {
+    "ft_1000": 1.5966263990702665,
+    "ft_6000": 1.5987276595744682
+   },
+   "ecart_rel": {
+    "ft_1000": 4.359067050996565e-05,
+    "ft_6000": -0.0012707996116443341
+   },
+   "n": 905,
+   "d": 2048,
+   "dispersion": 0.0160218526206986,
+   "dispersion_gauss": 0.015625,
+   "rho_hat_sigma_0_002": -0.7058890959084898,
+   "erreur_stat_mediane": 0.00066748803095482,
+   "source": "arXiv:2306.11644, §2",
+   "source_sigma": "modeling_mixformer_sequential.py, _init_weights (révision 8d2c4ce)",
+   "commit": "d4c0adcb065e84e00ca814e35cba3012ea9841ab"
+  },
+  "microsoft/phi-1_5": {
+   "rho_hat": 6.24396612980465,
+   "rho_doc": {
+    "doc": 0.7152557373046876
+   },
+   "ecart_rel": {
+    "doc": 7.7296973713680535
+   },
+   "n": 905,
+   "d": 2048,
+   "dispersion": 0.016023787285468022,
+   "dispersion_gauss": 0.015625,
+   "rho_hat_sigma_0_002": 3.941381036810604,
+   "erreur_stat_mediane": 0.000667568631220474,
+   "source": "arXiv:2309.05463, §2.3 (lr constant 2e-4, sans warm-up, λ = 0,1, lot 2048, 150B tokens)",
+   "source_sigma": "même code de modélisation que phi-1",
+   "commit": "77aa61eeac94fbf33d492b9f2744c98b42d5b5eb"
+  },
+  "stabilityai/stablelm-3b-4e1t": {
+   "rho_hat": 15.893898495346148,
+   "rho_doc": {
+    "A": 15.454468374102527,
+    "B": 15.96148434293858,
+    "C": 15.888143360000004
+   },
+   "ecart_rel": {
+    "A": 0.02843385554303415,
+    "B": -0.004234308422720809,
+    "C": 0.00036222831175056826
+   },
+   "n": 27,
+   "d": 2560,
+   "dispersion": 0.012608439484759574,
+   "dispersion_gauss": 0.013975424859373685,
+   "rho_hat_sigma_0_002": 13.591313402352101,
+   "erreur_stat_mediane": 0.0030411265722682483,
+   "source": "Stability-AI/StableLM, configs/stablelm-3b-4e1t.yml",
+   "source_sigma": "défaut de gpt-neox (init_method normal, 0,02)",
+   "commit": "fa4a6a92fca83c3b4223a3c9bf792887090ebfba"
+  }
+ }
+}

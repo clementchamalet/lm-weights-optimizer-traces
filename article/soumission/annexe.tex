@@ -88,6 +88,29 @@ Model & file & checkpoints & first step & last step \\
 \end{tabularx}
 \end{table}
 
+\paragraph{Models released without training code.}
+\label{app:families}
+We looked up the configuration file, the tokenizer and the header of the weight file holding the input embedding in \VFamNRepos{} repositories of released models, and read the padding rows of those with an untied embedding and padding rows. Several could not be checked. Some have no padding rows (Mistral~7B, Yi~6B, Falcon~7B, Amber), and some have rows that the export overwrote with a single constant (Qwen2 and Qwen2.5 7B, DCLM-7B). For Qwen1.5 7B and Phi-2, the rows have decayed but no recipe is published. For StableLM~2 1.6B, the schedule of the report cannot be reconstructed: the continuity conditions of its Equation~1 make the learning rate negative, and the configuration names a variant whose code is not public. The padding rows of OLMo 7B (February 2024) and OLMo~2 7B are at their initial norm. We did not read the weights of the remaining repositories, which are gated, tie their embeddings, publish their weights only as PyTorch files, which we parsed only for DeepSeek LLM, or have public training code. Table~\ref{tab:families} gives the models we could check. For Phi-1, $\lambda\sumeta$ follows the recipe of its paper: a linear warm-up and a linear decay over the planned length of pre-training, stopped at the checkpoint that the paper names, then a fine-tuning with a smaller learning rate and weight decay. We assume that the decay reaches zero at the planned end, which the paper does not state, and give the range over the fine-tuning checkpoints it may have kept. For StableLM-3B-4E1T, the configuration file gives every element but the form of the cosine. For Phi-1.5, the number of steps is the number of tokens divided by the batch and the context length. For DeepSeek LLM, it is the number of tokens divided by the batch, and DeepSeekMoE gives it. In each case, $n_0=\sigma\sqrt d$ with the $\sigma$ of the table. With few padding rows, the median norm has a statistical error; relative to $\rho$, its standard error is at most \VFamStatMax\% here. An initialization off by a factor $c$ shifts $\hat\rho$ by $\ln c$, so the relative error it causes shrinks as $\rho$ grows.
+
+\begin{table}[H]
+\centering
+\small
+\caption{The floor of padding rows in the final checkpoint of models released without training code, against $\lambda\sumeta$ from their documentation. For StableLM-3B-4E1T, the cosine of gpt-neox since August 2023 and that of Stability AI's public fork; for Phi-1.5, $\hat\rho$ also with $\sigma=\VFamSigmaLow$.}
+\label{tab:families}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}p{1.3cm}>{\raggedleft\arraybackslash}p{1.9cm}>{\raggedleft\arraybackslash}p{2.2cm}>{\raggedleft\arraybackslash}p{2.2cm}@{}}
+\toprule
+Model & recipe; $\sigma$ & padding rows & $\hat\rho$ & documented $\lambda\sumeta$ & difference \\
+\midrule
+Phi-1 & paper \citep[Section~2]{gunasekar2023textbooks}; \VFamSigma{} (modelling code) & \VFamPhiOnePad & \VFamPhiOneRho & \VFamPhiOneDocLo--\VFamPhiOneDocHi & within \VFamPhiOneErr\% \\
+StableLM-3B-4E1T & configuration file \citep{stability2023stablelm3b}; \VFamSigma{} (gpt-neox default) & \VFamSlmPad & \VFamSlmRho & \VFamSlmDocC; \VFamSlmDocA & \VFamSlmErrC\%; \VFamSlmErrA\% \\
+Phi-1.5 & paper \citep[Section~2.3]{li2023textbooks}; \VFamSigma{} (as Phi-1) & \VFamPhiHalfPad & \VFamPhiHalfRho; \VFamPhiHalfRhoMin & \VFamPhiHalfDoc & $\times\VFamPhiHalfRatioCfg$; $\times\VFamPhiHalfRatio$ \\
+DeepSeek LLM 7B & paper \citep[Section~2.3, Table~2]{deepseek2024llm}; \VDsSigma{} (paper) & \VFamDsPad & \VFamDsSevenRhoHat & \VFamDsSevenRhoDoc & no decay \\
+DeepSeek LLM 67B & same & \VFamDsPad & \VFamDsSixtySevenRhoHat & \VFamDsSixtySevenRhoDoc & no decay \\
+DeepSeekMoE 16B & paper \citep[Section~5.1.2]{dai2024deepseekmoe}; \VDsSigma{} (paper) & \VFamDsPad & \VFamDsMoeRhoHat & \VFamDsMoeRhoDoc & no decay \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \paragraph{Tied embeddings.}
 \label{app:tied}
 With a shared input and output matrix (\rec{tied}), every row receives the output gradient at every step: there is no floor (never-seen rows end at least \VGFloorDev\% away from it) and no front. Never-seen rows remain detectable, but in reverse: they are the rows furthest from the bulk (the AUC of $-|s|$ is at most \VGAucNorm, so $|s|$ ranks them first; a score in the style of \citet{land2024magikarp} reaches \VGAucMagikarp).

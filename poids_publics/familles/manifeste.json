@@ -1,0 +1,50 @@
+{
+ "deepseek-llm-7b-base": {
+  "depot": "deepseek-ai/deepseek-llm-7b-base",
+  "commit": "7683fea62db869066ddaff6a41d032262c490d4f",
+  "fichier": "pytorch_model-00001-of-00002.bin",
+  "forme": [
+   102400,
+   4096
+  ],
+  "dtype": "bf16",
+  "n_tokenizer": 100015,
+  "plage": [
+   819348672,
+   838886592
+  ],
+  "sha256_octets_lus": "6d9861ee17cb5447876832a41aa3cbc8f4c5c5fb86f9e9180a1a9e0f2ad35384"
+ },
+ "deepseek-llm-67b-base": {
+  "depot": "deepseek-ai/deepseek-llm-67b-base",
+  "commit": "c3f813a1121c95488a20132d3a4da89f4a46452f",
+  "fichier": "pytorch_model-00001-of-00014.bin",
+  "forme": [
+   102400,
+   8192
+  ],
+  "dtype": "bf16",
+  "n_tokenizer": 100015,
+  "plage": [
+   1638652480,
+   1677728320
+  ],
+  "sha256_octets_lus": "8164a239f87096a1ab7cc81f62f3acffc8998b4655393f2969c77efc10e3c015"
+ },
+ "deepseek-moe-16b-base": {
+  "depot": "deepseek-ai/deepseek-moe-16b-base",
+  "commit": "521d2bc4fb69a3f3ae565310fcc3b65f97af2580",
+  "fichier": "model-00001-of-00007.safetensors",
+  "forme": [
+   102400,
+   2048
+  ],
+  "dtype": "bf16",
+  "n_tokenizer": 100015,
+  "plage": [
+   409756272,
+   419525232
+  ],
+  "sha256_octets_lus": "67a47092aa633abb05dedbd25c2060d93f822c528262bf9154ca3cf3887ea651"
+ }
+}

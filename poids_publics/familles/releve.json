@@ -1,0 +1,326 @@
+{
+ "microsoft/phi-1": {
+  "commit": "d4c0adcb065e84e00ca814e35cba3012ea9841ab",
+  "fichier": "model.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   51200,
+   2048
+  ],
+  "n_tokenizer": 50295,
+  "n": 905,
+  "mediane": 0.18334062647650967,
+  "sigma_equivalent": 0.004051293757766558,
+  "dispersion": 0.0160218526206986,
+  "dispersion_gauss": 0.015625,
+  "min_max": [
+   0.17425235903172032,
+   0.19227114677635046
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 905,
+  "initializer_range_config": 0.02,
+  "plage": [
+   415863176,
+   419570056
+  ],
+  "sha256_octets_lus": "443d02ae02f87682a6b10aa70d0cc2354d69b72be7256a6ed8d5cd290de822c2"
+ },
+ "microsoft/phi-1_5": {
+  "commit": "77aa61eeac94fbf33d492b9f2744c98b42d5b5eb",
+  "fichier": "model.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   51200,
+   2048
+  ],
+  "n_tokenizer": 50295,
+  "n": 905,
+  "mediane": 0.0017578221654363656,
+  "sigma_equivalent": 3.884274916562735e-05,
+  "dispersion": 0.016023787285468022,
+  "dispersion_gauss": 0.015625,
+  "min_max": [
+   0.0016706110968952963,
+   0.0018433022217396425
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 905,
+  "initializer_range_config": 0.02,
+  "plage": [
+   415863176,
+   419570056
+  ],
+  "sha256_octets_lus": "90f13efe5a27e28b343353f28fc2368e2420ab43d37ee73e69203fb2015e4484"
+ },
+ "microsoft/phi-2": {
+  "commit": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+  "fichier": "model-00001-of-00002.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   51200,
+   2560
+  ],
+  "n_tokenizer": 50295,
+  "n": 905,
+  "mediane": 0.0008297289768896457,
+  "sigma_equivalent": 1.6398958797578077e-05,
+  "dispersion": 0.03003139362041752,
+  "dispersion_gauss": 0.013975424859373685,
+  "min_max": [
+   0.000757519496630967,
+   0.0009113174598986829
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 905,
+  "initializer_range_config": 0.02,
+  "plage": [
+   257556904,
+   262190504
+  ],
+  "sha256_octets_lus": "20fefbfb5c7d57f0159a9f1742aca39fbb44bfb6f24eb17c0a46e9c64b3a30b3"
+ },
+ "Qwen/Qwen1.5-7B": {
+  "commit": "831096e3a59a0789a541415da25ef195ceb802fe",
+  "fichier": "model-00001-of-00004.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   151936,
+   4096
+  ],
+  "n_tokenizer": 151646,
+  "n": 290,
+  "mediane": 0.00042591515596688363,
+  "sigma_equivalent": 6.654924311982557e-06,
+  "dispersion": 0.011606311662560053,
+  "dispersion_gauss": 0.011048543456039804,
+  "min_max": [
+   0.00041083213292078064,
+   0.00043925937665122855
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 290,
+  "initializer_range_config": 0.02,
+  "plage": [
+   1242293432,
+   1244669112
+  ],
+  "sha256_octets_lus": "5f1448b0a379b78ef1baa712d41d2a17b3cd37ee30a842a775507d8e3155ee12"
+ },
+ "Qwen/Qwen2-7B": {
+  "commit": "453ed1575b739b5b03ce3758b23befdb0967f40e",
+  "fichier": "model-00001-of-00004.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   152064,
+   3584
+  ],
+  "n_tokenizer": 151646,
+  "n": 418,
+  "mediane": 7.037275393384402e-36,
+  "sigma_equivalent": 1.1754943508222875e-37,
+  "dispersion": 1.8990053399109593e-16,
+  "dispersion_gauss": 0.01181138978153835,
+  "min_max": [
+   7.037275393384402e-36,
+   7.037275393384402e-36
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 1,
+  "initializer_range_config": 0.02,
+  "plage": [
+   1087007672,
+   1090003896
+  ],
+  "sha256_octets_lus": "ffa79069fd796ebfcd9b227b3980b13606064f9baf9f285e3cfaf5effc2cd932"
+ },
+ "Qwen/Qwen2.5-7B": {
+  "commit": "d149729398750b98c0af14eb82c78cfe92750796",
+  "fichier": "model-00001-of-00004.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   152064,
+   3584
+  ],
+  "n_tokenizer": 151665,
+  "n": 399,
+  "mediane": 7.037275393384402e-36,
+  "sigma_equivalent": 1.1754943508222875e-37,
+  "dispersion": 1.8990053399109593e-16,
+  "dispersion_gauss": 0.01181138978153835,
+  "min_max": [
+   7.037275393384402e-36,
+   7.037275393384402e-36
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 1,
+  "initializer_range_config": 0.02,
+  "plage": [
+   1087144096,
+   1090004128
+  ],
+  "sha256_octets_lus": "2da56123e9a1e6e07337c932434393642ada2b256a1966618049712e4e901ee7"
+ },
+ "stabilityai/stablelm-3b-4e1t": {
+  "commit": "fa4a6a92fca83c3b4223a3c9bf792887090ebfba",
+  "fichier": "model.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   50304,
+   2560
+  ],
+  "n_tokenizer": 50277,
+  "n": 27,
+  "mediane": 1.2662444821251413e-07,
+  "sigma_equivalent": 2.502635398834883e-09,
+  "dispersion": 0.012608439484759574,
+  "dispersion_gauss": 0.013975424859373685,
+  "min_max": [
+   1.2306978980222374e-07,
+   1.3072436505180758e-07
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 27,
+  "initializer_range_config": 0.02,
+  "plage": [
+   515015816,
+   515154056
+  ],
+  "sha256_octets_lus": "6da63ecbd0caa86d921c1b1add3a8e1568507cf619dbe4e738e7a8f6758fe189"
+ },
+ "stabilityai/stablelm-2-1_6b": {
+  "commit": "f499ead74c53749bd93cebc6ce8bc0d7bdf1eaef",
+  "fichier": "model.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   100352,
+   2048
+  ],
+  "n_tokenizer": 100289,
+  "n": 63,
+  "mediane": 3.3858868067562016e-10,
+  "sigma_equivalent": 7.481823504335548e-12,
+  "dispersion": 0.01891377459771371,
+  "dispersion_gauss": 0.015625,
+  "min_max": [
+   3.2125131231759903e-10,
+   3.5523603418947785e-10
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 63,
+  "initializer_range_config": 0.02,
+  "plage": [
+   821864400,
+   822122448
+  ],
+  "sha256_octets_lus": "7641c5994b08094499cc54d5bfac677a2c2ed244fcfac3e0d83632de4a705ad4"
+ },
+ "apple/DCLM-7B": {
+  "commit": "c85bfa168f999ce27e954808bc005a2748fda5c5",
+  "fichier": "model-00001-of-00006.safetensors",
+  "cle": "model.tok_embeddings.weight",
+  "forme": [
+   50432,
+   4096
+  ],
+  "n_tokenizer": 50277,
+  "n": 155,
+  "mediane": 4.1441889372243763e-19,
+  "sigma_equivalent": 6.475295214413088e-21,
+  "dispersion": 0.010147293457668799,
+  "dispersion_gauss": 0.011048543456039804,
+  "min_max": [
+   4.0248864284424437e-19,
+   4.2441580508778976e-19
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 1,
+  "initializer_range_config": null,
+  "plage": [
+   4871575896,
+   4874115416
+  ],
+  "sha256_octets_lus": "5057fd84cd5293697f06e66d77610d7f36d35ba4e4a19d0cd925203a819b1e69"
+ },
+ "allenai/OLMo-7B-hf": {
+  "commit": "11fb3186a2e4f681edea621fa8b4345147a9db6a",
+  "fichier": "model-00001-of-00006.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   50304,
+   4096
+  ],
+  "n_tokenizer": 50280,
+  "n": 24,
+  "mediane": 0.9870852898036453,
+  "sigma_equivalent": 0.015423207653181958,
+  "dispersion": 0.013857737338329163,
+  "dispersion_gauss": 0.011048543456039804,
+  "min_max": [
+   0.9531393813082437,
+   1.0077991547894019
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 24,
+  "initializer_range_config": 0.02,
+  "plage": [
+   823791792,
+   824185008
+  ],
+  "sha256_octets_lus": "886f7a43e3cf0a1a21b820ca8ae53a3ae2e5fd3dac1042693df709f1f941ea2e"
+ },
+ "allenai/OLMo-2-1124-7B": {
+  "commit": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+  "fichier": "model-00001-of-00006.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   100352,
+   4096
+  ],
+  "n_tokenizer": 100278,
+  "n": 74,
+  "mediane": 1.263319277363132,
+  "sigma_equivalent": 0.01973936370879894,
+  "dispersion": 0.009245231227767233,
+  "dispersion_gauss": 0.011048543456039804,
+  "min_max": [
+   1.2361109986914833,
+   1.2942964179632404
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 74,
+  "initializer_range_config": 0.02,
+  "plage": [
+   1642960072,
+   1644172488
+  ],
+  "sha256_octets_lus": "1c0b5a43193fbc3d2706446e45f42a3ce2bcf1f4ada4575f20e1b8059a1fb8a7"
+ },
+ "LLM360/K2": {
+  "commit": null,
+  "fichier": "model-00001-of-00027.safetensors",
+  "cle": "model.embed_tokens.weight",
+  "forme": [
+   32032,
+   8192
+  ],
+  "n_tokenizer": 32018,
+  "n": 14,
+  "mediane": 0.10216914433774901,
+  "sigma_equivalent": 0.001128820231082023,
+  "dispersion": 0.005096981265687638,
+  "dispersion_gauss": 0.0078125,
+  "min_max": [
+   0.10130178006336032,
+   0.10283816961744725
+  ],
+  "lignes_nulles": 0,
+  "lignes_distinctes": 14,
+  "initializer_range_config": 0.02,
+  "plage": [
+   524585688,
+   524815064
+  ],
+  "sha256_octets_lus": "f7e1f2a00d3393ebf432ce0d731a957d6e2134453e323b651a46b3aa5986ef61"
+ }
+}

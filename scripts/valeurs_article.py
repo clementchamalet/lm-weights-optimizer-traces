@@ -144,6 +144,18 @@ CONSTANTES = [
     ("VLiuLog", 26.3, lambda x: nombre(x, 1), "litterature.md, E4 et I : Liu et al., §2.2, décroissance de −26,3 en logarithme"),
     ("VLiuSumLo", 26, entier, "litterature.md, E4 et I : Liu et al., Σηₜλ ≈ 26–27"),
     ("VLiuSumHi", 27, entier, "litterature.md, E4 et I : Liu et al., Σηₜλ ≈ 26–27"),
+    ("VDsSigma", 0.006, lambda x: nombre(x, 3), "arXiv:2401.02954 §2.3 et arXiv:2401.06066 §5.1.2 : initialisation, écart-type 0,006"),
+    ("VDsSigmaCfg", 0.02, lambda x: nombre(x, 2), "config.json des trois dépôts DeepSeek (rapports/candidats-familles.json : initializer_range)"),
+    ("VDsLam", 0.1, lambda x: nombre(x, 1), "arXiv:2401.02954 §2.3 et arXiv:2401.06066 §5.1.2 : weight_decay = 0.1"),
+    ("VFamSigma", 0.02, lambda x: nombre(x, 2), "Phi-1 : modeling_mixformer_sequential.py, _init_weights, révision 8d2c4ce ; StableLM-3B-4E1T : défaut de gpt-neox"),
+    ("VFamSigmaLow", 0.002, lambda x: nombre(x, 3), "scripts/plancher_familles.py : borne basse de σ₀ pour Phi-1.5"),
+    ("VPhiHalfLr", 2e-4, lambda x: sci(x, 0), "arXiv:2309.05463 §2.3 : constant learning rate 2e-4 (no warm up)"),
+    ("VPhiHalfBatch", 2048, entier, "arXiv:2309.05463 §2.3 : batch size 2048 (séquences de 2048 tokens, arXiv:2306.11644 §2)"),
+    ("VPhiHalfTokens", 150, entier, "arXiv:2309.05463 §2.3 : 150B tokens ; confirmé (5 époques de 30B) dans la discussion 74 du dépôt microsoft/phi-1_5"),
+    ("VSlmBranches", 56, entier, "API GitHub, github.com/Stability-AI/gpt-neox/branches (lue le 2026-12-06) : 56 branches, aucune ne définit mlp_type ni mlp_multiple_of, toutes codent le cosinus d'avant EleutherAI/gpt-neox#1008"),
+    ("VPhiHalfLam", 0.1, lambda x: nombre(x, 1), "arXiv:2309.05463 §2.3 : weight decay 0.1"),
+    ("VPhiHalfCtx", 2048, entier, "config.json de microsoft/phi-1_5 (n_positions / max_position_embeddings 2048) ; arXiv:2306.11644 §2 : séquences de 2048"),
+    ("VSlmSteps", 955000, entier, "Stability-AI/StableLM, configs/stablelm-3b-4e1t.yml : train-iters 955_000"),
     ("VOlmoSevenWarm", 0.1, lambda x: nombre(x, 1), "preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)"),
 ]
 
@@ -519,6 +531,45 @@ def main() -> None:
     put("VSensGapA", entier(sp["warmup_double"]["pythia"]["plages"][0][1]), f"{SP} : ecarts.warmup_double.pythia.plages[0][1]")
     put("VSensGapB", entier(sp["warmup_double"]["pythia"]["plages"][1][0]), f"{SP} : ecarts.warmup_double.pythia.plages[1][0]")
     put("VSensLastO", entier(gr["olmo7b"][1]), f"{SP} : grilles.olmo7b[1]")
+
+    # --- familles sans code d'entraînement public (scripts/plancher_familles.py) ------------------------------------
+    PF = "rapports/plancher-familles-valeurs.json"
+    rl = get(PF, "releve")
+    p1, sl, ph = rl["microsoft/phi-1"], rl["stabilityai/stablelm-3b-4e1t"], rl["microsoft/phi-1_5"]
+    val("VFamPhiOneRho", PF, "releve.[microsoft/phi-1].rho_hat", nombre, 3)
+    val("VFamPhiOneDocLo", PF, "releve.[microsoft/phi-1].rho_doc.ft_1000", nombre, 3)
+    val("VFamPhiOneDocHi", PF, "releve.[microsoft/phi-1].rho_doc.ft_6000", nombre, 3)
+    put("VFamPhiOneErr", pct(max(abs(x) for x in p1["ecart_rel"].values()), 2),
+        f"{PF} : max |releve.[microsoft/phi-1].ecart_rel.*| (fine-tuning arrêté entre 1000 et 6000 pas)")
+    val("VFamPhiOnePad", PF, "releve.[microsoft/phi-1].n", entier)
+    val("VFamPhiHalfPad", PF, "releve.[microsoft/phi-1_5].n", entier)
+    put("VFamNRepos", entier(len(lire("rapports/candidats-familles.json"))), "rapports/candidats-familles.json : nombre de dépôts lus (scripts/candidats_familles.py)")
+    val("VFamSlmRho", PF, "releve.[stabilityai/stablelm-3b-4e1t].rho_hat", nombre, 2)
+    val("VFamSlmDocA", PF, "releve.[stabilityai/stablelm-3b-4e1t].rho_doc.A", nombre, 2)
+    val("VFamSlmDocC", PF, "releve.[stabilityai/stablelm-3b-4e1t].rho_doc.C", nombre, 2)
+    val("VFamSlmErrA", PF, "releve.[stabilityai/stablelm-3b-4e1t].ecart_rel.A", pct, 1)
+    put("VFamSlmErrB", pct(abs(sl["ecart_rel"]["B"]), 2), f"{PF} : |releve.[stabilityai/stablelm-3b-4e1t].ecart_rel.B|")
+    val("VFamSlmErrC", PF, "releve.[stabilityai/stablelm-3b-4e1t].ecart_rel.C", pct, 2)
+    val("VFamSlmPad", PF, "releve.[stabilityai/stablelm-3b-4e1t].n", entier)
+    val("VFamPhiHalfRho", PF, "releve.[microsoft/phi-1_5].rho_hat", nombre, 2)
+    val("VFamPhiHalfDoc", PF, "releve.[microsoft/phi-1_5].rho_doc.doc", nombre, 2)
+    val("VFamPhiHalfRhoMin", PF, "releve.[microsoft/phi-1_5].rho_hat_sigma_0_002", nombre, 1)
+    put("VFamPhiHalfRatio", nombre(ph["rho_hat_sigma_0_002"] / ph["rho_doc"]["doc"], 1),
+        f"{PF} : releve.[microsoft/phi-1_5].rho_hat_sigma_0_002 / rho_doc.doc")
+    put("VFamPhiHalfRatioCfg", nombre(ph["rho_hat"] / ph["rho_doc"]["doc"], 1), f"{PF} : releve.[microsoft/phi-1_5].rho_hat / rho_doc.doc")
+    put("VFamStatMax", pct(max(r["erreur_stat_mediane"] / r["rho_hat"] for r in rl.values()), 2),
+        f"{PF} : max sur releve.* de erreur_stat_mediane / rho_hat (erreur type relative de la médiane, ramenée à ρ)")
+    ds = {k: get(PF, k) for k in ("deepseek-llm-7b-base", "deepseek-llm-67b-base", "deepseek-moe-16b-base")}
+    put("VFamDsRhoMax", nombre(max(abs(v["rho_hat"]) for v in ds.values()), 4), f"{PF} : max |*.rho_hat| des trois modèles DeepSeek")
+    put("VFamDsDocMin", nombre(min(v["rho_doc"] for v in ds.values()), 1), f"{PF} : min *.rho_doc des trois modèles DeepSeek")
+    put("VFamDsDocMax", nombre(max(v["rho_doc"] for v in ds.values()), 1), f"{PF} : max *.rho_doc des trois modèles DeepSeek")
+    put("VFamDsSigmaErr", pct(max(abs(math.exp(-v["rho_hat"]) - 1) for v in ds.values()), 2),
+        f"{PF} : max |médiane/(σ√d) − 1| = |exp(−rho_hat) − 1| des trois modèles DeepSeek, σ = 0,006")
+    val("VFamDsPad", PF, "deepseek-llm-7b-base.n_remplissage", entier)
+    for nom, cle in (("VFamDsSevenRho", "deepseek-llm-7b-base"), ("VFamDsSixtySevenRho", "deepseek-llm-67b-base"),
+                     ("VFamDsMoeRho", "deepseek-moe-16b-base")):
+        val(nom + "Doc", PF, f"{cle}.rho_doc", nombre, 2)
+        put(nom + "Hat", nombre(get(PF, f"{cle}.rho_hat"), 4), f"{PF} : {cle}.rho_hat")
 
     # --- OLMo 2 -----------------------------------------------------------------------------------------------------
     val("VOlmoNckpt", E5, "X.C_n_checkpoints", entier)
