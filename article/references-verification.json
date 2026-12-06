@@ -427,6 +427,12 @@
    "type": "misc",
    "title": "{OLMo-7B-0424-hf}: model card",
    "url": "https://huggingface.co/allenai/OLMo-7B-0424-hf"
+  },
+  {
+   "cle": "pythiaissues2026",
+   "type": "misc",
+   "title": "Issues 205, 206 and 207: intermediate checkpoints of pythia-2.8b, pythia-12b, pythia-1b-deduped and pythia-1.4b-deduped that serve final-model weights",
+   "url": "https://github.com/EleutherAI/pythia/issues/207"
   }
  ]
 }

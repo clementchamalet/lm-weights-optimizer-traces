@@ -95,6 +95,17 @@ $PY scripts/analyser_robustesse_front.py               # robustesse du front à 
 $PY scripts/manifeste_poids.py                         # rapports/poids-manifeste.json : taille et SHA-256 des poids finaux (poids nécessaires)
 ```
 
+## Étendre le plancher à tous les fichiers de Pythia
+
+Après une première version de l'article (retour du 2026-12-05) : les lignes de remplissage de chaque fichier de poids des
+154 révisions des 18 modèles de Pythia, par requêtes partielles (3,4 Go transférés en tout, deux passes).
+
+```bash
+uv run python scripts/etendre_pythia.py --extraire       # première passe : un fichier par révision (poids_publics/pythia-etendu/)
+uv run python scripts/etendre_pythia.py --tous-fichiers  # seconde passe : tous les fichiers (poids_publics/pythia-etendu/fichiers/)
+uv run python scripts/etendre_pythia.py                  # rapports/pythia-etendu.md et pythia-etendu-valeurs.json
+```
+
 ## Rédiger l'article
 
 ```bash

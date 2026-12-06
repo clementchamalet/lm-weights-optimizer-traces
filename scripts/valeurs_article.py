@@ -381,6 +381,49 @@ def main() -> None:
         lp.append(f"{noms_m[m]} & {v['n_remplissage']} & {nombre(100 * v['ecart_step0'], 2, signe_plus=True)} & {nombre(100 * v['rel_max_rho_ge_1'], 2)} & "
                   f"{nombre(v['abs_max'], 4)} & {nombre(100 * v['rel_fin'], 2, signe_plus=True)} \\\\")
     put("VTabPad", " ".join(lp), f"{RV} : remplissage.modeles (écart de la médiane à step0, erreur relative max à ρ ≥ 1, erreur absolue max, erreur au dernier checkpoint)")
+    # --- Pythia, toutes tailles, tous les fichiers de chaque révision (scripts/etendre_pythia.py) ----------------------
+    PE = "rapports/pythia-etendu-valeurs.json"
+    val("VPyExtModels", PE, "resume.n_modeles", entier)
+    val("VPyExtRev", PE, "resume.n_revisions", entier)
+    val("VPyExtFiles", PE, "resume.n_fichiers", entier)
+    val("VPyExtRel", PE, "resume.rel_max", pct, 2)
+    val("VPyExtSeuil", PE, "seuil_rho_relatif", nombre, 2)
+    val("VPyExtAbs", PE, "resume.abs_max_sous_seuil", sci, 1)
+    val("VPyExtFin", PE, "resume.rel_fin_max", pct, 2)
+    val("VPyExtRhoMin", PE, "resume.rho_final_min", nombre, 2)
+    val("VPyExtRhoMax", PE, "resume.rho_final_max", nombre, 2)
+    val("VPyExtProse", PE, "resume.rel_max_prose_min", pct, 1)
+    val("VPyExtTol", PE, "tol_final", sci, 1)
+    val("VPyExtFinFiles", PE, "resume.n_fichiers_final", entier)
+    val("VPyExtFinHashes", PE, "resume.n_empreintes_final", entier)
+    val("VPyExtFinRev", PE, "resume.n_revisions_final", entier)
+    val("VPyExtFinModels", PE, "resume.n_modeles_final", entier)
+    val("VPyExtNoGood", PE, "resume.n_revisions_sans_bon", entier)
+    ME = get(PE, "modeles")
+    put("VPyExtRevPer", entier(min(v["n_revisions"] for v in ME.values())), f"{PE} : modeles.*.n_revisions (minimum, égal au maximum)")
+    assert len({v["n_revisions"] for v in ME.values()}) == 1
+
+    def nom_py(m: str) -> str:
+        return "Pythia " + m.removeprefix("pythia-").removesuffix("-deduped").upper() + (" dedup." if m.endswith("-deduped") else "")
+
+    lx = []
+    for m, v in ME.items():
+        lx.append(f"{nom_py(m)} & {v['n_remplissage']} & {v['n_fichiers']} & {nombre(v['rho_final'], 3)} & {nombre(100 * v['rel_max'], 2)} & "
+                  f"{nombre(v['abs_max_sous_seuil'], 4)} & {nombre(100 * v['rel_fin'], 3)} & {entier(v['n_fichiers_final'])} \\\\")
+    put("VTabPyExt", " ".join(lx), f"{PE} : modeles (lignes de remplissage, fichiers, ρ final, écarts relatif max à ρ ≥ seuil, absolu max sous le seuil, "
+        "relatif max à la révision finale, fichiers portant le modèle final)")
+    lf = []
+    for m, v in ME.items():
+        par = {}
+        for l in v["fichiers"]:
+            if l["modele_final"]:
+                par.setdefault(l["fichier"], []).append(l)
+        for fch, L in sorted(par.items()):
+            pas = sorted(l["pas"] for l in L)
+            nomf = (r"first \texttt{.bin} shard" if "-00001-of-" in fch else r"\texttt{" + fch.replace("_", r"\_") + "}")
+            lf.append(f"{nom_py(m)} & {nomf} & {entier(len(L))} & "
+                      f"{entier(pas[0])} & {entier(pas[-1])} \\\\")
+    put("VTabPyFinal", " ".join(lf), f"{PE} : modeles.*.fichiers où modele_final (révisions, premier et dernier pas)")
     pb = get(RV, "par_budget")
     lignes = []
     noms_h = {"carres": r"$B\sumetasq$", "tokens": r"$B\sumetasq$", "coordonnee": r"$Q$", "marche": r"$Q/\sinit^2$"}
