@@ -383,6 +383,18 @@
    "premier_auteur_bib": "Stollenwerk, Felix",
    "auteur_ok": true,
    "date_arxiv": "2025-02-12"
+  },
+  {
+   "cle": "ding2026weibull",
+   "eprint": "2606.19367",
+   "trouve": true,
+   "titre_arxiv": "Weibull Weight-Scale Parameter Evolution under AdamW Training Dynamics",
+   "titre_bib": "Weibull Weight-Scale Parameter Evolution under {AdamW} Training Dynamics",
+   "titre_ok": true,
+   "premier_auteur_arxiv": "Tiexin Ding",
+   "premier_auteur_bib": "Ding, Tiexin",
+   "auteur_ok": true,
+   "date_arxiv": "2026-06-11"
   }
  ],
  "entrees_sans_arxiv": [
@@ -429,9 +441,21 @@
    "url": "https://huggingface.co/allenai/OLMo-7B-0424-hf"
   },
   {
-   "cle": "pythiaissues2026",
+   "cle": "raghavendra2026pythia205",
    "type": "misc",
-   "title": "Issues 205, 206 and 207: intermediate checkpoints of pythia-2.8b, pythia-12b, pythia-1b-deduped and pythia-1.4b-deduped that serve final-model weights",
+   "title": "pythia-2.8b: 86 of 154 step branches (incl. step0 and the entire early grid) serve final-era checkpoint content",
+   "url": "https://github.com/EleutherAI/pythia/issues/205"
+  },
+  {
+   "cle": "raghavendra2026pythia206",
+   "type": "misc",
+   "title": "pythia-12b: step50000 and step58000 serve the final checkpoint's first shard (embed\\_in + early layers)",
+   "url": "https://github.com/EleutherAI/pythia/issues/206"
+  },
+  {
+   "cle": "moore2026pythia207",
+   "type": "misc",
+   "title": "Hub checkpoints of pythia-2.8b, 1b-deduped and 1.4b-deduped served the final model from {April} 2023 to {February} 2026; repair incomplete",
    "url": "https://github.com/EleutherAI/pythia/issues/207"
   }
  ]

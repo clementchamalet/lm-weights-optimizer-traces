@@ -59,6 +59,16 @@ TOL_FINAL = 1e-4      # ρ̂ égal à celui de la révision finale à ce près :
 LR = {"14m": 1e-3, "31m": 1e-3, "70m": 1e-3, "160m": 6e-4, "410m": 3e-4, "1b": 2.5e-4, "1.4b": 2e-4,
       "2.8b": 1.6e-4, "6.9b": 1.2e-4, "12b": 1.2e-4}
 SANS_DEDUP = {"14m", "31m"}
+LARGEUR = {"14m": 128, "31m": 256, "70m": 512, "160m": 768, "410m": 1024, "1b": 2048, "1.4b": 2048, "2.8b": 2560,
+           "6.9b": 4096, "12b": 5120}   # hidden-size des fichiers de configuration
+SANS_INIT = {"6.9b", "12b"}   # leurs fichiers de configuration ne nomment pas init_method : défaut de gpt-neox, normale σ = 0,02
+
+
+def norme_init(t: str) -> float:
+    """Norme attendue d'une ligne à l'initialisation publiée : small_init (σ = √(2/(5d))) ou, sans init_method dans la
+    configuration, le défaut de gpt-neox (normale, init_method_std = 0,02 ; megatron/neox_arguments/neox_args.py)."""
+    d = LARGEUR[t]
+    return (0.02 if t in SANS_INIT else math.sqrt(2 / (5 * d))) * math.sqrt(d)
 MODELES = [f"pythia-{t}" for t in LR] + [f"pythia-{t}-deduped" for t in LR if t not in SANS_DEDUP]
 UA = {"User-Agent": "research-reader/0.1"}
 
@@ -443,6 +453,13 @@ def analyser() -> None:
         for l in L:
             l["modele_final"] = l["pas"] != tmax and abs(l["rho_hat"] - rfin) < TOL_FINAL
             l["octets_du_final"] = l["modele_final"] and l["lfs"] in h_fin
+        n0_att = norme_init(taille(m))
+        cles = {}
+        for x in E:
+            cles.setdefault((x["pas"], x["fichier"]), x["cle"])
+        for l in L:
+            l["rho_hat_n0"] = math.log(n0_att / float(np.median(z[f"n|{cles[(l['pas'], l['fichier'])]}"])))
+            l["abs_n0"] = l["rho_hat_n0"] - l["rho_pub"]
         bons = [l for l in L if not l["modele_final"]]
         rel = [l for l in bons if l["rho_pub"] >= SEUIL_REL]
         fin = [l for l in bons if l["pas"] == tmax]
@@ -463,6 +480,12 @@ def analyser() -> None:
                                         for v in par_rev.values()),
             "n_revisions_sans_bon": sum(all(l["modele_final"] for l in v) for v in par_rev.values()),
             "fichiers_final": sorted({l["fichier"] for l in L if l["modele_final"]}),
+            "largeur": LARGEUR[taille(m)], "n0_attendue": n0_att, "init": "normale 0,02 (défaut)" if taille(m) in SANS_INIT else "small_init",
+            "ecart_step0_n0": float(np.median(n0)) / n0_att - 1,
+            "n0_rel_max_rho_ge_1": max((abs(l["abs_n0"]) / l["rho_pub"] for l in bons if l["rho_pub"] >= 1), default=None),
+            "n0_abs_max": max(abs(l["abs_n0"]) for l in bons),
+            "n0_rel_fin": max((l["abs_n0"] / l["rho_pub"] for l in fin), key=abs),
+            "n_revisions_bonnes": len({l["pas"] for l in bons}),
             "fichiers": L}
     ms = R["modeles"].values()
     R["resume"] = {
@@ -478,7 +501,22 @@ def analyser() -> None:
         "n_revisions_final": sum(m["n_revisions_final"] for m in ms),
         "n_revisions_st_final": sum(m["n_revisions_st_final"] for m in ms),
         "n_revisions_sans_bon": sum(m["n_revisions_sans_bon"] for m in ms),
-        "n_modeles_final": sum(1 for m in ms if m["n_fichiers_final"])}
+        "n_modeles_final": sum(1 for m in ms if m["n_fichiers_final"]),
+        "n0_rel_max_rho_ge_1": max(m["n0_rel_max_rho_ge_1"] for m in ms if m["n0_rel_max_rho_ge_1"] is not None),
+        "n0_abs_max": max(m["n0_abs_max"] for m in ms), "n0_rel_fin_max": max(abs(m["n0_rel_fin"]) for m in ms),
+        "n0_ecart_step0_max": max(abs(m["ecart_step0_n0"]) for m in ms),
+        "n0_ecart_step0_sans_init_max": max(abs(m["ecart_step0_n0"]) for n, m in R["modeles"].items() if taille(n) in SANS_INIT),
+        "n_revisions_bonnes": sum(m["n_revisions_bonnes"] for m in ms)}
+    # Pythia 1B : le plus grand écart absolu (méthode step0), et l'angle de ses lignes de remplissage à ce pas
+    p1 = R["modeles"]["pythia-1b"]
+    pire = max((l for l in p1["fichiers"] if not l["modele_final"]), key=lambda l: abs(l["abs"]))
+    autres = [l["max_uncos"] for n, v in R["modeles"].items() if n != "pythia-1b" for l in v["fichiers"]
+              if l["pas"] == pire["pas"] and not l["modele_final"]]
+    plus_tard = [l for l in p1["fichiers"] if not l["modele_final"] and l["rho_pub"] >= SEUIL_REL]
+    R["pythia_1b"] = {"pas": pire["pas"], "rho_pub": pire["rho_pub"], "rho_hat": pire["rho_hat"], "abs": pire["abs"],
+                      "uncos": pire["max_uncos"], "uncos_autres_max": max(autres),
+                      "uncos_avant": max(l["max_uncos"] for l in p1["fichiers"] if l["pas"] < pire["pas"] and l["pas"] >= 0),
+                      "rel_max_rho_ge_seuil": max(abs(l["rel"]) for l in plus_tard)}
     (RACINE / "rapports/pythia-etendu-valeurs.json").write_text(json.dumps(R, indent=1, ensure_ascii=False) + "\n")
     T = ["# Plancher de Pythia, toutes tailles, tous les fichiers de chaque révision", "",
          "Produit par `uv run python scripts/etendre_pythia.py`. ρ̂ = −ln médiane(‖wₜ‖/‖w₀‖) sur les lignes de remplissage, "

@@ -175,8 +175,6 @@
 \newcommand{\VRhoVMax}{3.0}
 % verifications/revue-etape-5.json : B.rel_max_fige
 \newcommand{\VPythiaErr}{0.31}
-% verifications/revue-etape-5.json : B.rel_max_a
-\newcommand{\VPythiaUsualA}{6.6}
 % verifications/revue-etape-5.json : B.rel_max_b
 \newcommand{\VPythiaUsualB}{5.8}
 % rapports/etape-5-valeurs.json : X.B_n_checkpoints
@@ -309,16 +307,8 @@
 \newcommand{\VOlmoSevenLam}{0.1}
 % configs/etape6_fige.json : nombre de B.remplissage
 \newcommand{\VOlmoSevenPad}{24}
-% rapports/complements-valeurs.json : remplissage.resume.rel_max_rho_ge_1
-\newcommand{\VPadErr}{0.32}
-% rapports/complements-valeurs.json : remplissage.resume.abs_max
-\newcommand{\VPadAbs}{0.006}
-% rapports/complements-valeurs.json : remplissage.resume.n_checkpoints
-\newcommand{\VPadN}{34}
 % rapports/complements-valeurs.json : S_contre_Q2.mediane
 \newcommand{\VSQtwo}{0.48}
-% rapports/complements-valeurs.json : nombre de remplissage.modeles.*.checkpoints avec rho_pub ≥ 1
-\newcommand{\VPadNgeOne}{13}
 % rapports/etape-2-a-valeurs.json : attaque.perte.residuel_x2.ecart_fenetre_max
 \newcommand{\VResidLossMax}{0.012}
 % rapports/adam-valeurs.json : A
@@ -369,8 +359,6 @@
 \newcommand{\VPythiaNzero}{0.6325}
 % configs/etape6_fige.json : B.norme_init_attendue
 \newcommand{\VOlmoNzero}{0.9866}
-% rapports/complements-valeurs.json : remplissage.modeles (écart de la médiane à step0, erreur relative max à ρ ≥ 1, erreur absolue max, erreur au dernier checkpoint)
-\newcommand{\VTabPad}{Pythia 70M & 27 & \ensuremath{-0.51} & 0.18 & 0.0052 & \ensuremath{+0.04} \\ Pythia 160M & 27 & \ensuremath{-0.60} & 0.20 & 0.0061 & \ensuremath{+0.11} \\ Pythia 410M & 27 & \ensuremath{-0.24} & 0.08 & 0.0024 & \ensuremath{+0.08} \\ OLMo 7B April 2024 & 24 & \ensuremath{-0.61} & 0.32 & 0.0063 & \ensuremath{+0.07} \\}
 % rapports/pythia-etendu-valeurs.json : resume.n_modeles
 \newcommand{\VPyExtModels}{18}
 % rapports/pythia-etendu-valeurs.json : resume.n_revisions
@@ -409,6 +397,36 @@
 \newcommand{\VTabPyExt}{Pythia 14M & 27 & 308 & 7.401 & 0.08 & 0.0001 & 0.014 & 0 \\ Pythia 31M & 27 & 308 & 7.401 & 0.07 & 0.0001 & 0.012 & 0 \\ Pythia 70M & 27 & 308 & 7.401 & 0.17 & 0.0001 & 0.028 & 0 \\ Pythia 160M & 27 & 308 & 4.441 & 0.32 & 0.0001 & 0.028 & 0 \\ Pythia 410M & 27 & 308 & 2.220 & 0.15 & 0.0002 & 0.029 & 0 \\ Pythia 1B & 27 & 308 & 1.850 & 0.33 & 0.0013 & 0.003 & 0 \\ Pythia 1.4B & 27 & 308 & 1.480 & 0.38 & 0.0002 & 0.033 & 0 \\ Pythia 2.8B & 27 & 344 & 1.184 & 0.13 & 0.0001 & 0.030 & 133 \\ Pythia 6.9B & 155 & 154 & 0.888 & 0.33 & 0.0002 & 0.033 & 0 \\ Pythia 12B & 411 & 154 & 0.888 & 0.40 & 0.0002 & 0.030 & 2 \\ Pythia 70M dedup. & 27 & 308 & 7.401 & 0.16 & 0.0001 & 0.026 & 0 \\ Pythia 160M dedup. & 27 & 308 & 4.441 & 0.14 & 0.0001 & 0.027 & 0 \\ Pythia 410M dedup. & 27 & 308 & 2.220 & 0.16 & 0.0002 & 0.030 & 0 \\ Pythia 1B dedup. & 27 & 308 & 1.850 & 0.24 & 0.0001 & 0.035 & 154 \\ Pythia 1.4B dedup. & 27 & 308 & 1.480 & 0.15 & 0.0002 & 0.031 & 151 \\ Pythia 2.8B dedup. & 27 & 228 & 1.184 & 0.13 & 0.0001 & 0.030 & 0 \\ Pythia 6.9B dedup. & 155 & 154 & 0.888 & 0.33 & 0.0002 & 0.031 & 0 \\ Pythia 12B dedup. & 411 & 154 & 0.888 & 0.33 & 0.0002 & 0.031 & 0 \\}
 % rapports/pythia-etendu-valeurs.json : modeles.*.fichiers où modele_final (révisions, premier et dernier pas)
 \newcommand{\VTabPyFinal}{Pythia 2.8B & \texttt{model.safetensors} & 85 & 0 & 140{,}000 \\ Pythia 2.8B & \texttt{pytorch\_model.bin} & 48 & 0 & 103{,}000 \\ Pythia 12B & first \texttt{.bin} shard & 2 & 50{,}000 & 58{,}000 \\ Pythia 1B dedup. & \texttt{model.safetensors} & 1 & 124{,}000 & 124{,}000 \\ Pythia 1B dedup. & \texttt{pytorch\_model.bin} & 153 & 0 & 142{,}000 \\ Pythia 1.4B dedup. & \texttt{model.safetensors} & 3 & 16 & 36{,}000 \\ Pythia 1.4B dedup. & \texttt{pytorch\_model.bin} & 148 & 16 & 142{,}000 \\}
+% max de rapports/pythia-etendu-valeurs.json : resume.n0_rel_max_rho_ge_1 et rapports/complements-valeurs.json : remplissage.modeles.olmo7b-0424.rel_max_rho_ge_1
+\newcommand{\VPadErr}{1.0}
+% max de rapports/pythia-etendu-valeurs.json : resume.n0_abs_max et rapports/complements-valeurs.json : remplissage.modeles.olmo7b-0424.abs_max
+\newcommand{\VPadAbs}{0.011}
+% rapports/pythia-etendu-valeurs.json : resume.n_revisions_bonnes + nombre de rapports/complements-valeurs.json : remplissage.modeles.olmo7b-0424.checkpoints
+\newcommand{\VPadN}{2{,}764}
+% révisions à ρ ≥ 1 : rapports/pythia-etendu-valeurs.json (fichiers conformes) et rapports/complements-valeurs.json (olmo7b-0424)
+\newcommand{\VPadNgeOne}{1{,}500}
+% rapports/pythia-etendu-valeurs.json : resume.n0_ecart_step0_sans_init_max
+\newcommand{\VPyInitDev}{0.06}
+% rapports/pythia-etendu-valeurs.json : min de modeles.*.largeur (hidden-size des configurations)
+\newcommand{\VPyWidthMin}{128}
+% rapports/pythia-etendu-valeurs.json : révisions dont tous les fichiers ont modele_final
+\newcommand{\VPyNoGoodList}{Pythia 2.8B, steps 26{,}000, 53{,}000, 54{,}000, 56{,}000, 57{,}000, 58{,}000, 59{,}000, 61{,}000, 62{,}000, 63{,}000, 64{,}000 and 103{,}000; Pythia 12B, steps 50{,}000 and 58{,}000; Pythia 1B dedup., step 124{,}000; Pythia 1.4B dedup., steps 16, 26{,}000 and 36{,}000}
+% gpt-neox, megatron/neox_arguments/neox_args.py : init_method_std = 0.02, init_method = normal (lu le 2026-12-06)
+\newcommand{\VPyInitStd}{0.02}
+% rapports/pythia-etendu-valeurs.json : modeles.*.n0_* (fichiers conformes) ; rapports/complements-valeurs.json : remplissage.modeles.olmo7b-0424
+\newcommand{\VTabPad}{Pythia 14M & 0.6325 & 27 & \ensuremath{-1.10} & 1.02 & 0.0111 & \ensuremath{+0.14} \\ Pythia 31M & 0.6325 & 27 & \ensuremath{+0.47} & 0.49 & 0.0077 & \ensuremath{-0.08} \\ Pythia 70M & 0.6325 & 27 & \ensuremath{-0.51} & 0.35 & 0.0053 & \ensuremath{+0.04} \\ Pythia 160M & 0.6325 & 27 & \ensuremath{-0.60} & 0.47 & 0.0061 & \ensuremath{+0.11} \\ Pythia 410M & 0.6325 & 27 & \ensuremath{-0.24} & 0.10 & 0.0024 & \ensuremath{+0.08} \\ Pythia 1B & 0.6325 & 27 & \ensuremath{-0.24} & 0.24 & 0.0026 & \ensuremath{+0.13} \\ Pythia 1.4B & 0.6325 & 27 & \ensuremath{-0.24} & 0.14 & 0.0026 & \ensuremath{+0.13} \\ Pythia 2.8B & 0.6325 & 27 & \ensuremath{+0.46} & 0.54 & 0.0055 & \ensuremath{-0.42} \\ Pythia 6.9B & 1.2800 & 155 & \ensuremath{-0.06} & -- & 0.0006 & \ensuremath{+0.03} \\ Pythia 12B & 1.4311 & 411 & 0.00 & -- & 0.0007 & \ensuremath{-0.03} \\ Pythia 70M dedup. & 0.6325 & 27 & \ensuremath{-0.51} & 0.35 & 0.0053 & \ensuremath{+0.04} \\ Pythia 160M dedup. & 0.6325 & 27 & \ensuremath{-0.60} & 0.47 & 0.0061 & \ensuremath{+0.11} \\ Pythia 410M dedup. & 0.6325 & 27 & \ensuremath{-0.24} & 0.09 & 0.0024 & \ensuremath{+0.08} \\ Pythia 1B dedup. & 0.6325 & 27 & \ensuremath{-0.24} & 0.11 & 0.0025 & \ensuremath{+0.10} \\ Pythia 1.4B dedup. & 0.6325 & 27 & \ensuremath{-0.24} & 0.14 & 0.0026 & \ensuremath{+0.13} \\ Pythia 2.8B dedup. & 0.6325 & 27 & \ensuremath{+0.46} & 0.54 & 0.0055 & \ensuremath{-0.42} \\ Pythia 6.9B dedup. & 1.2800 & 155 & \ensuremath{-0.06} & -- & 0.0006 & \ensuremath{+0.03} \\ Pythia 12B dedup. & 1.4311 & 411 & 0.00 & -- & 0.0007 & \ensuremath{-0.03} \\ OLMo 7B April 2024 & 0.9866 & 24 & \ensuremath{-0.61} & 0.32 & 0.0063 & \ensuremath{+0.07} \\}
+% rapports/pythia-etendu-valeurs.json : pythia_1b.pas
+\newcommand{\VPyOneBStep}{512}
+% rapports/pythia-etendu-valeurs.json : pythia_1b.rho_pub
+\newcommand{\VPyOneBRho}{0.0023}
+% rapports/pythia-etendu-valeurs.json : pythia_1b.rho_hat
+\newcommand{\VPyOneBRhoHat}{0.0010}
+% rapports/pythia-etendu-valeurs.json : pythia_1b.uncos
+\newcommand{\VPyOneBUncos}{\ensuremath{1.8\times10^{-6}}}
+% rapports/pythia-etendu-valeurs.json : pythia_1b.uncos_autres_max
+\newcommand{\VPyOneBUncosOthers}{\ensuremath{3.0\times10^{-8}}}
+% rapports/pythia-etendu-valeurs.json : pythia_1b.rel_max_rho_ge_seuil
+\newcommand{\VPyOneBLater}{0.33}
 % rapports/complements-valeurs.json : par_budget (écart moyen et écart entre graines, hypothèse décisive)
 \newcommand{\VTabBudget}{\rec{lr$\times$2} & $B\sumetasq$ & \bud{1} & \ensuremath{-0.04} & 0.00 \\ \rec{lr$\times$2} & $B\sumetasq$ & \bud{2} & \ensuremath{+0.01} & 0.04 \\ \rec{lr$\times$2} & $B\sumetasq$ & \bud{4} & \ensuremath{+0.02} & 0.06 \\ \rec{lr$\times$2} & $B\sumetasq$ & \bud{8} & 0.00 & 0.12 \\ \rec{WSD} & $B\sumetasq$ & \bud{1} & \ensuremath{+0.03} & 0.01 \\ \rec{WSD} & $B\sumetasq$ & \bud{2} & \ensuremath{+0.02} & 0.03 \\ \rec{WSD} & $B\sumetasq$ & \bud{4} & \ensuremath{+0.01} & 0.03 \\ \rec{WSD} & $B\sumetasq$ & \bud{8} & \ensuremath{-0.04} & 0.08 \\ \rec{WSD} & $B\sumetasq$ & \bud{16} & 0.00 & 0.01 \\ \rec{batch/2} & $B\sumetasq$ & \bud{1} & \ensuremath{-0.11} & 0.01 \\ \rec{batch/2} & $B\sumetasq$ & \bud{2} & \ensuremath{-0.03} & 0.01 \\ \rec{batch/2} & $B\sumetasq$ & \bud{4} & \ensuremath{-0.02} & 0.01 \\ \rec{width$\times$2} & $Q$ & \bud{1} & \ensuremath{+0.10} & 0.00 \\ \rec{width$\times$2} & $Q$ & \bud{2} & \ensuremath{+0.05} & 0.00 \\ \rec{width$\times$2} & $Q$ & \bud{4} & \ensuremath{+0.03} & 0.00 \\ \rec{init$\times$2} & $Q/\sinit^2$ & \bud{1} & 0.00 & 0.02 \\ \rec{init$\times$2} & $Q/\sinit^2$ & \bud{2} & 0.00 & 0.00 \\ \rec{init$\times$2} & $Q/\sinit^2$ & \bud{4} & 0.00 & 0.01 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{1} & \ensuremath{+0.27} & 0.02 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{2} & \ensuremath{+0.15} & 0.01 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{4} & \ensuremath{+0.11} & 0.02 \\ \rec{batch$\times$2} & $B\sumetasq$ & \bud{8} & \ensuremath{+0.03} & 0.02 \\ \rec{batch/2} (rerun) & $B\sumetasq$ & \bud{8} & 0.00 & 0.02 \\}
 % configs/front_etape4.json : lois.[0.25].niveaux (+ log₁₀(κ/σ_init²), κ de rapports/robustesse-front-valeurs.json : unités absolues) et moyennes (loi figée F)
@@ -569,13 +587,5 @@
 \newcommand{\VLiuSumLo}{26}
 % constante : litterature.md, E4 et I : Liu et al., Σηₜλ ≈ 26–27
 \newcommand{\VLiuSumHi}{27}
-% constante : litterature.md, C4 : Model Zoos, Tableau 3, R² 97,8 %
-\newcommand{\VZooFixedLo}{97.8}
-% constante : litterature.md, C4 : Model Zoos, Tableau 3, R² 99,9 %
-\newcommand{\VZooFixedHi}{99.9}
-% constante : litterature.md, C4 : Model Zoos, Tableau 3, R² 14,3 %
-\newcommand{\VZooHypLo}{14.3}
-% constante : litterature.md, C4 : Model Zoos, Tableau 3, R² 18,9 %
-\newcommand{\VZooHypHi}{18.9}
 % constante : preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)
 \newcommand{\VOlmoSevenWarm}{0.1}

@@ -180,6 +180,10 @@ def figure_pythia() -> None:
     ax = axs[0]
     lim = [0.005, 14]
     ax.plot(lim, lim, color=ENCRE2, lw=0.8, ls="--", zorder=1)
+    pe = lire("rapports/pythia-etendu-valeurs.json")["modeles"]
+    pts = [(l["rho_pub"], l["rho_hat"]) for v in pe.values() for l in v["fichiers"]
+           if not l["modele_final"] and l["rho_pub"] >= lim[0]]
+    ax.scatter(*zip(*pts), s=3, color="#a9a8a3", lw=0, alpha=0.6, zorder=2, label="Pythia, 18 models, padding")
     for m in modeles:
         ck = e5["B"]["modeles"][m]["checkpoints"]
         rp = np.array([c["rho_pub"] for c in ck])
@@ -203,17 +207,21 @@ def figure_pythia() -> None:
     formes = (("rel_c", "as coded in gpt-neox", BLEU, "-"),
               ("rel_a", r"usual cosine to $0.1\eta$, $t/T$", ORANGE, "--"),
               ("rel_b", r"usual, $t/(T-T_{\mathrm{w}})$", AQUA, ":"))
-    for cle, nom, c, ls in formes:
-        for m in modeles:
-            ck = r5["B"]["modeles"][m]["checkpoints"]
-            ax.plot([k["pas"] for k in ck], [100 * k[cle] for k in ck], color=c, ls=ls, lw=1.1, marker=mk[m], ms=3.0,
-                    label=nom if m == modeles[0] else None)
+    for cle, nom, c, ls in formes[:2]:
+        champ = {"rel_c": "rel", "rel_a": "rel_prose"}[cle]
+        for i, (m, v) in enumerate(pe.items()):
+            pas = {}
+            for l in v["fichiers"]:
+                if not l["modele_final"] and l["rho_pub"] >= 0.01:
+                    pas.setdefault(l["pas"], l[champ])
+            t = sorted(pas)
+            ax.plot(t, [100 * pas[k] for k in t], color=c, ls=ls, lw=0.6, alpha=0.7, label=nom if i == 0 else None)
     ax.axhline(0, color=ENCRE2, lw=0.6)
     ax.set_xscale("log")
     ax.set_xlabel("training step")
     ax.set_ylabel(r"relative error of $\hat\rho$ (%)")
     ax.legend(loc="lower left", handlelength=2.2, fontsize=5.8)
-    titre(ax, "b", "Pythia: schedule as applied")
+    titre(ax, "b", "Pythia, 18 models: schedule")
     ax = axs[2]
     ck = e6["B"]["checkpoints"]
     for cle, nom, c, ls in (("rel", "as coded in OLMo", BLEU, "-"), ("rel_a", r"model card: warm-up from 0", ORANGE, "--"),

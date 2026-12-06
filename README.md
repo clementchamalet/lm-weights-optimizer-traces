@@ -29,6 +29,7 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `preenregistrement-etape-6.md` | étape 6 : largeur (N), échelle d'initialisation (S), lot par accumulation (K, L à 8×), plancher d'OLMo 7B April 2024 ; prédictions, règle sur β, issues, fixés avant les entraînements et avant tout poids public (produit par script, figé) |
 | `rapports/etape-6.md` | étape 6 : largeur et σ_init (les deux prédictions de la marche aléatoire retenues), lot (β̂ = 0,78, tokens par pas × Σηₜ² retenue dans la tolérance), plancher d'OLMo 7B April 2024 (ρ à 0,05 % près) |
 | `verifications/revue-etape-6.md` | revérification de l'étape 6 : reproduction et cinq constats |
+| `traductions/` | traductions anglaises des préenregistrements des étapes 3 à 6 cités par l'article ; chacune donne le commit de l'original, qui fait foi |
 | `rapports/complements.md` | analyses complémentaires de l'article, exploratoires : plancher par les lignes de remplissage, amplitude par occurrence, β par budget (E60) |
 | `rapports/adam.md` | le mécanisme du front, sans paramètre ajusté : une impulsion d'Adam par pas de présence, fronts et β prédits, ablations (exploratoire, E61) |
 | `article/` | l'article (anglais) : `main.pdf`, sources LaTeX, valeurs et figures générées, `affirmations.md` (source de chaque affirmation), livrables de soumission (`soumission/`, `arxiv.tar.gz`, `resume.txt`) ; voir `article/README.md` |

@@ -144,10 +144,6 @@ CONSTANTES = [
     ("VLiuLog", 26.3, lambda x: nombre(x, 1), "litterature.md, E4 et I : Liu et al., §2.2, décroissance de −26,3 en logarithme"),
     ("VLiuSumLo", 26, entier, "litterature.md, E4 et I : Liu et al., Σηₜλ ≈ 26–27"),
     ("VLiuSumHi", 27, entier, "litterature.md, E4 et I : Liu et al., Σηₜλ ≈ 26–27"),
-    ("VZooFixedLo", 97.8, lambda x: nombre(x, 1), "litterature.md, C4 : Model Zoos, Tableau 3, R² 97,8 %"),
-    ("VZooFixedHi", 99.9, lambda x: nombre(x, 1), "litterature.md, C4 : Model Zoos, Tableau 3, R² 99,9 %"),
-    ("VZooHypLo", 14.3, lambda x: nombre(x, 1), "litterature.md, C4 : Model Zoos, Tableau 3, R² 14,3 %"),
-    ("VZooHypHi", 18.9, lambda x: nombre(x, 1), "litterature.md, C4 : Model Zoos, Tableau 3, R² 18,9 %"),
     ("VOlmoSevenWarm", 0.1, lambda x: nombre(x, 1), "preenregistrement-etape-6.md, section 4.2, et litterature.md, K : échauffement d'OLMo 7B April 2024 de 0,1·η à η (Scheduler._linear_warmup, initial_lr * 0.10)"),
 ]
 
@@ -256,7 +252,6 @@ def main() -> None:
 
     # --- Pythia -----------------------------------------------------------------------------------------------------
     val("VPythiaErr", R5, "B.rel_max_fige", pct, 2)
-    val("VPythiaUsualA", R5, "B.rel_max_a", pct, 1)
     val("VPythiaUsualB", R5, "B.rel_max_b", pct, 1)
     val("VPythiaNckpt", E5, "X.B_n_checkpoints", entier)
     val("VPythiaPad", E5, "X.B_n_remplissage", entier)
@@ -343,12 +338,7 @@ def main() -> None:
     put("VOlmoSevenPad", entier(len(get(F6, "B.remplissage"))), f"{F6} : nombre de B.remplissage")
 
     # --- analyses complémentaires, exploratoires (scripts/analyser_complements.py ; deviations.md, E60) ----
-    val("VPadErr", RV, "remplissage.resume.rel_max_rho_ge_1", pct, 2)
-    val("VPadAbs", RV, "remplissage.resume.abs_max", nombre, 3)
-    val("VPadN", RV, "remplissage.resume.n_checkpoints", entier)
     val("VSQtwo", RV, "S_contre_Q2.mediane", nombre, 2)
-    put("VPadNgeOne", entier(sum(1 for m in get(RV, "remplissage.modeles").values() for c in m["checkpoints"] if c["rho_pub"] >= 1)),
-        f"{RV} : nombre de remplissage.modeles.*.checkpoints avec rho_pub ≥ 1")
     val("VResidLossMax", E2A, "attaque.perte.residuel_x2.ecart_fenetre_max", nombre, 3)
     # --- le mécanisme : une impulsion d'Adam par pas de présence (scripts/analyser_adam.py ; deviations.md, E61) ------
     val("VAdamA", AD, "A", nombre, 2)
@@ -375,12 +365,6 @@ def main() -> None:
     val("VRefQuarterGap", AD, "reference_quart.ecart_par_budget_max", nombre, 2)
     val("VPythiaNzero", "configs/etape5_fige.json", "B.norme_init_attendue", nombre, 4)
     val("VOlmoNzero", F6, "B.norme_init_attendue", nombre, 4)
-    noms_m = {"pythia-70m": "Pythia 70M", "pythia-160m": "Pythia 160M", "pythia-410m": "Pythia 410M", "olmo7b-0424": "OLMo 7B April 2024"}
-    lp = []
-    for m, v in get(RV, "remplissage.modeles").items():
-        lp.append(f"{noms_m[m]} & {v['n_remplissage']} & {nombre(100 * v['ecart_step0'], 2, signe_plus=True)} & {nombre(100 * v['rel_max_rho_ge_1'], 2)} & "
-                  f"{nombre(v['abs_max'], 4)} & {nombre(100 * v['rel_fin'], 2, signe_plus=True)} \\\\")
-    put("VTabPad", " ".join(lp), f"{RV} : remplissage.modeles (écart de la médiane à step0, erreur relative max à ρ ≥ 1, erreur absolue max, erreur au dernier checkpoint)")
     # --- Pythia, toutes tailles, tous les fichiers de chaque révision (scripts/etendre_pythia.py) ----------------------
     PE = "rapports/pythia-etendu-valeurs.json"
     val("VPyExtModels", PE, "resume.n_modeles", entier)
@@ -424,6 +408,48 @@ def main() -> None:
             lf.append(f"{nom_py(m)} & {nomf} & {entier(len(L))} & "
                       f"{entier(pas[0])} & {entier(pas[-1])} \\\\")
     put("VTabPyFinal", " ".join(lf), f"{PE} : modeles.*.fichiers où modele_final (révisions, premier et dernier pas)")
+    # Plancher par les lignes de remplissage sans step0 (n₀ de l'initialisation publiée) : 18 modèles de Pythia et OLMo 7B
+    OL = get(RV, "remplissage.modeles")["olmo7b-0424"]
+    RS = get(PE, "resume")
+    put("VPadErr", pct(max(RS["n0_rel_max_rho_ge_1"], OL["rel_max_rho_ge_1"]), 1),
+        f"max de {PE} : resume.n0_rel_max_rho_ge_1 et {RV} : remplissage.modeles.olmo7b-0424.rel_max_rho_ge_1")
+    put("VPadAbs", nombre(max(RS["n0_abs_max"], OL["abs_max"]), 3), f"max de {PE} : resume.n0_abs_max et {RV} : remplissage.modeles.olmo7b-0424.abs_max")
+    put("VPadN", entier(RS["n_revisions_bonnes"] + len(OL["checkpoints"])),
+        f"{PE} : resume.n_revisions_bonnes + nombre de {RV} : remplissage.modeles.olmo7b-0424.checkpoints")
+    put("VPadNgeOne", entier(sum(len({l["pas"] for l in v["fichiers"] if not l["modele_final"] and l["rho_pub"] >= 1}) for v in ME.values())
+                             + sum(1 for c in OL["checkpoints"] if c["rho_pub"] >= 1)),
+        f"révisions à ρ ≥ 1 : {PE} (fichiers conformes) et {RV} (olmo7b-0424)")
+    val("VPyInitDev", PE, "resume.n0_ecart_step0_sans_init_max", pct, 2)
+    put("VPyWidthMin", entier(min(v["largeur"] for v in ME.values())), f"{PE} : min de modeles.*.largeur (hidden-size des configurations)")
+    sb = {}
+    for m, v in ME.items():
+        par = {}
+        for l in v["fichiers"]:
+            par.setdefault(l["pas"], []).append(l["modele_final"])
+        t = sorted(k for k, x in par.items() if all(x))
+        if t:
+            sb[nom_py(m)] = t
+    def liste(t):
+        e = [entier(x) for x in t]
+        return e[0] if len(e) == 1 else ", ".join(e[:-1]) + " and " + e[-1]
+    put("VPyNoGoodList", "; ".join(f"{n}, step{'s' if len(t) > 1 else ''} {liste(t)}" for n, t in sb.items()),
+        f"{PE} : révisions dont tous les fichiers ont modele_final")
+    put("VPyInitStd", "0.02", "gpt-neox, megatron/neox_arguments/neox_args.py : init_method_std = 0.02, init_method = normal (lu le 2026-12-06)")
+    lp = []
+    for m, v in ME.items():
+        rg = v["n0_rel_max_rho_ge_1"]
+        lp.append(f"{nom_py(m)} & {nombre(v['n0_attendue'], 4)} & {v['n_remplissage']} & {nombre(100 * v['ecart_step0_n0'], 2, signe_plus=True)} & "
+                  f"{'--' if rg is None else nombre(100 * rg, 2)} & {nombre(v['n0_abs_max'], 4)} & {nombre(100 * v['n0_rel_fin'], 2, signe_plus=True)} \\\\")
+    lp.append(f"OLMo 7B April 2024 & {nombre(OL['n0_attendue'], 4)} & {OL['n_remplissage']} & {nombre(100 * OL['ecart_step0'], 2, signe_plus=True)} & "
+              f"{nombre(100 * OL['rel_max_rho_ge_1'], 2)} & {nombre(OL['abs_max'], 4)} & {nombre(100 * OL['rel_fin'], 2, signe_plus=True)} \\\\")
+    put("VTabPad", " ".join(lp), f"{PE} : modeles.*.n0_* (fichiers conformes) ; {RV} : remplissage.modeles.olmo7b-0424")
+    P1 = "pythia_1b"
+    val("VPyOneBStep", PE, f"{P1}.pas", entier)
+    val("VPyOneBRho", PE, f"{P1}.rho_pub", nombre, 4)
+    val("VPyOneBRhoHat", PE, f"{P1}.rho_hat", nombre, 4)
+    val("VPyOneBUncos", PE, f"{P1}.uncos", sci, 1)
+    val("VPyOneBUncosOthers", PE, f"{P1}.uncos_autres_max", sci, 1)
+    val("VPyOneBLater", PE, f"{P1}.rel_max_rho_ge_seuil", pct, 2)
     pb = get(RV, "par_budget")
     lignes = []
     noms_h = {"carres": r"$B\sumetasq$", "tokens": r"$B\sumetasq$", "coordonnee": r"$Q$", "marche": r"$Q/\sinit^2$"}
