@@ -217,7 +217,7 @@ def figure_front() -> None:
     L = np.array(loi["niveaux"])
     xs = np.linspace(L[0] - 0.3, 3.0, 50)
     import etape4_commun as C4  # noqa: E402
-    ax.plot(xs + dq, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="master curve (fitted on base, lr/2)")
+    ax.plot(xs + dq, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="calibration curve (fitted on base, lr/2)")
     pts = []
     for r in e3["runs"]:
         if r["recette"] in ("E", "F"):
@@ -265,7 +265,7 @@ def figure_mecanisme() -> None:
     dq = decalage_q()
     L = np.array(loi["niveaux"])
     xs = np.linspace(L[0] - 0.05, L[-1] + 0.05, 50)
-    ax.plot(xs + dq, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="master curve (fitted on base, lr/2)")
+    ax.plot(xs + dq, [C4.predire(loi, x) for x in xs], color=ENCRE2, lw=1.0, zorder=1, label="calibration curve (fitted on base, lr/2)")
     spec = (("N", "coordonnee", BLEU, "o", True, r"width$\times$2: random walk, $Q$"),
             ("N", "ligne", BLEU, "o", False, r"width$\times$2: per-row step, $Q/2$"),
             ("S", "marche", ORANGE, "s", True, r"init$\times$2: random walk, $Q/4$"),

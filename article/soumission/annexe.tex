@@ -15,7 +15,7 @@
 \toprule
 Recipe & Change & Budgets \\
 \midrule
-\rec{wd-grid} & $\lambda$ set per cell so that $\rho\in\{\VRhoLow,\VRhoMid,\VRhoHigh\}$ at every budget; three seeds per cell & \bud{1}--\bud{16} \\
+\rec{wd-grid} & $\lambda$ set per cell so that $\rho\in\{\VRhoLow,\VRhoMid,\VRhoHigh\}$ at every budget, which tests the floor at three levels of $\rho$ independently of training length; three seeds per cell & \bud{1}--\bud{16} \\
 \rec{wd-$\rho$2} & $\rho=\VRhoA$; three seeds per budget & \bud{1}--\bud{16} \\
 \rec{wd-lr/2} & peak learning rate \VEtaF{} & \bud{1}--\bud{16} \\
 \rec{wd-no-gain} & no weight decay on LayerNorm gains & \bud{1}--\bud{16} \\
