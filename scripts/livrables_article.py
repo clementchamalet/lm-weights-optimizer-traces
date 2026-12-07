@@ -13,6 +13,7 @@ Vérifie aussi qu'aucune source de la version anonyme ne contient le nom de l'au
 from __future__ import annotations
 
 import io
+import os
 import re
 import shutil
 import subprocess
@@ -25,7 +26,9 @@ SOUM = ART / "soumission"
 SOURCES = ["main.tex", "annexe.tex", "valeurs.tex", "references.bib", "tmlr.sty", "tmlr.bst", "fancyhdr.sty", "eso-pic.sty"]
 # dépôt anonymisé pour la relecture en double aveugle, créé sur anonymous.4open.science à partir du dépôt GitHub
 URL_ANONYME = "https://anonymous.4open.science/r/lm-weights-optimizer-traces"
-INTERDITS = ("Chamalet", "Clément", "clement", "github.com/clement", "huggingface.co/clement")
+# Noms de l'auteur à exclure de la version anonyme, retirés du dépôt pendant la relecture anonyme :
+# les passer par la variable d'environnement TERMES_INTERDITS, séparés par des virgules.
+INTERDITS = tuple(t for t in os.environ.get("TERMES_INTERDITS", "").split(",") if t)
 LIMITE_RESUME = 1920
 
 

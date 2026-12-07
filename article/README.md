@@ -11,8 +11,7 @@ Sources LaTeX de l'article (en anglais) et fichiers de contrôle. Revue visée :
 | `references.bib` | bibliographie | à la main ; identifiants arXiv contrôlés par `scripts/verifier_references.py` |
 | `references-verification.json` | titre et premier auteur arXiv de chaque entrée, et leur accord avec le `.bib` | `scripts/verifier_references.py` |
 | `affirmations.md` | chaque affirmation factuelle, sa source (rapport, section, revérification) et les clés JSON de ses nombres | `scripts/affirmations_article.py` |
-| `soumission/`, `arxiv.tar.gz`, `resume.txt` | version anonyme compilée, archive arXiv, résumé en texte brut | `scripts/livrables_article.py` |
-| `main.pdf` | l'article compilé | `latexmk` |
+| `soumission/`, `resume.txt` | version anonyme compilée, résumé en texte brut | `scripts/livrables_article.py` |
 | `tmlr.sty`, `tmlr.bst`, `fancyhdr.sty` | style officiel de *Transactions on Machine Learning Research* (TMLR), copié tel quel depuis `github.com/JmlrOrg/tmlr-style-file` (branche `main`, licence Apache-2.0) | téléchargé le 29 novembre 2026 |
 | `eso-pic.sty` | fichier vide : `tmlr.sty` charge `eso-pic` sans s'en servir, et TinyTeX ne l'a pas | à la main |
 
@@ -43,7 +42,7 @@ Puis la compilation (TinyTeX, pdfLaTeX et BibTeX ; le style TMLR est dans `artic
 cd article && latexmk -C && latexmk -pdf main.tex
 ```
 
-Livrables de soumission (rien n'est envoyé) : `uv run python scripts/livrables_article.py` écrit `article/soumission/` (version anonyme, `\usepackage{tmlr}`, compilée), `article/arxiv.tar.gz` (sources, `main.bbl`, figures en PDF ; compilation autonome vérifiée) et `article/resume.txt` (résumé en texte brut, moins de 1 920 caractères).
+Livrables de soumission (rien n'est envoyé) : `uv run python scripts/livrables_article.py` écrit `article/soumission/` (version anonyme, `\usepackage{tmlr}`, compilée) et `article/resume.txt` (résumé en texte brut, moins de 1 920 caractères).
 
 ## Règle sur les chiffres
 

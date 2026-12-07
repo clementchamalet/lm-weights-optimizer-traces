@@ -32,7 +32,7 @@ Projet de recherche. Le cadrage est dans [thèse de recherche.md](thèse%20de%20
 | `traductions/` | traductions anglaises des préenregistrements des étapes 3 à 6 cités par l'article ; chacune donne le commit de l'original, qui fait foi |
 | `rapports/complements.md` | analyses complémentaires de l'article, exploratoires : plancher par les lignes de remplissage, amplitude par occurrence, β par budget (E60) |
 | `rapports/adam.md` | le mécanisme du front, sans paramètre ajusté : une impulsion d'Adam par pas de présence, fronts et β prédits, ablations (exploratoire, E61) |
-| `article/` | l'article (anglais) : `main.pdf`, sources LaTeX, valeurs et figures générées, `affirmations.md` (source de chaque affirmation), livrables de soumission (`soumission/`, `arxiv.tar.gz`, `resume.txt`) ; voir `article/README.md` |
+| `article/` | l'article (anglais) : sources LaTeX, valeurs et figures générées, `affirmations.md` (source de chaque affirmation), version anonyme compilée (`soumission/main.pdf`), `resume.txt` ; voir `article/README.md` |
 
 ## Refaire l'étape 3
 
@@ -195,10 +195,10 @@ L'article nomme les recettes par ce qu'elles changent ; le dépôt (dossiers `ru
 | `batch/2` | L | `width×2` | N |
 | `init×2` | S | `batch×2` | K |
 
-Les poids finaux (`poids_final.pt`, 122 Mo par modèle) et le corpus restent hors de git. Les poids finaux des 174 runs sont archivés sur Zenodo avec un instantané de ce dépôt : [doi:10.5281/zenodo.24902640](https://doi.org/10.5281/zenodo.24902640). Ils y sont regroupés en cinq archives `poids-runs-*.tar` par lettre de recette ; chacune s'extrait à la racine du dépôt en `runs/<run>/poids_final.pt`. `rapports/poids-manifeste.json` donne la taille et le SHA-256 de chaque fichier pour vérifier une copie téléchargée.
+Les poids finaux (`poids_final.pt`, 122 Mo par modèle) et le corpus restent hors de git. Les poids finaux des 174 runs sont archivés sur Zenodo avec un instantané de ce dépôt (lien retiré pendant la relecture anonyme). Ils y sont regroupés en cinq archives `poids-runs-*.tar` par lettre de recette ; chacune s'extrait à la racine du dépôt en `runs/<run>/poids_final.pt`. `rapports/poids-manifeste.json` donne la taille et le SHA-256 de chaque fichier pour vérifier une copie téléchargée.
 
 ## Article et licence
 
-Prépublication de l'article : [doi:10.5281/zenodo.24902568](https://doi.org/10.5281/zenodo.24902568) (sources dans `article/`).
+Version anonyme de l'article : `article/soumission/main.pdf` (sources dans `article/`).
 
 Le code est sous licence MIT (`LICENSE`). L'article, les données et les poids sont sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
